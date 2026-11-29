@@ -3,6 +3,12 @@
 import { daftarCommandV2 } from "../lib/command-registry.js";
 
 const ATURAN = [
+	[/^(gunungcari|gunungdetail|gunungbanding|gunungacak|danaucari|danaudetail|pulaucari|pulaudetail|sungaicari|sungaidetail|provinsicari|provinsidetail|kotacari|budayacari|budayadetail|bahasadaerahcari|bahasadaerahdetail|lagudaerahcari|kulinercari|kulinerdetail)$/, "PENCARIAN"],
+	[/^(negaracari|negaradetail|ibukotacari|matauangcari|matauangkonversi|sejarahcari|sejarahtahun|tokohcari|tokohdetail|haribersejarahtanggal|haribersejarahhariini|olahragacari|olahragadetail)$/, "UMUM"],
+	[/^(peribahasacari|peribahasamakna|peribahasaacak|pantunbaru|puisibaru|surattemplat|suratbuat|namabayicariv29|namabayirekomendasi|sinonimcariv29|antonimcariv29|singkatancariv29|kataacak|katastatistik|terjemahcepat)$/, "AI"],
+	[/^(backupbuat|backupverifikasiv29|backupdaftar|restoreuji|relaystatusv29|deploystatusv29|modedaftar|modepakai|modesekarang|cachebersihv29|logringkasv29|logcari|diagnosapenuhv29|waktuserver|papanowner)$/, "OWNER"],
+	[/^(aksesdaftar|aksescek|aksesatur|blacklistdaftar|blacklisttambah|blacklistlepas|whitelistdaftar|filterdaftar|filtertambah|filterlepas|aturangrup|spamstatistik)$/, "KEAMANAN"],
+	[/^(ytinfo|ytdaftarformat|uploadinfo|uploadriwayat|konversidaftar|konversiinfo|gambarinfo|stikerpaketv29|stikertambah|wallpaperteksv29|kartuposbuat|mediastatistik)$/, "MEDIA"],
 	[/^hitungteks$/, "AI"],
 	[/^(level|levelboard)$/, "KOMUNITAS"],
 	[/^(hitungstatistik|hitungvarians|hitungmedian|hitungmodus|hitungpeluang|matriksdeterminan|matriksinvers)/, "STATISTIK"],

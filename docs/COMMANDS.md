@@ -2,12 +2,27 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 1270 perintah dalam 14 kategori.
+Total 1357 perintah dalam 14 kategori.
 
 ## AI
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.peribahasacari` | `.peribahasacari` | semua | 0 |
+| `.peribahasamakna` | `.peribahasamakna` | semua | 0 |
+| `.peribahasaacak` | `.peribahasaacak` | semua | 0 |
+| `.pantunbaru` | `.pantunbaru` | semua | 0 |
+| `.puisibaru` | `.puisibaru` | semua | 0 |
+| `.surattemplat` | `.surattemplat` | semua | 0 |
+| `.suratbuat` | `.suratbuat` | semua | 0 |
+| `.namabayicariv29` | `.namabayicariv29` | semua | 0 |
+| `.namabayirekomendasi` | `.namabayirekomendasi` | semua | 0 |
+| `.sinonimcariv29` | `.sinonimcariv29` | semua | 0 |
+| `.antonimcariv29` | `.antonimcariv29` | semua | 0 |
+| `.singkatancariv29` | `.singkatancariv29` | semua | 0 |
+| `.kataacak` | `.kataacak` | semua | 0 |
+| `.katastatistik` | `.katastatistik` | semua | 0 |
+| `.terjemahcepat` | `.terjemahcepat` | semua | 0 |
 | `.ailaporandompet` | `.ailaporandompet` | semua | 0 |
 | `.aipet` | `.aipet` | semua | 0 |
 | `.aikebun` | `.aikebun` | semua | 0 |
@@ -731,6 +746,18 @@ Total 1270 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.aksesdaftar` | `.aksesdaftar` | semua | 0 |
+| `.aksescek` | `.aksescek` | semua | 0 |
+| `.aksesatur` | `.aksesatur` | owner | 0 |
+| `.blacklistdaftar` | `.blacklistdaftar` | semua | 0 |
+| `.blacklisttambah` | `.blacklisttambah` | owner | 0 |
+| `.blacklistlepas` | `.blacklistlepas` | owner | 0 |
+| `.whitelistdaftar` | `.whitelistdaftar` | semua | 0 |
+| `.filterdaftar` | `.filterdaftar` | semua | 0 |
+| `.filtertambah` | `.filtertambah` | admin | 0 |
+| `.filterlepas` | `.filterlepas` | admin | 0 |
+| `.aturangrup` | `.aturangrup` | semua | 0 |
+| `.spamstatistik` | `.spamstatistik` | semua | 0 |
 | `.privasilih` | `.privasilih` | semua | 0 |
 | `.privasiekspor` | `.privasiekspor` | semua | 0 |
 | `.privasihapus` | `.privasihapus` | semua | 0 |
@@ -890,6 +917,18 @@ Total 1270 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.ytinfo` | `.ytinfo` | semua | 0 |
+| `.ytdaftarformat` | `.ytdaftarformat` | semua | 0 |
+| `.uploadinfo` | `.uploadinfo` | semua | 0 |
+| `.uploadriwayat` | `.uploadriwayat` | semua | 0 |
+| `.konversidaftar` | `.konversidaftar` | semua | 0 |
+| `.konversiinfo` | `.konversiinfo` | semua | 0 |
+| `.gambarinfo` | `.gambarinfo` | semua | 0 |
+| `.stikerpaketv29` | `.stikerpaketv29` | semua | 0 |
+| `.stikertambah` | `.stikertambah` | semua | 0 |
+| `.wallpaperteksv29` | `.wallpaperteksv29` | semua | 0 |
+| `.kartuposbuat` | `.kartuposbuat` | semua | 0 |
+| `.mediastatistik` | `.mediastatistik` | semua | 0 |
 | `.mediaaudiospesifikasi` | `.mediaaudiospesifikasi` | semua | 0 |
 | `.mediapttspesifikasi` | `.mediapttspesifikasi` | semua | 0 |
 | `.mediagifspesifikasi` | `.mediagifspesifikasi` | semua | 0 |
@@ -982,6 +1021,21 @@ Total 1270 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.backupbuat` | `.backupbuat` | semua | 0 |
+| `.backupverifikasiv29` | `.backupverifikasiv29` | semua | 0 |
+| `.backupdaftar` | `.backupdaftar` | semua | 0 |
+| `.restoreuji` | `.restoreuji` | owner | 0 |
+| `.relaystatusv29` | `.relaystatusv29` | semua | 0 |
+| `.deploystatusv29` | `.deploystatusv29` | semua | 0 |
+| `.modedaftar` | `.modedaftar` | semua | 0 |
+| `.modepakai` | `.modepakai` | owner | 0 |
+| `.modesekarang` | `.modesekarang` | semua | 0 |
+| `.cachebersihv29` | `.cachebersihv29` | owner | 0 |
+| `.logringkasv29` | `.logringkasv29` | semua | 0 |
+| `.logcari` | `.logcari` | semua | 0 |
+| `.diagnosapenuhv29` | `.diagnosapenuhv29` | semua | 0 |
+| `.waktuserver` | `.waktuserver` | semua | 0 |
+| `.papanowner` | `.papanowner` | semua | 0 |
 | `.kesehatanskor` | `.kesehatanskor` | owner | 0 |
 | `.kesehatanrincian` | `.kesehatanrincian` | owner | 0 |
 | `.kesehatansejarah` | `.kesehatansejarah` | owner | 0 |
@@ -1116,6 +1170,26 @@ Total 1270 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.gunungcari` | `.gunungcari` | semua | 0 |
+| `.gunungdetail` | `.gunungdetail` | semua | 0 |
+| `.gunungbanding` | `.gunungbanding` | semua | 0 |
+| `.gunungacak` | `.gunungacak` | semua | 0 |
+| `.danaucari` | `.danaucari` | semua | 0 |
+| `.danaudetail` | `.danaudetail` | semua | 0 |
+| `.pulaucari` | `.pulaucari` | semua | 0 |
+| `.pulaudetail` | `.pulaudetail` | semua | 0 |
+| `.sungaicari` | `.sungaicari` | semua | 0 |
+| `.sungaidetail` | `.sungaidetail` | semua | 0 |
+| `.provinsicari` | `.provinsicari` | semua | 0 |
+| `.provinsidetail` | `.provinsidetail` | semua | 0 |
+| `.kotacari` | `.kotacari` | semua | 0 |
+| `.budayacari` | `.budayacari` | semua | 0 |
+| `.budayadetail` | `.budayadetail` | semua | 0 |
+| `.bahasadaerahcari` | `.bahasadaerahcari` | semua | 0 |
+| `.bahasadaerahdetail` | `.bahasadaerahdetail` | semua | 0 |
+| `.lagudaerahcari` | `.lagudaerahcari` | semua | 0 |
+| `.kulinercari` | `.kulinercari` | semua | 0 |
+| `.kulinerdetail` | `.kulinerdetail` | semua | 0 |
 | `.sainsunsur` | `.sainsunsur` | semua | 0 |
 | `.sainsplanet` | `.sainsplanet` | semua | 0 |
 | `.sainsfauna` | `.sainsfauna` | semua | 0 |
@@ -1266,6 +1340,19 @@ Total 1270 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.negaracari` | `.negaracari` | semua | 0 |
+| `.negaradetail` | `.negaradetail` | semua | 0 |
+| `.ibukotacari` | `.ibukotacari` | semua | 0 |
+| `.matauangcari` | `.matauangcari` | semua | 0 |
+| `.matauangkonversi` | `.matauangkonversi` | semua | 0 |
+| `.sejarahcari` | `.sejarahcari` | semua | 0 |
+| `.sejarahtahun` | `.sejarahtahun` | semua | 0 |
+| `.tokohcari` | `.tokohcari` | semua | 0 |
+| `.tokohdetail` | `.tokohdetail` | semua | 0 |
+| `.haribersejarahtanggal` | `.haribersejarahtanggal` | semua | 0 |
+| `.haribersejarahhariini` | `.haribersejarahhariini` | semua | 0 |
+| `.olahragacari` | `.olahragacari` | semua | 0 |
+| `.olahragadetail` | `.olahragadetail` | semua | 0 |
 | `.arsipcari` | `.arsipcari` | semua | 0 |
 | `.arsiptanggal` | `.arsiptanggal` | semua | 0 |
 | `.arsipringkas` | `.arsipringkas` | semua | 0 |
