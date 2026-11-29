@@ -280,7 +280,26 @@ test("matriks input v27", () => {
 		teks.rapi(v);
 		teks.dariHeksa(v);
 	}
-	assert.ok(true);
+	assert.equal(nilai.length, 9);
+});
+
+test("wiring handler v27 sesuai review", () => {
+	const h = fs.readFileSync("handler.js", "utf8");
+	const tanpaArg = "agendalihat absenrekap arsipringkas tiketpapan cadanganlist kursuslanjut kursusselesai materiringkas sertifikatlihat kursuspapan apresiasipapanv27 ceritabacav27 referralpapan privasilih privasiekspor logkeamananv27 skorkeamanan".split(/\s+/);
+	for (const nama of tanpaArg) {
+		const i = h.indexOf(`case "${nama}":`);
+		assert.ok(i >= 0, nama);
+		const blok = h.slice(i, h.indexOf("\n\t\t\t\t}", i));
+		assert.equal(blok.includes('if (!mt.length) return kirimRespons'), false, nama);
+	}
+	assert.match(h, /kursusV27\.kursusBuatV27\(db, mt\[0\], mt\.slice\(1\)/);
+	assert.match(h, /arsipV27\.cari\(u, mt\.join\(' '\), db\.tiketV27\?\.\[m\.chat\] \|\| \[\]\)/);
+	assert.match(h, /arsipV27\.ringkas\(u, db\.tiketV27\?\.\[m\.chat\] \|\| \[\]\)/);
+	assert.equal(h.includes("Object.values(db.tiketV27 || {}).flat().find"), false);
+	assert.equal(h.includes("Object.values(db.keputusanV27 || {}).find"), false);
+	assert.equal(h.includes("(url) 🔸️"), false);
+	const audit = fs.readFileSync("scripts/audit-kategori.js", "utf8");
+	assert.match(audit, /salah\.length\) process\.exit\(1\)/);
 });
 
 test("menu hanya menampilkan nama perintah", () => {

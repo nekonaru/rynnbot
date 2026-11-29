@@ -12,8 +12,8 @@ Rynn v27.0.0 merapikan menu dan kategori, lalu memperdalam fitur yang sudah ada.
 
 ### Keterangan sesuai permintaan
 
-- Keterangan dipindah ke `lib/deskripsi-perintah.js` untuk pencarian dan petunjuk.
-- Perintah v27 menampilkan keterangan saat dipanggil tanpa aksi, misalnya `.agendatambah` tanpa argumen.
+- Keterangan dipindah ke `lib/deskripsi-perintah.js` untuk pencarian. Petunjuk penggunaan ditulis pada masing-masing perintah v27.
+- Perintah v27 menampilkan petunjuk saat dipanggil tanpa aksi, misalnya `.agendatambah` tanpa argumen.
 
 ### Perapian kategori
 
@@ -30,16 +30,20 @@ Rynn v27.0.0 merapikan menu dan kategori, lalu memperdalam fitur yang sudah ada.
 
 ### Audit
 
-- 9 tes unit baru di `test/v27.test.js`. Total **285 tes lolos**.
-- `npm run check` lolos (316 file).
-- Coverage: 92,99 persen baris, 75,01 persen cabang, 90,53 persen fungsi.
+- 9 tes unit baru di `test/v27.test.js`. Total **286 tes lolos**.
+- `npm run check` lolos (312 file).
+- Coverage: 92,99 persen baris, 75,04 persen cabang, 90,53 persen fungsi.
 - Audit router: 1488 case, 1195 perintah menu, nol duplikat, nol menu tanpa case.
 - Audit menu: 1195 perintah, 14 kategori, nol kategori asing.
 - Audit kategori: nol perintah salah kategori.
 
+### Review
+
+Review independen menemukan sepuluh masalah, semuanya diperbaiki sebelum rilis, termasuk 17 perintah tanpa argumen yang hanya menampilkan petunjuk, kursus baru yang selalu gagal, pencarian tiket lintas chat, dan tiga gerbang konfirmasi yang salah indeks.
+
 ### Batas
 
-- Keterangan tidak ditampilkan di daftar menu, hanya pada petunjuk saat perintah dipanggil tanpa aksi.
+- Keterangan tidak ditampilkan di daftar menu. Petunjuk ditampilkan saat perintah v27 dipanggil tanpa aksi.
 - Siaran dan jadwalnya berupa catatan lokal, bukan pengiriman otomatis.
 - Tidak menambah kategori di luar 14 kategori baku.
 - Tidak menambah dependency berat. Perintah lama dan alias tetap bekerja.

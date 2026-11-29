@@ -52,4 +52,4 @@ const berat = Object.entries(
 ).filter(([, jumlah]) => jumlah > 200);
 
 console.log(JSON.stringify({ total: daftar.length, salahKategori: salah.length, asing: asing.length, berat: berat.map(([k, v]) => `${k}:${v}`), daftar: salah }, null, 2));
-if (asing.length || berat.length) process.exit(1);
+if (asing.length || berat.length || salah.length) process.exit(1);

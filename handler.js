@@ -6423,7 +6423,7 @@ ${bangunIndeksMenu(setv, prefix)}
 │${setv} ${prefix}tabeldua
 │${setv} ${prefix}skorbelajar
 │${setv} ${prefix}agenda
-│${setv} ${prefix}get (url) 🔸️
+│${setv} ${prefix}get
 │${setv} ${prefix}fat
 │${setv} ${prefix}fast
 │${setv} ${prefix}slow
@@ -7176,7 +7176,7 @@ ${bangunIndeksMenu(setv, prefix)}
 │${setv} ${prefix}toqr
 │${setv} ${prefix}brat
 │${setv} ${prefix}bratvid
-│${setv} ${prefix}ssweb (url) 🔸️
+│${setv} ${prefix}ssweb
 │${setv} ${prefix}colong
 │${setv} ${prefix}smeme
 │${setv} ${prefix}dehaze
@@ -16054,7 +16054,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "agendalihat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".agendalihat", catatan: "Lihat agenda minggu berjalan" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const hasil = produktivitasV27.agendaLihat(u);
 					return kirimRespons(m, { judul: "Agenda", isi: ringkasV27(hasil) || formatKosong() });
@@ -16094,7 +16093,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "absenrekap":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".absenrekap", catatan: "Rekap absen" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const hasil = produktivitasV27.absenRekap(u);
 					return kirimRespons(m, { judul: "Rekap absen", isi: ringkasV27(hasil) || formatKosong() });
@@ -16144,7 +16142,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".keputusansetuju <id>", catatan: "Setujui keputusan" });
-					const hasil = Object.values(db.keputusanV27 || {}).find((k) => k.id === mt[0]) ? produktivitasV27.keputusanSetuju(Object.values(db.keputusanV27 || {}).find((k) => k.id === mt[0]), m.sender) : null;
+					const hasil = (db.keputusanV27?.[m.chat] || []).find((k) => k.id === mt[0]) ? produktivitasV27.keputusanSetuju((db.keputusanV27?.[m.chat] || []).find((k) => k.id === mt[0]), m.sender) : null;
 					return kirimRespons(m, { judul: "Persetujuan", isi: ringkasV27(hasil) || formatKosong() });
 				}
 				break;
@@ -16154,7 +16152,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".keputusanarsip <id> confirm", catatan: "Arsipkan keputusan" });
 					if (mt[1] !== "confirm") return m.reply("Ketik .keputusanarsip <id> confirm");
-					const hasil = Object.values(db.keputusanV27 || {}).find((k) => k.id === mt[0]) ? produktivitasV27.keputusanArsip(Object.values(db.keputusanV27 || {}).find((k) => k.id === mt[0])) : false;
+					const hasil = (db.keputusanV27?.[m.chat] || []).find((k) => k.id === mt[0]) ? produktivitasV27.keputusanArsip((db.keputusanV27?.[m.chat] || []).find((k) => k.id === mt[0])) : false;
 					return hasil ? m.reply("Keputusan diarsipkan.") : m.reply("Gagal.");
 				}
 				break;
@@ -16164,7 +16162,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".arsipcari <kata>", catatan: "Cari arsip" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = arsipV27.cari(u, mt.join(' '), []);
+					const hasil = arsipV27.cari(u, mt.join(' '), db.tiketV27?.[m.chat] || []);
 					return kirimRespons(m, { judul: "Arsip", isi: ringkasV27(hasil) || formatKosong() });
 				}
 				break;
@@ -16182,9 +16180,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "arsipringkas":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".arsipringkas", catatan: "Ringkasan arsip" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = arsipV27.ringkas(u, []);
+					const hasil = arsipV27.ringkas(u, db.tiketV27?.[m.chat] || []);
 					return kirimRespons(m, { judul: "Arsip", isi: ringkasV27(hasil) || formatKosong() });
 				}
 				break;
@@ -16202,7 +16199,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tiketbalas <id> <teks>", catatan: "Balas tiket" });
-					const hasil = Object.values(db.tiketV27 || {}).flat().find((t) => t.id === mt[0]) ? arsipV27.tiketBalas(Object.values(db.tiketV27 || {}).flat().find((t) => t.id === mt[0]), m.sender, mt.slice(1).join(' ')) : null;
+					const hasil = (db.tiketV27?.[m.chat] || []).find((t) => t.id === mt[0]) ? arsipV27.tiketBalas((db.tiketV27?.[m.chat] || []).find((t) => t.id === mt[0]), m.sender, mt.slice(1).join(' ')) : null;
 					return kirimRespons(m, { judul: "Tiket", isi: ringkasV27(hasil) || formatKosong() });
 				}
 				break;
@@ -16212,7 +16209,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tikettutup <id> confirm", catatan: "Tutup tiket" });
 					if (mt[1] !== "confirm") return m.reply("Ketik .tikettutup <id> confirm");
-					const hasil = Object.values(db.tiketV27 || {}).flat().find((t) => t.id === mt[0]) ? arsipV27.tiketTutup(Object.values(db.tiketV27 || {}).flat().find((t) => t.id === mt[0])) : false;
+					const hasil = (db.tiketV27?.[m.chat] || []).find((t) => t.id === mt[0]) ? arsipV27.tiketTutup((db.tiketV27?.[m.chat] || []).find((t) => t.id === mt[0])) : false;
 					return hasil ? m.reply("Tiket ditutup.") : m.reply("Gagal.");
 				}
 				break;
@@ -16220,7 +16217,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "tiketpapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tiketpapan", catatan: "Papan tiket" });
 					const hasil = arsipV27.tiketPapan(db, m.chat);
 					return kirimRespons(m, { judul: "Tiket", isi: ringkasV27(hasil) || formatKosong() });
 				}
@@ -16250,7 +16246,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "cadanganlist":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".cadanganlist", catatan: "Daftar cadangan" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const hasil = arsipV27.cadanganList(u);
 					return kirimRespons(m, { judul: "Cadangan", isi: ringkasV27(hasil) || formatKosong() });
@@ -16260,8 +16255,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "kursusbaru":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursusbaru <nama>", catatan: "Buat kursus baru" });
-					const hasil = kursusV27.kursusBuatV27(db, mt.join(' '), []);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursusbaru <nama> <langkah...>", catatan: "Buat kursus baru" });
+					const hasil = kursusV27.kursusBuatV27(db, mt[0], mt.slice(1).filter(Boolean));
 					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
 				}
 				break;
@@ -16279,7 +16274,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "kursuslanjut":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursuslanjut", catatan: "Lanjutkan kursus" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const hasil = kursusV27.kursusLanjutV27(u, db);
 					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
@@ -16289,7 +16283,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "kursusselesai":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursusselesai", catatan: "Selesaikan kursus" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const hasil = kursusV27.kursusSelesaiV27(u);
 					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
@@ -16317,7 +16310,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "materiringkas":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".materiringkas", catatan: "Ringkasan materi" });
 					const hasil = kursusV27.materiRingkas(db);
 					return kirimRespons(m, { judul: "Materi", isi: ringkasV27(hasil) || formatKosong() });
 				}
@@ -16326,7 +16318,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "sertifikatlihat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sertifikatlihat", catatan: "Lihat sertifikat" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const hasil = kursusV27.sertifikatLihat(u);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
@@ -16336,7 +16327,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "kursuspapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursuspapan", catatan: "Papan peserta kursus" });
 					const hasil = kursusV27.kursusPapan(db);
 					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
 				}
@@ -16464,7 +16454,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "apresiasipapanv27":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".apresiasipapanv27", catatan: "Papan apresiasi" });
 					const hasil = sosialV27.apresiasiPapanV27(db, m.chat);
 					return kirimRespons(m, { judul: "Apresiasi", isi: ringkasV27(hasil) || formatKosong() });
 				}
@@ -16491,7 +16480,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "ceritabacav27":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ceritabacav27", catatan: "Baca cerita grup" });
 					const hasil = sosialV27.ceritaBacaV27(db, m.chat);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
@@ -16501,7 +16489,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ceritaresetv27 confirm", catatan: "Reset cerita grup" });
-					if (mt[1] !== "confirm") return m.reply("Ketik .ceritaresetv27  confirm");
+					if (mt[0] !== "confirm") return m.reply("Ketik .ceritaresetv27 confirm");
 					const hasil = sosialV27.ceritaResetV27(db, m.chat);
 					return hasil ? m.reply("Cerita direset.") : m.reply("Gagal.");
 				}
@@ -16537,7 +16525,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "referralpapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".referralpapan", catatan: "Papan undangan" });
 					const hasil = sosialV27.referralPapanV27(db);
 					return kirimRespons(m, { judul: "Undangan", isi: ringkasV27(hasil) || formatKosong() });
 				}
@@ -16546,7 +16533,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "privasilih":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".privasilih", catatan: "Lihat data pribadi" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const hasil = keamananV27.privasiLihat(u);
 					return kirimRespons(m, { judul: "Privasi", isi: ringkasV27(hasil) || formatKosong() });
@@ -16556,7 +16542,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "privasiekspor":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".privasiekspor", catatan: "Ekspor data pribadi" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const hasil = keamananV27.privasiEkspor(u);
 					return kirimRespons(m, { judul: "Ekspor privasi", isi: ringkasV27(hasil) || formatKosong() });
@@ -16568,7 +16553,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".privasihapus confirm", catatan: "Hapus data pribadi" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					if (mt[1] !== "confirm") return m.reply("Ketik .privasihapus  confirm");
+					if (mt[0] !== "confirm") return m.reply("Ketik .privasihapus confirm");
 					const hasil = keamananV27.privasiHapus(u);
 					return hasil ? m.reply("Data pribadi dihapus.") : m.reply("Gagal.");
 				}
@@ -16620,7 +16605,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kuncilepas <nama> <pin> confirm", catatan: "Lepas kunci perintah" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					if (mt[1] !== "confirm") return m.reply("Ketik .kuncilepas <nama> <pin> confirm");
+					if (mt[2] !== "confirm") return m.reply("Ketik .kuncilepas <nama> <pin> confirm");
 					const hasil = keamananV27.kunciLepasV27(u, mt[0], mt[1]);
 					return hasil ? m.reply("Kunci dilepas.") : m.reply("Gagal.");
 				}
@@ -16629,8 +16614,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "logkeamananv27":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".logkeamananv27", catatan: "Log keamanan" });
-					const hasil = keamananV27.logKeamananV27(db, { aksi: 'baca', at: Date.now() });
+					const hasil = keamananV27.logKeamananV27(db.users[m.sender] || (db.users[m.sender] = {}), { aksi: 'baca', at: Date.now() });
 					return kirimRespons(m, { judul: "Log keamanan", isi: ringkasV27(hasil) || formatKosong() });
 				}
 				break;
@@ -16638,7 +16622,6 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "skorkeamanan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".skorkeamanan", catatan: "Skor keamanan akun" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const hasil = keamananV27.skorKeamanan(u);
 					return kirimRespons(m, { judul: "Skor keamanan", isi: ringkasV27(hasil) || formatKosong() });
