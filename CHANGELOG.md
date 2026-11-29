@@ -1,6 +1,50 @@
 # Changelog
 
-﻿## v26.0.0
+﻿## v27.0.0
+
+Rynn v27.0.0 merapikan menu dan kategori, lalu memperdalam fitur yang sudah ada. Tidak ada keluarga fitur baru yang ditambahkan.
+
+### Menu satu pesan
+
+- `.menu` dan `.allmenu` kini mengirim tepat satu pesan. Indeks kategori disisipkan ke dalam template menu, bukan dikirim terpisah.
+- `lib/template_menu.js` menerima opsi `indeks` dan memakainya pada semua template.
+- `lib/menu-builder.js` menampilkan nama perintah saja. Keterangan tidak lagi menggantung di daftar menu.
+
+### Keterangan sesuai permintaan
+
+- Keterangan dipindah ke `lib/deskripsi-perintah.js` untuk pencarian dan petunjuk.
+- Perintah v27 menampilkan keterangan saat dipanggil tanpa aksi, misalnya `.agendatambah` tanpa argumen.
+
+### Perapian kategori
+
+- `scripts/audit-kategori.js` memeriksa kategori berdasarkan aturan prefiks dan masuk ke CI.
+- 41 perintah dipindah ke kategori yang sesuai, misalnya `kebun*` ke EKONOMI, `cari*` ke PENCARIAN, dan `moderasi*` ke KEAMANAN.
+- Tetap 14 kategori baku, nol kategori asing, dan tidak ada kategori melebihi 200 perintah.
+
+### Fitur lanjutan
+
+- 12 perintah produktivitas: agenda, tugas, absen, rapat, notulen, dan keputusan.
+- 10 perintah arsip dan tiket, 10 perintah kursus dan materi, 10 perintah inventaris dan paket.
+- 10 perintah sosial dan siaran, 10 perintah privasi dan keamanan, 10 perintah teks dan utilitas.
+- Tujuh modul murni di `lib/v27/` plus `indeks.js` sebagai registi.
+
+### Audit
+
+- 9 tes unit baru di `test/v27.test.js`. Total **285 tes lolos**.
+- `npm run check` lolos (316 file).
+- Coverage: 92,99 persen baris, 75,01 persen cabang, 90,53 persen fungsi.
+- Audit router: 1488 case, 1195 perintah menu, nol duplikat, nol menu tanpa case.
+- Audit menu: 1195 perintah, 14 kategori, nol kategori asing.
+- Audit kategori: nol perintah salah kategori.
+
+### Batas
+
+- Keterangan tidak ditampilkan di daftar menu, hanya pada petunjuk saat perintah dipanggil tanpa aksi.
+- Siaran dan jadwalnya berupa catatan lokal, bukan pengiriman otomatis.
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency berat. Perintah lama dan alias tetap bekerja.
+
+## v26.0.0
 
 Rynn v26.0.0 memperdalam fitur yang sudah ada di luar area yang dikembangkan v25. Tidak ada keluarga fitur baru yang ditambahkan.
 

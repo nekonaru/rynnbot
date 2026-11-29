@@ -1,4 +1,5 @@
 import "./settings.js";
+import { ringkasV27, statusV27, produktivitas as produktivitasV27, arsip as arsipV27, kursus as kursusV27, inventaris as inventarisV27, sosial as sosialV27, keamanan as keamananV27, teks as teksV27 } from "./lib/v27/indeks.js";
 import { ringkasV26, statusV26, ai as aiV26, laporan as laporanV26, pencarian as pencarianV26, game as gameV26, moderasi as moderasiV26, media as mediaV26, profil as profilV26, bot as botV26 } from "./lib/v26/indeks.js";
 import { ringkasV25, statusV25, dompet as dompetV25, koperasi as koperasiV25, kompetisi as kompetisiV25, rantai as rantaiV25, pembelajaran as pembelajaranV25, komunitas as komunitasV25, pengawasan as pengawasanV25, studio as studioV25 } from "./lib/v25/indeks.js";
 import { ringkasan as otomasiRingkasan, validasi as otomasiValidasi, kering as otomasiKering, batas as otomasiBatas, izin as otomasiIzin, catatAudit as otomasiCatat, audit as otomasiAudit, hentikanSemua as otomasiHentikan, penjadwal, event as eventOtomasi, aturan as aturanOtomasi, workflow as workflowOtomasi, templat as templatOtomasi, orkestrasi, jalankanEventNyata, evaluasiAturanNyata } from "./lib/v24/indeks.js";
@@ -6280,8 +6281,8 @@ Select Bot Settings:
 						const pilihan = daftarKategoriCommand().map((x) => x.kategori.toLowerCase()).join(", ");
 						return teks ? m.reply(teks) : m.reply(`Kategori tidak ditemukan. Pilihan: ${pilihan}`);
 					} else {
-						await m.reply(bangunIndeksMenu(setv, prefix));
 						await templateMenu(sock, set.template, m, prefix, setv, db, {
+							indeks: bangunIndeksMenu(setv, prefix),
 							locale_day,
 							date,
 							date_time,
@@ -6304,6 +6305,7 @@ Select Bot Settings:
 						profile = fake.anonim;
 					}
 					const menunya = `
+${bangunIndeksMenu(setv, prefix)}
 ╭──❍「 *INFO USER* 」❍
 ├ *Nama* : ${m.pushName ? m.pushName : "Tanpa Nama"}
 ├ *Id* : @${m.sender.split("@")[0]}
@@ -6324,14 +6326,24 @@ Select Bot Settings:
 ├ *Time* : ${date_time}
 ╰──────❍
 ╭──❍「 *UMUM* 」❍
-│${setv} ${prefix}profillengkap (Profil lengkap)
-│${setv} ${prefix}profilpencapaian (Pencapaian)
-│${setv} ${prefix}profilriwayat (Riwayat)
-│${setv} ${prefix}profilpengaturan ([kunci] [nilai] Pengaturan)
-│${setv} ${prefix}profilmode ([nama] Mode)
-│${setv} ${prefix}profilbahasa ([id|en] Bahasa)
-│${setv} ${prefix}profilcadangan (Cadangkan profil)
-│${setv} ${prefix}profilpulihkan ([kode] Pulihkan)
+│${setv} ${prefix}arsipcari
+│${setv} ${prefix}arsiptanggal
+│${setv} ${prefix}arsipringkas
+│${setv} ${prefix}tiketbuat
+│${setv} ${prefix}tiketbalas
+│${setv} ${prefix}tikettutup
+│${setv} ${prefix}tiketpapan
+│${setv} ${prefix}cadanganbuat
+│${setv} ${prefix}cadanganpulihkan
+│${setv} ${prefix}cadanganlist
+│${setv} ${prefix}profillengkap
+│${setv} ${prefix}profilpencapaian
+│${setv} ${prefix}profilriwayat
+│${setv} ${prefix}profilpengaturan
+│${setv} ${prefix}profilmode
+│${setv} ${prefix}profilbahasa
+│${setv} ${prefix}profilcadangan
+│${setv} ${prefix}profilpulihkan
 │${setv} ${prefix}pengumumanbuat
 │${setv} ${prefix}pengumumanisi
 │${setv} ${prefix}pengumumankategori
@@ -6350,7 +6362,7 @@ Select Bot Settings:
 │${setv} ${prefix}inboxbersih
 │${setv} ${prefix}profile
 │${setv} ${prefix}afk
-│${setv} ${prefix}rvo (reply pesan viewone)
+│${setv} ${prefix}rvo
 │${setv} ${prefix}remind
 │${setv} ${prefix}notes
 │${setv} ${prefix}panduan
@@ -6379,14 +6391,10 @@ Select Bot Settings:
 │${setv} ${prefix}cmdlist
 │${setv} ${prefix}saran
 │${setv} ${prefix}stats
-│${setv} ${prefix}menfes (62xxx|fake name)
-│${setv} ${prefix}confes (62xxx|fake name)
-│${setv} ${prefix}robot (reply audio)
+│${setv} ${prefix}menfes
+│${setv} ${prefix}confes
+│${setv} ${prefix}robot
 │${setv} ${prefix}coba
-│${setv} ${prefix}bot [set]
-│${setv} ${prefix}bot --settings
-│${setv} ${prefix}bot settings
-│${setv} ${prefix}botmenu
 │${setv} ${prefix}groupmenu / ${prefix}grupmenu
 │${setv} ${prefix}toolsmenu
 │${setv} ${prefix}aimenu
@@ -6395,6 +6403,7 @@ Select Bot Settings:
 │${setv} ${prefix}edukasimenu
 │${setv} ${prefix}ownermenu
 │${setv} ${prefix}authormenu
+│${setv} ${prefix}profilkartu
 ╰─┬────❍
 ╭─┴❍「 *BOT* 」❍
 │${setv} ${prefix}ping
@@ -6415,24 +6424,35 @@ Select Bot Settings:
 │${setv} ${prefix}skorbelajar
 │${setv} ${prefix}agenda
 │${setv} ${prefix}get (url) 🔸️
-│${setv} ${prefix}fat (reply audio)
-│${setv} ${prefix}fast (reply audio)
-│${setv} ${prefix}slow (reply audio)
-│${setv} ${prefix}deep (reply audio)
-│${setv} ${prefix}blown (reply audio)
-│${setv} ${prefix}reverse (reply audio)
-│${setv} ${prefix}smooth (reply audio)
-│${setv} ${prefix}earrape (reply audio)
-│${setv} ${prefix}nightcore (reply audio)
+│${setv} ${prefix}fat
+│${setv} ${prefix}fast
+│${setv} ${prefix}slow
+│${setv} ${prefix}deep
+│${setv} ${prefix}blown
+│${setv} ${prefix}reverse
+│${setv} ${prefix}smooth
+│${setv} ${prefix}earrape
+│${setv} ${prefix}nightcore
 │${setv} ${prefix}surat
-│${setv} ${prefix}cekkhodam (nama lu)
+│${setv} ${prefix}cekkhodam
+│${setv} ${prefix}bot [set]
+│${setv} ${prefix}botmenu
+│${setv} ${prefix}botdiagnosis
+│${setv} ${prefix}botmetrik
+│${setv} ${prefix}botpanas
+│${setv} ${prefix}botbeban
+│${setv} ${prefix}botcache
+│${setv} ${prefix}botuji
+│${setv} ${prefix}bothentikan
+│${setv} ${prefix}botjadwal
+│${setv} ${prefix}bot --settings
+│${setv} ${prefix}bot settings
 ╰─┬────❍
 ╭─┴❍「 *GRUP* 」❍
-│${setv} ${prefix}react (emoji)
+│${setv} ${prefix}react
 │${setv} ${prefix}tagme
 │${setv} ${prefix}presensi
 │${setv} ${prefix}kuorum
-│${setv} ${prefix}moderasi
 │${setv} ${prefix}autoreply
 │${setv} ${prefix}autotag
 │${setv} ${prefix}daftargroup
@@ -6441,7 +6461,6 @@ Select Bot Settings:
 │${setv} ${prefix}tugaslist
 │${setv} ${prefix}peringatan
 │${setv} ${prefix}peringatanlist
-│${setv} ${prefix}moderasiskor
 │${setv} ${prefix}adminlog
 │${setv} ${prefix}sapagrup
 │${setv} ${prefix}cattag
@@ -6458,23 +6477,23 @@ Select Bot Settings:
 │${setv} ${prefix}catat
 │${setv} ${prefix}ceklis
 │${setv} ${prefix}template
-│${setv} ${prefix}add (62xxx)
-│${setv} ${prefix}kick (@tag/62xxx)
-│${setv} ${prefix}promote (@tag/62xxx)
-│${setv} ${prefix}demote (@tag/62xxx)
-│${setv} ${prefix}warn (@tag/62xxx)
-│${setv} ${prefix}unwarn (@tag/62xxx)
-│${setv} ${prefix}setname (nama baru gc)
-│${setv} ${prefix}setdesc (desk)
-│${setv} ${prefix}setppgc (reply imgnya)
-│${setv} ${prefix}delete (reply pesan)
+│${setv} ${prefix}add
+│${setv} ${prefix}kick
+│${setv} ${prefix}promote
+│${setv} ${prefix}demote
+│${setv} ${prefix}warn
+│${setv} ${prefix}unwarn
+│${setv} ${prefix}setname
+│${setv} ${prefix}setdesc
+│${setv} ${prefix}setppgc
+│${setv} ${prefix}delete
 │${setv} ${prefix}linkgrup
 │${setv} ${prefix}revoke
 │${setv} ${prefix}tagall
-│${setv} ${prefix}totag (reply pesan)
+│${setv} ${prefix}totag
 │${setv} ${prefix}listonline
 │${setv} ${prefix}group set
-│${setv} ${prefix}group (khusus admin)
+│${setv} ${prefix}group
 │${setv} ${prefix}warna
 │${setv} ${prefix}setppbot
 │${setv} ${prefix}join
@@ -6506,39 +6525,55 @@ Select Bot Settings:
 │${setv} ${prefix}hidupkan
 │${setv} ${prefix}envstatus
 │${setv} ${prefix}setmotd
+│${setv} ${prefix}grupkartu
+│${setv} ${prefix}gruppipapan
+│${setv} ${prefix}gruppianggota
+│${setv} ${prefix}gruppiperan
+│${setv} ${prefix}gruppiaturan
+│${setv} ${prefix}gruppinotifikasi
 ╰─┬────❍
 ╭─┴❍「 *EKONOMI* 」❍
-│${setv} ${prefix}dompetringkas (Ringkas dompet)
-│${setv} ${prefix}dompetrincian ([field] Rincian saldo)
-│${setv} ${prefix}dompetpindah ([dari] [ke] [nominal] Pindah saldo)
-│${setv} ${prefix}dompetrekap ([field] Rekap transaksi)
-│${setv} ${prefix}dompetlog ([field] Riwayat transaksi)
-│${setv} ${prefix}dompetrekonsiliasi (Rekonsiliasi saldo)
-│${setv} ${prefix}anggaranbuat ([nama] [nominal] Buat anggaran)
-│${setv} ${prefix}anggaranisi ([nama] [nominal] Isi anggaran)
-│${setv} ${prefix}anggaranpakai ([nama] [nominal] Pakai anggaran)
-│${setv} ${prefix}anggaransisa ([nama] Sisa anggaran)
-│${setv} ${prefix}anggaranlaporan (Laporan anggaran)
-│${setv} ${prefix}anggaranhapus ([nama] Hapus anggaran)
-│${setv} ${prefix}utangcatat ([nama] [nominal] Catat utang)
-│${setv} ${prefix}utangbayar ([nama] [nominal] Bayar utang)
-│${setv} ${prefix}utangtagih ([nama] Tagih utang)
-│${setv} ${prefix}utangdaftar (Daftar utang)
-│${setv} ${prefix}utanghapus ([nama] Hapus utang)
-│${setv} ${prefix}koperasisimpan ([nama] [nominal] Simpan modal)
-│${setv} ${prefix}koperasitarik ([nama] [nominal] Tarik modal)
-│${setv} ${prefix}koperasidividen ([nama] Hitung dividen)
-│${setv} ${prefix}koperasianggota ([nama] Daftar anggota)
-│${setv} ${prefix}koperasirapat ([nama] Ringkasan koperasi)
-│${setv} ${prefix}koperasitutup ([nama] Tutup koperasi)
-│${setv} ${prefix}tokostok ([nama] Stok toko)
-│${setv} ${prefix}tokorestok ([nama] [jumlah] Restok)
-│${setv} ${prefix}tokoharga ([nama] [nominal] Atur harga)
-│${setv} ${prefix}tokodiskon ([nama] [persen] Atur diskon)
-│${setv} ${prefix}tokobeli ([nama] [jumlah] Beli barang)
-│${setv} ${prefix}tokobjual ([nama] [jumlah] Jual barang)
-│${setv} ${prefix}tokohlaporan (Laporan toko)
-│${setv} ${prefix}tokoktutup ([nama] Tutup toko)
+│${setv} ${prefix}inventarisbaru
+│${setv} ${prefix}inventaristambah
+│${setv} ${prefix}inventarispakai
+│${setv} ${prefix}inventarisjual
+│${setv} ${prefix}inventariscari
+│${setv} ${prefix}avatarbaru
+│${setv} ${prefix}avatarpakai
+│${setv} ${prefix}paketbaru
+│${setv} ${prefix}paketpilih
+│${setv} ${prefix}paketbanding
+│${setv} ${prefix}dompetringkas
+│${setv} ${prefix}dompetrincian
+│${setv} ${prefix}dompetpindah
+│${setv} ${prefix}dompetrekap
+│${setv} ${prefix}dompetlog
+│${setv} ${prefix}dompetrekonsiliasi
+│${setv} ${prefix}anggaranbuat
+│${setv} ${prefix}anggaranisi
+│${setv} ${prefix}anggaranpakai
+│${setv} ${prefix}anggaransisa
+│${setv} ${prefix}anggaranlaporan
+│${setv} ${prefix}anggaranhapus
+│${setv} ${prefix}utangcatat
+│${setv} ${prefix}utangbayar
+│${setv} ${prefix}utangtagih
+│${setv} ${prefix}utangdaftar
+│${setv} ${prefix}utanghapus
+│${setv} ${prefix}koperasisimpan
+│${setv} ${prefix}koperasitarik
+│${setv} ${prefix}koperasidividen
+│${setv} ${prefix}koperasianggota
+│${setv} ${prefix}koperasirapat
+│${setv} ${prefix}koperasitutup
+│${setv} ${prefix}tokostok
+│${setv} ${prefix}tokorestok
+│${setv} ${prefix}tokoharga
+│${setv} ${prefix}tokodiskon
+│${setv} ${prefix}tokobeli
+│${setv} ${prefix}tokobjual
+│${setv} ${prefix}tokohlaporan
+│${setv} ${prefix}tokoktutup
 │${setv} ${prefix}kebunbuat
 │${setv} ${prefix}kebunlihat
 │${setv} ${prefix}kebunbenih
@@ -6630,7 +6665,6 @@ Select Bot Settings:
 │${setv} ${prefix}anggaran
 │${setv} ${prefix}pengeluaran
 │${setv} ${prefix}pemasukan
-│${setv} ${prefix}laporanuang
 │${setv} ${prefix}bank
 │${setv} ${prefix}tabung
 │${setv} ${prefix}tarik
@@ -6640,31 +6674,31 @@ Select Bot Settings:
 │${setv} ${prefix}tokoh
 │${setv} ${prefix}matauang
 │${setv} ${prefix}adduang
+│${setv} ${prefix}kebunkompos
+│${setv} ${prefix}kebunkirimtoko
+│${setv} ${prefix}kebunpesanan
+│${setv} ${prefix}kebunpengiriman
 ╰─┬────❍
 ╭─┴❍「 *GAME* 」❍
-│${setv} ${prefix}gamiharian (Tantangan harian)
-│${setv} ${prefix}gametantangan (Tantangan acak)
-│${setv} ${prefix}gameturnamen (Game turnamen)
-│${setv} ${prefix}gamerekor (Rekor pribadi)
-│${setv} ${prefix}gamematihan ([nama] Mode latihan)
-│${setv} ${prefix}gamepapan (Papan game)
-│${setv} ${prefix}gamehadiah ([poin] Tukar poin)
-│${setv} ${prefix}gamemberi ([jid] [jumlah] Beri poin)
-│${setv} ${prefix}petbantukebun (Bantu kebun)
-│${setv} ${prefix}petpakaipesul (Pakai hasil kebun)
-│${setv} ${prefix}pethadiahpanen (Hadiah panen)
-│${setv} ${prefix}petprestasilintas (Prestasi lintas)
-│${setv} ${prefix}kebunkompos (Pakai kompos)
-│${setv} ${prefix}kebunkirimtoko ([barang] [jumlah] Kirim ke toko)
-│${setv} ${prefix}kebunpesanan ([barang] [jumlah] Buat pesanan)
-│${setv} ${prefix}kebunpengiriman (Status pesanan)
-│${setv} ${prefix}kargajidompet ([nominal] Gaji ke dompet)
-│${setv} ${prefix}kardandakebun ([nominal] Dana ke kebun)
-│${setv} ${prefix}karkinerjapet (Kinerja dan hewan)
-│${setv} ${prefix}karsertifikat (Sertifikat karir)
-│${setv} ${prefix}rantaistatus (Status rantai)
-│${setv} ${prefix}rantaipapan (Papan rantai)
-│${setv} ${prefix}rantaihadiah (Hadiah rantai)
+│${setv} ${prefix}gamiharian
+│${setv} ${prefix}gametantangan
+│${setv} ${prefix}gameturnamen
+│${setv} ${prefix}gamerekor
+│${setv} ${prefix}gamematihan
+│${setv} ${prefix}gamepapan
+│${setv} ${prefix}gamehadiah
+│${setv} ${prefix}gamemberi
+│${setv} ${prefix}petbantukebun
+│${setv} ${prefix}petpakaipesul
+│${setv} ${prefix}pethadiahpanen
+│${setv} ${prefix}petprestasilintas
+│${setv} ${prefix}kargajidompet
+│${setv} ${prefix}kardandakebun
+│${setv} ${prefix}karkinerjapet
+│${setv} ${prefix}karsertifikat
+│${setv} ${prefix}rantaistatus
+│${setv} ${prefix}rantaipapan
+│${setv} ${prefix}rantaihadiah
 │${setv} ${prefix}petadopsi
 │${setv} ${prefix}petnama
 │${setv} ${prefix}petganti
@@ -6698,15 +6732,9 @@ Select Bot Settings:
 │${setv} ${prefix}lotre
 │${setv} ${prefix}tebakwarna
 │${setv} ${prefix}gameskor
-│${setv} ${prefix}kuisadaptif
-│${setv} ${prefix}kuisskor
-│${setv} ${prefix}kartuwarna
-│${setv} ${prefix}kartuucapan
-│${setv} ${prefix}profilkartu
 │${setv} ${prefix}icekartu
 │${setv} ${prefix}sudoku
 │${setv} ${prefix}game2048
-│${setv} ${prefix}kartuingatan
 │${setv} ${prefix}tebaklagu
 │${setv} ${prefix}tebaklagujawab
 │${setv} ${prefix}riddleai
@@ -6714,18 +6742,13 @@ Select Bot Settings:
 │${setv} ${prefix}gameharian
 │${setv} ${prefix}gamepass
 │${setv} ${prefix}rekapgame
-│${setv} ${prefix}grupkartu
 │${setv} ${prefix}stikerkartu
 │${setv} ${prefix}stickergambar
-│${setv} ${prefix}kartuundangan
 │${setv} ${prefix}soalkategori
 │${setv} ${prefix}rankinggame
 │${setv} ${prefix}tebakurutan
 │${setv} ${prefix}tebakurutanjawab
 │${setv} ${prefix}kartutaruhan
-│${setv} ${prefix}kartupos
-│${setv} ${prefix}kuisharian
-│${setv} ${prefix}kuisjawab
 │${setv} ${prefix}pilihberat
 │${setv} ${prefix}tebak
 │${setv} ${prefix}rankgame
@@ -6736,7 +6759,7 @@ Select Bot Settings:
 │${setv} ${prefix}dare
 │${setv} ${prefix}bucin
 │${setv} ${prefix}renungan
-│${setv} ${prefix}sticker (send/reply img)
+│${setv} ${prefix}sticker
 │${setv} ${prefix}waifu
 │${setv} ${prefix}neko
 │${setv} ${prefix}tictactoe
@@ -6746,9 +6769,9 @@ Select Bot Settings:
 │${setv} ${prefix}ulartangga
 │${setv} ${prefix}cangkulan
 │${setv} ${prefix}catur
-│${setv} ${prefix}casino (nominal)
-│${setv} ${prefix}samgong (nominal)
-│${setv} ${prefix}rampok (@tag)
+│${setv} ${prefix}casino
+│${setv} ${prefix}samgong
+│${setv} ${prefix}rampok
 │${setv} ${prefix}tekateki
 │${setv} ${prefix}tebaklirik
 │${setv} ${prefix}tebakkata
@@ -6770,45 +6793,46 @@ Select Bot Settings:
 │${setv} ${prefix}soalbindon
 │${setv} ${prefix}soalppkn
 │${setv} ${prefix}dadu
-│${setv} ${prefix}bisakah (text)
-│${setv} ${prefix}apakah (text)
-│${setv} ${prefix}kapan (text)
-│${setv} ${prefix}siapa (text)
-│${setv} ${prefix}kerangajaib (text)
-│${setv} ${prefix}cekmati (nama lu)
+│${setv} ${prefix}bisakah
+│${setv} ${prefix}apakah
+│${setv} ${prefix}kapan
+│${setv} ${prefix}siapa
+│${setv} ${prefix}kerangajaib
+│${setv} ${prefix}cekmati
 │${setv} ${prefix}ceksifat
-│${setv} ${prefix}rate (reply pesan)
+│${setv} ${prefix}rate
 │${setv} ${prefix}jodohku
 │${setv} ${prefix}jadian
 │${setv} ${prefix}fitnah
-│${setv} ${prefix}halah (text)
-│${setv} ${prefix}hilih (text)
-│${setv} ${prefix}huluh (text)
-│${setv} ${prefix}heleh (text)
-│${setv} ${prefix}holoh (text)
+│${setv} ${prefix}halah
+│${setv} ${prefix}hilih
+│${setv} ${prefix}huluh
+│${setv} ${prefix}heleh
+│${setv} ${prefix}holoh
 │${setv} ${prefix}pilih
 │${setv} ${prefix}angkaacak
 │${setv} ${prefix}koin
 │${setv} ${prefix}coffe
 │${setv} ${prefix}quotesmenu
 │${setv} ${prefix}gamemenu
+│${setv} ${prefix}gametim
 ╰─┬────❍
 ╭─┴❍「 *TURNAMEN* 」❍
-│${setv} ${prefix}skortotal (Total skor game)
-│${setv} ${prefix}skorrincian (Rincian skor)
-│${setv} ${prefix}skorpapan (Papan skor)
-│${setv} ${prefix}skormusim (Ringkasan musim)
-│${setv} ${prefix}skorarsip (Arsip skor)
-│${setv} ${prefix}turnamenjadwal (Jadwal turnamen)
-│${setv} ${prefix}turnamenpeserta (Peserta turnamen)
-│${setv} ${prefix}turnamenunggulan (Unggulan turnamen)
-│${setv} ${prefix}turnamenbracket (Bracket turnamen)
-│${setv} ${prefix}turnamenhasil ([a] [b] [pemenang] Catat hasil)
-│${setv} ${prefix}turnamenpoin ([jid] [poin] Beri poin)
-│${setv} ${prefix}turnamenarsip (Arsip turnamen)
-│${setv} ${prefix}lagacari ([nama] Cari laga)
-│${setv} ${prefix}lagajadwal ([nama] Jadwal laga)
-│${setv} ${prefix}lagapapan (Papan laga)
+│${setv} ${prefix}skortotal
+│${setv} ${prefix}skorrincian
+│${setv} ${prefix}skorpapan
+│${setv} ${prefix}skormusim
+│${setv} ${prefix}skorarsip
+│${setv} ${prefix}turnamenjadwal
+│${setv} ${prefix}turnamenpeserta
+│${setv} ${prefix}turnamenunggulan
+│${setv} ${prefix}turnamenbracket
+│${setv} ${prefix}turnamenhasil
+│${setv} ${prefix}turnamenpoin
+│${setv} ${prefix}turnamenarsip
+│${setv} ${prefix}lagacari
+│${setv} ${prefix}lagajadwal
+│${setv} ${prefix}lagapapan
 │${setv} ${prefix}papanperingkat
 │${setv} ${prefix}turnamen2
 │${setv} ${prefix}liga2
@@ -6823,7 +6847,6 @@ Select Bot Settings:
 │${setv} ${prefix}kelompokrekap
 │${setv} ${prefix}quizturnamen
 │${setv} ${prefix}wordleturnamen
-│${setv} ${prefix}gametim
 │${setv} ${prefix}liga
 │${setv} ${prefix}klasemen
 │${setv} ${prefix}team <game> <pemain>
@@ -6833,20 +6856,30 @@ Select Bot Settings:
 │${setv} ${prefix}pair
 ╰─┬────❍
 ╭─┴❍「 *EDUKASI* 」❍
-│${setv} ${prefix}belajarjalur (Jalur belajar)
-│${setv} ${prefix}belajarharian (Materi harian)
-│${setv} ${prefix}belajarujian ([kategori] [jawaban] Ujian)
-│${setv} ${prefix}belajarnilai (Nilai belajar)
-│${setv} ${prefix}belajarsertifikat (Sertifikat belajar)
-│${setv} ${prefix}kartubuat ([kategori] Buat kartu)
-│${setv} ${prefix}kartuulang (Ulang kartu salah)
-│${setv} ${prefix}kartukategori (Kategori kartu)
-│${setv} ${prefix}kartustatistik (Statistik kartu)
-│${setv} ${prefix}kartuhapus ([kategori] Hapus kartu)
-│${setv} ${prefix}kuiskategori ([kategori] Kuis data)
-│${setv} ${prefix}kuisturnamen ([nama] Buat turnamen kuis)
-│${setv} ${prefix}kuispapan (Papan kuis)
-│${setv} ${prefix}kuishadiah ([poin] Hadiah kuis)
+│${setv} ${prefix}kursusbaru
+│${setv} ${prefix}kursusmulai
+│${setv} ${prefix}kursuslanjut
+│${setv} ${prefix}kursusselesai
+│${setv} ${prefix}materitambah
+│${setv} ${prefix}matericari
+│${setv} ${prefix}materiringkas
+│${setv} ${prefix}sertifikatlihat
+│${setv} ${prefix}kursuspapan
+│${setv} ${prefix}kursushapus
+│${setv} ${prefix}belajarjalur
+│${setv} ${prefix}belajarharian
+│${setv} ${prefix}belajarujian
+│${setv} ${prefix}belajarnilai
+│${setv} ${prefix}belajarsertifikat
+│${setv} ${prefix}kartubuat
+│${setv} ${prefix}kartuulang
+│${setv} ${prefix}kartukategori
+│${setv} ${prefix}kartustatistik
+│${setv} ${prefix}kartuhapus
+│${setv} ${prefix}kuiskategori
+│${setv} ${prefix}kuisturnamen
+│${setv} ${prefix}kuispapan
+│${setv} ${prefix}kuishadiah
 │${setv} ${prefix}dataindeks
 │${setv} ${prefix}datasumber
 │${setv} ${prefix}datavalidasi
@@ -6908,7 +6941,7 @@ Select Bot Settings:
 │${setv} ${prefix}umurdetail
 │${setv} ${prefix}grafik
 │${setv} ${prefix}acakurutan
-│${setv} ${prefix}cuaca (kota)
+│${setv} ${prefix}cuaca
 │${setv} ${prefix}uuid
 │${setv} ${prefix}susunkata
 │${setv} ${prefix}rumus
@@ -6994,18 +7027,29 @@ Select Bot Settings:
 │${setv} ${prefix}slug
 │${setv} ${prefix}base64
 │${setv} ${prefix}acakkata
+│${setv} ${prefix}kuisadaptif
+│${setv} ${prefix}kuisskor
+│${setv} ${prefix}kartuwarna
+│${setv} ${prefix}kartuucapan
+│${setv} ${prefix}kartuingatan
+│${setv} ${prefix}kartuundangan
+│${setv} ${prefix}kartupos
+│${setv} ${prefix}kuisharian
+│${setv} ${prefix}kuisjawab
+│${setv} ${prefix}dataset
+│${setv} ${prefix}datasetpenuh
 ╰─┬────❍
 ╭─┴❍「 *AI* 」❍
-│${setv} ${prefix}ailaporandompet (Ringkas transaksi)
-│${setv} ${prefix}aipet (Saran hewan)
-│${setv} ${prefix}aikebun (Saran kebun)
-│${setv} ${prefix}aikarir (Saran karir)
-│${setv} ${prefix}aibelajar (Saran belajar)
-│${setv} ${prefix}aigame (Ulas game)
-│${setv} ${prefix}aigrup (Ringkas grup)
-│${setv} ${prefix}aikarya (Ulas karya)
-│${setv} ${prefix}aikodeulas ([kode] Ulas kode)
-│${setv} ${prefix}airingkasfitur ([nama] Ringkas fitur)
+│${setv} ${prefix}ailaporandompet
+│${setv} ${prefix}aipet
+│${setv} ${prefix}aikebun
+│${setv} ${prefix}aikarir
+│${setv} ${prefix}aibelajar
+│${setv} ${prefix}aigame
+│${setv} ${prefix}aigrup
+│${setv} ${prefix}aikarya
+│${setv} ${prefix}aikodeulas
+│${setv} ${prefix}airingkasfitur
 │${setv} ${prefix}ringkas
 │${setv} ${prefix}ide
 │${setv} ${prefix}paragraf
@@ -7061,36 +7105,36 @@ Select Bot Settings:
 │${setv} ${prefix}roomai
 │${setv} ${prefix}hidetag
 │${setv} ${prefix}translate
-│${setv} ${prefix}tupai (reply audio)
-│${setv} ${prefix}ai (query)
-│${setv} ${prefix}gemini (query)
-│${setv} ${prefix}glm (query)
-│${setv} ${prefix}grok (query)
-│${setv} ${prefix}claude (query)
-│${setv} ${prefix}archipelago (query)
-│${setv} ${prefix}deepseek (query)
-│${setv} ${prefix}math (level)
+│${setv} ${prefix}tupai
+│${setv} ${prefix}ai
+│${setv} ${prefix}gemini
+│${setv} ${prefix}glm
+│${setv} ${prefix}grok
+│${setv} ${prefix}claude
+│${setv} ${prefix}archipelago
+│${setv} ${prefix}deepseek
+│${setv} ${prefix}math
 │${setv} ${prefix}sungai
 │${setv} ${prefix}hitungteks
 │${setv} ${prefix}urlcode
 ╰─┬────❍
 ╭─┴❍「 *MEDIA* 」❍
-│${setv} ${prefix}mediakartu ([judul] [isi] Kartu)
-│${setv} ${prefix}mediaposter ([judul] [isi] Poster)
-│${setv} ${prefix}mediastiker ([teks] Stiker)
-│${setv} ${prefix}mediagaleri (Galeri)
-│${setv} ${prefix}mediaanimasi ([nama] [frame] Animasi)
-│${setv} ${prefix}mediameta ([teks] Metadata)
-│${setv} ${prefix}mediauji ([teks] Uji media)
-│${setv} ${prefix}mediahapus ([id] Hapus media)
-│${setv} ${prefix}studiodaftar (Daftar studio)
-│${setv} ${prefix}studiobuat ([jenis] Buat karya)
-│${setv} ${prefix}studioisi ([id] [teks] Isi karya)
-│${setv} ${prefix}studiagaya ([id] [gaya] Ubah gaya)
-│${setv} ${prefix}studiojadwalkan ([id] Jadwalkan)
-│${setv} ${prefix}studioterbit ([id] Terbitkan)
-│${setv} ${prefix}studioarsip ([id] Arsipkan)
-│${setv} ${prefix}studiolaporan (Laporan studio)
+│${setv} ${prefix}mediakartu
+│${setv} ${prefix}mediaposter
+│${setv} ${prefix}mediastiker
+│${setv} ${prefix}mediagaleri
+│${setv} ${prefix}mediaanimasi
+│${setv} ${prefix}mediameta
+│${setv} ${prefix}mediauji
+│${setv} ${prefix}mediahapus
+│${setv} ${prefix}studiodaftar
+│${setv} ${prefix}studiobuat
+│${setv} ${prefix}studioisi
+│${setv} ${prefix}studiagaya
+│${setv} ${prefix}studiojadwalkan
+│${setv} ${prefix}studioterbit
+│${setv} ${prefix}studioarsip
+│${setv} ${prefix}studiolaporan
 │${setv} ${prefix}contohdata
 │${setv} ${prefix}komikpendek
 │${setv} ${prefix}galeri
@@ -7106,63 +7150,61 @@ Select Bot Settings:
 │${setv} ${prefix}suratpendek
 │${setv} ${prefix}stikerpaket
 │${setv} ${prefix}paket
-│${setv} ${prefix}spotify (query)
-│${setv} ${prefix}pixiv (query)
-│${setv} ${prefix}wallpaper (query)
-│${setv} ${prefix}ringtone (query)
-│${setv} ${prefix}gimage (query)
-│${setv} ${prefix}style (query)
-│${setv} ${prefix}tenor (query)
-│${setv} ${prefix}ytmp3 (url)
-│${setv} ${prefix}ytmp4 (url)
-│${setv} ${prefix}instagram (url)
-│${setv} ${prefix}tiktok (url)
-│${setv} ${prefix}tiktokmp3 (url)
-│${setv} ${prefix}facebook (url)
-│${setv} ${prefix}spotifydl (url)
-│${setv} ${prefix}mediafire (url)
-│${setv} ${prefix}hd (reply pesan)
-│${setv} ${prefix}toaudio (reply pesan)
-│${setv} ${prefix}tomp3 (reply pesan)
-│${setv} ${prefix}tovn (reply pesan)
-│${setv} ${prefix}toimage (reply pesan)
-│${setv} ${prefix}toptv (reply pesan)
-│${setv} ${prefix}tourl (reply pesan)
-│${setv} ${prefix}tts (textnya)
-│${setv} ${prefix}toqr (textnya)
-│${setv} ${prefix}brat (textnya)
-│${setv} ${prefix}bratvid (textnya)
+│${setv} ${prefix}spotify
+│${setv} ${prefix}pixiv
+│${setv} ${prefix}wallpaper
+│${setv} ${prefix}ringtone
+│${setv} ${prefix}gimage
+│${setv} ${prefix}style
+│${setv} ${prefix}tenor
+│${setv} ${prefix}ytmp3
+│${setv} ${prefix}ytmp4
+│${setv} ${prefix}instagram
+│${setv} ${prefix}tiktok
+│${setv} ${prefix}tiktokmp3
+│${setv} ${prefix}facebook
+│${setv} ${prefix}spotifydl
+│${setv} ${prefix}mediafire
+│${setv} ${prefix}hd
+│${setv} ${prefix}toaudio
+│${setv} ${prefix}tomp3
+│${setv} ${prefix}tovn
+│${setv} ${prefix}toimage
+│${setv} ${prefix}toptv
+│${setv} ${prefix}tourl
+│${setv} ${prefix}tts
+│${setv} ${prefix}toqr
+│${setv} ${prefix}brat
+│${setv} ${prefix}bratvid
 │${setv} ${prefix}ssweb (url) 🔸️
-│${setv} ${prefix}colong (reply stiker)
-│${setv} ${prefix}smeme (send/reply img)
-│${setv} ${prefix}dehaze (send/reply img)
-│${setv} ${prefix}colorize (send/reply img)
-│${setv} ${prefix}hitamkan (send/reply img)
+│${setv} ${prefix}colong
+│${setv} ${prefix}smeme
+│${setv} ${prefix}dehaze
+│${setv} ${prefix}colorize
+│${setv} ${prefix}hitamkan
 │${setv} ${prefix}emojimix 🙃+💀
 │${setv} ${prefix}nulis
 │${setv} ${prefix}readmore text1|text2
-│${setv} ${prefix}qc (pesannya)
-│${setv} ${prefix}wasted (send/reply img)
-│${setv} ${prefix}triggered (send/reply img)
-│${setv} ${prefix}gitclone (urlnya)
-│${setv} ${prefix}bass (reply audio)
-│${setv} ${prefix}getexif (reply sticker)
+│${setv} ${prefix}qc
+│${setv} ${prefix}wasted
+│${setv} ${prefix}triggered
+│${setv} ${prefix}gitclone
+│${setv} ${prefix}bass
+│${setv} ${prefix}getexif
 │${setv} ${prefix}progress
 │${setv} ${prefix}downloadmenu
 │${setv} ${prefix}animemenu
 ╰─┬────❍
 ╭─┴❍「 *PENCARIAN* 」❍
-│${setv} ${prefix}carilintasfitur ([kata] Cari lintas)
-│${setv} ${prefix}cariperintah ([kata] Cari perintah)
-│${setv} ${prefix}caridata ([kata] Cari data)
-│${setv} ${prefix}caripengguna ([kata] Cari pengguna)
-│${setv} ${prefix}carigrup ([kata] Cari grup)
-│${setv} ${prefix}caririwayat ([kata] Cari riwayat)
-│${setv} ${prefix}caritersimpan ([kata] Simpan)
-│${setv} ${prefix}carihapus ([kata] Hapus tersimpan)
-│${setv} ${prefix}dataset
+│${setv} ${prefix}carilintasfitur
+│${setv} ${prefix}cariperintah
+│${setv} ${prefix}caridata
+│${setv} ${prefix}caripengguna
+│${setv} ${prefix}carigrup
+│${setv} ${prefix}caririwayat
+│${setv} ${prefix}caritersimpan
+│${setv} ${prefix}carihapus
 │${setv} ${prefix}rekomendasi
-│${setv} ${prefix}datasetpenuh
 │${setv} ${prefix}indeksdata
 │${setv} ${prefix}carifitur
 │${setv} ${prefix}notulencari
@@ -7172,37 +7214,54 @@ Select Bot Settings:
 │${setv} ${prefix}catatcari
 │${setv} ${prefix}rekomendasiperintah
 │${setv} ${prefix}cari
-│${setv} ${prefix}ytsearch (query)
-│${setv} ${prefix}google (query)
-│${setv} ${prefix}npm (query)
-│${setv} ${prefix}urban (query)
-│${setv} ${prefix}shorturl (urlnya)
+│${setv} ${prefix}ytsearch
+│${setv} ${prefix}google
+│${setv} ${prefix}npm
+│${setv} ${prefix}urban
+│${setv} ${prefix}shorturl
 │${setv} ${prefix}wastalk
 │${setv} ${prefix}githubstalk
 │${setv} ${prefix}searchmenu
 │${setv} ${prefix}stalkermenu
 ╰─┬────❍
 ╭─┴❍「 *KOMUNITAS* 」❍
-│${setv} ${prefix}gruppipapan (Papan grup)
-│${setv} ${prefix}gruppianggota (Anggota grup)
-│${setv} ${prefix}gruppiperan (Peran grup)
-│${setv} ${prefix}gruppiaturan (Aturan grup)
-│${setv} ${prefix}gruppinotifikasi (Notifikasi grup)
-│${setv} ${prefix}proyektugas ([nama] [teks] Tugas proyek)
-│${setv} ${prefix}proyekprogres ([nama] Progres proyek)
-│${setv} ${prefix}proyekanggota ([nama] Anggota proyek)
-│${setv} ${prefix}proyektenggat ([nama] [tanggal] Atur tenggat)
-│${setv} ${prefix}proyekarsip ([nama] Arsip proyek)
-│${setv} ${prefix}surveibuat ([judul] Buat survei)
-│${setv} ${prefix}surveipilih ([id] [opsi] Pilih opsi)
-│${setv} ${prefix}surveihasil ([id] Hasil survei)
-│${setv} ${prefix}surveitutup ([id] Tutup survei)
-│${setv} ${prefix}reputasilihat (Lihat reputasi)
-│${setv} ${prefix}reputasiberi ([jid] [jumlah] Beri reputasi)
-│${setv} ${prefix}reputasipapan (Papan reputasi)
-│${setv} ${prefix}reputasiaturan (Aturan reputasi)
-│${setv} ${prefix}request (text)
-│${setv} ${prefix}poll (judul | opsi1 | opsi2)
+│${setv} ${prefix}agendatambah
+│${setv} ${prefix}agendalihat
+│${setv} ${prefix}tugastambah
+│${setv} ${prefix}tugasselesai
+│${setv} ${prefix}absencatat
+│${setv} ${prefix}absenrekap
+│${setv} ${prefix}rapatbuat
+│${setv} ${prefix}rapatnotulen
+│${setv} ${prefix}notulencari
+│${setv} ${prefix}keputusanbuat
+│${setv} ${prefix}keputusansetuju
+│${setv} ${prefix}keputusanarsip
+│${setv} ${prefix}apresiasiberi
+│${setv} ${prefix}apresiasipapan
+│${setv} ${prefix}salampersonal
+│${setv} ${prefix}ceritalanjut
+│${setv} ${prefix}ceritabaca
+│${setv} ${prefix}ceritareset
+│${setv} ${prefix}siaranbuat
+│${setv} ${prefix}siaranjadwal
+│${setv} ${prefix}siaranhasil
+│${setv} ${prefix}referralpapan
+│${setv} ${prefix}proyektugas
+│${setv} ${prefix}proyekprogres
+│${setv} ${prefix}proyekanggota
+│${setv} ${prefix}proyektenggat
+│${setv} ${prefix}proyekarsip
+│${setv} ${prefix}surveibuat
+│${setv} ${prefix}surveipilih
+│${setv} ${prefix}surveihasil
+│${setv} ${prefix}surveitutup
+│${setv} ${prefix}reputasilihat
+│${setv} ${prefix}reputasiberi
+│${setv} ${prefix}reputasipapan
+│${setv} ${prefix}reputasiaturan
+│${setv} ${prefix}request
+│${setv} ${prefix}poll
 │${setv} ${prefix}explore
 │${setv} ${prefix}peraturan
 │${setv} ${prefix}icebreak
@@ -7267,14 +7326,14 @@ Select Bot Settings:
 │${setv} ${prefix}setbio
 ╰─┬────❍
 ╭─┴❍「 *STATISTIK* 」❍
-│${setv} ${prefix}laporanharian (Laporan harian)
-│${setv} ${prefix}laporanmingguan (Laporan mingguan)
-│${setv} ${prefix}laporanbulan (Laporan bulanan)
-│${setv} ${prefix}laporanpertumbuhan (Pertumbuhan)
-│${setv} ${prefix}laporanperbandingan ([a] [b] Bandingkan)
-│${setv} ${prefix}laporanekspor (Ekspor laporan)
-│${setv} ${prefix}laporanjadwalkan ([interval] Jadwalkan)
-│${setv} ${prefix}laporanberhenti (Hentikan jadwal)
+│${setv} ${prefix}laporanharian
+│${setv} ${prefix}laporanmingguan
+│${setv} ${prefix}laporanbulan
+│${setv} ${prefix}laporanpertumbuhan
+│${setv} ${prefix}laporanperbandingan
+│${setv} ${prefix}laporanekspor
+│${setv} ${prefix}laporanjadwalkan
+│${setv} ${prefix}laporanberhenti
 │${setv} ${prefix}leaderboard
 │${setv} ${prefix}runtime
 │${setv} ${prefix}totalfitur
@@ -7312,28 +7371,37 @@ Select Bot Settings:
 │${setv} ${prefix}statistikdata
 │${setv} ${prefix}statistik
 │${setv} ${prefix}diagnosa
+│${setv} ${prefix}laporanuang
 ╰─┬────❍
 ╭─┴❍「 *KEAMANAN* 」❍
-│${setv} ${prefix}moderatoraturan (Aturan grup)
-│${setv} ${prefix}moderasipingatan ([jid] [alasan] Peringatan)
-│${setv} ${prefix}moderatemute ([jid] [menit] Mute)
-│${setv} ${prefix}moderasiunmute ([jid] Unmute)
-│${setv} ${prefix}moderasilog (Log moderasi)
-│${setv} ${prefix}moderasistatistik (Statistik moderasi)
-│${setv} ${prefix}moderasiauto ([on|off] Moderasi otomatis)
-│${setv} ${prefix}moderasiuji ([teks] Uji aturan)
+│${setv} ${prefix}privasilih
+│${setv} ${prefix}privasiekspor
+│${setv} ${prefix}privasihapus
+│${setv} ${prefix}pinpasang
+│${setv} ${prefix}pinlepas
+│${setv} ${prefix}pinuji
+│${setv} ${prefix}kunciperintah
+│${setv} ${prefix}kuncilepas
+│${setv} ${prefix}logkeamanan
+│${setv} ${prefix}skorkeamanan
+│${setv} ${prefix}moderatoraturan
+│${setv} ${prefix}moderasipingatan
+│${setv} ${prefix}moderatemute
+│${setv} ${prefix}moderasiunmute
+│${setv} ${prefix}moderasilog
+│${setv} ${prefix}moderasistatistik
+│${setv} ${prefix}moderasiauto
+│${setv} ${prefix}moderasiuji
 │${setv} ${prefix}sesihapus
 │${setv} ${prefix}akseswarisan
 │${setv} ${prefix}bungapinjam
 │${setv} ${prefix}aksesku
 │${setv} ${prefix}auditcari
-│${setv} ${prefix}backupverifikasi
 │${setv} ${prefix}ratelimit
 │${setv} ${prefix}domainblokir
 │${setv} ${prefix}auditekspor
 │${setv} ${prefix}privasi
 │${setv} ${prefix}auditaku
-│${setv} ${prefix}backupinkremental
 │${setv} ${prefix}kunci
 │${setv} ${prefix}verifikasi
 │${setv} ${prefix}akunaman
@@ -7352,85 +7420,79 @@ Select Bot Settings:
 │${setv} ${prefix}pinjam
 │${setv} ${prefix}pin
 │${setv} ${prefix}unpin
-│${setv} ${prefix}pinterest (query)
+│${setv} ${prefix}pinterest
 │${setv} ${prefix}password
 │${setv} ${prefix}whitelist
 │${setv} ${prefix}akses
 │${setv} ${prefix}cooldown
 │${setv} ${prefix}logaudit
+│${setv} ${prefix}moderasi
+│${setv} ${prefix}moderasiskor
+│${setv} ${prefix}aksesaudit
+│${setv} ${prefix}aksesuji
+│${setv} ${prefix}aksespulihkan
 ╰─┬────❍
 ╭─┴❍「 *OWNER* 」❍
-│${setv} ${prefix}botdiagnosis (Diagnosis bot)
-│${setv} ${prefix}botmetrik (Metrik bot)
-│${setv} ${prefix}botpanas (State terberat)
-│${setv} ${prefix}botbeban (Beban bot)
-│${setv} ${prefix}botcache (Cache bot)
-│${setv} ${prefix}botuji ([nama] Uji modul)
-│${setv} ${prefix}bothentikan ([nama] Hentikan layanan)
-│${setv} ${prefix}botjadwal (Jadwal bot)
-│${setv} ${prefix}kesehatanskor (Skor kesehatan)
-│${setv} ${prefix}kesehatanrincian (Rincian kesehatan)
-│${setv} ${prefix}kesehatansejarah (Riwayat kesehatan)
-│${setv} ${prefix}aksesaudit (Audit akses)
-│${setv} ${prefix}aksesuji ([perintah] Uji akses)
-│${setv} ${prefix}aksespulihkan (Pulihkan akses)
-│${setv} ${prefix}backupjadwal (Jadwal backup)
-│${setv} ${prefix}backupuji (Uji backup)
-│${setv} ${prefix}backuppulihkan ([berkas] Pulihkan backup)
-│${setv} ${prefix}pengawaslaporan (Laporan pengawas)
-│${setv} ${prefix}pengawasambang ([kunci] [nilai] Atur ambang)
-│${setv} ${prefix}pengawashentikan (Hentikan pengawas)
-│${setv} ${prefix}tugasdaftar (Tugas internal)
-│${setv} ${prefix}tugasinfo (Detail tugas)
-│${setv} ${prefix}tugasstatus (Status tugas)
-│${setv} ${prefix}tugasjeda (Jeda tugas confirm)
-│${setv} ${prefix}tugaslanjut (Lanjut tugas confirm)
-│${setv} ${prefix}tugasjalankan (Jalankan tugas confirm)
-│${setv} ${prefix}tugasnonaktif (Nonaktif tugas confirm)
-│${setv} ${prefix}tugasaktifkan (Aktifkan tugas)
-│${setv} ${prefix}tugasriwayat (Riwayat tugas)
-│${setv} ${prefix}tugasgagal (Tugas gagal)
-│${setv} ${prefix}eventlist (Daftar event)
-│${setv} ${prefix}eventpasang (Pasang aksi event)
-│${setv} ${prefix}eventlihat (Lihat event)
-│${setv} ${prefix}eventlepas (Lepas aksi confirm)
-│${setv} ${prefix}eventmatikan (Matikan aksi)
-│${setv} ${prefix}eventhidupkan (Hidupkan aksi)
-│${setv} ${prefix}eventuji (Uji event)
-│${setv} ${prefix}eventriwayat (Riwayat event)
-│${setv} ${prefix}aturanbaru (Buat aturan)
-│${setv} ${prefix}aturanketika (Syarat aturan)
-│${setv} ${prefix}aturanmaka (Aksi aturan)
-│${setv} ${prefix}aturanuji (Uji aturan)
-│${setv} ${prefix}aturanaktif (Aktif aturan)
-│${setv} ${prefix}aturanlist (Daftar aturan)
-│${setv} ${prefix}aturandetail (Detail aturan)
-│${setv} ${prefix}aturanhapus (Hapus aturan confirm)
-│${setv} ${prefix}workflowbaru (Buat workflow)
-│${setv} ${prefix}workflowlangkah (Tambah langkah)
-│${setv} ${prefix}workflowurut (Urut langkah)
-│${setv} ${prefix}workflowjalankan (Jalankan workflow confirm)
-│${setv} ${prefix}workflowuji (Uji workflow)
-│${setv} ${prefix}workflowstatus (Status workflow)
-│${setv} ${prefix}workflowlist (Daftar workflow)
-│${setv} ${prefix}workflowhapus (Hapus workflow confirm)
-│${setv} ${prefix}templatlist (Daftar templat)
-│${setv} ${prefix}templatpakai (Pakai templat)
-│${setv} ${prefix}templatsimpan (Simpan templat)
-│${setv} ${prefix}templatlihat (Lihat templat)
-│${setv} ${prefix}templathapus (Hapus templat confirm)
-│${setv} ${prefix}otomasivalidasi (Validasi otomasi)
-│${setv} ${prefix}otomasikering (Otomasi kering)
-│${setv} ${prefix}otomasibatas (Batas otomasi)
-│${setv} ${prefix}otomasiizin (Aksi diizinkan)
-│${setv} ${prefix}otomasiaudit (Audit otomasi)
-│${setv} ${prefix}otomasistop (Hentikan otomasi confirm)
-│${setv} ${prefix}orkestrasistatus (Status modul)
-│${setv} ${prefix}orkestrasimodul (Daftar modul)
-│${setv} ${prefix}orkestrasiinfo (Info modul)
-│${setv} ${prefix}orkestrasiuji (Uji modul)
-│${setv} ${prefix}orkestrasiuru (Urutan modul)
-│${setv} ${prefix}orkestrasiketergantungan (Ketergantungan modul)
+│${setv} ${prefix}kesehatanskor
+│${setv} ${prefix}kesehatanrincian
+│${setv} ${prefix}kesehatansejarah
+│${setv} ${prefix}backupjadwal
+│${setv} ${prefix}backupuji
+│${setv} ${prefix}backuppulihkan
+│${setv} ${prefix}pengawaslaporan
+│${setv} ${prefix}pengawasambang
+│${setv} ${prefix}pengawashentikan
+│${setv} ${prefix}tugasdaftar
+│${setv} ${prefix}tugasinfo
+│${setv} ${prefix}tugasstatus
+│${setv} ${prefix}tugasjeda
+│${setv} ${prefix}tugaslanjut
+│${setv} ${prefix}tugasjalankan
+│${setv} ${prefix}tugasnonaktif
+│${setv} ${prefix}tugasaktifkan
+│${setv} ${prefix}tugasriwayat
+│${setv} ${prefix}tugasgagal
+│${setv} ${prefix}eventlist
+│${setv} ${prefix}eventpasang
+│${setv} ${prefix}eventlihat
+│${setv} ${prefix}eventlepas
+│${setv} ${prefix}eventmatikan
+│${setv} ${prefix}eventhidupkan
+│${setv} ${prefix}eventuji
+│${setv} ${prefix}eventriwayat
+│${setv} ${prefix}aturanbaru
+│${setv} ${prefix}aturanketika
+│${setv} ${prefix}aturanmaka
+│${setv} ${prefix}aturanuji
+│${setv} ${prefix}aturanaktif
+│${setv} ${prefix}aturanlist
+│${setv} ${prefix}aturandetail
+│${setv} ${prefix}aturanhapus
+│${setv} ${prefix}workflowbaru
+│${setv} ${prefix}workflowlangkah
+│${setv} ${prefix}workflowurut
+│${setv} ${prefix}workflowjalankan
+│${setv} ${prefix}workflowuji
+│${setv} ${prefix}workflowstatus
+│${setv} ${prefix}workflowlist
+│${setv} ${prefix}workflowhapus
+│${setv} ${prefix}templatlist
+│${setv} ${prefix}templatpakai
+│${setv} ${prefix}templatsimpan
+│${setv} ${prefix}templatlihat
+│${setv} ${prefix}templathapus
+│${setv} ${prefix}otomasivalidasi
+│${setv} ${prefix}otomasikering
+│${setv} ${prefix}otomasibatas
+│${setv} ${prefix}otomasiizin
+│${setv} ${prefix}otomasiaudit
+│${setv} ${prefix}otomasistop
+│${setv} ${prefix}orkestrasistatus
+│${setv} ${prefix}orkestrasimodul
+│${setv} ${prefix}orkestrasiinfo
+│${setv} ${prefix}orkestrasiuji
+│${setv} ${prefix}orkestrasiuru
+│${setv} ${prefix}orkestrasiketergantungan
 │${setv} ${prefix}ownerlist
 │${setv} ${prefix}hadiahevent
 │${setv} ${prefix}topbulanan
@@ -7499,9 +7561,10 @@ Select Bot Settings:
 │${setv} ${prefix}broadcast
 │${setv} ${prefix}restore
 │${setv} ${prefix}maintenance
+│${setv} ${prefix}backupverifikasi
+│${setv} ${prefix}backupinkremental
 ╰──────❍
 `;
-					await m.reply(bangunIndeksMenu(setv, prefix));
 					await sock.sendMessageV3(m.chat, {
 						text: menunya,
 						title: ucapanWaktu,
@@ -15976,6 +16039,699 @@ Select Bot Settings:
 					if (!isCreator) return m.reply(mess.owner);
 					const hasil = botV26.jadwal(db);
 					return kirimRespons(m, { judul: "Jadwal bot", isi: ringkasV26(hasil) || formatKosong() });
+				}
+				break;
+			case "agendatambah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".agendatambah <acara>", catatan: "Tambah acara ke agenda" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = produktivitasV27.agendaTambah(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Agenda", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "agendalihat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".agendalihat", catatan: "Lihat agenda minggu berjalan" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = produktivitasV27.agendaLihat(u);
+					return kirimRespons(m, { judul: "Agenda", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tugasbaru":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tugasbaru <tugas>", catatan: "Tambah tugas" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = produktivitasV27.tugasTambah(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Tugas", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tugasselesaiv27":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tugasselesaiv27 <id>", catatan: "Tandai tugas selesai" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = produktivitasV27.tugasSelesai(u, mt[0]);
+					return kirimRespons(m, { judul: "Tugas selesai", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "absencatat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".absencatat <hadir|izin|alfa>", catatan: "Catat kehadiran" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = produktivitasV27.absenCatat(u, mt[0]);
+					return kirimRespons(m, { judul: "Absen", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "absenrekap":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".absenrekap", catatan: "Rekap absen" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = produktivitasV27.absenRekap(u);
+					return kirimRespons(m, { judul: "Rekap absen", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "rapatbuat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".rapatbuat <judul>", catatan: "Buat rapat" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = produktivitasV27.rapatBuat(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Rapat", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "rapatnotulen":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".rapatnotulen <id> <teks>", catatan: "Isi notulen rapat" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = produktivitasV27.rapatNotulen(u, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Notulen", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "notulencariv27":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".notulencariv27 <kata>", catatan: "Cari notulen" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = produktivitasV27.notulenCari(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Notulen", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "keputusanbuat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".keputusanbuat <judul>", catatan: "Buat keputusan grup" });
+					const hasil = produktivitasV27.keputusanBuat(db, m.chat, mt.join(' '));
+					return kirimRespons(m, { judul: "Keputusan", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "keputusansetuju":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".keputusansetuju <id>", catatan: "Setujui keputusan" });
+					const hasil = Object.values(db.keputusanV27 || {}).find((k) => k.id === mt[0]) ? produktivitasV27.keputusanSetuju(Object.values(db.keputusanV27 || {}).find((k) => k.id === mt[0]), m.sender) : null;
+					return kirimRespons(m, { judul: "Persetujuan", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "keputusanarsip":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".keputusanarsip <id> confirm", catatan: "Arsipkan keputusan" });
+					if (mt[1] !== "confirm") return m.reply("Ketik .keputusanarsip <id> confirm");
+					const hasil = Object.values(db.keputusanV27 || {}).find((k) => k.id === mt[0]) ? produktivitasV27.keputusanArsip(Object.values(db.keputusanV27 || {}).find((k) => k.id === mt[0])) : false;
+					return hasil ? m.reply("Keputusan diarsipkan.") : m.reply("Gagal.");
+				}
+				break;
+
+			case "arsipcari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".arsipcari <kata>", catatan: "Cari arsip" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = arsipV27.cari(u, mt.join(' '), []);
+					return kirimRespons(m, { judul: "Arsip", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "arsiptanggal":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".arsiptanggal <YYYY-MM-DD>", catatan: "Arsip berdasarkan tanggal" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = arsipV27.tanggal(u, mt[0]);
+					return kirimRespons(m, { judul: "Arsip", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "arsipringkas":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".arsipringkas", catatan: "Ringkasan arsip" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = arsipV27.ringkas(u, []);
+					return kirimRespons(m, { judul: "Arsip", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tiketbuat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tiketbuat <judul>", catatan: "Buat tiket" });
+					const hasil = arsipV27.tiketBuat(db, m.chat, mt.join(' '), m.sender);
+					return kirimRespons(m, { judul: "Tiket", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tiketbalas":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tiketbalas <id> <teks>", catatan: "Balas tiket" });
+					const hasil = Object.values(db.tiketV27 || {}).flat().find((t) => t.id === mt[0]) ? arsipV27.tiketBalas(Object.values(db.tiketV27 || {}).flat().find((t) => t.id === mt[0]), m.sender, mt.slice(1).join(' ')) : null;
+					return kirimRespons(m, { judul: "Tiket", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tikettutup":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tikettutup <id> confirm", catatan: "Tutup tiket" });
+					if (mt[1] !== "confirm") return m.reply("Ketik .tikettutup <id> confirm");
+					const hasil = Object.values(db.tiketV27 || {}).flat().find((t) => t.id === mt[0]) ? arsipV27.tiketTutup(Object.values(db.tiketV27 || {}).flat().find((t) => t.id === mt[0])) : false;
+					return hasil ? m.reply("Tiket ditutup.") : m.reply("Gagal.");
+				}
+				break;
+
+			case "tiketpapan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tiketpapan", catatan: "Papan tiket" });
+					const hasil = arsipV27.tiketPapan(db, m.chat);
+					return kirimRespons(m, { judul: "Tiket", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "cadanganbuat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".cadanganbuat", catatan: "Buat cadangan lokal" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = arsipV27.cadanganBuat(u);
+					return kirimRespons(m, { judul: "Cadangan", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "cadanganpulihkan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".cadanganpulihkan <id> confirm", catatan: "Pulihkan cadangan" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					if (mt[1] !== "confirm") return m.reply("Ketik .cadanganpulihkan <id> confirm");
+					const hasil = arsipV27.cadanganPulihkan(u, mt[0]);
+					return hasil ? m.reply("Cadangan dipulihkan.") : m.reply("Gagal.");
+				}
+				break;
+
+			case "cadanganlist":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".cadanganlist", catatan: "Daftar cadangan" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = arsipV27.cadanganList(u);
+					return kirimRespons(m, { judul: "Cadangan", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kursusbaru":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursusbaru <nama>", catatan: "Buat kursus baru" });
+					const hasil = kursusV27.kursusBuatV27(db, mt.join(' '), []);
+					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kursusmulai":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursusmulai <nama>", catatan: "Mulai kursus" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = kursusV27.kursusMulaiV27(u, db, mt.join(' '));
+					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kursuslanjut":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursuslanjut", catatan: "Lanjutkan kursus" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = kursusV27.kursusLanjutV27(u, db);
+					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kursusselesai":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursusselesai", catatan: "Selesaikan kursus" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = kursusV27.kursusSelesaiV27(u);
+					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "materitambah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".materitambah <judul> <isi>", catatan: "Tambah materi" });
+					const hasil = kursusV27.materiTambahV27(db, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Materi", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "matericari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matericari <kata>", catatan: "Cari materi" });
+					const hasil = kursusV27.materiCariV27(db, mt.join(' '));
+					return kirimRespons(m, { judul: "Materi", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "materiringkas":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".materiringkas", catatan: "Ringkasan materi" });
+					const hasil = kursusV27.materiRingkas(db);
+					return kirimRespons(m, { judul: "Materi", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sertifikatlihat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sertifikatlihat", catatan: "Lihat sertifikat" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = kursusV27.sertifikatLihat(u);
+					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
+				}
+				break;
+
+			case "kursuspapan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursuspapan", catatan: "Papan peserta kursus" });
+					const hasil = kursusV27.kursusPapan(db);
+					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kursushapus":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursushapus <nama> confirm", catatan: "Hapus kursus" });
+					if (mt[1] !== "confirm") return m.reply("Ketik .kursushapus <nama> confirm");
+					const hasil = kursusV27.kursusHapus(db, mt[0]);
+					return hasil ? m.reply("Kursus dihapus.") : m.reply("Gagal.");
+				}
+				break;
+
+			case "inventarisbaru":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".inventarisbaru <nama>", catatan: "Buat inventaris" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = inventarisV27.inventarisBuatV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Inventaris", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "inventaristambah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".inventaristambah <nama> <barang>", catatan: "Tambah barang" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = inventarisV27.inventarisTambahV27(u, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Inventaris", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "inventarispakai":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".inventarispakai <barang>", catatan: "Pakai barang" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = inventarisV27.inventarisPakaiV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Inventaris", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "inventarisjual":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".inventarisjual <barang>", catatan: "Jual barang" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = inventarisV27.inventarisJualV27(u, db, m.sender, mt.join(' '));
+					return kirimRespons(m, { judul: "Inventaris", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "inventariscari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".inventariscari <kata>", catatan: "Cari barang" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = inventarisV27.inventarisCariV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Inventaris", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "avatarbaru":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".avatarbaru <nama>", catatan: "Buat avatar" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = inventarisV27.avatarBuatV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Avatar", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "avatarpakai":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".avatarpakai <nama>", catatan: "Pakai avatar" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = inventarisV27.avatarPakaiV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Avatar", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "paketbaru":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".paketbaru <nama>", catatan: "Buat paket" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = inventarisV27.paketBuatV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Paket", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "paketpilih":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".paketpilih <nama>", catatan: "Pilih paket" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = inventarisV27.paketPilihV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Paket", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "paketbanding":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".paketbanding <a> <b>", catatan: "Bandingkan paket" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = inventarisV27.paketBandingV27(u, mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Paket", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "apresiasiberi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".apresiasiberi <jid> <teks>", catatan: "Beri apresiasi" });
+					const hasil = sosialV27.apresiasiBeriV27(db, m.chat, m.sender, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Apresiasi", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "apresiasipapanv27":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".apresiasipapanv27", catatan: "Papan apresiasi" });
+					const hasil = sosialV27.apresiasiPapanV27(db, m.chat);
+					return kirimRespons(m, { judul: "Apresiasi", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "salampersonal":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".salampersonal <jid>", catatan: "Salam personal" });
+					const hasil = sosialV27.salamPersonalV27(mt[0]);
+					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
+				}
+				break;
+
+			case "ceritalanjutv27":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ceritalanjutv27 <kalimat>", catatan: "Lanjutkan cerita grup" });
+					const hasil = sosialV27.ceritaLanjutV27(db, m.chat, mt.join(' '));
+					return kirimRespons(m, { judul: "Cerita", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ceritabacav27":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ceritabacav27", catatan: "Baca cerita grup" });
+					const hasil = sosialV27.ceritaBacaV27(db, m.chat);
+					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
+				}
+				break;
+
+			case "ceritaresetv27":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ceritaresetv27 confirm", catatan: "Reset cerita grup" });
+					if (mt[1] !== "confirm") return m.reply("Ketik .ceritaresetv27  confirm");
+					const hasil = sosialV27.ceritaResetV27(db, m.chat);
+					return hasil ? m.reply("Cerita direset.") : m.reply("Gagal.");
+				}
+				break;
+
+			case "siaranbuat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".siaranbuat <judul>", catatan: "Buat siaran" });
+					const hasil = sosialV27.siaranBuatV27(db, m.chat, mt.join(' '));
+					return kirimRespons(m, { judul: "Siaran", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "siaranjadwal":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".siaranjadwal <id> <waktu>", catatan: "Catat jadwal siaran" });
+					const hasil = sosialV27.siaranJadwalV27(db, m.chat, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Siaran", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "siaranhasil":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".siaranhasil <id>", catatan: "Hasil siaran" });
+					const hasil = sosialV27.siaranHasilV27(db, m.chat, mt[0]);
+					return kirimRespons(m, { judul: "Siaran", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "referralpapan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".referralpapan", catatan: "Papan undangan" });
+					const hasil = sosialV27.referralPapanV27(db);
+					return kirimRespons(m, { judul: "Undangan", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "privasilih":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".privasilih", catatan: "Lihat data pribadi" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = keamananV27.privasiLihat(u);
+					return kirimRespons(m, { judul: "Privasi", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "privasiekspor":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".privasiekspor", catatan: "Ekspor data pribadi" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = keamananV27.privasiEkspor(u);
+					return kirimRespons(m, { judul: "Ekspor privasi", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "privasihapus":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".privasihapus confirm", catatan: "Hapus data pribadi" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					if (mt[1] !== "confirm") return m.reply("Ketik .privasihapus  confirm");
+					const hasil = keamananV27.privasiHapus(u);
+					return hasil ? m.reply("Data pribadi dihapus.") : m.reply("Gagal.");
+				}
+				break;
+
+			case "pinpasang":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pinpasang <pin>", catatan: "Pasang PIN" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = keamananV27.pinPasang(u, mt[0]);
+					return kirimRespons(m, { judul: "PIN", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "pinlepas":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pinlepas <pin> confirm", catatan: "Lepas PIN" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					if (mt[1] !== "confirm") return m.reply("Ketik .pinlepas <pin> confirm");
+					const hasil = keamananV27.pinLepas(u, mt[0]);
+					return hasil ? m.reply("PIN dilepas.") : m.reply("Gagal.");
+				}
+				break;
+
+			case "pinuji":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pinuji <pin>", catatan: "Uji PIN" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = keamananV27.pinUji(u, mt[0]);
+					return kirimRespons(m, { judul: "PIN", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kunciperintah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kunciperintah <nama> <pin>", catatan: "Kunci perintah dengan PIN" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = keamananV27.kunciPerintahV27(u, mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Kunci", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kuncilepas":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kuncilepas <nama> <pin> confirm", catatan: "Lepas kunci perintah" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					if (mt[1] !== "confirm") return m.reply("Ketik .kuncilepas <nama> <pin> confirm");
+					const hasil = keamananV27.kunciLepasV27(u, mt[0], mt[1]);
+					return hasil ? m.reply("Kunci dilepas.") : m.reply("Gagal.");
+				}
+				break;
+
+			case "logkeamananv27":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".logkeamananv27", catatan: "Log keamanan" });
+					const hasil = keamananV27.logKeamananV27(db, { aksi: 'baca', at: Date.now() });
+					return kirimRespons(m, { judul: "Log keamanan", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "skorkeamanan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".skorkeamanan", catatan: "Skor keamanan akun" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = keamananV27.skorKeamanan(u);
+					return kirimRespons(m, { judul: "Skor keamanan", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+
+			case "teksrapikan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksrapikan <teks>", catatan: "Rapikan teks" });
+					const hasil = teksV27.rapi(mt.join(' '));
+					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
+				}
+				break;
+
+			case "teksbalikan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksbalikan <teks>", catatan: "Balik teks" });
+					const hasil = teksV27.balik(mt.join(' '));
+					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
+				}
+				break;
+
+			case "teksulangi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksulangi <n> <teks>", catatan: "Ulang teks" });
+					const hasil = teksV27.ulang(mt.join(' '), Number(mt[0]));
+					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
+				}
+				break;
+
+			case "tekspotongan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tekspotongan <n> <teks>", catatan: "Potong teks" });
+					const hasil = teksV27.potong(mt.join(' '), Number(mt[0]));
+					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
+				}
+				break;
+
+			case "teksbersihkan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksbersihkan <teks>", catatan: "Bersihkan teks" });
+					const hasil = teksV27.bersih(mt.join(' '));
+					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
+				}
+				break;
+
+			case "tekskeheksa":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tekskeheksa <teks>", catatan: "Ke heksadesimal" });
+					const hasil = teksV27.keHeksa(mt.join(' '));
+					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
+				}
+				break;
+
+			case "teksheksadari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksheksadari <kode>", catatan: "Dari heksadesimal" });
+					const hasil = teksV27.dariHeksa(mt.join(' '));
+					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
+				}
+				break;
+
+			case "tekslug":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tekslug <teks>", catatan: "Buat slug" });
+					const hasil = teksV27.slug(mt.join(' '));
+					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
+				}
+				break;
+
+			case "teksbandingkan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksbandingkan <a> <b>", catatan: "Bandingkan teks" });
+					const hasil = teksV27.banding(mt[0], mt.slice(1).join(' '));
+					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
+				}
+				break;
+
+			case "teksstatistik":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksstatistik <teks>", catatan: "Statistik teks" });
+					const hasil = teksV27.statistik(mt.join(' '));
+					return kirimRespons(m, { judul: "Statistik teks", isi: ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 			case "bantuan":
