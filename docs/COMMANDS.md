@@ -1169,13 +1169,13 @@ Total 1270 perintah dalam 14 kategori.
 | `.matriksinvers` | `.matriksinvers` | semua | 0 |
 | `.prestasidaftar` | `.prestasidaftar` | semua | 0 |
 | `.prestasicek` | `.prestasicek` | semua | 0 |
-| `.prestasiberi` | `.prestasiberi` | semua | 0 |
+| `.prestasiberi` | `.prestasiberi` | admin | 0 |
 | `.prestasipapan` | `.prestasipapan` | semua | 0 |
 | `.prestasiringkas` | `.prestasiringkas` | semua | 0 |
 | `.levellihat` | `.levellihat` | semua | 0 |
 | `.levelnaik` | `.levelnaik` | semua | 0 |
 | `.levelpapan` | `.levelpapan` | semua | 0 |
-| `.levelhadiah` | `.levelhadiah` | semua | 0 |
+| `.levelhadiah` | `.levelhadiah` | admin | 0 |
 | `.levelsyarat` | `.levelsyarat` | semua | 0 |
 | `.laporanharian` | `.laporanharian` | semua | 0 |
 | `.laporanmingguan` | `.laporanmingguan` | semua | 0 |

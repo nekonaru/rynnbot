@@ -30,15 +30,15 @@ Rynn v28.0.0 memperdalam modul matematika, sains, media, game, dan prestasi yang
 ### Audit
 
 - 9 tes unit baru di `test/v28.test.js`. Total **295 tes lolos**.
-- `npm run check` lolos (324 file).
-- Coverage: 92,76 persen baris, 75,04 persen cabang, 89,57 persen fungsi.
+- `npm run check` lolos (320 file).
+- Coverage: 93,06 persen baris, 75,07 persen cabang, 90,05 persen fungsi.
 - Audit router: 1563 case, 1270 perintah menu, nol duplikat, nol menu tanpa case.
 - Audit menu: 1270 perintah, 14 kategori, nol kategori asing.
 - Audit kategori: nol perintah salah kategori.
 
 ### Review
 
-Review independen belum dijalankan pada rilis ini. Audit internal menemukan dan memperbaiki tiga kategori yang salah, satu perintah yang tidak terdaftar karena spasi pada nama, dan rujukan sesi game yang memakai objek kosong.
+Review independen menemukan sembilan masalah, semuanya diperbaiki sebelum rilis, termasuk prestasi dan hadiah level yang bisa mencetak poin, seluruh perintah tic tac toe yang tidak berfungsi, delapan perintah matriks dan vektor yang mengembalikan null, serta state sains dan media yang tidak pernah ditulis.
 
 ### Batas
 
