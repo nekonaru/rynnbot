@@ -1,4 +1,5 @@
 import "./settings.js";
+import { ringkasV28, statusV28, matematika as matematikaV28, sains as sainsV28, media as mediaV28, game as gameV28, prestasi as prestasiV28, konsistensi as konsistensiV28 } from "./lib/v28/indeks.js";
 import { ringkasV27, statusV27, produktivitas as produktivitasV27, arsip as arsipV27, kursus as kursusV27, inventaris as inventarisV27, sosial as sosialV27, keamanan as keamananV27, teks as teksV27 } from "./lib/v27/indeks.js";
 import { ringkasV26, statusV26, ai as aiV26, laporan as laporanV26, pencarian as pencarianV26, game as gameV26, moderasi as moderasiV26, media as mediaV26, profil as profilV26, bot as botV26 } from "./lib/v26/indeks.js";
 import { ringkasV25, statusV25, dompet as dompetV25, koperasi as koperasiV25, kompetisi as kompetisiV25, rantai as rantaiV25, pembelajaran as pembelajaranV25, komunitas as komunitasV25, pengawasan as pengawasanV25, studio as studioV25 } from "./lib/v25/indeks.js";
@@ -6680,6 +6681,21 @@ ${bangunIndeksMenu(setv, prefix)}
 │${setv} ${prefix}kebunpengiriman
 ╰─┬────❍
 ╭─┴❍「 *GAME* 」❍
+│${setv} ${prefix}gamekoordinator
+│${setv} ${prefix}werewolfmulai
+│${setv} ${prefix}werewolfpemain
+│${setv} ${prefix}werewolfgiliran
+│${setv} ${prefix}werewolfsuara
+│${setv} ${prefix}werewolfhasil
+│${setv} ${prefix}tictactoebuat
+│${setv} ${prefix}tictactoelangkah
+│${setv} ${prefix}tictactoepapan
+│${setv} ${prefix}tictactoehasil
+│${setv} ${prefix}tebakjawabanv28
+│${setv} ${prefix}tebakskor
+│${setv} ${prefix}mbtiuji
+│${setv} ${prefix}mbtihasil
+│${setv} ${prefix}mbtipapan
 │${setv} ${prefix}gamiharian
 │${setv} ${prefix}gametantangan
 │${setv} ${prefix}gameturnamen
@@ -6856,6 +6872,25 @@ ${bangunIndeksMenu(setv, prefix)}
 │${setv} ${prefix}pair
 ╰─┬────❍
 ╭─┴❍「 *EDUKASI* 」❍
+│${setv} ${prefix}hitungkombinasi
+│${setv} ${prefix}hitungpermutasi
+│${setv} ${prefix}hitungfaktorial
+│${setv} ${prefix}hitungfpb
+│${setv} ${prefix}hitungkpk
+│${setv} ${prefix}hitungprima
+│${setv} ${prefix}hitungfaktor
+│${setv} ${prefix}matrikstranspose
+│${setv} ${prefix}matrikskali
+│${setv} ${prefix}vektordot
+│${setv} ${prefix}vektorcross
+│${setv} ${prefix}vektorpanjang
+│${setv} ${prefix}vektorkompleks
+│${setv} ${prefix}geometriluas
+│${setv} ${prefix}geometrivolume
+│${setv} ${prefix}geometrisudut
+│${setv} ${prefix}basiskonversi
+│${setv} ${prefix}deretaritmetika
+│${setv} ${prefix}deretgeometri
 │${setv} ${prefix}kursusbaru
 │${setv} ${prefix}kursusmulai
 │${setv} ${prefix}kursuslanjut
@@ -7119,6 +7154,18 @@ ${bangunIndeksMenu(setv, prefix)}
 │${setv} ${prefix}urlcode
 ╰─┬────❍
 ╭─┴❍「 *MEDIA* 」❍
+│${setv} ${prefix}mediaaudiospesifikasi
+│${setv} ${prefix}mediapttspesifikasi
+│${setv} ${prefix}mediagifspesifikasi
+│${setv} ${prefix}mediagambarspesifikasi
+│${setv} ${prefix}mediametadata
+│${setv} ${prefix}mediaexif
+│${setv} ${prefix}mediaunggahspesifikasi
+│${setv} ${prefix}mediaunduhspesifikasi
+│${setv} ${prefix}mediaanimasilanjut
+│${setv} ${prefix}mediapalet
+│${setv} ${prefix}mediaujikonversi
+│${setv} ${prefix}mediarywayat
 │${setv} ${prefix}mediakartu
 │${setv} ${prefix}mediaposter
 │${setv} ${prefix}mediastiker
@@ -7196,6 +7243,18 @@ ${bangunIndeksMenu(setv, prefix)}
 │${setv} ${prefix}animemenu
 ╰─┬────❍
 ╭─┴❍「 *PENCARIAN* 」❍
+│${setv} ${prefix}sainsunsur
+│${setv} ${prefix}sainsplanet
+│${setv} ${prefix}sainsfauna
+│${setv} ${prefix}sainsflora
+│${setv} ${prefix}sainsbanding
+│${setv} ${prefix}sainskuis
+│${setv} ${prefix}sainsacak
+│${setv} ${prefix}sainspapan
+│${setv} ${prefix}sainsdetail
+│${setv} ${prefix}sainscari
+│${setv} ${prefix}sainsrekomendasi
+│${setv} ${prefix}sainsstatistik
 │${setv} ${prefix}carilintasfitur
 │${setv} ${prefix}cariperintah
 │${setv} ${prefix}caridata
@@ -7326,6 +7385,23 @@ ${bangunIndeksMenu(setv, prefix)}
 │${setv} ${prefix}setbio
 ╰─┬────❍
 ╭─┴❍「 *STATISTIK* 」❍
+│${setv} ${prefix}hitungstatistik
+│${setv} ${prefix}hitungvarians
+│${setv} ${prefix}hitungmedian
+│${setv} ${prefix}hitungmodus
+│${setv} ${prefix}hitungpeluang
+│${setv} ${prefix}matriksdeterminan
+│${setv} ${prefix}matriksinvers
+│${setv} ${prefix}prestasidaftar
+│${setv} ${prefix}prestasicek
+│${setv} ${prefix}prestasiberi
+│${setv} ${prefix}prestasipapan
+│${setv} ${prefix}prestasiringkas
+│${setv} ${prefix}levellihat
+│${setv} ${prefix}levelnaik
+│${setv} ${prefix}levelpapan
+│${setv} ${prefix}levelhadiah
+│${setv} ${prefix}levelsyarat
 │${setv} ${prefix}laporanharian
 │${setv} ${prefix}laporanmingguan
 │${setv} ${prefix}laporanbulan
@@ -16715,6 +16791,658 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksstatistik <teks>", catatan: "Statistik teks" });
 					const hasil = teksV27.statistik(mt.join(' '));
 					return kirimRespons(m, { judul: "Statistik teks", isi: ringkasV27(hasil) || formatKosong() });
+				}
+				break;
+			case "hitungstatistik":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungstatistik <angka...>", catatan: "Statistik deskriptif" });
+					const hasil = matematikaV28.statistik(mt.map(Number));
+					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Statistik", isi: String(hasil) });
+				}
+				break;
+
+			case "hitungvarians":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungvarians <angka...>", catatan: "Varians dan simpangan" });
+					const hasil = matematikaV28.varians(mt.map(Number));
+					return kirimRespons(m, { judul: "Varians", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "hitungmedian":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungmedian <angka...>", catatan: "Nilai tengah" });
+					const hasil = matematikaV28.median(mt.map(Number));
+					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Median", isi: String(hasil) });
+				}
+				break;
+
+			case "hitungmodus":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungmodus <angka...>", catatan: "Nilai paling sering" });
+					const hasil = matematikaV28.modus(mt.map(Number));
+					return kirimRespons(m, { judul: "Modus", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "hitungpeluang":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungpeluang <sukses> <total>", catatan: "Peluang sederhana" });
+					const hasil = matematikaV28.peluang(Number(mt[0]), Number(mt[1]));
+					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Peluang", isi: String(hasil) });
+				}
+				break;
+
+			case "hitungkombinasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungkombinasi <n> <r>", catatan: "Kombinasi" });
+					const hasil = matematikaV28.kombinasi(Number(mt[0]), Number(mt[1]));
+					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Kombinasi", isi: String(hasil) });
+				}
+				break;
+
+			case "hitungpermutasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungpermutasi <n> <r>", catatan: "Permutasi" });
+					const hasil = matematikaV28.permutasi(Number(mt[0]), Number(mt[1]));
+					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Permutasi", isi: String(hasil) });
+				}
+				break;
+
+			case "hitungfaktorial":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungfaktorial <n>", catatan: "Faktorial" });
+					const hasil = matematikaV28.faktorial(Number(mt[0]));
+					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Faktorial", isi: String(hasil) });
+				}
+				break;
+
+			case "hitungfpb":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungfpb <a> <b>", catatan: "Faktor persekutuan terbesar" });
+					const hasil = matematikaV28.fpb(Number(mt[0]), Number(mt[1]));
+					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "FPB", isi: String(hasil) });
+				}
+				break;
+
+			case "hitungkpk":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungkpk <a> <b>", catatan: "Kelipatan persekutuan terkecil" });
+					const hasil = matematikaV28.kpk(Number(mt[0]), Number(mt[1]));
+					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "KPK", isi: String(hasil) });
+				}
+				break;
+
+			case "hitungprima":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungprima <n>", catatan: "Uji bilangan prima" });
+					const hasil = matematikaV28.prima(Number(mt[0]));
+					return kirimRespons(m, { judul: "Prima", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "hitungfaktor":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungfaktor <n>", catatan: "Daftar faktor" });
+					const hasil = matematikaV28.faktor(Number(mt[0]));
+					return kirimRespons(m, { judul: "Faktor", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "matriksdeterminan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matriksdeterminan <a,b;c,d>", catatan: "Determinan matriks" });
+					const hasil = matematikaV28.determinan(mt.join(' '));
+					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Determinan", isi: String(hasil) });
+				}
+				break;
+
+			case "matriksinvers":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matriksinvers <a,b;c,d>", catatan: "Invers matriks" });
+					const hasil = matematikaV28.invers(mt.join(' '));
+					return kirimRespons(m, { judul: "Invers", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "matrikstranspose":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matrikstranspose <a,b;c,d>", catatan: "Transpose matriks" });
+					const hasil = matematikaV28.transpose(mt.join(' '));
+					return kirimRespons(m, { judul: "Transpose", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "matrikskali":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matrikskali <a,b;c,d> <e,f;g,h>", catatan: "Perkalian matriks" });
+					const hasil = matematikaV28.kaliMatriks(mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Hasil kali", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "vektordot":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".vektordot <1,2,3> <4,5,6>", catatan: "Dot product" });
+					const hasil = matematikaV28.dot(mt[0], mt[1]);
+					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Dot product", isi: String(hasil) });
+				}
+				break;
+
+			case "vektorcross":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".vektorcross <1,2,3> <4,5,6>", catatan: "Cross product" });
+					const hasil = matematikaV28.cross(mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Cross product", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "vektorpanjang":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".vektorpanjang <1,2,3>", catatan: "Panjang vektor" });
+					const hasil = matematikaV28.panjang(mt[0]);
+					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Panjang", isi: String(hasil) });
+				}
+				break;
+
+			case "vektorkompleks":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".vektorkompleks <a> <b> <operasi>", catatan: "Operasi bilangan kompleks" });
+					const hasil = matematikaV28.kompleks(Number(mt[0]), Number(mt[1]), mt[2]);
+					return kirimRespons(m, { judul: "Kompleks", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "geometriluas":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".geometriluas <jenis> <ukuran...>", catatan: "Luas bangun datar" });
+					const hasil = matematikaV28.luas(mt[0], mt.slice(1).map(Number));
+					return kirimRespons(m, { judul: "Luas", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "geometrivolume":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".geometrivolume <jenis> <ukuran...>", catatan: "Volume bangun ruang" });
+					const hasil = matematikaV28.volume(mt[0], mt.slice(1).map(Number));
+					return kirimRespons(m, { judul: "Volume", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "geometrisudut":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".geometrisudut <nilai> <dari> <ke>", catatan: "Konversi sudut" });
+					const hasil = matematikaV28.sudut(Number(mt[0]), mt[1], mt[2]);
+					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Sudut", isi: String(hasil) });
+				}
+				break;
+
+			case "basiskonversi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".basiskonversi <nilai> <dari> <ke>", catatan: "Konversi basis bilangan" });
+					const hasil = matematikaV28.konversiBasis(mt[0], Number(mt[1]), Number(mt[2]));
+					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Konversi basis", isi: String(hasil) });
+				}
+				break;
+
+			case "deretaritmetika":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".deretaritmetika <a> <b> <n>", catatan: "Deret aritmetika" });
+					const hasil = matematikaV28.deretAritmetika(Number(mt[0]), Number(mt[1]), Number(mt[2]));
+					return kirimRespons(m, { judul: "Deret aritmetika", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "deretgeometri":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".deretgeometri <a> <r> <n>", catatan: "Deret geometri" });
+					const hasil = matematikaV28.deretGeometri(Number(mt[0]), Number(mt[1]), Number(mt[2]));
+					return kirimRespons(m, { judul: "Deret geometri", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sainsunsur":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sainsunsur <nama>", catatan: "Detail unsur" });
+					const hasil = sainsV28.unsur(mt.join(' '));
+					return kirimRespons(m, { judul: "Unsur", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sainsplanet":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sainsplanet <nama>", catatan: "Detail planet" });
+					const hasil = sainsV28.planet(mt.join(' '));
+					return kirimRespons(m, { judul: "Planet", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sainsfauna":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sainsfauna <nama>", catatan: "Detail fauna" });
+					const hasil = sainsV28.fauna(mt.join(' '));
+					return kirimRespons(m, { judul: "Fauna", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sainsflora":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sainsflora <nama>", catatan: "Detail flora" });
+					const hasil = sainsV28.flora(mt.join(' '));
+					return kirimRespons(m, { judul: "Flora", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sainsbanding":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sainsbanding <a> <b>", catatan: "Bandingkan dua entri" });
+					const hasil = sainsV28.banding(mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Perbandingan", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sainskuis":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sainskuis <kategori>", catatan: "Kuis sains" });
+					const hasil = sainsV28.kuis(mt.join(' '));
+					return kirimRespons(m, { judul: "Kuis sains", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sainsacak":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = sainsV28.acak();
+					return kirimRespons(m, { judul: "Sains acak", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sainspapan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = sainsV28.papan(db);
+					return kirimRespons(m, { judul: "Papan sains", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sainsdetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sainsdetail <topik>", catatan: "Penjelasan singkat topik" });
+					const hasil = sainsV28.detail(mt.join(' '));
+					return kirimRespons(m, { judul: "Detail sains", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sainscari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sainscari <kata>", catatan: "Cari data sains" });
+					const hasil = sainsV28.cari(mt.join(' '));
+					return kirimRespons(m, { judul: "Cari sains", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sainsrekomendasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = sainsV28.rekomendasi(u);
+					return kirimRespons(m, { judul: "Rekomendasi", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sainsstatistik":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = sainsV28.statistik(db);
+					return kirimRespons(m, { judul: "Statistik sains", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediaaudiospesifikasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mediaaudiospesifikasi <format>", catatan: "Spesifikasi audio" });
+					const hasil = mediaV28.audioSpec(mt[0]);
+					return kirimRespons(m, { judul: "Spesifikasi audio", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediapttspesifikasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mediapttspesifikasi <durasi>", catatan: "Spesifikasi pesan suara" });
+					const hasil = mediaV28.pttSpec(Number(mt[0]));
+					return kirimRespons(m, { judul: "Spesifikasi PTT", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediagifspesifikasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mediagifspesifikasi <ukuran>", catatan: "Spesifikasi GIF" });
+					const hasil = mediaV28.gifSpec(mt[0]);
+					return kirimRespons(m, { judul: "Spesifikasi GIF", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediagambarspesifikasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mediagambarspesifikasi <lebar> <tinggi>", catatan: "Spesifikasi gambar" });
+					const hasil = mediaV28.gambarSpec(Number(mt[0]), Number(mt[1]));
+					return kirimRespons(m, { judul: "Spesifikasi gambar", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediametadata":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mediametadata <teks>", catatan: "Metadata teks" });
+					const hasil = mediaV28.metadata(mt.join(' '));
+					return kirimRespons(m, { judul: "Metadata", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediaexif":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mediaexif <teks>", catatan: "Info EXIF lokal" });
+					const hasil = mediaV28.exif(mt.join(' '));
+					return kirimRespons(m, { judul: "EXIF", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediaunggahspesifikasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mediaunggahspesifikasi <nama>", catatan: "Spesifikasi unggah" });
+					const hasil = mediaV28.unggahSpec(mt[0]);
+					return kirimRespons(m, { judul: "Spesifikasi unggah", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediaunduhspesifikasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mediaunduhspesifikasi <url>", catatan: "Spesifikasi unduh" });
+					const hasil = mediaV28.unduhSpec(mt[0]);
+					return kirimRespons(m, { judul: "Spesifikasi unduh", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediaanimasilanjut":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mediaanimasilanjut <nama> <frame>", catatan: "Spesifikasi animasi lanjutan" });
+					const hasil = mediaV28.animasiLanjut(mt[0], Number(mt[1]));
+					return kirimRespons(m, { judul: "Animasi", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediapalet":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mediapalet <teks>", catatan: "Palet warna dari teks" });
+					const hasil = mediaV28.palet(mt.join(' '));
+					return kirimRespons(m, { judul: "Palet", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediaujikonversi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mediaujikonversi <teks>", catatan: "Uji konversi lokal" });
+					const hasil = mediaV28.ujiKonversi(mt.join(' '));
+					return kirimRespons(m, { judul: "Uji konversi", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediarywayat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = mediaV28.riwayat(u);
+					return kirimRespons(m, { judul: "Riwayat media", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "gamekoordinator":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = gameV28.daftarGame();
+					return kirimRespons(m, { judul: "Game", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "werewolfmulai":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".werewolfmulai <pemain...>", catatan: "Mulai werewolf" });
+					const hasil = gameV28.werewolfMulai(db, m.chat, mt);
+					return kirimRespons(m, { judul: "Werewolf", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "werewolfpemain":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = gameV28.werewolfPemain(db.werewolfV28?.[m.chat] || null);
+					return kirimRespons(m, { judul: "Pemain", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "werewolfgiliran":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = gameV28.werewolfGiliran(db.werewolfV28?.[m.chat] || null);
+					return kirimRespons(m, { judul: "Giliran", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "werewolfsuara":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".werewolfsuara <target>", catatan: "Pilih pemain" });
+					const hasil = gameV28.werewolfSuara(db.werewolfV28?.[m.chat] || null, m.sender, mt[0]);
+					return kirimRespons(m, { judul: "Suara", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "werewolfhasil":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = gameV28.werewolfHasil(db.werewolfV28?.[m.chat] || null);
+					return kirimRespons(m, { judul: "Hasil", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tictactoebuat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = gameV28.tictactoeBuat(db, m.chat, m.sender, '');
+					return kirimRespons(m, { judul: "Tic tac toe", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tictactoelangkah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tictactoelangkah <posisi>", catatan: "Langkah tic tac toe" });
+					const hasil = gameV28.tictactoeLangkah(db.tictactoeV28?.[m.chat] || null, m.sender, Number(mt[0]));
+					return kirimRespons(m, { judul: "Langkah", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tictactoepapan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = gameV28.tictactoePapan(db.tictactoeV28?.[m.chat] || null);
+					return kirimRespons(m, { judul: "Papan", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tictactoehasil":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = gameV28.tictactoeHasil(db.tictactoeV28?.[m.chat] || null);
+					return kirimRespons(m, { judul: "Hasil", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tebakjawabanv28":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tebakjawabanv28 <jawaban>", catatan: "Jawab tebakan" });
+					const hasil = gameV28.tebakJawab(db, m.sender, mt.join(' '));
+					return kirimRespons(m, { judul: "Jawaban", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tebakskor":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = gameV28.tebakSkor(db, m.sender);
+					return kirimRespons(m, { judul: "Skor tebakan", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mbtiuji":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mbtiuji <jawaban...>", catatan: "Mulai tes MBTI" });
+					const hasil = gameV28.mbtiUji(u, mt);
+					return kirimRespons(m, { judul: "MBTI", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mbtihasil":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = gameV28.mbtiHasil(u);
+					return kirimRespons(m, { judul: "Hasil MBTI", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mbtipapan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = gameV28.mbtiPapan(db);
+					return kirimRespons(m, { judul: "Papan MBTI", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "prestasidaftar":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = prestasiV28.daftarPrestasi();
+					return kirimRespons(m, { judul: "Prestasi", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "prestasicek":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = prestasiV28.cekPrestasi(u);
+					return kirimRespons(m, { judul: "Prestasi", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "prestasiberi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".prestasiberi <jid> <nama>", catatan: "Beri prestasi" });
+					const hasil = prestasiV28.beriPrestasi(db, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Prestasi", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "prestasipapan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = prestasiV28.papanPrestasi(db);
+					return kirimRespons(m, { judul: "Papan prestasi", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "prestasiringkas":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = prestasiV28.ringkasPrestasi(u);
+					return kirimRespons(m, { judul: "Ringkasan", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "levellihat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = prestasiV28.levelLihat(u);
+					return kirimRespons(m, { judul: "Level", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "levelnaik":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = prestasiV28.levelNaik(u);
+					return kirimRespons(m, { judul: "Naik level", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "levelpapan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = prestasiV28.levelPapan(db);
+					return kirimRespons(m, { judul: "Papan level", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "levelhadiah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".levelhadiah <level>", catatan: "Hadiah naik level" });
+					const hasil = prestasiV28.levelHadiah(db, m.sender, Number(mt[0]));
+					return kirimRespons(m, { judul: "Hadiah level", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+
+			case "levelsyarat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".levelsyarat <level>", catatan: "Syarat tiap level" });
+					const hasil = prestasiV28.levelSyarat(Number(mt[0]));
+					return kirimRespons(m, { judul: "Syarat level", isi: ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 			case "bantuan":

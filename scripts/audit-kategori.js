@@ -3,6 +3,13 @@
 import { daftarCommandV2 } from "../lib/command-registry.js";
 
 const ATURAN = [
+	[/^hitungteks$/, "AI"],
+	[/^(level|levelboard)$/, "KOMUNITAS"],
+	[/^(hitungstatistik|hitungvarians|hitungmedian|hitungmodus|hitungpeluang|matriksdeterminan|matriksinvers)/, "STATISTIK"],
+	[/^(hitung|matriks|vektor|geometri|basis|deret)/, "EDUKASI"],
+	[/^sains/, "PENCARIAN"],
+	[/^(werewolf|tictactoe|tebakjawabanv28|mbti)/, "GAME"],
+	[/^(prestasi|level)/, "STATISTIK"],
 	[/^kartutaruhan$/, "GAME"],
 	[/^pet(?!a|arumus)/, "GAME"],
 	[/^kebun/, "EKONOMI"],
