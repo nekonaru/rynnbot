@@ -2,7 +2,7 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 1357 perintah dalam 14 kategori.
+Total 1421 perintah dalam 14 kategori.
 
 ## AI
 
@@ -105,6 +105,22 @@ Total 1357 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.antreantambah` | `.antreantambah` | semua | 0 |
+| `.antreanlihat` | `.antreanlihat` | semua | 0 |
+| `.antreanjalan` | `.antreanjalan` | admin | 0 |
+| `.antreanjeda` | `.antreanjeda` | admin | 0 |
+| `.antreanlanjut` | `.antreanlanjut` | admin | 0 |
+| `.antreanhapus` | `.antreanhapus` | admin | 0 |
+| `.antreanstatistik` | `.antreanstatistik` | semua | 0 |
+| `.antreanuji` | `.antreanuji` | semua | 0 |
+| `.prosescek` | `.prosescek` | semua | 0 |
+| `.prosestambah` | `.prosestambah` | admin | 0 |
+| `.proseslepas` | `.proseslepas` | admin | 0 |
+| `.prosesstatistik` | `.prosesstatistik` | semua | 0 |
+| `.prosesuji` | `.prosesuji` | semua | 0 |
+| `.jalurcek` | `.jalurcek` | semua | 0 |
+| `.jalurbbersih` | `.jalurbbersih` | semua | 0 |
+| `.jalurdftar` | `.jalurdftar` | semua | 0 |
 | `.ping` | `.ping` | semua | 0 |
 | `.pintasan` | `.pintasan` | semua | 0 |
 | `.speed` | `.speed` | owner | 0 |
@@ -354,6 +370,14 @@ Total 1357 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.saldoringkas` | `.saldoringkas` | semua | 0 |
+| `.saldodetail` | `.saldodetail` | semua | 0 |
+| `.saldopindah` | `.saldopindah` | semua | 0 |
+| `.saldoriwayat` | `.saldoriwayat` | semua | 0 |
+| `.saldorekap` | `.saldorekap` | semua | 0 |
+| `.saldorekonsiliasi` | `.saldorekonsiliasi` | semua | 0 |
+| `.saldolimit` | `.saldolimit` | semua | 0 |
+| `.saldopoin` | `.saldopoin` | semua | 0 |
 | `.inventarisbaru` | `.inventarisbaru` | semua | 0 |
 | `.inventaristambah` | `.inventaristambah` | semua | 0 |
 | `.inventarispakai` | `.inventarispakai` | semua | 0 |
@@ -819,6 +843,14 @@ Total 1357 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.questlihat` | `.questlihat` | semua | 0 |
+| `.questtandai` | `.questtandai` | semua | 0 |
+| `.questklaim` | `.questklaim` | semua | 0 |
+| `.questharian` | `.questharian` | semua | 0 |
+| `.questminggu` | `.questminggu` | semua | 0 |
+| `.questpapan` | `.questpapan` | semua | 0 |
+| `.questhadiah` | `.questhadiah` | semua | 0 |
+| `.queststatistik` | `.queststatistik` | semua | 0 |
 | `.agendatambah` | `.agendatambah` | semua | 0 |
 | `.agendalihat` | `.agendalihat` | semua | 0 |
 | `.absencatat` | `.absencatat` | semua | 0 |
@@ -1021,6 +1053,30 @@ Total 1357 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.cacheinfov30` | `.cacheinfov30` | owner | 0 |
+| `.cacheukuran` | `.cacheukuran` | owner | 0 |
+| `.cachekunci` | `.cachekunci` | owner | 0 |
+| `.cachehapus` | `.cachehapus` | owner | 0 |
+| `.logringkasv30` | `.logringkasv30` | owner | 0 |
+| `.logcariv30` | `.logcariv30` | owner | 0 |
+| `.logeksporv30` | `.logeksporv30` | owner | 0 |
+| `.logstatistik` | `.logstatistik` | owner | 0 |
+| `.waktulokal` | `.waktulokal` | owner | 0 |
+| `.waktuserver30` | `.waktuserver30` | owner | 0 |
+| `.waktuzona` | `.waktuzona` | owner | 0 |
+| `.jadwalinternal` | `.jadwalinternal` | owner | 0 |
+| `.jadwaltambah` | `.jadwaltambah` | owner | 0 |
+| `.jadwalhapus` | `.jadwalhapus` | owner | 0 |
+| `.jadwalstatus` | `.jadwalstatus` | owner | 0 |
+| `.jadwaluji` | `.jadwaluji` | owner | 0 |
+| `.statedaftar` | `.statedaftar` | owner | 0 |
+| `.stateukuran` | `.stateukuran` | owner | 0 |
+| `.statebersihv30` | `.statebersihv30` | owner | 0 |
+| `.stateuji` | `.stateuji` | owner | 0 |
+| `.statebatas` | `.statebatas` | owner | 0 |
+| `.stateriwayat` | `.stateriwayat` | owner | 0 |
+| `.statepapan` | `.statepapan` | owner | 0 |
+| `.stateaudit` | `.stateaudit` | owner | 0 |
 | `.backupbuat` | `.backupbuat` | semua | 0 |
 | `.backupverifikasiv29` | `.backupverifikasiv29` | semua | 0 |
 | `.backupdaftar` | `.backupdaftar` | semua | 0 |
@@ -1234,6 +1290,14 @@ Total 1357 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.datasumberv30` | `.datasumberv30` | semua | 0 |
+| `.datacari` | `.datacari` | semua | 0 |
+| `.datadetail` | `.datadetail` | semua | 0 |
+| `.dataacak` | `.dataacak` | semua | 0 |
+| `.datastatistik` | `.datastatistik` | semua | 0 |
+| `.datavalidasiv30` | `.datavalidasiv30` | semua | 0 |
+| `.dataduplikat` | `.dataduplikat` | semua | 0 |
+| `.dataeksporv30` | `.dataeksporv30` | semua | 0 |
 | `.hitungstatistik` | `.hitungstatistik` | semua | 0 |
 | `.hitungvarians` | `.hitungvarians` | semua | 0 |
 | `.hitungmedian` | `.hitungmedian` | semua | 0 |
