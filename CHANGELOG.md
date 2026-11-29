@@ -1,6 +1,48 @@
 # Changelog
 
-﻿## v30.0.0
+﻿## v31.0.0
+
+Rynn v31.0.0 menambah delapan keluarga fitur baru dan merapikan tampilan `allmenu`.
+
+### Fitur baru
+
+- 9 perintah pengingat lokal untuk membuat, melihat, mengubah, menghapus, dan menguji pengingat.
+- 10 perintah generator acak untuk angka, kata, warna, nama, sandi, token, kode, pola, dan statistik.
+- 10 perintah mini game baru: tebak angka, tebak warna, tebak huruf, puzzle, dan spesifikasi sudoku, 2048, serta wordle.
+- 8 perintah favorit, 8 perintah identitas dan gelar, 8 perintah asuransi dan pajak simulasi, 8 perintah lelang dan iuran, serta 8 perintah keamanan lokal.
+- Total **69 perintah baru**, semuanya simulasi lokal tanpa data faktual buatan.
+
+### Perapian menu
+
+- `.allmenu` kembali memakai foto Rynn Bot. Indeks kategori ditempatkan setelah *ABOUT* dan sebelum kategori pertama.
+- Daftar perintah diringkas per keluarga aksi. Misalnya perintah `pengumuman*` cukup tampil sebagai `.pengumuman`.
+- Jika user memanggil `.pengumuman` tanpa aksi, bot menampilkan daftar aksinya: buat, isi, dan seterusnya.
+- Jika user memanggil satu aksi tanpa argumen lanjutan, bot menampilkan contoh pemakaian yang spesifik.
+- Sumber menu dipindah ke `lib/daftar-perintah.txt` agar registry tetap membaca semua perintah walau tampilan menu diringkas.
+
+### Arsitektur
+
+- Delapan modul murni di `lib/v31/` plus `indeks.js` sebagai registi.
+- Audit deskripsi diperluas untuk perintah v30 dan v31. Audit internal, kategori, dan router tetap berjalan di CI.
+- Semua uang dan poin lewat jalur transaksi terpusat. PIN dan pola tidak pernah dikembalikan dalam bentuk asli.
+
+### Audit
+
+- 6 tes unit baru di `test/v31.test.js`. Total **315 tes lolos**.
+- `npm run check` lolos (356 file).
+- Coverage: 93,48 persen baris, 75,02 persen cabang, 90,80 persen fungsi.
+- Audit router: 1783 case, 1490 perintah menu, nol duplikat.
+- Audit menu: 1490 perintah, 14 kategori, nol kategori asing.
+- Audit kategori, internal, dan deskripsi: nol masalah.
+
+### Batas
+
+- Keluarga fitur klub, newsletter, album, dan AI asisten lanjutan tidak diimplementasikan sesuai permintaan.
+- Tidak ada taruhan nyata. Semua permainan bersifat simulasi lokal.
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency berat. Perintah lama dan alias tetap bekerja.
+
+## v30.0.0
 
 Rynn v30.0.0 memperdalam sistem internal dan dataset lanjutan yang sudah ada. Tidak ada keluarga fitur baru yang ditambahkan.
 
