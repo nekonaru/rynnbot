@@ -2,7 +2,7 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 1195 perintah dalam 14 kategori.
+Total 1270 perintah dalam 14 kategori.
 
 ## AI
 
@@ -107,7 +107,7 @@ Total 1195 perintah dalam 14 kategori.
 | `.tabeldua` | `.tabeldua` | semua | 0 |
 | `.skorbelajar` | `.skorbelajar` | semua | 0 |
 | `.agenda` | `.agenda` | semua | 0 |
-| `.get` | `.get(url)` | semua | 1 |
+| `.get` | `.get` | semua | 1 |
 | `.fat` | `.fat` | semua | 0 |
 | `.fast` | `.fast` | semua | 0 |
 | `.slow` | `.slow` | semua | 0 |
@@ -134,6 +134,25 @@ Total 1195 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.hitungkombinasi` | `.hitungkombinasi` | semua | 0 |
+| `.hitungpermutasi` | `.hitungpermutasi` | semua | 0 |
+| `.hitungfaktorial` | `.hitungfaktorial` | semua | 0 |
+| `.hitungfpb` | `.hitungfpb` | semua | 0 |
+| `.hitungkpk` | `.hitungkpk` | semua | 0 |
+| `.hitungprima` | `.hitungprima` | semua | 0 |
+| `.hitungfaktor` | `.hitungfaktor` | semua | 0 |
+| `.matrikstranspose` | `.matrikstranspose` | semua | 0 |
+| `.matrikskali` | `.matrikskali` | semua | 0 |
+| `.vektordot` | `.vektordot` | semua | 0 |
+| `.vektorcross` | `.vektorcross` | semua | 0 |
+| `.vektorpanjang` | `.vektorpanjang` | semua | 0 |
+| `.vektorkompleks` | `.vektorkompleks` | semua | 0 |
+| `.geometriluas` | `.geometriluas` | semua | 0 |
+| `.geometrivolume` | `.geometrivolume` | semua | 0 |
+| `.geometrisudut` | `.geometrisudut` | semua | 0 |
+| `.basiskonversi` | `.basiskonversi` | semua | 0 |
+| `.deretaritmetika` | `.deretaritmetika` | semua | 0 |
+| `.deretgeometri` | `.deretgeometri` | semua | 0 |
 | `.kursusbaru` | `.kursusbaru` | semua | 0 |
 | `.kursusmulai` | `.kursusmulai` | semua | 0 |
 | `.kursuslanjut` | `.kursuslanjut` | semua | 0 |
@@ -470,6 +489,21 @@ Total 1195 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.gamekoordinator` | `.gamekoordinator` | semua | 0 |
+| `.werewolfmulai` | `.werewolfmulai` | semua | 0 |
+| `.werewolfpemain` | `.werewolfpemain` | semua | 0 |
+| `.werewolfgiliran` | `.werewolfgiliran` | semua | 0 |
+| `.werewolfsuara` | `.werewolfsuara` | semua | 0 |
+| `.werewolfhasil` | `.werewolfhasil` | semua | 0 |
+| `.tictactoebuat` | `.tictactoebuat` | semua | 0 |
+| `.tictactoelangkah` | `.tictactoelangkah` | semua | 0 |
+| `.tictactoepapan` | `.tictactoepapan` | semua | 0 |
+| `.tictactoehasil` | `.tictactoehasil` | semua | 0 |
+| `.tebakjawabanv28` | `.tebakjawabanv28` | semua | 0 |
+| `.tebakskor` | `.tebakskor` | semua | 0 |
+| `.mbtiuji` | `.mbtiuji` | semua | 0 |
+| `.mbtihasil` | `.mbtihasil` | semua | 0 |
+| `.mbtipapan` | `.mbtipapan` | semua | 0 |
 | `.gamiharian` | `.gamiharian` | semua | 0 |
 | `.gametantangan` | `.gametantangan` | semua | 0 |
 | `.gameturnamen` | `.gameturnamen` | semua | 0 |
@@ -856,6 +890,18 @@ Total 1195 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.mediaaudiospesifikasi` | `.mediaaudiospesifikasi` | semua | 0 |
+| `.mediapttspesifikasi` | `.mediapttspesifikasi` | semua | 0 |
+| `.mediagifspesifikasi` | `.mediagifspesifikasi` | semua | 0 |
+| `.mediagambarspesifikasi` | `.mediagambarspesifikasi` | semua | 0 |
+| `.mediametadata` | `.mediametadata` | semua | 0 |
+| `.mediaexif` | `.mediaexif` | semua | 0 |
+| `.mediaunggahspesifikasi` | `.mediaunggahspesifikasi` | semua | 0 |
+| `.mediaunduhspesifikasi` | `.mediaunduhspesifikasi` | semua | 0 |
+| `.mediaanimasilanjut` | `.mediaanimasilanjut` | semua | 0 |
+| `.mediapalet` | `.mediapalet` | semua | 0 |
+| `.mediaujikonversi` | `.mediaujikonversi` | semua | 0 |
+| `.mediarywayat` | `.mediarywayat` | semua | 0 |
 | `.mediakartu` | `.mediakartu` | semua | 0 |
 | `.mediaposter` | `.mediaposter` | semua | 0 |
 | `.mediastiker` | `.mediastiker` | semua | 0 |
@@ -913,7 +959,7 @@ Total 1195 perintah dalam 14 kategori.
 | `.toqr` | `.toqr` | semua | 1 |
 | `.brat` | `.brat` | semua | 1 |
 | `.bratvid` | `.bratvid` | semua | 1 |
-| `.ssweb` | `.ssweb(url)` | semua | 1 |
+| `.ssweb` | `.ssweb` | semua | 1 |
 | `.colong` | `.colong` | semua | 0 |
 | `.smeme` | `.smeme` | semua | 1 |
 | `.dehaze` | `.dehaze` | semua | 1 |
@@ -1070,6 +1116,18 @@ Total 1195 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.sainsunsur` | `.sainsunsur` | semua | 0 |
+| `.sainsplanet` | `.sainsplanet` | semua | 0 |
+| `.sainsfauna` | `.sainsfauna` | semua | 0 |
+| `.sainsflora` | `.sainsflora` | semua | 0 |
+| `.sainsbanding` | `.sainsbanding` | semua | 0 |
+| `.sainskuis` | `.sainskuis` | semua | 0 |
+| `.sainsacak` | `.sainsacak` | semua | 0 |
+| `.sainspapan` | `.sainspapan` | semua | 0 |
+| `.sainsdetail` | `.sainsdetail` | semua | 0 |
+| `.sainscari` | `.sainscari` | semua | 0 |
+| `.sainsrekomendasi` | `.sainsrekomendasi` | semua | 0 |
+| `.sainsstatistik` | `.sainsstatistik` | semua | 0 |
 | `.carilintasfitur` | `.carilintasfitur` | semua | 0 |
 | `.cariperintah` | `.cariperintah` | semua | 0 |
 | `.caridata` | `.caridata` | semua | 0 |
@@ -1102,6 +1160,23 @@ Total 1195 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.hitungstatistik` | `.hitungstatistik` | semua | 0 |
+| `.hitungvarians` | `.hitungvarians` | semua | 0 |
+| `.hitungmedian` | `.hitungmedian` | semua | 0 |
+| `.hitungmodus` | `.hitungmodus` | semua | 0 |
+| `.hitungpeluang` | `.hitungpeluang` | semua | 0 |
+| `.matriksdeterminan` | `.matriksdeterminan` | semua | 0 |
+| `.matriksinvers` | `.matriksinvers` | semua | 0 |
+| `.prestasidaftar` | `.prestasidaftar` | semua | 0 |
+| `.prestasicek` | `.prestasicek` | semua | 0 |
+| `.prestasiberi` | `.prestasiberi` | admin | 0 |
+| `.prestasipapan` | `.prestasipapan` | semua | 0 |
+| `.prestasiringkas` | `.prestasiringkas` | semua | 0 |
+| `.levellihat` | `.levellihat` | semua | 0 |
+| `.levelnaik` | `.levelnaik` | semua | 0 |
+| `.levelpapan` | `.levelpapan` | semua | 0 |
+| `.levelhadiah` | `.levelhadiah` | admin | 0 |
+| `.levelsyarat` | `.levelsyarat` | semua | 0 |
 | `.laporanharian` | `.laporanharian` | semua | 0 |
 | `.laporanmingguan` | `.laporanmingguan` | semua | 0 |
 | `.laporanbulan` | `.laporanbulan` | semua | 0 |

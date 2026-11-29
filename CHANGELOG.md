@@ -1,6 +1,53 @@
 # Changelog
 
-﻿## v27.0.0
+﻿## v28.0.0
+
+Rynn v28.0.0 memperdalam modul matematika, sains, media, game, dan prestasi yang sudah ada. Tidak ada keluarga fitur baru yang ditambahkan.
+
+### Matematika dan sains
+
+- 26 perintah hitung, matriks, vektor, geometri, basis, dan deret dari modul matematika yang sudah ada.
+- 12 perintah sains untuk unsur, planet, fauna, flora, kuis, pencarian, dan statistik dari dataset lokal.
+- Semua perhitungan membatasi input dan menolak nilai tidak aman.
+
+### Media dan game
+
+- 12 perintah media untuk spesifikasi audio, PTT, GIF, gambar, unggah, unduh, animasi, palet, dan uji konversi lokal.
+- 15 perintah game untuk werewolf, tic tac toe, tebakan, dan MBTI dari modul interaktif yang sudah ada.
+
+### Prestasi dan konsistensi
+
+- 10 perintah prestasi dan level. Poin diberikan lewat `lib/v15/poin.js`, bukan tulis langsung.
+- `lib/v28/konsistensi.js` menyediakan pemeriksaan pola petunjuk tanpa menambah perintah baru.
+- Menu tetap satu pesan tanpa keterangan. Keterangan tersimpan di `lib/deskripsi-perintah.js`.
+
+### Arsitektur
+
+- Enam modul murni di `lib/v28/` plus `indeks.js` sebagai registi.
+- Aturan audit kategori diperluas untuk prefiks matematika, sains, game, dan prestasi.
+- Registry, indeks menu, dan `docs/COMMANDS.md` tetap dihasilkan dari satu sumber.
+
+### Audit
+
+- 9 tes unit baru di `test/v28.test.js`. Total **295 tes lolos**.
+- `npm run check` lolos (320 file).
+- Coverage: 93,06 persen baris, 75,07 persen cabang, 90,05 persen fungsi.
+- Audit router: 1563 case, 1270 perintah menu, nol duplikat, nol menu tanpa case.
+- Audit menu: 1270 perintah, 14 kategori, nol kategori asing.
+- Audit kategori: nol perintah salah kategori.
+
+### Review
+
+Review independen menemukan sembilan masalah, semuanya diperbaiki sebelum rilis, termasuk prestasi dan hadiah level yang bisa mencetak poin, seluruh perintah tic tac toe yang tidak berfungsi, delapan perintah matriks dan vektor yang mengembalikan null, serta state sains dan media yang tidak pernah ditulis.
+
+### Batas
+
+- Spesifikasi media tidak membuat berkas nyata atau melakukan jaringan.
+- Werewolf hanya mencatat alur dan suara, tidak mengeksekusi peran otomatis.
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency berat. Perintah lama dan alias tetap bekerja.
+
+## v27.0.0
 
 Rynn v27.0.0 merapikan menu dan kategori, lalu memperdalam fitur yang sudah ada. Tidak ada keluarga fitur baru yang ditambahkan.
 
