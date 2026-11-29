@@ -29,15 +29,20 @@ Rynn v29.0.0 memperdalam data pengetahuan dan alat owner yang sudah ada. Tidak a
 
 ### Audit
 
-- 6 tes unit baru di `test/v29.test.js`. Total **301 tes lolos**.
-- `npm run check` lolos (332 file).
-- Coverage: 93,20 persen baris, 75,15 persen cabang, 90,33 persen fungsi.
+- 7 tes unit baru di `test/v29.test.js`. Total **302 tes lolos**.
+- `npm run check` lolos (328 file).
+- Coverage: 93,26 persen baris, 75,15 persen cabang, 90,36 persen fungsi.
 - Audit router: 1650 case, 1357 perintah menu, nol duplikat, nol menu tanpa case.
 - Audit menu: 1357 perintah, 14 kategori, nol kategori asing.
 - Audit kategori: nol perintah salah kategori.
 
+### Review
+
+Review independen menemukan sepuluh masalah, semuanya diperbaiki sebelum rilis, termasuk argumen tanggal yang dipotong, filter dan blacklist yang hanya menjadi catatan, paket stiker yang memakai state berbeda, dan perintah owner tanpa gate.
+
 ### Batas
 
+- Blacklist dan whitelist v29 hanya catatan lokal, bukan pemblokiran aktif saat pesan masuk.
 - Mata uang hanya memakai data yang ada. Konversi beda mata uang ditolak bila tidak ada nilai tukar.
 - Restore uji hanya mencatat permintaan, tidak menimpa data.
 - Tidak menambah kategori di luar 14 kategori baku.

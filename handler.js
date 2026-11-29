@@ -17835,7 +17835,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".haribersejarahtanggal <tanggal>", catatan: "Peristiwa berdasarkan tanggal" });
-					const hasil = sejarahV29.hariBersejarahTanggal(mt[0]);
+					const hasil = sejarahV29.hariBersejarahTanggal(mt.join(' '));
 					return kirimRespons(m, { judul: "Hari bersejarah", isi: ringkasV29(hasil) || formatKosong() });
 				}
 				break;
@@ -18075,6 +18075,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 
 			case "cachebersihv29":
 				{
+					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					const hasil = ownerV29.cacheBersih(db);
 					return kirimRespons(m, { judul: "Cache", isi: ringkasV29(hasil) || formatKosong() });
@@ -18162,6 +18163,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".blacklisttambah <jid> <alasan> confirm", catatan: "Tambah blacklist" });
+					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .blacklisttambah <jid> <alasan> confirm");
+					mt.pop();
 					const hasil = keamananV29.blacklistTambah(db, mt[0], mt.slice(1).join(' '));
 					return kirimRespons(m, { judul: "Blacklist", isi: ringkasV29(hasil) || formatKosong() });
 				}
@@ -18172,6 +18175,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".blacklistlepas <jid> confirm", catatan: "Lepas blacklist" });
+					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .blacklistlepas <jid> confirm");
+					mt.pop();
 					const hasil = keamananV29.blacklistLepas(db, mt[0]);
 					return kirimRespons(m, { judul: "Blacklist", isi: ringkasV29(hasil) || formatKosong() });
 				}

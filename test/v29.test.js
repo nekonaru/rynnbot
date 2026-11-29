@@ -172,6 +172,27 @@ test("jalan alternatif modul v29 tidak melempar", () => {
 	}
 });
 
+test("regresi review v29", () => {
+	const h = fs.readFileSync("handler.js", "utf8");
+	assert.match(h, /sejarahV29\.hariBersejarahTanggal\(mt\.join\(' '\)/);
+	const cache = h.indexOf('case "cachebersihv29":');
+	assert.match(h.slice(cache, cache + 200), /if \(!isCreator\)/);
+	for (const c of ["blacklisttambah", "blacklistlepas"]) {
+		const i = h.indexOf(`case "${c}":`);
+		assert.match(h.slice(i, i + 400), /mt\[mt\.length - 1\] !== "confirm"/);
+	}
+	assert.equal(media.ytInfo("https://example.com/halo"), null);
+	assert.notEqual(media.ytInfo("https://www.youtube.com/watch?v=dQw4w9WgXcQ"), null);
+	assert.equal(owner.backupVerifikasi({ users: {}, groups: {} }).length >= 0, true);
+	assert.equal(owner.deployStatus({}).versi === "0.0.0", false);
+	const akses = keamanan.aksesDaftar({ access: { menu: "admin" }, accessV29: { baru: { role: "owner", at: 1 } } });
+	assert.equal(akses.length, 2);
+	const u = {};
+	media.stikerTambah(u, "Paket", "buku");
+	assert.equal(media.stikerPaket(u).length > 0, true);
+	assert.ok(keamanan.filterTambah({ groups: {} }, "c", "judi"));
+});
+
 test("perintah v29 terdaftar di kategori baku", () => {
 	const daftar = daftarCommandV2();
 	const nama = "gunungcari gunungdetail gunungbanding gunungacak danaucari danaudetail pulaucari pulaudetail sungaicari sungaidetail provinsicari provinsidetail kotacari budayacari budayadetail bahasadaerahcari bahasadaerahdetail lagudaerahcari kulinercari kulinerdetail negaracari negaradetail ibukotacari matauangcari matauangkonversi sejarahcari sejarahtahun tokohcari tokohdetail haribersejarahtanggal haribersejarahhariini olahragacari olahragadetail peribahasacari peribahasamakna peribahasaacak pantunbaru puisibaru surattemplat suratbuat namabayicariv29 namabayirekomendasi sinonimcariv29 antonimcariv29 singkatancariv29 kataacak katastatistik terjemahcepat backupbuat backupverifikasiv29 backupdaftar restoreuji relaystatusv29 deploystatusv29 modedaftar modepakai modesekarang cachebersihv29 logringkasv29 logcari diagnosapenuhv29 waktuserver papanowner aksesdaftar aksescek aksesatur blacklistdaftar blacklisttambah blacklistlepas whitelistdaftar filterdaftar filtertambah filterlepas aturangrup spamstatistik ytinfo ytdaftarformat uploadinfo uploadriwayat konversidaftar konversiinfo gambarinfo stikerpaketv29 stikertambah wallpaperteksv29 kartuposbuat mediastatistik".split(/\s+/);

@@ -1030,7 +1030,7 @@ Total 1357 perintah dalam 14 kategori.
 | `.modedaftar` | `.modedaftar` | semua | 0 |
 | `.modepakai` | `.modepakai` | owner | 0 |
 | `.modesekarang` | `.modesekarang` | semua | 0 |
-| `.cachebersihv29` | `.cachebersihv29` | semua | 0 |
+| `.cachebersihv29` | `.cachebersihv29` | owner | 0 |
 | `.logringkasv29` | `.logringkasv29` | semua | 0 |
 | `.logcari` | `.logcari` | semua | 0 |
 | `.diagnosapenuhv29` | `.diagnosapenuhv29` | semua | 0 |
