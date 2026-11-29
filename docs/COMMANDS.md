@@ -2,22 +2,22 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 1141 perintah dalam 14 kategori.
+Total 1195 perintah dalam 14 kategori.
 
 ## AI
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.ailaporandompet` | `.ailaporandompet(Ringkas transaksi)` | semua | 0 |
-| `.aipet` | `.aipet(Saran hewan)` | semua | 0 |
-| `.aikebun` | `.aikebun(Saran kebun)` | semua | 0 |
-| `.aikarir` | `.aikarir(Saran karir)` | semua | 0 |
-| `.aibelajar` | `.aibelajar(Saran belajar)` | semua | 0 |
-| `.aigame` | `.aigame(Ulas game)` | semua | 0 |
-| `.aigrup` | `.aigrup(Ringkas grup)` | semua | 0 |
-| `.aikarya` | `.aikarya(Ulas karya)` | semua | 0 |
-| `.aikodeulas` | `.aikodeulas([kode] Ulas kode)` | semua | 0 |
-| `.airingkasfitur` | `.airingkasfitur([nama] Ringkas fitur)` | semua | 0 |
+| `.ailaporandompet` | `.ailaporandompet` | semua | 0 |
+| `.aipet` | `.aipet` | semua | 0 |
+| `.aikebun` | `.aikebun` | semua | 0 |
+| `.aikarir` | `.aikarir` | semua | 0 |
+| `.aibelajar` | `.aibelajar` | semua | 0 |
+| `.aigame` | `.aigame` | semua | 0 |
+| `.aigrup` | `.aigrup` | semua | 0 |
+| `.aikarya` | `.aikarya` | semua | 0 |
+| `.aikodeulas` | `.aikodeulas` | semua | 0 |
+| `.airingkasfitur` | `.airingkasfitur` | semua | 0 |
 | `.ringkas` | `.ringkas` | semua | 0 |
 | `.ide` | `.ide` | semua | 0 |
 | `.paragraf` | `.paragraf` | semua | 0 |
@@ -73,15 +73,15 @@ Total 1141 perintah dalam 14 kategori.
 | `.roomai` | `.roomai` | grup | 0 |
 | `.hidetag` | `.hidetag` | admin | 0 |
 | `.translate` | `.translate` | semua | 0 |
-| `.tupai` | `.tupai(reply audio)` | semua | 0 |
-| `.ai` | `.ai(query)` | semua | 0 |
-| `.gemini` | `.gemini(query)` | semua | 0 |
-| `.glm` | `.glm(query)` | semua | 0 |
-| `.grok` | `.grok(query)` | semua | 0 |
-| `.claude` | `.claude(query)` | semua | 0 |
-| `.archipelago` | `.archipelago(query)` | semua | 0 |
-| `.deepseek` | `.deepseek(query)` | semua | 0 |
-| `.math` | `.math(level)` | semua | 0 |
+| `.tupai` | `.tupai` | semua | 0 |
+| `.ai` | `.ai` | semua | 0 |
+| `.gemini` | `.gemini` | semua | 0 |
+| `.glm` | `.glm` | semua | 0 |
+| `.grok` | `.grok` | semua | 0 |
+| `.claude` | `.claude` | semua | 0 |
+| `.archipelago` | `.archipelago` | semua | 0 |
+| `.deepseek` | `.deepseek` | semua | 0 |
+| `.math` | `.math` | semua | 0 |
 | `.sungai` | `.sungai` | semua | 0 |
 | `.hitungteks` | `.hitungteks` | semua | 0 |
 | `.urlcode` | `.urlcode` | semua | 0 |
@@ -108,36 +108,56 @@ Total 1141 perintah dalam 14 kategori.
 | `.skorbelajar` | `.skorbelajar` | semua | 0 |
 | `.agenda` | `.agenda` | semua | 0 |
 | `.get` | `.get(url)` | semua | 1 |
-| `.fat` | `.fat(reply audio)` | semua | 0 |
-| `.fast` | `.fast(reply audio)` | semua | 0 |
-| `.slow` | `.slow(reply audio)` | semua | 0 |
-| `.deep` | `.deep(reply audio)` | semua | 0 |
-| `.blown` | `.blown(reply audio)` | semua | 0 |
-| `.reverse` | `.reverse(reply audio)` | semua | 0 |
-| `.smooth` | `.smooth(reply audio)` | semua | 0 |
-| `.earrape` | `.earrape(reply audio)` | semua | 0 |
-| `.nightcore` | `.nightcore(reply audio)` | semua | 0 |
+| `.fat` | `.fat` | semua | 0 |
+| `.fast` | `.fast` | semua | 0 |
+| `.slow` | `.slow` | semua | 0 |
+| `.deep` | `.deep` | semua | 0 |
+| `.blown` | `.blown` | semua | 0 |
+| `.reverse` | `.reverse` | semua | 0 |
+| `.smooth` | `.smooth` | semua | 0 |
+| `.earrape` | `.earrape` | semua | 0 |
+| `.nightcore` | `.nightcore` | semua | 0 |
 | `.surat` | `.surat` | semua | 0 |
-| `.cekkhodam` | `.cekkhodam(nama lu)` | semua | 0 |
+| `.cekkhodam` | `.cekkhodam` | semua | 0 |
+| `.bot` | `.bot[set]` | owner | 0 |
+| `.botmenu` | `.botmenu` | semua | 0 |
+| `.botdiagnosis` | `.botdiagnosis` | owner | 0 |
+| `.botmetrik` | `.botmetrik` | owner | 0 |
+| `.botpanas` | `.botpanas` | owner | 0 |
+| `.botbeban` | `.botbeban` | owner | 0 |
+| `.botcache` | `.botcache` | owner | 0 |
+| `.botuji` | `.botuji` | owner | 0 |
+| `.bothentikan` | `.bothentikan` | owner | 0 |
+| `.botjadwal` | `.botjadwal` | owner | 0 |
 
 ## EDUKASI
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.belajarjalur` | `.belajarjalur(Jalur belajar)` | semua | 0 |
-| `.belajarharian` | `.belajarharian(Materi harian)` | semua | 0 |
-| `.belajarujian` | `.belajarujian([kategori] [jawaban] Ujian)` | semua | 0 |
-| `.belajarnilai` | `.belajarnilai(Nilai belajar)` | semua | 0 |
-| `.belajarsertifikat` | `.belajarsertifikat(Sertifikat belajar)` | semua | 0 |
-| `.kartubuat` | `.kartubuat([kategori] Buat kartu)` | semua | 0 |
-| `.kartuulang` | `.kartuulang(Ulang kartu salah)` | semua | 0 |
-| `.kartukategori` | `.kartukategori(Kategori kartu)` | semua | 0 |
-| `.kartustatistik` | `.kartustatistik(Statistik kartu)` | semua | 0 |
-| `.kartuhapus` | `.kartuhapus([kategori] Hapus kartu)` | semua | 0 |
-| `.kuiskategori` | `.kuiskategori([kategori] Kuis data)` | semua | 0 |
-| `.kuisturnamen` | `.kuisturnamen([nama] Buat turnamen kuis)` | semua | 0 |
-| `.kuispapan` | `.kuispapan(Papan kuis)` | semua | 0 |
-| `.kuishadiah` | `.kuishadiah([poin] Hadiah kuis)` | semua | 0 |
+| `.kursusbaru` | `.kursusbaru` | semua | 0 |
+| `.kursusmulai` | `.kursusmulai` | semua | 0 |
+| `.kursuslanjut` | `.kursuslanjut` | semua | 0 |
+| `.kursusselesai` | `.kursusselesai` | semua | 0 |
+| `.materitambah` | `.materitambah` | semua | 0 |
+| `.matericari` | `.matericari` | semua | 0 |
+| `.materiringkas` | `.materiringkas` | semua | 0 |
+| `.sertifikatlihat` | `.sertifikatlihat` | semua | 0 |
+| `.kursuspapan` | `.kursuspapan` | semua | 0 |
+| `.kursushapus` | `.kursushapus` | semua | 0 |
+| `.belajarjalur` | `.belajarjalur` | semua | 0 |
+| `.belajarharian` | `.belajarharian` | semua | 0 |
+| `.belajarujian` | `.belajarujian` | semua | 0 |
+| `.belajarnilai` | `.belajarnilai` | semua | 0 |
+| `.belajarsertifikat` | `.belajarsertifikat` | semua | 0 |
+| `.kartubuat` | `.kartubuat` | semua | 0 |
+| `.kartuulang` | `.kartuulang` | semua | 0 |
+| `.kartukategori` | `.kartukategori` | semua | 0 |
+| `.kartustatistik` | `.kartustatistik` | semua | 0 |
+| `.kartuhapus` | `.kartuhapus` | semua | 0 |
+| `.kuiskategori` | `.kuiskategori` | semua | 0 |
+| `.kuisturnamen` | `.kuisturnamen` | semua | 0 |
+| `.kuispapan` | `.kuispapan` | semua | 0 |
+| `.kuishadiah` | `.kuishadiah` | semua | 0 |
 | `.dataindeks` | `.dataindeks` | semua | 0 |
 | `.datasumber` | `.datasumber` | semua | 0 |
 | `.datavalidasi` | `.datavalidasi` | semua | 0 |
@@ -199,7 +219,7 @@ Total 1141 perintah dalam 14 kategori.
 | `.umurdetail` | `.umurdetail` | semua | 0 |
 | `.grafik` | `.grafik` | semua | 0 |
 | `.acakurutan` | `.acakurutan` | semua | 0 |
-| `.cuaca` | `.cuaca(kota)` | semua | 0 |
+| `.cuaca` | `.cuaca` | semua | 0 |
 | `.uuid` | `.uuid` | semua | 0 |
 | `.susunkata` | `.susunkata` | semua | 0 |
 | `.rumus` | `.rumus` | semua | 0 |
@@ -284,42 +304,63 @@ Total 1141 perintah dalam 14 kategori.
 | `.slug` | `.slug` | semua | 0 |
 | `.base64` | `.base64` | semua | 0 |
 | `.acakkata` | `.acakkata` | semua | 0 |
+| `.kuisadaptif` | `.kuisadaptif` | semua | 0 |
+| `.kuisskor` | `.kuisskor` | semua | 0 |
+| `.kartuwarna` | `.kartuwarna` | semua | 0 |
+| `.kartuucapan` | `.kartuucapan` | semua | 0 |
+| `.kartuingatan` | `.kartuingatan` | semua | 0 |
+| `.kartuundangan` | `.kartuundangan` | semua | 0 |
+| `.kartupos` | `.kartupos` | semua | 0 |
+| `.kuisharian` | `.kuisharian` | semua | 0 |
+| `.kuisjawab` | `.kuisjawab` | semua | 0 |
+| `.dataset` | `.dataset` | semua | 0 |
+| `.datasetpenuh` | `.datasetpenuh` | semua | 0 |
 
 ## EKONOMI
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.dompetringkas` | `.dompetringkas(Ringkas dompet)` | semua | 0 |
-| `.dompetrincian` | `.dompetrincian([field] Rincian saldo)` | semua | 0 |
-| `.dompetpindah` | `.dompetpindah([dari] [ke] [nominal] Pindah saldo)` | semua | 0 |
-| `.dompetrekap` | `.dompetrekap([field] Rekap transaksi)` | semua | 0 |
-| `.dompetlog` | `.dompetlog([field] Riwayat transaksi)` | semua | 0 |
-| `.dompetrekonsiliasi` | `.dompetrekonsiliasi(Rekonsiliasi saldo)` | semua | 0 |
-| `.anggaranbuat` | `.anggaranbuat([nama] [nominal] Buat anggaran)` | semua | 0 |
-| `.anggaranisi` | `.anggaranisi([nama] [nominal] Isi anggaran)` | semua | 0 |
-| `.anggaranpakai` | `.anggaranpakai([nama] [nominal] Pakai anggaran)` | semua | 0 |
-| `.anggaransisa` | `.anggaransisa([nama] Sisa anggaran)` | semua | 0 |
-| `.anggaranlaporan` | `.anggaranlaporan(Laporan anggaran)` | semua | 0 |
-| `.anggaranhapus` | `.anggaranhapus([nama] Hapus anggaran)` | semua | 0 |
-| `.utangcatat` | `.utangcatat([nama] [nominal] Catat utang)` | semua | 0 |
-| `.utangbayar` | `.utangbayar([nama] [nominal] Bayar utang)` | semua | 0 |
-| `.utangtagih` | `.utangtagih([nama] Tagih utang)` | semua | 0 |
-| `.utangdaftar` | `.utangdaftar(Daftar utang)` | semua | 0 |
-| `.utanghapus` | `.utanghapus([nama] Hapus utang)` | semua | 0 |
-| `.koperasisimpan` | `.koperasisimpan([nama] [nominal] Simpan modal)` | semua | 0 |
-| `.koperasitarik` | `.koperasitarik([nama] [nominal] Tarik modal)` | semua | 0 |
-| `.koperasidividen` | `.koperasidividen([nama] Hitung dividen)` | semua | 0 |
-| `.koperasianggota` | `.koperasianggota([nama] Daftar anggota)` | semua | 0 |
-| `.koperasirapat` | `.koperasirapat([nama] Ringkasan koperasi)` | semua | 0 |
-| `.koperasitutup` | `.koperasitutup([nama] Tutup koperasi)` | semua | 0 |
-| `.tokostok` | `.tokostok([nama] Stok toko)` | semua | 0 |
-| `.tokorestok` | `.tokorestok([nama] [jumlah] Restok)` | admin | 0 |
-| `.tokoharga` | `.tokoharga([nama] [nominal] Atur harga)` | admin | 0 |
-| `.tokodiskon` | `.tokodiskon([nama] [persen] Atur diskon)` | admin | 0 |
-| `.tokobeli` | `.tokobeli([nama] [jumlah] Beli barang)` | semua | 0 |
-| `.tokobjual` | `.tokobjual([nama] [jumlah] Jual barang)` | admin | 0 |
-| `.tokohlaporan` | `.tokohlaporan(Laporan toko)` | semua | 0 |
-| `.tokoktutup` | `.tokoktutup([nama] Tutup toko)` | admin | 0 |
+| `.inventarisbaru` | `.inventarisbaru` | semua | 0 |
+| `.inventaristambah` | `.inventaristambah` | semua | 0 |
+| `.inventarispakai` | `.inventarispakai` | semua | 0 |
+| `.inventarisjual` | `.inventarisjual` | semua | 0 |
+| `.inventariscari` | `.inventariscari` | semua | 0 |
+| `.avatarbaru` | `.avatarbaru` | semua | 0 |
+| `.avatarpakai` | `.avatarpakai` | semua | 0 |
+| `.paketbaru` | `.paketbaru` | semua | 0 |
+| `.paketpilih` | `.paketpilih` | semua | 0 |
+| `.paketbanding` | `.paketbanding` | semua | 0 |
+| `.dompetringkas` | `.dompetringkas` | semua | 0 |
+| `.dompetrincian` | `.dompetrincian` | semua | 0 |
+| `.dompetpindah` | `.dompetpindah` | semua | 0 |
+| `.dompetrekap` | `.dompetrekap` | semua | 0 |
+| `.dompetlog` | `.dompetlog` | semua | 0 |
+| `.dompetrekonsiliasi` | `.dompetrekonsiliasi` | semua | 0 |
+| `.anggaranbuat` | `.anggaranbuat` | semua | 0 |
+| `.anggaranisi` | `.anggaranisi` | semua | 0 |
+| `.anggaranpakai` | `.anggaranpakai` | semua | 0 |
+| `.anggaransisa` | `.anggaransisa` | semua | 0 |
+| `.anggaranlaporan` | `.anggaranlaporan` | semua | 0 |
+| `.anggaranhapus` | `.anggaranhapus` | semua | 0 |
+| `.utangcatat` | `.utangcatat` | semua | 0 |
+| `.utangbayar` | `.utangbayar` | semua | 0 |
+| `.utangtagih` | `.utangtagih` | semua | 0 |
+| `.utangdaftar` | `.utangdaftar` | semua | 0 |
+| `.utanghapus` | `.utanghapus` | semua | 0 |
+| `.koperasisimpan` | `.koperasisimpan` | semua | 0 |
+| `.koperasitarik` | `.koperasitarik` | semua | 0 |
+| `.koperasidividen` | `.koperasidividen` | semua | 0 |
+| `.koperasianggota` | `.koperasianggota` | semua | 0 |
+| `.koperasirapat` | `.koperasirapat` | semua | 0 |
+| `.koperasitutup` | `.koperasitutup` | semua | 0 |
+| `.tokostok` | `.tokostok` | semua | 0 |
+| `.tokorestok` | `.tokorestok` | admin | 0 |
+| `.tokoharga` | `.tokoharga` | admin | 0 |
+| `.tokodiskon` | `.tokodiskon` | admin | 0 |
+| `.tokobeli` | `.tokobeli` | semua | 0 |
+| `.tokobjual` | `.tokobjual` | admin | 0 |
+| `.tokohlaporan` | `.tokohlaporan` | semua | 0 |
+| `.tokoktutup` | `.tokoktutup` | admin | 0 |
 | `.kebunbuat` | `.kebunbuat` | semua | 0 |
 | `.kebunlihat` | `.kebunlihat` | semua | 0 |
 | `.kebunbenih` | `.kebunbenih` | semua | 0 |
@@ -411,7 +452,6 @@ Total 1141 perintah dalam 14 kategori.
 | `.anggaran` | `.anggaran` | semua | 0 |
 | `.pengeluaran` | `.pengeluaran` | semua | 0 |
 | `.pemasukan` | `.pemasukan` | semua | 0 |
-| `.laporanuang` | `.laporanuang` | semua | 0 |
 | `.bank` | `.bank` | semua | 0 |
 | `.tabung` | `.tabung` | semua | 0 |
 | `.tarik` | `.tarik` | semua | 0 |
@@ -421,34 +461,34 @@ Total 1141 perintah dalam 14 kategori.
 | `.tokoh` | `.tokoh` | semua | 0 |
 | `.matauang` | `.matauang` | semua | 0 |
 | `.adduang` | `.adduang` | owner | 0 |
+| `.kebunkompos` | `.kebunkompos` | semua | 0 |
+| `.kebunkirimtoko` | `.kebunkirimtoko` | semua | 0 |
+| `.kebunpesanan` | `.kebunpesanan` | semua | 0 |
+| `.kebunpengiriman` | `.kebunpengiriman` | semua | 0 |
 
 ## GAME
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.gamiharian` | `.gamiharian(Tantangan harian)` | semua | 0 |
-| `.gametantangan` | `.gametantangan(Tantangan acak)` | semua | 0 |
-| `.gameturnamen` | `.gameturnamen(Game turnamen)` | semua | 0 |
-| `.gamerekor` | `.gamerekor(Rekor pribadi)` | semua | 0 |
-| `.gamematihan` | `.gamematihan([nama] Mode latihan)` | semua | 0 |
-| `.gamepapan` | `.gamepapan(Papan game)` | semua | 0 |
-| `.gamehadiah` | `.gamehadiah([poin] Tukar poin)` | semua | 0 |
-| `.gamemberi` | `.gamemberi([jid] [jumlah] Beri poin)` | semua | 0 |
-| `.petbantukebun` | `.petbantukebun(Bantu kebun)` | semua | 0 |
-| `.petpakaipesul` | `.petpakaipesul(Pakai hasil kebun)` | semua | 0 |
-| `.pethadiahpanen` | `.pethadiahpanen(Hadiah panen)` | semua | 0 |
-| `.petprestasilintas` | `.petprestasilintas(Prestasi lintas)` | semua | 0 |
-| `.kebunkompos` | `.kebunkompos(Pakai kompos)` | semua | 0 |
-| `.kebunkirimtoko` | `.kebunkirimtoko([barang] [jumlah] Kirim ke toko)` | semua | 0 |
-| `.kebunpesanan` | `.kebunpesanan([barang] [jumlah] Buat pesanan)` | semua | 0 |
-| `.kebunpengiriman` | `.kebunpengiriman(Status pesanan)` | semua | 0 |
-| `.kargajidompet` | `.kargajidompet([nominal] Gaji ke dompet)` | semua | 0 |
-| `.kardandakebun` | `.kardandakebun([nominal] Dana ke kebun)` | semua | 0 |
-| `.karkinerjapet` | `.karkinerjapet(Kinerja dan hewan)` | semua | 0 |
-| `.karsertifikat` | `.karsertifikat(Sertifikat karir)` | semua | 0 |
-| `.rantaistatus` | `.rantaistatus(Status rantai)` | semua | 0 |
-| `.rantaipapan` | `.rantaipapan(Papan rantai)` | semua | 0 |
-| `.rantaihadiah` | `.rantaihadiah(Hadiah rantai)` | semua | 0 |
+| `.gamiharian` | `.gamiharian` | semua | 0 |
+| `.gametantangan` | `.gametantangan` | semua | 0 |
+| `.gameturnamen` | `.gameturnamen` | semua | 0 |
+| `.gamerekor` | `.gamerekor` | semua | 0 |
+| `.gamematihan` | `.gamematihan` | semua | 0 |
+| `.gamepapan` | `.gamepapan` | semua | 0 |
+| `.gamehadiah` | `.gamehadiah` | semua | 0 |
+| `.gamemberi` | `.gamemberi` | semua | 0 |
+| `.petbantukebun` | `.petbantukebun` | semua | 0 |
+| `.petpakaipesul` | `.petpakaipesul` | semua | 0 |
+| `.pethadiahpanen` | `.pethadiahpanen` | semua | 0 |
+| `.petprestasilintas` | `.petprestasilintas` | semua | 0 |
+| `.kargajidompet` | `.kargajidompet` | semua | 0 |
+| `.kardandakebun` | `.kardandakebun` | semua | 0 |
+| `.karkinerjapet` | `.karkinerjapet` | semua | 0 |
+| `.karsertifikat` | `.karsertifikat` | semua | 0 |
+| `.rantaistatus` | `.rantaistatus` | semua | 0 |
+| `.rantaipapan` | `.rantaipapan` | semua | 0 |
+| `.rantaihadiah` | `.rantaihadiah` | semua | 0 |
 | `.petadopsi` | `.petadopsi` | semua | 0 |
 | `.petnama` | `.petnama` | semua | 0 |
 | `.petganti` | `.petganti` | semua | 0 |
@@ -482,15 +522,9 @@ Total 1141 perintah dalam 14 kategori.
 | `.lotre` | `.lotre` | semua | 0 |
 | `.tebakwarna` | `.tebakwarna` | semua | 0 |
 | `.gameskor` | `.gameskor` | semua | 0 |
-| `.kuisadaptif` | `.kuisadaptif` | semua | 0 |
-| `.kuisskor` | `.kuisskor` | semua | 0 |
-| `.kartuwarna` | `.kartuwarna` | semua | 0 |
-| `.kartuucapan` | `.kartuucapan` | semua | 0 |
-| `.profilkartu` | `.profilkartu` | owner | 0 |
 | `.icekartu` | `.icekartu` | semua | 0 |
 | `.sudoku` | `.sudoku` | semua | 0 |
 | `.game2048` | `.game2048` | semua | 0 |
-| `.kartuingatan` | `.kartuingatan` | semua | 0 |
 | `.tebaklagu` | `.tebaklagu` | semua | 0 |
 | `.tebaklagujawab` | `.tebaklagujawab` | semua | 0 |
 | `.riddleai` | `.riddleai` | semua | 0 |
@@ -498,18 +532,13 @@ Total 1141 perintah dalam 14 kategori.
 | `.gameharian` | `.gameharian` | semua | 0 |
 | `.gamepass` | `.gamepass` | semua | 0 |
 | `.rekapgame` | `.rekapgame` | semua | 0 |
-| `.grupkartu` | `.grupkartu` | grup | 0 |
 | `.stikerkartu` | `.stikerkartu` | semua | 0 |
 | `.stickergambar` | `.stickergambar` | semua | 0 |
-| `.kartuundangan` | `.kartuundangan` | semua | 0 |
 | `.soalkategori` | `.soalkategori` | semua | 0 |
 | `.rankinggame` | `.rankinggame` | semua | 0 |
 | `.tebakurutan` | `.tebakurutan` | semua | 0 |
 | `.tebakurutanjawab` | `.tebakurutanjawab` | semua | 0 |
 | `.kartutaruhan` | `.kartutaruhan` | semua | 0 |
-| `.kartupos` | `.kartupos` | semua | 0 |
-| `.kuisharian` | `.kuisharian` | semua | 0 |
-| `.kuisjawab` | `.kuisjawab` | semua | 0 |
 | `.pilihberat` | `.pilihberat` | semua | 0 |
 | `.tebak` | `.tebak` | semua | 0 |
 | `.rankgame` | `.rankgame` | semua | 0 |
@@ -520,7 +549,7 @@ Total 1141 perintah dalam 14 kategori.
 | `.dare` | `.dare` | semua | 0 |
 | `.bucin` | `.bucin` | semua | 0 |
 | `.renungan` | `.renungan` | semua | 0 |
-| `.sticker` | `.sticker(send/reply img)` | semua | 0 |
+| `.sticker` | `.sticker` | semua | 0 |
 | `.waifu` | `.waifu` | semua | 1 |
 | `.neko` | `.neko` | semua | 1 |
 | `.tictactoe` | `.tictactoe` | semua | 0 |
@@ -530,9 +559,9 @@ Total 1141 perintah dalam 14 kategori.
 | `.ulartangga` | `.ulartangga` | grup | 0 |
 | `.cangkulan` | `.cangkulan` | grup | 0 |
 | `.catur` | `.catur` | grup | 0 |
-| `.casino` | `.casino(nominal)` | semua | 0 |
-| `.samgong` | `.samgong(nominal)` | semua | 0 |
-| `.rampok` | `.rampok(@tag)` | semua | 0 |
+| `.casino` | `.casino` | semua | 0 |
+| `.samgong` | `.samgong` | semua | 0 |
+| `.rampok` | `.rampok` | semua | 0 |
 | `.tekateki` | `.tekateki` | semua | 0 |
 | `.tebaklirik` | `.tebaklirik` | semua | 0 |
 | `.tebakkata` | `.tebakkata` | semua | 0 |
@@ -554,38 +583,38 @@ Total 1141 perintah dalam 14 kategori.
 | `.soalbindon` | `.soalbindon` | semua | 0 |
 | `.soalppkn` | `.soalppkn` | semua | 0 |
 | `.dadu` | `.dadu` | semua | 0 |
-| `.bisakah` | `.bisakah(text)` | semua | 0 |
-| `.apakah` | `.apakah(text)` | semua | 0 |
-| `.kapan` | `.kapan(text)` | semua | 0 |
-| `.siapa` | `.siapa(text)` | grup | 0 |
-| `.kerangajaib` | `.kerangajaib(text)` | semua | 0 |
-| `.cekmati` | `.cekmati(nama lu)` | semua | 0 |
+| `.bisakah` | `.bisakah` | semua | 0 |
+| `.apakah` | `.apakah` | semua | 0 |
+| `.kapan` | `.kapan` | semua | 0 |
+| `.siapa` | `.siapa` | grup | 0 |
+| `.kerangajaib` | `.kerangajaib` | semua | 0 |
+| `.cekmati` | `.cekmati` | semua | 0 |
 | `.ceksifat` | `.ceksifat` | semua | 0 |
-| `.rate` | `.rate(reply pesan)` | semua | 0 |
+| `.rate` | `.rate` | semua | 0 |
 | `.jodohku` | `.jodohku` | grup | 0 |
 | `.jadian` | `.jadian` | grup | 0 |
 | `.fitnah` | `.fitnah` | grup | 0 |
-| `.halah` | `.halah(text)` | semua | 0 |
-| `.hilih` | `.hilih(text)` | semua | 0 |
-| `.huluh` | `.huluh(text)` | semua | 0 |
-| `.heleh` | `.heleh(text)` | semua | 0 |
-| `.holoh` | `.holoh(text)` | semua | 0 |
+| `.halah` | `.halah` | semua | 0 |
+| `.hilih` | `.hilih` | semua | 0 |
+| `.huluh` | `.huluh` | semua | 0 |
+| `.heleh` | `.heleh` | semua | 0 |
+| `.holoh` | `.holoh` | semua | 0 |
 | `.pilih` | `.pilih` | semua | 0 |
 | `.angkaacak` | `.angkaacak` | semua | 0 |
 | `.koin` | `.koin` | semua | 0 |
 | `.coffe` | `.coffe` | semua | 0 |
 | `.quotesmenu` | `.quotesmenu` | semua | 0 |
 | `.gamemenu` | `.gamemenu` | semua | 0 |
+| `.gametim` | `.gametim` | semua | 0 |
 
 ## GRUP
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.react` | `.react(emoji)` | semua | 0 |
+| `.react` | `.react` | semua | 0 |
 | `.tagme` | `.tagme` | semua | 0 |
 | `.presensi` | `.presensi` | grup | 0 |
 | `.kuorum` | `.kuorum` | grup | 0 |
-| `.moderasi` | `.moderasi` | grup | 0 |
 | `.autoreply` | `.autoreply` | admin | 0 |
 | `.autotag` | `.autotag` | admin | 0 |
 | `.daftargroup` | `.daftargroup` | owner | 0 |
@@ -594,7 +623,6 @@ Total 1141 perintah dalam 14 kategori.
 | `.tugaslist` | `.tugaslist` | semua | 0 |
 | `.peringatan` | `.peringatan` | semua | 0 |
 | `.peringatanlist` | `.peringatanlist` | semua | 0 |
-| `.moderasiskor` | `.moderasiskor` | semua | 0 |
 | `.adminlog` | `.adminlog` | admin | 0 |
 | `.sapagrup` | `.sapagrup` | admin | 0 |
 | `.cattag` | `.cattag` | semua | 0 |
@@ -611,20 +639,20 @@ Total 1141 perintah dalam 14 kategori.
 | `.catat` | `.catat` | semua | 0 |
 | `.ceklis` | `.ceklis` | semua | 0 |
 | `.template` | `.template` | semua | 0 |
-| `.add` | `.add(62xxx)` | admin | 0 |
-| `.kick` | `.kick(@tag/62xxx)` | admin | 0 |
-| `.promote` | `.promote(@tag/62xxx)` | admin | 0 |
-| `.demote` | `.demote(@tag/62xxx)` | admin | 0 |
-| `.warn` | `.warn(@tag/62xxx)` | admin | 0 |
-| `.unwarn` | `.unwarn(@tag/62xxx)` | admin | 0 |
-| `.setname` | `.setname(nama baru gc)` | admin | 0 |
-| `.setdesc` | `.setdesc(desk)` | admin | 0 |
-| `.setppgc` | `.setppgc(reply imgnya)` | admin | 0 |
-| `.delete` | `.delete(reply pesan)` | semua | 0 |
+| `.add` | `.add` | admin | 0 |
+| `.kick` | `.kick` | admin | 0 |
+| `.promote` | `.promote` | admin | 0 |
+| `.demote` | `.demote` | admin | 0 |
+| `.warn` | `.warn` | admin | 0 |
+| `.unwarn` | `.unwarn` | admin | 0 |
+| `.setname` | `.setname` | admin | 0 |
+| `.setdesc` | `.setdesc` | admin | 0 |
+| `.setppgc` | `.setppgc` | admin | 0 |
+| `.delete` | `.delete` | semua | 0 |
 | `.linkgrup` | `.linkgrup` | admin | 0 |
 | `.revoke` | `.revoke` | admin | 0 |
 | `.tagall` | `.tagall` | admin | 0 |
-| `.totag` | `.totag(reply pesan)` | admin | 0 |
+| `.totag` | `.totag` | admin | 0 |
 | `.listonline` | `.listonline` | grup | 0 |
 | `.group` | `.group` | admin | 0 |
 | `.warna` | `.warna` | semua | 0 |
@@ -658,35 +686,48 @@ Total 1141 perintah dalam 14 kategori.
 | `.hidupkan` | `.hidupkan` | admin | 0 |
 | `.envstatus` | `.envstatus` | owner | 0 |
 | `.setmotd` | `.setmotd` | owner | 0 |
+| `.grupkartu` | `.grupkartu` | grup | 0 |
+| `.gruppipapan` | `.gruppipapan` | semua | 0 |
+| `.gruppianggota` | `.gruppianggota` | semua | 0 |
+| `.gruppiperan` | `.gruppiperan` | semua | 0 |
+| `.gruppiaturan` | `.gruppiaturan` | semua | 0 |
+| `.gruppinotifikasi` | `.gruppinotifikasi` | semua | 0 |
 
 ## KEAMANAN
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.moderatoraturan` | `.moderatoraturan(Aturan grup)` | admin | 0 |
-| `.moderasipingatan` | `.moderasipingatan([jid] [alasan] Peringatan)` | admin | 0 |
-| `.moderatemute` | `.moderatemute([jid] [menit] Mute)` | admin | 0 |
-| `.moderasiunmute` | `.moderasiunmute([jid] Unmute)` | admin | 0 |
-| `.moderasilog` | `.moderasilog(Log moderasi)` | admin | 0 |
-| `.moderasistatistik` | `.moderasistatistik(Statistik moderasi)` | admin | 0 |
-| `.moderasiauto` | `.moderasiauto([on|off] Moderasi otomatis)` | admin | 0 |
-| `.moderasiuji` | `.moderasiuji([teks] Uji aturan)` | admin | 0 |
+| `.privasilih` | `.privasilih` | semua | 0 |
+| `.privasiekspor` | `.privasiekspor` | semua | 0 |
+| `.privasihapus` | `.privasihapus` | semua | 0 |
+| `.pinpasang` | `.pinpasang` | semua | 0 |
+| `.pinlepas` | `.pinlepas` | semua | 0 |
+| `.pinuji` | `.pinuji` | semua | 0 |
+| `.kunciperintah` | `.kunciperintah` | semua | 0 |
+| `.kuncilepas` | `.kuncilepas` | semua | 0 |
+| `.logkeamanan` | `.logkeamanan` | semua | 0 |
+| `.skorkeamanan` | `.skorkeamanan` | semua | 0 |
+| `.moderatoraturan` | `.moderatoraturan` | admin | 0 |
+| `.moderasipingatan` | `.moderasipingatan` | admin | 0 |
+| `.moderatemute` | `.moderatemute` | admin | 0 |
+| `.moderasiunmute` | `.moderasiunmute` | admin | 0 |
+| `.moderasilog` | `.moderasilog` | admin | 0 |
+| `.moderasistatistik` | `.moderasistatistik` | admin | 0 |
+| `.moderasiauto` | `.moderasiauto` | admin | 0 |
+| `.moderasiuji` | `.moderasiuji` | admin | 0 |
 | `.sesihapus` | `.sesihapus` | owner | 0 |
 | `.akseswarisan` | `.akseswarisan` | owner | 0 |
 | `.bungapinjam` | `.bungapinjam` | owner | 0 |
 | `.aksesku` | `.aksesku` | owner | 0 |
 | `.auditcari` | `.auditcari` | owner | 0 |
-| `.backupverifikasi` | `.backupverifikasi` | owner | 0 |
 | `.ratelimit` | `.ratelimit` | owner | 0 |
 | `.domainblokir` | `.domainblokir` | owner | 0 |
 | `.auditekspor` | `.auditekspor` | owner | 0 |
 | `.privasi` | `.privasi` | semua | 0 |
 | `.auditaku` | `.auditaku` | semua | 0 |
-| `.backupinkremental` | `.backupinkremental` | owner | 0 |
 | `.kunci` | `.kunci` | semua | 0 |
 | `.verifikasi` | `.verifikasi` | owner | 0 |
 | `.akunaman` | `.akunaman` | semua | 0 |
-| `.logkeamanan` | `.logkeamanan` | semua | 0 |
 | `.cooldownlist` | `.cooldownlist` | owner | 0 |
 | `.akseslist` | `.akseslist` | owner | 0 |
 | `.whitelisttambah` | `.whitelisttambah` | owner | 0 |
@@ -701,37 +742,56 @@ Total 1141 perintah dalam 14 kategori.
 | `.pinjam` | `.pinjam` | semua | 0 |
 | `.pin` | `.pin` | admin | 0 |
 | `.unpin` | `.unpin` | admin | 0 |
-| `.pinterest` | `.pinterest(query)` | semua | 1 |
+| `.pinterest` | `.pinterest` | semua | 1 |
 | `.password` | `.password` | semua | 0 |
 | `.whitelist` | `.whitelist` | owner | 0 |
 | `.akses` | `.akses` | owner | 0 |
 | `.cooldown` | `.cooldown` | owner | 0 |
 | `.logaudit` | `.logaudit` | owner | 0 |
+| `.moderasi` | `.moderasi` | grup | 0 |
+| `.moderasiskor` | `.moderasiskor` | semua | 0 |
+| `.aksesaudit` | `.aksesaudit` | owner | 0 |
+| `.aksesuji` | `.aksesuji` | owner | 0 |
+| `.aksespulihkan` | `.aksespulihkan` | owner | 0 |
 
 ## KOMUNITAS
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.gruppipapan` | `.gruppipapan(Papan grup)` | semua | 0 |
-| `.gruppianggota` | `.gruppianggota(Anggota grup)` | semua | 0 |
-| `.gruppiperan` | `.gruppiperan(Peran grup)` | semua | 0 |
-| `.gruppiaturan` | `.gruppiaturan(Aturan grup)` | semua | 0 |
-| `.gruppinotifikasi` | `.gruppinotifikasi(Notifikasi grup)` | semua | 0 |
-| `.proyektugas` | `.proyektugas([nama] [teks] Tugas proyek)` | semua | 0 |
-| `.proyekprogres` | `.proyekprogres([nama] Progres proyek)` | semua | 0 |
-| `.proyekanggota` | `.proyekanggota([nama] Anggota proyek)` | semua | 0 |
-| `.proyektenggat` | `.proyektenggat([nama] [tanggal] Atur tenggat)` | semua | 0 |
-| `.proyekarsip` | `.proyekarsip([nama] Arsip proyek)` | semua | 0 |
-| `.surveibuat` | `.surveibuat([judul] Buat survei)` | admin | 0 |
-| `.surveipilih` | `.surveipilih([id] [opsi] Pilih opsi)` | semua | 0 |
-| `.surveihasil` | `.surveihasil([id] Hasil survei)` | semua | 0 |
-| `.surveitutup` | `.surveitutup([id] Tutup survei)` | admin | 0 |
-| `.reputasilihat` | `.reputasilihat(Lihat reputasi)` | semua | 0 |
-| `.reputasiberi` | `.reputasiberi([jid] [jumlah] Beri reputasi)` | semua | 0 |
-| `.reputasipapan` | `.reputasipapan(Papan reputasi)` | semua | 0 |
-| `.reputasiaturan` | `.reputasiaturan(Aturan reputasi)` | semua | 0 |
-| `.request` | `.request(text)` | semua | 0 |
-| `.poll` | `.poll(judul | opsi1 | opsi2)` | grup | 0 |
+| `.agendatambah` | `.agendatambah` | semua | 0 |
+| `.agendalihat` | `.agendalihat` | semua | 0 |
+| `.absencatat` | `.absencatat` | semua | 0 |
+| `.absenrekap` | `.absenrekap` | semua | 0 |
+| `.rapatbuat` | `.rapatbuat` | semua | 0 |
+| `.rapatnotulen` | `.rapatnotulen` | semua | 0 |
+| `.keputusanbuat` | `.keputusanbuat` | semua | 0 |
+| `.keputusansetuju` | `.keputusansetuju` | semua | 0 |
+| `.keputusanarsip` | `.keputusanarsip` | semua | 0 |
+| `.apresiasiberi` | `.apresiasiberi` | semua | 0 |
+| `.apresiasipapan` | `.apresiasipapan` | semua | 0 |
+| `.salampersonal` | `.salampersonal` | semua | 0 |
+| `.ceritalanjut` | `.ceritalanjut` | semua | 0 |
+| `.ceritabaca` | `.ceritabaca` | semua | 0 |
+| `.ceritareset` | `.ceritareset` | semua | 0 |
+| `.siaranbuat` | `.siaranbuat` | semua | 0 |
+| `.siaranjadwal` | `.siaranjadwal` | semua | 0 |
+| `.siaranhasil` | `.siaranhasil` | semua | 0 |
+| `.referralpapan` | `.referralpapan` | semua | 0 |
+| `.proyektugas` | `.proyektugas` | semua | 0 |
+| `.proyekprogres` | `.proyekprogres` | semua | 0 |
+| `.proyekanggota` | `.proyekanggota` | semua | 0 |
+| `.proyektenggat` | `.proyektenggat` | semua | 0 |
+| `.proyekarsip` | `.proyekarsip` | semua | 0 |
+| `.surveibuat` | `.surveibuat` | admin | 0 |
+| `.surveipilih` | `.surveipilih` | semua | 0 |
+| `.surveihasil` | `.surveihasil` | semua | 0 |
+| `.surveitutup` | `.surveitutup` | admin | 0 |
+| `.reputasilihat` | `.reputasilihat` | semua | 0 |
+| `.reputasiberi` | `.reputasiberi` | semua | 0 |
+| `.reputasipapan` | `.reputasipapan` | semua | 0 |
+| `.reputasiaturan` | `.reputasiaturan` | semua | 0 |
+| `.request` | `.request` | semua | 0 |
+| `.poll` | `.poll` | grup | 0 |
 | `.explore` | `.explore` | semua | 0 |
 | `.peraturan` | `.peraturan` | admin | 0 |
 | `.icebreak` | `.icebreak` | semua | 0 |
@@ -770,9 +830,6 @@ Total 1141 perintah dalam 14 kategori.
 | `.siaran` | `.siaran` | owner | 0 |
 | `.apresiasi` | `.apresiasi` | semua | 0 |
 | `.salam` | `.salam` | semua | 0 |
-| `.ceritalanjut` | `.ceritalanjut` | semua | 0 |
-| `.ceritabaca` | `.ceritabaca` | semua | 0 |
-| `.ceritareset` | `.ceritareset` | semua | 0 |
 | `.aturan` | `.aturan` | admin | 0 |
 | `.filter` | `.filter` | owner | 0 |
 | `.poin` | `.poin` | semua | 0 |
@@ -799,22 +856,22 @@ Total 1141 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.mediakartu` | `.mediakartu([judul] [isi] Kartu)` | semua | 0 |
-| `.mediaposter` | `.mediaposter([judul] [isi] Poster)` | semua | 0 |
-| `.mediastiker` | `.mediastiker([teks] Stiker)` | semua | 0 |
-| `.mediagaleri` | `.mediagaleri(Galeri)` | semua | 0 |
-| `.mediaanimasi` | `.mediaanimasi([nama] [frame] Animasi)` | semua | 0 |
-| `.mediameta` | `.mediameta([teks] Metadata)` | semua | 0 |
-| `.mediauji` | `.mediauji([teks] Uji media)` | semua | 0 |
-| `.mediahapus` | `.mediahapus([id] Hapus media)` | semua | 0 |
-| `.studiodaftar` | `.studiodaftar(Daftar studio)` | semua | 0 |
-| `.studiobuat` | `.studiobuat([jenis] Buat karya)` | semua | 0 |
-| `.studioisi` | `.studioisi([id] [teks] Isi karya)` | semua | 0 |
-| `.studiagaya` | `.studiagaya([id] [gaya] Ubah gaya)` | semua | 0 |
-| `.studiojadwalkan` | `.studiojadwalkan([id] Jadwalkan)` | semua | 0 |
-| `.studioterbit` | `.studioterbit([id] Terbitkan)` | semua | 0 |
-| `.studioarsip` | `.studioarsip([id] Arsipkan)` | semua | 0 |
-| `.studiolaporan` | `.studiolaporan(Laporan studio)` | semua | 0 |
+| `.mediakartu` | `.mediakartu` | semua | 0 |
+| `.mediaposter` | `.mediaposter` | semua | 0 |
+| `.mediastiker` | `.mediastiker` | semua | 0 |
+| `.mediagaleri` | `.mediagaleri` | semua | 0 |
+| `.mediaanimasi` | `.mediaanimasi` | semua | 0 |
+| `.mediameta` | `.mediameta` | semua | 0 |
+| `.mediauji` | `.mediauji` | semua | 0 |
+| `.mediahapus` | `.mediahapus` | semua | 0 |
+| `.studiodaftar` | `.studiodaftar` | semua | 0 |
+| `.studiobuat` | `.studiobuat` | semua | 0 |
+| `.studioisi` | `.studioisi` | semua | 0 |
+| `.studiagaya` | `.studiagaya` | semua | 0 |
+| `.studiojadwalkan` | `.studiojadwalkan` | semua | 0 |
+| `.studioterbit` | `.studioterbit` | semua | 0 |
+| `.studioarsip` | `.studioarsip` | semua | 0 |
+| `.studiolaporan` | `.studiolaporan` | semua | 0 |
 | `.contohdata` | `.contohdata` | semua | 0 |
 | `.komikpendek` | `.komikpendek` | semua | 0 |
 | `.galeri` | `.galeri` | semua | 0 |
@@ -830,47 +887,47 @@ Total 1141 perintah dalam 14 kategori.
 | `.suratpendek` | `.suratpendek` | semua | 0 |
 | `.stikerpaket` | `.stikerpaket` | semua | 0 |
 | `.paket` | `.paket` | semua | 0 |
-| `.spotify` | `.spotify(query)` | semua | 0 |
-| `.pixiv` | `.pixiv(query)` | semua | 1 |
-| `.wallpaper` | `.wallpaper(query)` | semua | 1 |
-| `.ringtone` | `.ringtone(query)` | semua | 1 |
-| `.gimage` | `.gimage(query)` | semua | 1 |
-| `.style` | `.style(query)` | semua | 0 |
-| `.tenor` | `.tenor(query)` | semua | 0 |
-| `.ytmp3` | `.ytmp3(url)` | semua | 1 |
-| `.ytmp4` | `.ytmp4(url)` | semua | 1 |
-| `.instagram` | `.instagram(url)` | semua | 1 |
-| `.tiktok` | `.tiktok(url)` | semua | 1 |
-| `.tiktokmp3` | `.tiktokmp3(url)` | semua | 1 |
-| `.facebook` | `.facebook(url)` | semua | 1 |
-| `.spotifydl` | `.spotifydl(url)` | semua | 1 |
-| `.mediafire` | `.mediafire(url)` | semua | 1 |
-| `.hd` | `.hd(reply pesan)` | semua | 1 |
-| `.toaudio` | `.toaudio(reply pesan)` | semua | 0 |
-| `.tomp3` | `.tomp3(reply pesan)` | semua | 0 |
-| `.tovn` | `.tovn(reply pesan)` | semua | 0 |
-| `.toimage` | `.toimage(reply pesan)` | semua | 0 |
-| `.toptv` | `.toptv(reply pesan)` | semua | 0 |
-| `.tourl` | `.tourl(reply pesan)` | semua | 0 |
-| `.tts` | `.tts(textnya)` | semua | 1 |
-| `.toqr` | `.toqr(textnya)` | semua | 1 |
-| `.brat` | `.brat(textnya)` | semua | 1 |
-| `.bratvid` | `.bratvid(textnya)` | semua | 1 |
+| `.spotify` | `.spotify` | semua | 0 |
+| `.pixiv` | `.pixiv` | semua | 1 |
+| `.wallpaper` | `.wallpaper` | semua | 1 |
+| `.ringtone` | `.ringtone` | semua | 1 |
+| `.gimage` | `.gimage` | semua | 1 |
+| `.style` | `.style` | semua | 0 |
+| `.tenor` | `.tenor` | semua | 0 |
+| `.ytmp3` | `.ytmp3` | semua | 1 |
+| `.ytmp4` | `.ytmp4` | semua | 1 |
+| `.instagram` | `.instagram` | semua | 1 |
+| `.tiktok` | `.tiktok` | semua | 1 |
+| `.tiktokmp3` | `.tiktokmp3` | semua | 1 |
+| `.facebook` | `.facebook` | semua | 1 |
+| `.spotifydl` | `.spotifydl` | semua | 1 |
+| `.mediafire` | `.mediafire` | semua | 1 |
+| `.hd` | `.hd` | semua | 1 |
+| `.toaudio` | `.toaudio` | semua | 0 |
+| `.tomp3` | `.tomp3` | semua | 0 |
+| `.tovn` | `.tovn` | semua | 0 |
+| `.toimage` | `.toimage` | semua | 0 |
+| `.toptv` | `.toptv` | semua | 0 |
+| `.tourl` | `.tourl` | semua | 0 |
+| `.tts` | `.tts` | semua | 1 |
+| `.toqr` | `.toqr` | semua | 1 |
+| `.brat` | `.brat` | semua | 1 |
+| `.bratvid` | `.bratvid` | semua | 1 |
 | `.ssweb` | `.ssweb(url)` | semua | 1 |
-| `.colong` | `.colong(reply stiker)` | semua | 0 |
-| `.smeme` | `.smeme(send/reply img)` | semua | 1 |
-| `.dehaze` | `.dehaze(send/reply img)` | semua | 1 |
-| `.colorize` | `.colorize(send/reply img)` | semua | 1 |
-| `.hitamkan` | `.hitamkan(send/reply img)` | semua | 1 |
+| `.colong` | `.colong` | semua | 0 |
+| `.smeme` | `.smeme` | semua | 1 |
+| `.dehaze` | `.dehaze` | semua | 1 |
+| `.colorize` | `.colorize` | semua | 1 |
+| `.hitamkan` | `.hitamkan` | semua | 1 |
 | `.emojimix` | `.emojimix` | semua | 1 |
 | `.nulis` | `.nulis` | semua | 0 |
 | `.readmore` | `.readmore` | semua | 0 |
-| `.qc` | `.qc(pesannya)` | semua | 1 |
-| `.wasted` | `.wasted(send/reply img)` | semua | 1 |
-| `.triggered` | `.triggered(send/reply img)` | semua | 1 |
-| `.gitclone` | `.gitclone(urlnya)` | semua | 1 |
-| `.bass` | `.bass(reply audio)` | semua | 0 |
-| `.getexif` | `.getexif(reply sticker)` | semua | 0 |
+| `.qc` | `.qc` | semua | 1 |
+| `.wasted` | `.wasted` | semua | 1 |
+| `.triggered` | `.triggered` | semua | 1 |
+| `.gitclone` | `.gitclone` | semua | 1 |
+| `.bass` | `.bass` | semua | 0 |
+| `.getexif` | `.getexif` | semua | 0 |
 | `.progress` | `.progress` | semua | 0 |
 | `.downloadmenu` | `.downloadmenu` | semua | 0 |
 | `.animemenu` | `.animemenu` | semua | 0 |
@@ -879,77 +936,66 @@ Total 1141 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.botdiagnosis` | `.botdiagnosis(Diagnosis bot)` | owner | 0 |
-| `.botmetrik` | `.botmetrik(Metrik bot)` | owner | 0 |
-| `.botpanas` | `.botpanas(State terberat)` | owner | 0 |
-| `.botbeban` | `.botbeban(Beban bot)` | owner | 0 |
-| `.botcache` | `.botcache(Cache bot)` | owner | 0 |
-| `.botuji` | `.botuji([nama] Uji modul)` | owner | 0 |
-| `.bothentikan` | `.bothentikan([nama] Hentikan layanan)` | owner | 0 |
-| `.botjadwal` | `.botjadwal(Jadwal bot)` | owner | 0 |
-| `.kesehatanskor` | `.kesehatanskor(Skor kesehatan)` | owner | 0 |
-| `.kesehatanrincian` | `.kesehatanrincian(Rincian kesehatan)` | owner | 0 |
-| `.kesehatansejarah` | `.kesehatansejarah(Riwayat kesehatan)` | owner | 0 |
-| `.aksesaudit` | `.aksesaudit(Audit akses)` | owner | 0 |
-| `.aksesuji` | `.aksesuji([perintah] Uji akses)` | owner | 0 |
-| `.aksespulihkan` | `.aksespulihkan(Pulihkan akses)` | owner | 0 |
-| `.backupjadwal` | `.backupjadwal(Jadwal backup)` | owner | 0 |
-| `.backupuji` | `.backupuji(Uji backup)` | owner | 0 |
-| `.backuppulihkan` | `.backuppulihkan([berkas] Pulihkan backup)` | owner | 0 |
-| `.pengawaslaporan` | `.pengawaslaporan(Laporan pengawas)` | owner | 0 |
-| `.pengawasambang` | `.pengawasambang([kunci] [nilai] Atur ambang)` | owner | 0 |
-| `.pengawashentikan` | `.pengawashentikan(Hentikan pengawas)` | owner | 0 |
-| `.tugasdaftar` | `.tugasdaftar(Tugas internal)` | owner | 0 |
-| `.tugasinfo` | `.tugasinfo(Detail tugas)` | owner | 0 |
-| `.tugasstatus` | `.tugasstatus(Status tugas)` | owner | 0 |
-| `.tugasjeda` | `.tugasjeda(Jeda tugas confirm)` | owner | 0 |
-| `.tugaslanjut` | `.tugaslanjut(Lanjut tugas confirm)` | owner | 0 |
-| `.tugasjalankan` | `.tugasjalankan(Jalankan tugas confirm)` | owner | 0 |
-| `.tugasnonaktif` | `.tugasnonaktif(Nonaktif tugas confirm)` | owner | 0 |
-| `.tugasaktifkan` | `.tugasaktifkan(Aktifkan tugas)` | owner | 0 |
-| `.tugasriwayat` | `.tugasriwayat(Riwayat tugas)` | owner | 0 |
-| `.tugasgagal` | `.tugasgagal(Tugas gagal)` | owner | 0 |
-| `.eventlist` | `.eventlist(Daftar event)` | owner | 0 |
-| `.eventpasang` | `.eventpasang(Pasang aksi event)` | owner | 0 |
-| `.eventlihat` | `.eventlihat(Lihat event)` | owner | 0 |
-| `.eventlepas` | `.eventlepas(Lepas aksi confirm)` | owner | 0 |
-| `.eventmatikan` | `.eventmatikan(Matikan aksi)` | owner | 0 |
-| `.eventhidupkan` | `.eventhidupkan(Hidupkan aksi)` | owner | 0 |
-| `.eventuji` | `.eventuji(Uji event)` | owner | 0 |
-| `.eventriwayat` | `.eventriwayat(Riwayat event)` | owner | 0 |
-| `.aturanbaru` | `.aturanbaru(Buat aturan)` | owner | 0 |
-| `.aturanketika` | `.aturanketika(Syarat aturan)` | owner | 0 |
-| `.aturanmaka` | `.aturanmaka(Aksi aturan)` | owner | 0 |
-| `.aturanuji` | `.aturanuji(Uji aturan)` | owner | 0 |
-| `.aturanaktif` | `.aturanaktif(Aktif aturan)` | owner | 0 |
-| `.aturanlist` | `.aturanlist(Daftar aturan)` | owner | 0 |
-| `.aturandetail` | `.aturandetail(Detail aturan)` | owner | 0 |
-| `.aturanhapus` | `.aturanhapus(Hapus aturan confirm)` | owner | 0 |
-| `.workflowbaru` | `.workflowbaru(Buat workflow)` | owner | 0 |
-| `.workflowlangkah` | `.workflowlangkah(Tambah langkah)` | owner | 0 |
-| `.workflowurut` | `.workflowurut(Urut langkah)` | owner | 0 |
-| `.workflowjalankan` | `.workflowjalankan(Jalankan workflow confirm)` | owner | 0 |
-| `.workflowuji` | `.workflowuji(Uji workflow)` | owner | 0 |
-| `.workflowstatus` | `.workflowstatus(Status workflow)` | owner | 0 |
-| `.workflowlist` | `.workflowlist(Daftar workflow)` | owner | 0 |
-| `.workflowhapus` | `.workflowhapus(Hapus workflow confirm)` | owner | 0 |
-| `.templatlist` | `.templatlist(Daftar templat)` | owner | 0 |
-| `.templatpakai` | `.templatpakai(Pakai templat)` | owner | 0 |
-| `.templatsimpan` | `.templatsimpan(Simpan templat)` | owner | 0 |
-| `.templatlihat` | `.templatlihat(Lihat templat)` | owner | 0 |
-| `.templathapus` | `.templathapus(Hapus templat confirm)` | owner | 0 |
-| `.otomasivalidasi` | `.otomasivalidasi(Validasi otomasi)` | owner | 0 |
-| `.otomasikering` | `.otomasikering(Otomasi kering)` | owner | 0 |
-| `.otomasibatas` | `.otomasibatas(Batas otomasi)` | owner | 0 |
-| `.otomasiizin` | `.otomasiizin(Aksi diizinkan)` | owner | 0 |
-| `.otomasiaudit` | `.otomasiaudit(Audit otomasi)` | owner | 0 |
-| `.otomasistop` | `.otomasistop(Hentikan otomasi confirm)` | owner | 0 |
-| `.orkestrasistatus` | `.orkestrasistatus(Status modul)` | owner | 0 |
-| `.orkestrasimodul` | `.orkestrasimodul(Daftar modul)` | owner | 0 |
-| `.orkestrasiinfo` | `.orkestrasiinfo(Info modul)` | owner | 0 |
-| `.orkestrasiuji` | `.orkestrasiuji(Uji modul)` | owner | 0 |
-| `.orkestrasiuru` | `.orkestrasiuru(Urutan modul)` | owner | 0 |
-| `.orkestrasiketergantungan` | `.orkestrasiketergantungan(Ketergantungan modul)` | owner | 0 |
+| `.kesehatanskor` | `.kesehatanskor` | owner | 0 |
+| `.kesehatanrincian` | `.kesehatanrincian` | owner | 0 |
+| `.kesehatansejarah` | `.kesehatansejarah` | owner | 0 |
+| `.backupjadwal` | `.backupjadwal` | owner | 0 |
+| `.backupuji` | `.backupuji` | owner | 0 |
+| `.backuppulihkan` | `.backuppulihkan` | owner | 0 |
+| `.pengawaslaporan` | `.pengawaslaporan` | owner | 0 |
+| `.pengawasambang` | `.pengawasambang` | owner | 0 |
+| `.pengawashentikan` | `.pengawashentikan` | owner | 0 |
+| `.tugasdaftar` | `.tugasdaftar` | owner | 0 |
+| `.tugasinfo` | `.tugasinfo` | owner | 0 |
+| `.tugasstatus` | `.tugasstatus` | owner | 0 |
+| `.tugasjeda` | `.tugasjeda` | owner | 0 |
+| `.tugaslanjut` | `.tugaslanjut` | owner | 0 |
+| `.tugasjalankan` | `.tugasjalankan` | owner | 0 |
+| `.tugasnonaktif` | `.tugasnonaktif` | owner | 0 |
+| `.tugasaktifkan` | `.tugasaktifkan` | owner | 0 |
+| `.tugasriwayat` | `.tugasriwayat` | owner | 0 |
+| `.tugasgagal` | `.tugasgagal` | owner | 0 |
+| `.eventlist` | `.eventlist` | owner | 0 |
+| `.eventpasang` | `.eventpasang` | owner | 0 |
+| `.eventlihat` | `.eventlihat` | owner | 0 |
+| `.eventlepas` | `.eventlepas` | owner | 0 |
+| `.eventmatikan` | `.eventmatikan` | owner | 0 |
+| `.eventhidupkan` | `.eventhidupkan` | owner | 0 |
+| `.eventuji` | `.eventuji` | owner | 0 |
+| `.eventriwayat` | `.eventriwayat` | owner | 0 |
+| `.aturanbaru` | `.aturanbaru` | owner | 0 |
+| `.aturanketika` | `.aturanketika` | owner | 0 |
+| `.aturanmaka` | `.aturanmaka` | owner | 0 |
+| `.aturanuji` | `.aturanuji` | owner | 0 |
+| `.aturanaktif` | `.aturanaktif` | owner | 0 |
+| `.aturanlist` | `.aturanlist` | owner | 0 |
+| `.aturandetail` | `.aturandetail` | owner | 0 |
+| `.aturanhapus` | `.aturanhapus` | owner | 0 |
+| `.workflowbaru` | `.workflowbaru` | owner | 0 |
+| `.workflowlangkah` | `.workflowlangkah` | owner | 0 |
+| `.workflowurut` | `.workflowurut` | owner | 0 |
+| `.workflowjalankan` | `.workflowjalankan` | owner | 0 |
+| `.workflowuji` | `.workflowuji` | owner | 0 |
+| `.workflowstatus` | `.workflowstatus` | owner | 0 |
+| `.workflowlist` | `.workflowlist` | owner | 0 |
+| `.workflowhapus` | `.workflowhapus` | owner | 0 |
+| `.templatlist` | `.templatlist` | owner | 0 |
+| `.templatpakai` | `.templatpakai` | owner | 0 |
+| `.templatsimpan` | `.templatsimpan` | owner | 0 |
+| `.templatlihat` | `.templatlihat` | owner | 0 |
+| `.templathapus` | `.templathapus` | owner | 0 |
+| `.otomasivalidasi` | `.otomasivalidasi` | owner | 0 |
+| `.otomasikering` | `.otomasikering` | owner | 0 |
+| `.otomasibatas` | `.otomasibatas` | owner | 0 |
+| `.otomasiizin` | `.otomasiizin` | owner | 0 |
+| `.otomasiaudit` | `.otomasiaudit` | owner | 0 |
+| `.otomasistop` | `.otomasistop` | owner | 0 |
+| `.orkestrasistatus` | `.orkestrasistatus` | owner | 0 |
+| `.orkestrasimodul` | `.orkestrasimodul` | owner | 0 |
+| `.orkestrasiinfo` | `.orkestrasiinfo` | owner | 0 |
+| `.orkestrasiuji` | `.orkestrasiuji` | owner | 0 |
+| `.orkestrasiuru` | `.orkestrasiuru` | owner | 0 |
+| `.orkestrasiketergantungan` | `.orkestrasiketergantungan` | owner | 0 |
 | `.ownerlist` | `.ownerlist` | semua | 0 |
 | `.hadiahevent` | `.hadiahevent` | owner | 0 |
 | `.topbulanan` | `.topbulanan` | semua | 0 |
@@ -1017,22 +1063,22 @@ Total 1141 perintah dalam 14 kategori.
 | `.broadcast` | `.broadcast` | owner | 0 |
 | `.restore` | `.restore` | owner | 0 |
 | `.maintenance` | `.maintenance` | owner | 0 |
+| `.backupverifikasi` | `.backupverifikasi` | owner | 0 |
+| `.backupinkremental` | `.backupinkremental` | owner | 0 |
 
 ## PENCARIAN
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.carilintasfitur` | `.carilintasfitur([kata] Cari lintas)` | semua | 0 |
-| `.cariperintah` | `.cariperintah([kata] Cari perintah)` | semua | 0 |
-| `.caridata` | `.caridata([kata] Cari data)` | semua | 0 |
-| `.caripengguna` | `.caripengguna([kata] Cari pengguna)` | semua | 0 |
-| `.carigrup` | `.carigrup([kata] Cari grup)` | semua | 0 |
-| `.caririwayat` | `.caririwayat([kata] Cari riwayat)` | semua | 0 |
-| `.caritersimpan` | `.caritersimpan([kata] Simpan)` | semua | 0 |
-| `.carihapus` | `.carihapus([kata] Hapus tersimpan)` | semua | 0 |
-| `.dataset` | `.dataset` | semua | 0 |
+| `.carilintasfitur` | `.carilintasfitur` | semua | 0 |
+| `.cariperintah` | `.cariperintah` | semua | 0 |
+| `.caridata` | `.caridata` | semua | 0 |
+| `.caripengguna` | `.caripengguna` | semua | 0 |
+| `.carigrup` | `.carigrup` | semua | 0 |
+| `.caririwayat` | `.caririwayat` | semua | 0 |
+| `.caritersimpan` | `.caritersimpan` | semua | 0 |
+| `.carihapus` | `.carihapus` | semua | 0 |
 | `.rekomendasi` | `.rekomendasi` | semua | 0 |
-| `.datasetpenuh` | `.datasetpenuh` | semua | 0 |
 | `.indeksdata` | `.indeksdata` | semua | 0 |
 | `.carifitur` | `.carifitur` | semua | 0 |
 | `.notulencari` | `.notulencari` | semua | 0 |
@@ -1042,11 +1088,11 @@ Total 1141 perintah dalam 14 kategori.
 | `.catatcari` | `.catatcari` | semua | 0 |
 | `.rekomendasiperintah` | `.rekomendasiperintah` | semua | 0 |
 | `.cari` | `.cari` | semua | 0 |
-| `.ytsearch` | `.ytsearch(query)` | semua | 0 |
-| `.google` | `.google(query)` | semua | 0 |
-| `.npm` | `.npm(query)` | semua | 0 |
-| `.urban` | `.urban(query)` | semua | 0 |
-| `.shorturl` | `.shorturl(urlnya)` | semua | 1 |
+| `.ytsearch` | `.ytsearch` | semua | 0 |
+| `.google` | `.google` | semua | 0 |
+| `.npm` | `.npm` | semua | 0 |
+| `.urban` | `.urban` | semua | 0 |
+| `.shorturl` | `.shorturl` | semua | 1 |
 | `.wastalk` | `.wastalk` | semua | 0 |
 | `.githubstalk` | `.githubstalk` | semua | 0 |
 | `.searchmenu` | `.searchmenu` | semua | 0 |
@@ -1056,14 +1102,14 @@ Total 1141 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.laporanharian` | `.laporanharian(Laporan harian)` | semua | 0 |
-| `.laporanmingguan` | `.laporanmingguan(Laporan mingguan)` | semua | 0 |
-| `.laporanbulan` | `.laporanbulan(Laporan bulanan)` | semua | 0 |
-| `.laporanpertumbuhan` | `.laporanpertumbuhan(Pertumbuhan)` | semua | 0 |
-| `.laporanperbandingan` | `.laporanperbandingan([a] [b] Bandingkan)` | semua | 0 |
-| `.laporanekspor` | `.laporanekspor(Ekspor laporan)` | semua | 0 |
-| `.laporanjadwalkan` | `.laporanjadwalkan([interval] Jadwalkan)` | semua | 0 |
-| `.laporanberhenti` | `.laporanberhenti(Hentikan jadwal)` | semua | 0 |
+| `.laporanharian` | `.laporanharian` | semua | 0 |
+| `.laporanmingguan` | `.laporanmingguan` | semua | 0 |
+| `.laporanbulan` | `.laporanbulan` | semua | 0 |
+| `.laporanpertumbuhan` | `.laporanpertumbuhan` | semua | 0 |
+| `.laporanperbandingan` | `.laporanperbandingan` | semua | 0 |
+| `.laporanekspor` | `.laporanekspor` | semua | 0 |
+| `.laporanjadwalkan` | `.laporanjadwalkan` | semua | 0 |
+| `.laporanberhenti` | `.laporanberhenti` | semua | 0 |
 | `.leaderboard` | `.leaderboard` | semua | 0 |
 | `.runtime` | `.runtime` | owner | 0 |
 | `.totalfitur` | `.totalfitur` | semua | 0 |
@@ -1091,7 +1137,6 @@ Total 1141 perintah dalam 14 kategori.
 | `.statistikjam` | `.statistikjam` | semua | 0 |
 | `.statistikrespons` | `.statistikrespons` | semua | 0 |
 | `.trenperintah` | `.trenperintah` | semua | 0 |
-| `.apresiasipapan` | `.apresiasipapan` | semua | 0 |
 | `.papanskorharian` | `.papanskorharian` | semua | 0 |
 | `.papan` | `.papan` | semua | 0 |
 | `.statcmd` | `.statcmd` | semua | 0 |
@@ -1101,26 +1146,27 @@ Total 1141 perintah dalam 14 kategori.
 | `.statistikdata` | `.statistikdata` | semua | 0 |
 | `.statistik` | `.statistik` | semua | 0 |
 | `.diagnosa` | `.diagnosa` | owner | 0 |
+| `.laporanuang` | `.laporanuang` | semua | 0 |
 
 ## TURNAMEN
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.skortotal` | `.skortotal(Total skor game)` | semua | 0 |
-| `.skorrincian` | `.skorrincian(Rincian skor)` | semua | 0 |
-| `.skorpapan` | `.skorpapan(Papan skor)` | semua | 0 |
-| `.skormusim` | `.skormusim(Ringkasan musim)` | semua | 0 |
-| `.skorarsip` | `.skorarsip(Arsip skor)` | semua | 0 |
-| `.turnamenjadwal` | `.turnamenjadwal(Jadwal turnamen)` | semua | 0 |
-| `.turnamenpeserta` | `.turnamenpeserta(Peserta turnamen)` | semua | 0 |
-| `.turnamenunggulan` | `.turnamenunggulan(Unggulan turnamen)` | semua | 0 |
-| `.turnamenbracket` | `.turnamenbracket(Bracket turnamen)` | semua | 0 |
-| `.turnamenhasil` | `.turnamenhasil([a] [b] [pemenang] Catat hasil)` | semua | 0 |
-| `.turnamenpoin` | `.turnamenpoin([jid] [poin] Beri poin)` | admin | 0 |
-| `.turnamenarsip` | `.turnamenarsip(Arsip turnamen)` | semua | 0 |
-| `.lagacari` | `.lagacari([nama] Cari laga)` | semua | 0 |
-| `.lagajadwal` | `.lagajadwal([nama] Jadwal laga)` | semua | 0 |
-| `.lagapapan` | `.lagapapan(Papan laga)` | semua | 0 |
+| `.skortotal` | `.skortotal` | semua | 0 |
+| `.skorrincian` | `.skorrincian` | semua | 0 |
+| `.skorpapan` | `.skorpapan` | semua | 0 |
+| `.skormusim` | `.skormusim` | semua | 0 |
+| `.skorarsip` | `.skorarsip` | semua | 0 |
+| `.turnamenjadwal` | `.turnamenjadwal` | semua | 0 |
+| `.turnamenpeserta` | `.turnamenpeserta` | semua | 0 |
+| `.turnamenunggulan` | `.turnamenunggulan` | semua | 0 |
+| `.turnamenbracket` | `.turnamenbracket` | semua | 0 |
+| `.turnamenhasil` | `.turnamenhasil` | semua | 0 |
+| `.turnamenpoin` | `.turnamenpoin` | admin | 0 |
+| `.turnamenarsip` | `.turnamenarsip` | semua | 0 |
+| `.lagacari` | `.lagacari` | semua | 0 |
+| `.lagajadwal` | `.lagajadwal` | semua | 0 |
+| `.lagapapan` | `.lagapapan` | semua | 0 |
 | `.papanperingkat` | `.papanperingkat` | semua | 0 |
 | `.turnamen2` | `.turnamen2` | admin | 0 |
 | `.liga2` | `.liga2` | admin | 0 |
@@ -1135,7 +1181,6 @@ Total 1141 perintah dalam 14 kategori.
 | `.kelompokrekap` | `.kelompokrekap` | semua | 0 |
 | `.quizturnamen` | `.quizturnamen` | grup | 0 |
 | `.wordleturnamen` | `.wordleturnamen` | grup | 0 |
-| `.gametim` | `.gametim` | semua | 0 |
 | `.liga` | `.liga` | admin | 0 |
 | `.klasemen` | `.klasemen` | semua | 0 |
 | `.team` | `.team` | semua | 0 |
@@ -1146,14 +1191,24 @@ Total 1141 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.profillengkap` | `.profillengkap(Profil lengkap)` | semua | 0 |
-| `.profilpencapaian` | `.profilpencapaian(Pencapaian)` | semua | 0 |
-| `.profilriwayat` | `.profilriwayat(Riwayat)` | semua | 0 |
-| `.profilpengaturan` | `.profilpengaturan([kunci] [nilai] Pengaturan)` | semua | 0 |
-| `.profilmode` | `.profilmode([nama] Mode)` | semua | 0 |
-| `.profilbahasa` | `.profilbahasa([id|en] Bahasa)` | semua | 0 |
-| `.profilcadangan` | `.profilcadangan(Cadangkan profil)` | semua | 0 |
-| `.profilpulihkan` | `.profilpulihkan([kode] Pulihkan)` | semua | 0 |
+| `.arsipcari` | `.arsipcari` | semua | 0 |
+| `.arsiptanggal` | `.arsiptanggal` | semua | 0 |
+| `.arsipringkas` | `.arsipringkas` | semua | 0 |
+| `.tiketbuat` | `.tiketbuat` | semua | 0 |
+| `.tiketbalas` | `.tiketbalas` | semua | 0 |
+| `.tikettutup` | `.tikettutup` | semua | 0 |
+| `.tiketpapan` | `.tiketpapan` | semua | 0 |
+| `.cadanganbuat` | `.cadanganbuat` | semua | 0 |
+| `.cadanganpulihkan` | `.cadanganpulihkan` | semua | 0 |
+| `.cadanganlist` | `.cadanganlist` | semua | 0 |
+| `.profillengkap` | `.profillengkap` | semua | 0 |
+| `.profilpencapaian` | `.profilpencapaian` | semua | 0 |
+| `.profilriwayat` | `.profilriwayat` | semua | 0 |
+| `.profilpengaturan` | `.profilpengaturan` | semua | 0 |
+| `.profilmode` | `.profilmode` | semua | 0 |
+| `.profilbahasa` | `.profilbahasa` | semua | 0 |
+| `.profilcadangan` | `.profilcadangan` | semua | 0 |
+| `.profilpulihkan` | `.profilpulihkan` | semua | 0 |
 | `.pengumumanbuat` | `.pengumumanbuat` | owner | 0 |
 | `.pengumumanisi` | `.pengumumanisi` | owner | 0 |
 | `.pengumumankategori` | `.pengumumankategori` | owner | 0 |
@@ -1172,7 +1227,7 @@ Total 1141 perintah dalam 14 kategori.
 | `.inboxbersih` | `.inboxbersih` | semua | 0 |
 | `.profile` | `.profile` | semua | 0 |
 | `.afk` | `.afk` | semua | 0 |
-| `.rvo` | `.rvo(reply pesan viewone)` | semua | 0 |
+| `.rvo` | `.rvo` | semua | 0 |
 | `.remind` | `.remind` | semua | 0 |
 | `.notes` | `.notes` | semua | 0 |
 | `.panduan` | `.panduan` | semua | 0 |
@@ -1201,11 +1256,9 @@ Total 1141 perintah dalam 14 kategori.
 | `.cmdlist` | `.cmdlist` | semua | 0 |
 | `.saran` | `.saran` | semua | 0 |
 | `.stats` | `.stats` | owner | 0 |
-| `.menfes` | `.menfes(62xxx|fake name)` | grup | 1 |
-| `.confes` | `.confes(62xxx|fake name)` | grup | 1 |
-| `.robot` | `.robot(reply audio)` | semua | 0 |
-| `.bot` | `.bot[set]` | owner | 0 |
-| `.botmenu` | `.botmenu` | semua | 0 |
+| `.menfes` | `.menfes` | grup | 1 |
+| `.confes` | `.confes` | grup | 1 |
+| `.robot` | `.robot` | semua | 0 |
 | `.groupmenu` | `.groupmenu` | semua | 0 |
 | `.toolsmenu` | `.toolsmenu` | semua | 0 |
 | `.aimenu` | `.aimenu` | semua | 0 |
@@ -1214,3 +1267,4 @@ Total 1141 perintah dalam 14 kategori.
 | `.edukasimenu` | `.edukasimenu` | semua | 0 |
 | `.ownermenu` | `.ownermenu` | semua | 0 |
 | `.authormenu` | `.authormenu` | semua | 0 |
+| `.profilkartu` | `.profilkartu` | owner | 0 |

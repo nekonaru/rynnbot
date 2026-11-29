@@ -39,6 +39,9 @@ jobs:
       - name: Menu audit
         run: npm run audit:menu
 
+      - name: Category audit
+        run: npm run audit:kategori
+
       - name: Audit dependencies
         run: npm audit --omit=dev --audit-level=high
         continue-on-error: true
