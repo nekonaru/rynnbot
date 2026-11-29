@@ -1,12 +1,22 @@
-// Audit deskripsi v30. Memastikan metadata perintah tidak kosong dan tidak ada keterangan di menu.
+// Audit deskripsi v30. Memastikan metadata perintah v30 lengkap dan menu tanpa keterangan.
 
 import fs from "fs";
 import { DESKRIPSI } from "../lib/deskripsi-perintah.js";
 import { daftarCommandV2 } from "../lib/command-registry.js";
 
-const handler = fs.readFileSync("handler.js", "utf8");
+const baris = fs.readFileSync("handler.js", "utf8").replace(/\r\n/g, "\n").split("\n");
+const v30 = new Set();
+for (let i = 0; i < baris.length; i++) {
+	const m = baris[i].match(/^\t\t\tcase "([a-z0-9_]+)":/);
+	if (!m) continue;
+	let j = i + 1;
+	while (j < baris.length && !baris[j].startsWith("\t\t\tcase ") && !baris[j].startsWith("\t\t}")) {
+		if (baris[j].includes("V30.")) v30.add(m[1]);
+		j++;
+	}
+}
+const tanpaDeskripsi = [...v30].filter((nama) => !DESKRIPSI[nama]);
 const berdeskripsi = daftarCommandV2().filter((e) => e.deskripsi).length;
-const keteranganMenu = (handler.match(/^\│\$\{setv\} \$\{prefix\}[a-z0-9_]+ \([^\n]*\)$/gm) || []).length;
-const kosong = Object.entries(DESKRIPSI).filter(([, v]) => !v).map(([k]) => k);
-console.log(JSON.stringify({ metadata: Object.keys(DESKRIPSI).length, berdeskripsi, keteranganMenu, kosong }, null, 2));
-if (kosong.length || keteranganMenu) process.exit(1);
+const keteranganMenu = baris.filter((x) => /^\│\$\{setv\} \$\{prefix\}[a-z0-9_]+ \(/.test(x)).length;
+console.log(JSON.stringify({ perintahV30: v30.size, berdeskripsi, tanpaDeskripsi, keteranganMenu }, null, 2));
+if (v30.size < 64 || tanpaDeskripsi.length || keteranganMenu) process.exit(1);

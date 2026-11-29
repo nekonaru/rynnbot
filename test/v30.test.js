@@ -20,7 +20,7 @@ test("antrean dan proses", () => {
 	assert.equal(typeof antrean.antreanLanjut(db, a.id), "object");
 	assert.equal(typeof antrean.antreanStatistik(db), "object");
 	assert.ok(antrean.antreanHapus(db, a.id));
-	assert.equal(typeof antrean.antreanUji(db, a.id), "object");
+	assert.equal(antrean.antreanUji(db, a.id), null);
 
 	assert.ok(proses.prosesTambah(db, "bot", "utama"));
 	assert.equal(typeof proses.prosesCek(db, "bot"), "object");
@@ -142,6 +142,25 @@ test("jalan alternatif modul v30 tidak melempar", () => {
 	});
 	assert.equal(nilai.length, 9);
 });
+
+test("regresi review v30", () => {
+	const h = fs.readFileSync("handler.js", "utf8");
+	for (const c of ["saldopindah", "proseslepas", "questklaim", "antreanhapus", "cachehapus", "jadwalhapus", "statebersihv30"]) {
+		const idx = h.indexOf(`case "${c}":`);
+		assert.match(h.slice(idx, idx + 500), /confirm/);
+	}
+	assert.equal(h.includes(".statebersih confirm"), false);
+	assert.equal(requireFs("scripts/audit-internal.js").includes("typeof modul"), true);
+	assert.equal(requireFs("scripts/audit-deskripsi.js").includes("v30.size < 64"), true);
+	assert.equal(saldo.saldoPindah({ users: { x: { limit: 5 } } }, "x", "limit", "money", 1), null);
+	assert.equal(typeof state.stateAudit({ users: { a: {} } }).length, "number");
+	const dbAudit = { logV30: [] };
+	assert.equal(typeof cache.logStatistik(dbAudit), "object");
+	assert.equal(typeof cache.logEkspor(dbAudit), "string");
+	assert.equal(state.stateBersih({ stateV30: [{ dicatat: true, at: Date.now() - 99999999 }] }).dihapus, 1);
+});
+
+function requireFs(path) { return fs.readFileSync(path, "utf8"); }
 
 test("perintah v30 terdaftar di kategori baku", () => {
 	const daftar = daftarCommandV2();

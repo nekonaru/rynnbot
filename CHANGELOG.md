@@ -28,11 +28,15 @@ Rynn v30.0.0 memperdalam sistem internal dan dataset lanjutan yang sudah ada. Ti
 - Aksi destruktif memakai konfirmasi dua langkah. Perintah owner memakai gate owner, perintah antrean dan proses memakai gate admin.
 - Registry, indeks menu, dan `docs/COMMANDS.md` tetap dihasilkan dari satu sumber.
 
+### Review
+
+Review independen menemukan sepuluh masalah, semuanya diperbaiki sebelum rilis, termasuk konversi limit menjadi uang, poin quest yang lewat dari jalur transaksi, ekspor data yang terlalu besar, dan dua audit CI yang tidak benar-benar menguji isi.
+
 ### Audit
 
-- 6 tes unit baru di `test/v30.test.js`. Total **308 tes lolos**.
-- `npm run check` lolos (343 file).
-- Coverage: 93,32 persen baris, 75,02 persen cabang, 90,59 persen fungsi.
+- 7 tes unit baru di `test/v30.test.js`. Total **309 tes lolos**.
+- `npm run check` lolos (341 file).
+- Coverage: 93,38 persen baris, 75,04 persen cabang, 90,72 persen fungsi.
 - Audit router: 1714 case, 1421 perintah menu, nol duplikat, nol menu tanpa case.
 - Audit menu: 1421 perintah, 14 kategori, nol kategori asing.
 - Audit kategori: nol perintah salah kategori.

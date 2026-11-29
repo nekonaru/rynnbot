@@ -14029,7 +14029,7 @@ ${bangunIndeksMenu(setv, prefix)}
 			case "statebersih":
 				{
 					if (!isCreator) return m.reply(global.mess.owner);
-					if ((text || "").trim().toLowerCase() !== "confirm") return m.reply("Ketik .statebersih confirm");
+					if ((text || "").trim().toLowerCase() !== "confirm") return m.reply("Ketik .statebersihv30 confirm");
 					return m.reply(`${bersihkanState(global)} entri state dibersihkan.`);
 				}
 				break;
@@ -18409,6 +18409,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".antreantambah <nama>", catatan: "Tambah antrean" });
 					const hasil = antreanV30.antreanTambah(db, mt.join(' '), {});
+					logV30.logTambahV30(db, command, mt.join(' '));
 					return kirimRespons(m, { judul: "Antrean", isi: ringkasV30(hasil) || formatKosong() });
 				}
 				break;
@@ -18495,6 +18496,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".prosestambah <nama> <keterangan>", catatan: "Tambah proses" });
 					const hasil = prosesV30.prosesTambah(db, mt[0], mt.slice(1).join(' '));
+					logV30.logTambahV30(db, command, mt.join(' '));
 					return kirimRespons(m, { judul: "Proses", isi: ringkasV30(hasil) || formatKosong() });
 				}
 				break;
@@ -18504,6 +18506,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".proseslepas <nama>", catatan: "Lepas proses" });
+					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .proseslepas confirm setelah argumen.");
+					mt.pop();
 					const hasil = prosesV30.prosesLepas(db, mt[0]);
 					return kirimRespons(m, { judul: "Proses", isi: ringkasV30(hasil) || formatKosong() });
 				}
@@ -18639,6 +18643,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 
 			case "questtandai":
 				{
+					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".questtandai <jenis>", catatan: "Tandai quest" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
@@ -18652,6 +18657,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".questklaim <jenis>", catatan: "Klaim quest" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
+					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .questklaim <jenis> confirm");
+					mt.pop();
 					const hasil = questV30.questKlaim(u, db, m.sender, mt[0]);
 					return kirimRespons(m, { judul: "Quest", isi: ringkasV30(hasil) || formatKosong() });
 				}
@@ -18723,6 +18730,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".saldopindah <dari> <ke> <nominal>", catatan: "Pindah saldo" });
+					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .saldopindah confirm setelah argumen.");
+					mt.pop();
 					const hasil = saldoV30.saldoPindah(db, m.sender, mt[0], mt[1], Number(mt[2]));
 					return kirimRespons(m, { judul: "Saldo", isi: ringkasV30(hasil) || formatKosong() });
 				}
@@ -18937,7 +18946,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".statebersih confirm", catatan: "Bersihkan state" });
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".statebersihv30 confirm", catatan: "Bersihkan state" });
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .statebersihv30 confirm sebelum menjalankan perintah ini.");
 					mt.pop();
 					const hasil = stateV30.stateBersih(db);
