@@ -1,6 +1,55 @@
 # Changelog
 
-﻿## v29.0.0
+﻿## v30.0.0
+
+Rynn v30.0.0 memperdalam sistem internal dan dataset lanjutan yang sudah ada. Tidak ada keluarga fitur baru yang ditambahkan.
+
+### Antrean, proses, cache, dan log
+
+- 8 perintah antrean untuk menambah, melihat, menjalankan, menjeda, melanjutkan, menghapus, dan menguji antrean lokal.
+- 8 perintah proses dan jalur aman untuk memeriksa proses, mendaftarkan nama, dan menormalkan jalur.
+- 8 perintah cache dan log terstruktur. Cache hanya membersihkan state lokal v30, bukan cache global.
+
+### Quest dan saldo
+
+- 8 perintah quest harian, mingguan, klaim, papan, dan statistik. Hadiah quest memakai modul poin terpusat.
+- 8 perintah saldo untuk ringkasan, detail, pindah antarfield, riwayat, rekap, dan rekonsiliasi lewat `lib/transaksi.js`.
+
+### Data, waktu, dan state
+
+- 8 perintah data lanjutan dari dataset v5 sampai v7, tambahan, ekspansi, dan final.
+- 8 perintah waktu lokal, server, zona, dan jadwal internal lokal.
+- 8 perintah state untuk daftar, ukuran, pembersihan, batas, riwayat, papan, dan audit.
+
+### Arsitektur
+
+- Sembilan modul murni di `lib/v30/` plus `indeks.js` sebagai registi.
+- Aturan audit kategori diperluas dengan nama perintah v30 secara eksplisit. Audit internal dan deskripsi ditambahkan ke CI.
+- Aksi destruktif memakai konfirmasi dua langkah. Perintah owner memakai gate owner, perintah antrean dan proses memakai gate admin.
+- Registry, indeks menu, dan `docs/COMMANDS.md` tetap dihasilkan dari satu sumber.
+
+### Review
+
+Review independen menemukan sepuluh masalah, semuanya diperbaiki sebelum rilis, termasuk konversi limit menjadi uang, poin quest yang lewat dari jalur transaksi, ekspor data yang terlalu besar, dan dua audit CI yang tidak benar-benar menguji isi.
+
+### Audit
+
+- 7 tes unit baru di `test/v30.test.js`. Total **309 tes lolos**.
+- `npm run check` lolos (341 file).
+- Coverage: 93,38 persen baris, 75,04 persen cabang, 90,72 persen fungsi.
+- Audit router: 1714 case, 1421 perintah menu, nol duplikat, nol menu tanpa case.
+- Audit menu: 1421 perintah, 14 kategori, nol kategori asing.
+- Audit kategori: nol perintah salah kategori.
+- Audit internal: 9 modul v30 terpakai. Audit deskripsi: nol keterangan di menu.
+
+### Batas
+
+- Antrean hanya menandai status selesai, tidak mengeksekusi kode dari input user.
+- Jadwal dan state hanya catatan lokal tanpa timer baru.
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency berat. Perintah lama dan alias tetap bekerja.
+
+## v29.0.0
 
 Rynn v29.0.0 memperdalam data pengetahuan dan alat owner yang sudah ada. Tidak ada keluarga fitur baru yang ditambahkan.
 

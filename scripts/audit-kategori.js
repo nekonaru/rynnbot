@@ -3,6 +3,11 @@
 import { daftarCommandV2 } from "../lib/command-registry.js";
 
 const ATURAN = [
+	[/^(antreantambah|antreanlihat|antreanjalan|antreanjeda|antreanlanjut|antreanhapus|antreanstatistik|antreanuji|prosescek|prosestambah|proseslepas|prosesstatistik|prosesuji|jalurcek|jalurbbersih|jalurdftar)$/, "BOT"],
+	[/^(cacheinfov30|cacheukuran|cachekunci|cachehapus|logringkasv30|logcariv30|logeksporv30|logstatistik|waktulokal|waktuserver30|waktuzona|jadwalinternal|jadwaltambah|jadwalhapus|jadwalstatus|jadwaluji|statedaftar|stateukuran|statebersihv30|stateuji|statebatas|stateriwayat|statepapan|stateaudit)$/, "OWNER"],
+	[/^(questlihat|questtandai|questklaim|questharian|questminggu|questpapan|questhadiah|queststatistik)$/, "KOMUNITAS"],
+	[/^(saldoringkas|saldodetail|saldopindah|saldoriwayat|saldorekap|saldorekonsiliasi|saldolimit|saldopoin)$/, "EKONOMI"],
+	[/^(datasumberv30|datacari|datadetail|dataacak|datastatistik|datavalidasiv30|dataduplikat|dataeksporv30)$/, "STATISTIK"],
 	[/^(gunungcari|gunungdetail|gunungbanding|gunungacak|danaucari|danaudetail|pulaucari|pulaudetail|sungaicari|sungaidetail|provinsicari|provinsidetail|kotacari|budayacari|budayadetail|bahasadaerahcari|bahasadaerahdetail|lagudaerahcari|kulinercari|kulinerdetail)$/, "PENCARIAN"],
 	[/^(negaracari|negaradetail|ibukotacari|matauangcari|matauangkonversi|sejarahcari|sejarahtahun|tokohcari|tokohdetail|haribersejarahtanggal|haribersejarahhariini|olahragacari|olahragadetail)$/, "UMUM"],
 	[/^(peribahasacari|peribahasamakna|peribahasaacak|pantunbaru|puisibaru|surattemplat|suratbuat|namabayicariv29|namabayirekomendasi|sinonimcariv29|antonimcariv29|singkatancariv29|kataacak|katastatistik|terjemahcepat)$/, "AI"],

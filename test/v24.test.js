@@ -163,6 +163,6 @@ test("perintah v24 terdaftar sebagai owner", () => {
 	const baru = nama.map((c) => daftar.find((e) => e.command === c));
 	assert.equal(baru.filter(Boolean).length, 51);
 	assert.equal(baru.every((e) => e?.role === "owner" && e?.kategori === "OWNER"), true);
-	assert.equal(jumlahCase(), 1650);
+	assert.equal(jumlahCase(), 1714);
 	assert.match(bangunIndeksMenu(), /owner/i);
 });
