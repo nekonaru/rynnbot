@@ -1,6 +1,49 @@
 # Changelog
 
-﻿## v28.0.0
+﻿## v29.0.0
+
+Rynn v29.0.0 memperdalam data pengetahuan dan alat owner yang sudah ada. Tidak ada keluarga fitur baru yang ditambahkan.
+
+### Geografi dan sejarah
+
+- 20 perintah gunung, danau, pulau, sungai, provinsi, kota, budaya, bahasa daerah, lagu daerah, dan kuliner dari dataset lokal.
+- 13 perintah negara, ibu kota, mata uang, sejarah, tokoh, hari bersejarah, dan olahraga dari data yang sudah ada.
+- Tidak ada entri baru yang dikarang. Semua hasil dibatasi maksimal 10 entri per pencarian.
+
+### Bahasa dan owner
+
+- 15 perintah peribahasa, pantun, puisi, surat, nama bayi, sinonim, antonim, singkatan, dan terjemah lokal.
+- 15 perintah backup, restore uji, relay, deploy, mode, cache, log, diagnosa, dan papan owner.
+- Konten kreatif ditulis dari pola aman, bukan klaim fakta.
+
+### Keamanan dan media
+
+- 12 perintah akses, blacklist, whitelist, filter, aturan grup, dan statistik spam dengan gate yang sesuai.
+- 12 perintah info video, unggah, konversi, gambar, stiker, wallpaper, kartu pos, dan statistik media. Tidak ada jaringan atau penulisan berkas nyata.
+
+### Arsitektur
+
+- Enam modul murni di `lib/v29/` plus `indeks.js` sebagai registi.
+- Aturan audit kategori diperluas dengan nama perintah v29 secara eksplisit agar tidak salah mencocokkan perintah lama.
+- Registry, indeks menu, dan `docs/COMMANDS.md` tetap dihasilkan dari satu sumber.
+
+### Audit
+
+- 6 tes unit baru di `test/v29.test.js`. Total **301 tes lolos**.
+- `npm run check` lolos (332 file).
+- Coverage: 93,20 persen baris, 75,15 persen cabang, 90,33 persen fungsi.
+- Audit router: 1650 case, 1357 perintah menu, nol duplikat, nol menu tanpa case.
+- Audit menu: 1357 perintah, 14 kategori, nol kategori asing.
+- Audit kategori: nol perintah salah kategori.
+
+### Batas
+
+- Mata uang hanya memakai data yang ada. Konversi beda mata uang ditolak bila tidak ada nilai tukar.
+- Restore uji hanya mencatat permintaan, tidak menimpa data.
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency berat. Perintah lama dan alias tetap bekerja.
+
+## v28.0.0
 
 Rynn v28.0.0 memperdalam modul matematika, sains, media, game, dan prestasi yang sudah ada. Tidak ada keluarga fitur baru yang ditambahkan.
 

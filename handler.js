@@ -1,4 +1,5 @@
 import "./settings.js";
+import { ringkasV29, statusV29, geografi as geografiV29, sejarah as sejarahV29, bahasa as bahasaV29, owner as ownerV29, keamanan as keamananV29, media as mediaV29 } from "./lib/v29/indeks.js";
 import { ringkasV28, statusV28, matematika as matematikaV28, sains as sainsV28, media as mediaV28, game as gameV28, prestasi as prestasiV28, konsistensi as konsistensiV28 } from "./lib/v28/indeks.js";
 import { ringkasV27, statusV27, produktivitas as produktivitasV27, arsip as arsipV27, kursus as kursusV27, inventaris as inventarisV27, sosial as sosialV27, keamanan as keamananV27, teks as teksV27 } from "./lib/v27/indeks.js";
 import { ringkasV26, statusV26, ai as aiV26, laporan as laporanV26, pencarian as pencarianV26, game as gameV26, moderasi as moderasiV26, media as mediaV26, profil as profilV26, bot as botV26 } from "./lib/v26/indeks.js";
@@ -6327,6 +6328,19 @@ ${bangunIndeksMenu(setv, prefix)}
 ├ *Time* : ${date_time}
 ╰──────❍
 ╭──❍「 *UMUM* 」❍
+│${setv} ${prefix}negaracari
+│${setv} ${prefix}negaradetail
+│${setv} ${prefix}ibukotacari
+│${setv} ${prefix}matauangcari
+│${setv} ${prefix}matauangkonversi
+│${setv} ${prefix}sejarahcari
+│${setv} ${prefix}sejarahtahun
+│${setv} ${prefix}tokohcari
+│${setv} ${prefix}tokohdetail
+│${setv} ${prefix}haribersejarahtanggal
+│${setv} ${prefix}haribersejarahhariini
+│${setv} ${prefix}olahragacari
+│${setv} ${prefix}olahragadetail
 │${setv} ${prefix}arsipcari
 │${setv} ${prefix}arsiptanggal
 │${setv} ${prefix}arsipringkas
@@ -7075,6 +7089,21 @@ ${bangunIndeksMenu(setv, prefix)}
 │${setv} ${prefix}datasetpenuh
 ╰─┬────❍
 ╭─┴❍「 *AI* 」❍
+│${setv} ${prefix}peribahasacari
+│${setv} ${prefix}peribahasamakna
+│${setv} ${prefix}peribahasaacak
+│${setv} ${prefix}pantunbaru
+│${setv} ${prefix}puisibaru
+│${setv} ${prefix}surattemplat
+│${setv} ${prefix}suratbuat
+│${setv} ${prefix}namabayicariv29
+│${setv} ${prefix}namabayirekomendasi
+│${setv} ${prefix}sinonimcariv29
+│${setv} ${prefix}antonimcariv29
+│${setv} ${prefix}singkatancariv29
+│${setv} ${prefix}kataacak
+│${setv} ${prefix}katastatistik
+│${setv} ${prefix}terjemahcepat
 │${setv} ${prefix}ailaporandompet
 │${setv} ${prefix}aipet
 │${setv} ${prefix}aikebun
@@ -7154,6 +7183,18 @@ ${bangunIndeksMenu(setv, prefix)}
 │${setv} ${prefix}urlcode
 ╰─┬────❍
 ╭─┴❍「 *MEDIA* 」❍
+│${setv} ${prefix}ytinfo
+│${setv} ${prefix}ytdaftarformat
+│${setv} ${prefix}uploadinfo
+│${setv} ${prefix}uploadriwayat
+│${setv} ${prefix}konversidaftar
+│${setv} ${prefix}konversiinfo
+│${setv} ${prefix}gambarinfo
+│${setv} ${prefix}stikerpaketv29
+│${setv} ${prefix}stikertambah
+│${setv} ${prefix}wallpaperteksv29
+│${setv} ${prefix}kartuposbuat
+│${setv} ${prefix}mediastatistik
 │${setv} ${prefix}mediaaudiospesifikasi
 │${setv} ${prefix}mediapttspesifikasi
 │${setv} ${prefix}mediagifspesifikasi
@@ -7243,6 +7284,26 @@ ${bangunIndeksMenu(setv, prefix)}
 │${setv} ${prefix}animemenu
 ╰─┬────❍
 ╭─┴❍「 *PENCARIAN* 」❍
+│${setv} ${prefix}gunungcari
+│${setv} ${prefix}gunungdetail
+│${setv} ${prefix}gunungbanding
+│${setv} ${prefix}gunungacak
+│${setv} ${prefix}danaucari
+│${setv} ${prefix}danaudetail
+│${setv} ${prefix}pulaucari
+│${setv} ${prefix}pulaudetail
+│${setv} ${prefix}sungaicari
+│${setv} ${prefix}sungaidetail
+│${setv} ${prefix}provinsicari
+│${setv} ${prefix}provinsidetail
+│${setv} ${prefix}kotacari
+│${setv} ${prefix}budayacari
+│${setv} ${prefix}budayadetail
+│${setv} ${prefix}bahasadaerahcari
+│${setv} ${prefix}bahasadaerahdetail
+│${setv} ${prefix}lagudaerahcari
+│${setv} ${prefix}kulinercari
+│${setv} ${prefix}kulinerdetail
 │${setv} ${prefix}sainsunsur
 │${setv} ${prefix}sainsplanet
 │${setv} ${prefix}sainsfauna
@@ -7450,6 +7511,18 @@ ${bangunIndeksMenu(setv, prefix)}
 │${setv} ${prefix}laporanuang
 ╰─┬────❍
 ╭─┴❍「 *KEAMANAN* 」❍
+│${setv} ${prefix}aksesdaftar
+│${setv} ${prefix}aksescek
+│${setv} ${prefix}aksesatur
+│${setv} ${prefix}blacklistdaftar
+│${setv} ${prefix}blacklisttambah
+│${setv} ${prefix}blacklistlepas
+│${setv} ${prefix}whitelistdaftar
+│${setv} ${prefix}filterdaftar
+│${setv} ${prefix}filtertambah
+│${setv} ${prefix}filterlepas
+│${setv} ${prefix}aturangrup
+│${setv} ${prefix}spamstatistik
 │${setv} ${prefix}privasilih
 │${setv} ${prefix}privasiekspor
 │${setv} ${prefix}privasihapus
@@ -7509,6 +7582,21 @@ ${bangunIndeksMenu(setv, prefix)}
 │${setv} ${prefix}aksespulihkan
 ╰─┬────❍
 ╭─┴❍「 *OWNER* 」❍
+│${setv} ${prefix}backupbuat
+│${setv} ${prefix}backupverifikasiv29
+│${setv} ${prefix}backupdaftar
+│${setv} ${prefix}restoreuji
+│${setv} ${prefix}relaystatusv29
+│${setv} ${prefix}deploystatusv29
+│${setv} ${prefix}modedaftar
+│${setv} ${prefix}modepakai
+│${setv} ${prefix}modesekarang
+│${setv} ${prefix}cachebersihv29
+│${setv} ${prefix}logringkasv29
+│${setv} ${prefix}logcari
+│${setv} ${prefix}diagnosapenuhv29
+│${setv} ${prefix}waktuserver
+│${setv} ${prefix}papanowner
 │${setv} ${prefix}kesehatanskor
 │${setv} ${prefix}kesehatanrincian
 │${setv} ${prefix}kesehatansejarah
@@ -17481,6 +17569,769 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".levelsyarat <level>", catatan: "Syarat tiap level" });
 					const hasil = prestasiV28.levelSyarat(Number(mt[0]));
 					return kirimRespons(m, { judul: "Syarat level", isi: ringkasV28(hasil) || formatKosong() });
+				}
+				break;
+			case "gunungcari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".gunungcari <kata>", catatan: "Cari gunung" });
+					const hasil = geografiV29.gunungCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Gunung", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "gunungdetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".gunungdetail <nama>", catatan: "Detail gunung" });
+					const hasil = geografiV29.gunungDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Gunung", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "gunungbanding":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".gunungbanding <a> <b>", catatan: "Bandingkan gunung" });
+					const hasil = geografiV29.gunungBanding(mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Perbandingan", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "gunungacak":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = geografiV29.gunungAcak();
+					return kirimRespons(m, { judul: "Gunung acak", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "danaucari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".danaucari <kata>", catatan: "Cari danau" });
+					const hasil = geografiV29.danauCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Danau", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "danaudetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".danauDetail <nama>", catatan: "Detail danau" });
+					const hasil = geografiV29.danauDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Danau", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "pulaucari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pulaucari <kata>", catatan: "Cari pulau" });
+					const hasil = geografiV29.pulauCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Pulau", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "pulaudetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pulauDetail <nama>", catatan: "Detail pulau" });
+					const hasil = geografiV29.pulauDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Pulau", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sungaicari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sungaicari <kata>", catatan: "Cari sungai" });
+					const hasil = geografiV29.sungaiCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Sungai", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sungaidetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sungaiDetail <nama>", catatan: "Detail sungai" });
+					const hasil = geografiV29.sungaiDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Sungai", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "provinsicari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".provinsicari <kata>", catatan: "Cari provinsi" });
+					const hasil = geografiV29.provinsiCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Provinsi", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "provinsidetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".provinsiDetail <nama>", catatan: "Detail provinsi" });
+					const hasil = geografiV29.provinsiDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Provinsi", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kotacari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kotacari <kata>", catatan: "Cari kota" });
+					const hasil = geografiV29.kotaCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Kota", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "budayacari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".budayacari <kata>", catatan: "Cari budaya" });
+					const hasil = geografiV29.budayaCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Budaya", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "budayadetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".budayaDetail <nama>", catatan: "Detail budaya" });
+					const hasil = geografiV29.budayaDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Budaya", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "bahasadaerahcari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".bahasadaerahcari <kata>", catatan: "Cari bahasa daerah" });
+					const hasil = geografiV29.bahasaDaerahCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Bahasa daerah", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "bahasadaerahdetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".bahasadaerahDetail <nama>", catatan: "Detail bahasa daerah" });
+					const hasil = geografiV29.bahasaDaerahDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Bahasa daerah", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "lagudaerahcari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".lagudaerahcari <kata>", catatan: "Cari lagu daerah" });
+					const hasil = geografiV29.laguDaerahCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Lagu daerah", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kulinercari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kulinerCari <kata>", catatan: "Cari kuliner" });
+					const hasil = geografiV29.kulinerCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Kuliner", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kulinerdetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kulinerdetail <nama>", catatan: "Detail kuliner" });
+					const hasil = geografiV29.kulinerDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Kuliner", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "negaracari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".negaraCari <kata>", catatan: "Cari negara" });
+					const hasil = sejarahV29.negaraCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Negara", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "negaradetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".negaraDetail <nama>", catatan: "Detail negara" });
+					const hasil = sejarahV29.negaraDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Negara", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ibukotacari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ibukotaCari <kata>", catatan: "Cari ibu kota" });
+					const hasil = sejarahV29.ibukotaCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Ibu kota", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "matauangcari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matauangCari <kata>", catatan: "Cari mata uang" });
+					const hasil = sejarahV29.mataUangCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Mata uang", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "matauangkonversi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matauangKonversi <dari> <ke> <jumlah>", catatan: "Konversi mata uang simulasi" });
+					const hasil = sejarahV29.mataUangKonversi(mt[0], mt[1], Number(mt[2]));
+					return kirimRespons(m, { judul: "Konversi", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sejarahcari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sejarahcari <kata>", catatan: "Cari sejarah" });
+					const hasil = sejarahV29.sejarahCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Sejarah", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sejarahtahun":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sejarahtahun <tahun>", catatan: "Sejarah berdasarkan tahun" });
+					const hasil = sejarahV29.sejarahTahun(mt[0]);
+					return kirimRespons(m, { judul: "Sejarah", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tokohcari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tokohCari <kata>", catatan: "Cari tokoh" });
+					const hasil = sejarahV29.tokohCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Tokoh", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tokohdetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tokohdetail <nama>", catatan: "Detail tokoh" });
+					const hasil = sejarahV29.tokohDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Tokoh", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "haribersejarahtanggal":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".haribersejarahtanggal <tanggal>", catatan: "Peristiwa berdasarkan tanggal" });
+					const hasil = sejarahV29.hariBersejarahTanggal(mt[0]);
+					return kirimRespons(m, { judul: "Hari bersejarah", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "haribersejarahhariini":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = sejarahV29.hariBersejarahHariIni();
+					return kirimRespons(m, { judul: "Hari ini", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "olahragacari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".olahragacari <kata>", catatan: "Cari olahraga" });
+					const hasil = sejarahV29.olahragaCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Olahraga", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "olahragadetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".olahragadetail <nama>", catatan: "Detail olahraga" });
+					const hasil = sejarahV29.olahragaDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Olahraga", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "peribahasacari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".peribahasacari <kata>", catatan: "Cari peribahasa" });
+					const hasil = bahasaV29.peribahasaCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Peribahasa", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "peribahasamakna":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".peribahasamakna <nama>", catatan: "Makna peribahasa" });
+					const hasil = bahasaV29.peribahasaMakna(mt.join(' '));
+					return kirimRespons(m, { judul: "Makna", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "peribahasaacak":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = bahasaV29.peribahasaAcak();
+					return kirimRespons(m, { judul: "Peribahasa", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "pantunbaru":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pantunBuat <teks>", catatan: "Buat pantun" });
+					const hasil = bahasaV29.pantunBuat(mt.join(' '));
+					return kirimRespons(m, { judul: "Pantun", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "puisibaru":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".puisiBuat <teks>", catatan: "Buat puisi" });
+					const hasil = bahasaV29.puisiBuat(mt.join(' '));
+					return kirimRespons(m, { judul: "Puisi", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "surattemplat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = bahasaV29.suratTemplat();
+					return kirimRespons(m, { judul: "Surat", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "suratbuat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".suratBuat <nama> <isi>", catatan: "Isi templat surat" });
+					const hasil = bahasaV29.suratBuat(mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Surat", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "namabayicariv29":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".namaBayiCari <kata>", catatan: "Cari nama bayi" });
+					const hasil = bahasaV29.namaBayiCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Nama bayi", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "namabayirekomendasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".namaBayiRekomendasi <awalan>", catatan: "Rekomendasi nama bayi" });
+					const hasil = bahasaV29.namaBayiRekomendasi(mt[0]);
+					return kirimRespons(m, { judul: "Rekomendasi", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sinonimcariv29":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sinonimCari <kata>", catatan: "Cari sinonim" });
+					const hasil = bahasaV29.sinonimCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Sinonim", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "antonimcariv29":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".antonimCari <kata>", catatan: "Cari antonim" });
+					const hasil = bahasaV29.antonimCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Antonim", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "singkatancariv29":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".singkatanCari <kata>", catatan: "Cari singkatan" });
+					const hasil = bahasaV29.singkatanCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Singkatan", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kataacak":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = bahasaV29.kataAcak();
+					return kirimRespons(m, { judul: "Kata", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "katastatistik":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = bahasaV29.kataStatistik(db);
+					return kirimRespons(m, { judul: "Statistik kata", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "terjemahcepat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".terjemahCepat <kata>", catatan: "Terjemah cepat lokal" });
+					const hasil = bahasaV29.terjemahCepat(mt.join(' '));
+					return kirimRespons(m, { judul: "Terjemahan", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "backupbuat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ownerV29.backupBuat(db);
+					return kirimRespons(m, { judul: "Backup", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "backupverifikasiv29":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ownerV29.backupVerifikasi(db);
+					return kirimRespons(m, { judul: "Verifikasi", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "backupdaftar":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ownerV29.backupDaftar(db);
+					return kirimRespons(m, { judul: "Backup", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "restoreuji":
+				{
+					if (!isCreator) return m.reply(mess.owner);
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".restoreuji <berkas>", catatan: "Uji restore" });
+					const hasil = ownerV29.restoreUji(db, mt[0]);
+					return kirimRespons(m, { judul: "Uji restore", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "relaystatusv29":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ownerV29.relayStatus(db);
+					return kirimRespons(m, { judul: "Relay", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "deploystatusv29":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ownerV29.deployStatus(db);
+					return kirimRespons(m, { judul: "Deploy", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "modedaftar":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ownerV29.modeDaftar();
+					return kirimRespons(m, { judul: "Mode", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "modepakai":
+				{
+					if (!isCreator) return m.reply(mess.owner);
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".modepakai <nama>", catatan: "Pakai mode" });
+					const hasil = ownerV29.modePakai(db, mt[0]);
+					return kirimRespons(m, { judul: "Mode", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "modesekarang":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ownerV29.modeSekarang(db);
+					return kirimRespons(m, { judul: "Mode", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "cachebersihv29":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ownerV29.cacheBersih(db);
+					return kirimRespons(m, { judul: "Cache", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "logringkasv29":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ownerV29.logRingkas(db, 10);
+					return kirimRespons(m, { judul: "Log", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "logcari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".logcari <kata>", catatan: "Cari log" });
+					const hasil = ownerV29.logCari(db, mt.join(' '));
+					return kirimRespons(m, { judul: "Log", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "diagnosapenuhv29":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ownerV29.diagnosaPenuh(global, db);
+					return kirimRespons(m, { judul: "Diagnosa", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "waktuserver":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ownerV29.waktuServer(global);
+					return kirimRespons(m, { judul: "Waktu server", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "papanowner":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ownerV29.papanOwner(db);
+					return kirimRespons(m, { judul: "Papan owner", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "aksesdaftar":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = keamananV29.aksesDaftar(db);
+					return kirimRespons(m, { judul: "Akses", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "aksescek":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".aksescek <perintah>", catatan: "Cek akses" });
+					const hasil = keamananV29.aksesCek(db, mt[0]);
+					return kirimRespons(m, { judul: "Akses", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "aksesatur":
+				{
+					if (!isCreator) return m.reply(mess.owner);
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".aksesatur <perintah> <role>", catatan: "Atur akses" });
+					const hasil = keamananV29.aksesAtur(db, mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Akses", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "blacklistdaftar":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = keamananV29.blacklistDaftar(db);
+					return kirimRespons(m, { judul: "Blacklist", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "blacklisttambah":
+				{
+					if (!isCreator) return m.reply(mess.owner);
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".blacklisttambah <jid> <alasan> confirm", catatan: "Tambah blacklist" });
+					const hasil = keamananV29.blacklistTambah(db, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Blacklist", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "blacklistlepas":
+				{
+					if (!isCreator) return m.reply(mess.owner);
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".blacklistlepas <jid> confirm", catatan: "Lepas blacklist" });
+					const hasil = keamananV29.blacklistLepas(db, mt[0]);
+					return kirimRespons(m, { judul: "Blacklist", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "whitelistdaftar":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = keamananV29.whitelistDaftar(db);
+					return kirimRespons(m, { judul: "Whitelist", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "filterdaftar":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = keamananV29.filterDaftar(db, m.chat);
+					return kirimRespons(m, { judul: "Filter", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "filtertambah":
+				{
+					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".filtertambah <kata>", catatan: "Tambah kata terfilter" });
+					const hasil = keamananV29.filterTambah(db, m.chat, mt.join(' '));
+					return kirimRespons(m, { judul: "Filter", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "filterlepas":
+				{
+					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".filterlepas <kata>", catatan: "Lepas kata terfilter" });
+					const hasil = keamananV29.filterLepas(db, m.chat, mt.join(' '));
+					return kirimRespons(m, { judul: "Filter", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "aturangrup":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = keamananV29.aturanGrup(db, m.chat);
+					return kirimRespons(m, { judul: "Aturan grup", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "spamstatistik":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = keamananV29.spamStatistik(db, m.chat);
+					return kirimRespons(m, { judul: "Spam", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ytinfo":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ytinfo <url>", catatan: "Info tautan video" });
+					const hasil = mediaV29.ytInfo(mt[0]);
+					return kirimRespons(m, { judul: "Info video", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ytdaftarformat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = mediaV29.ytDaftarFormat();
+					return kirimRespons(m, { judul: "Format", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "uploadinfo":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = mediaV29.uploadInfo();
+					return kirimRespons(m, { judul: "Unggah", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "uploadriwayat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = mediaV29.uploadRiwayat(u);
+					return kirimRespons(m, { judul: "Riwayat unggah", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "konversidaftar":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = mediaV29.konversiDaftar();
+					return kirimRespons(m, { judul: "Konversi", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "konversiinfo":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".konversiinfo <nama>", catatan: "Info konversi" });
+					const hasil = mediaV29.konversiInfo(mt[0]);
+					return kirimRespons(m, { judul: "Konversi", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "gambarinfo":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".gambarinfo <teks>", catatan: "Info gambar lokal" });
+					const hasil = mediaV29.gambarInfo(mt.join(' '));
+					return kirimRespons(m, { judul: "Gambar", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "stikerpaketv29":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = mediaV29.stikerPaket(u);
+					return kirimRespons(m, { judul: "Paket stiker", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "stikertambah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".stikertambah <paket> <nama>", catatan: "Tambah stiker" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = mediaV29.stikerTambah(u, mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Stiker", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "wallpaperteksv29":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".wallpaperteksv29 <teks>", catatan: "Wallpaper teks" });
+					const hasil = mediaV29.wallpaperTeks(mt.join(' '));
+					return kirimRespons(m, { judul: "Wallpaper", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kartuposbuat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kartuposbuat <nama> <pesan>", catatan: "Buat kartu pos" });
+					const hasil = mediaV29.kartuPosBuat(mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Kartu pos", isi: ringkasV29(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediastatistik":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = mediaV29.mediaStatistik(u);
+					return kirimRespons(m, { judul: "Statistik media", isi: ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 			case "bantuan":
