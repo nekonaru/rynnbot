@@ -1,5 +1,13 @@
 # Changelog
 
+## v36.0.1
+
+Rynn v36.0.1 memperbaiki peringatan registry yang muncul pada checkout segar.
+
+### Perbaikan bug
+
+- **Pemeriksaan metadata.** Registry kini membandingkan jumlah case, bukan ukuran berkas, agar perbedaan akhir baris tidak memicu peringatan palsu.
+
 ## v36.0.0
 
 Rynn v36.0.0 merapikan menu dan menyatukan perintah yang sama dengan aksi berbeda. Tidak ada keluarga fitur baru.

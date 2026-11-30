@@ -34,7 +34,7 @@ for (const g of grup) {
 		meta[nama] = { alias: g.nama.filter((x) => x !== nama), role, biayaLimit };
 	}
 }
-const hasil = { versi: 35, jumlah: Object.keys(meta).length, ukuranHandler: fs.statSync("handler.js").size, meta };
+const hasil = { versi: 35, jumlah: Object.keys(meta).length, meta };
 const tujuan = process.argv.includes("--check") ? null : "lib/metadata-case.json";
 if (tujuan) {
 	fs.writeFileSync(tujuan, JSON.stringify(hasil, null, "\t") + "\n");
