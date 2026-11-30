@@ -3,6 +3,13 @@
 import { daftarCommandV2 } from "../lib/command-registry.js";
 
 const ATURAN = [
+	[/^(progreslihat|progresrincian|progrestarget|progreshadiah|progresklaim|progrespapan|progresriwayat|progresstatistik|belajarjalur32|belajarmateri32|belajarkuis32|belajarnilai32|belajarsertifikat32|kartustatistik32|kartulanju|bahasaharian32|laporharian32|lapormingguan32|laporbulanan32|laporekspor32|carisemua|cariperintah32|caridata32|cariaksi)$/, "STATISTIK"],
+	[/^(skorgabungan|skorsumber|skorpapantepadu|skormusim32|ligaklasemen|ligajadwal|ligatransfer|ligajuara)$/, "TURNAMEN"],
+	[/^(ekonomiringkas|ekonomiarus|ekonomiproyek|ekonomiutang|ekonomiasuransi|ekonomipajak|ekonomikoperasi|ekonomirekap)$/, "EKONOMI"],
+	[/^(komunitaspapan|komunitasanggota|komunitasreputasi|komunitasproyek|komunitassurvei|komunitasapresiasi|komunitasaturan|komunitasstatistik32)$/, "KOMUNITAS"],
+	[/^(mediapapan|mediaalbum|mediastiker32|mediafavorit32|mediakartu32|mediaanimasi32|mediakonversi|mediastatistik32)$/, "MEDIA"],
+	[/^(sistemgambaran|sistemkesehatan|sistemmodul|sistemstate|sistemantrean|sistemotomasi|sistembackup|sistemlaporan)$/, "OWNER"],
+	[/^(asistenringkas|asistensaran|asistenrencana|asistencatat|asistenpengingat|asistenpersona|asistenkuota|asistenriwayat)$/, "AI"],
 	[/^(pengingatbuat|pengingatlihat|pengingatubah|pengingathapus|pengingatdaftar|pengingataktif|pengingatmati|pengingatriwayat|pengingatuji|favorittambah|favorithapus|favoritlihat|favoritkategori|favoritcari|favoritpapan|favoritstatistik|favoritekspor|identitasbuat|identitaslihat|identitasubah|identitasbagikan|identitaspapan|gelardaftar|gelarberi|gelarpapan)$/, "UMUM"],
 	[/^(acakangka|acakkata31|acakwarna|acaknama|acaksandi|acaktoken|acakkode|acakpola|acakdaftar|acakstatistik|tebakangkamulai|tebakangkjawab|tebakwarnamulai|tebakwarnajawab|tebakhurufmulai|puzzleangkabuat|puzzlekatabuat|sudokuspec|spec2048|wordlespec)$/, "GAME"],
 	[/^(asuransidaftar|asuransiikut|asuransiklaim31|asuransipolis|pajakhitung|pajakbayar|pajakriwayat|pajaksimulasi31|lelangbuat|lelangtawar|lelangtutup|lelanghasil|lelangpapan|iurandaftar|iuranbayar|koperasidividen31)$/, "EKONOMI"],

@@ -1,6 +1,50 @@
 # Changelog
 
-﻿## v31.0.0
+﻿## v32.0.0
+
+Rynn v32.0.0 menyatukan fitur yang sudah ada yang sebelumnya berjalan terpisah. Tidak ada keluarga fitur baru yang ditambahkan.
+
+### Sistem terpadu
+
+- 8 perintah progres gabungan: level, quest, prestasi, poin, hadiah, dan papan lintas fitur.
+- 8 perintah skor dan liga terpadu dari game, turnamen, dan papan yang sudah ada.
+- 8 perintah pembelajaran terpadu dari kursus, kartu, kuis, dan dataset lokal.
+
+### Ekonomi, komunitas, dan media
+
+- 8 perintah ekonomi ringkas yang menggabungkan saldo, utang, asuransi, pajak, koperasi, dan rekap.
+- 8 perintah komunitas terpadu dari grup, reputasi, proyek, survei, dan apresiasi.
+- 8 perintah media terpadu dari album, stiker, favorit, kartu, animasi, dan konversi.
+
+### Sistem, asisten, dan laporan
+
+- 8 perintah gambaran sistem, kesehatan, modul, state, antrean, otomasi, backup, dan laporan.
+- 8 perintah asisten untuk ringkasan, saran, rencana, catatan, pengingat, persona, kuota, dan riwayat.
+- 8 perintah laporan harian, mingguan, bulanan, ekspor, serta pencarian semua, perintah, data, dan aksi.
+
+### Arsitektur
+
+- Sembilan modul murni di `lib/v32/` plus `indeks.js` sebagai registi.
+- Modul membaca dan menggabungkan state existing. Tulisan yang ada terbatas pada klaim progres lewat `ubahSaldo`, catatan asisten, dan simulasi transfer liga tanpa mutasi database asli.
+- Audit deskripsi diperluas untuk perintah v32. Audit kategori, internal, dan router tetap berjalan di CI.
+- Menu tetap satu pesan dan diringkas per keluarga aksi.
+
+### Audit
+
+- 6 tes unit baru di `test/v32.test.js`. Total **321 tes lolos**.
+- `npm run check` lolos (363 file).
+- Coverage: 92,73 persen baris, 75,00 persen cabang, 89,75 persen fungsi.
+- Audit router: 1855 case, 1562 perintah menu, nol duplikat.
+- Audit menu: 1562 perintah, 14 kategori, nol kategori asing.
+- Audit kategori, internal, dan deskripsi: nol masalah.
+
+### Batas
+
+- Semua data berasal dari fitur yang sudah ada. Tidak ada entri faktual baru yang dikarang.
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency berat. Perintah lama dan alias tetap bekerja.
+
+## v31.0.0
 
 Rynn v31.0.0 menambah delapan keluarga fitur baru dan merapikan tampilan `allmenu`.
 

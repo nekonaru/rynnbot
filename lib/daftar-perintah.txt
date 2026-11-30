@@ -1510,3 +1510,82 @@
 │${setv} ${prefix}percobaanlihat
 │${setv} ${prefix}kuncisementara
 │${setv} ${prefix}pemulihanuji
+╭─┴❍「 *STATISTIK* 」❍
+│${setv} ${prefix}progreslihat
+│${setv} ${prefix}progresrincian
+│${setv} ${prefix}progrestarget
+│${setv} ${prefix}progreshadiah
+│${setv} ${prefix}progresklaim
+│${setv} ${prefix}progrespapan
+│${setv} ${prefix}progresriwayat
+│${setv} ${prefix}progresstatistik
+│${setv} ${prefix}belajarjalur32
+│${setv} ${prefix}belajarmateri32
+│${setv} ${prefix}belajarkuis32
+│${setv} ${prefix}belajarnilai32
+│${setv} ${prefix}belajarsertifikat32
+│${setv} ${prefix}kartustatistik32
+│${setv} ${prefix}kartulanju
+│${setv} ${prefix}bahasaharian32
+│${setv} ${prefix}laporharian32
+│${setv} ${prefix}lapormingguan32
+│${setv} ${prefix}laporbulanan32
+│${setv} ${prefix}laporekspor32
+│${setv} ${prefix}carisemua
+│${setv} ${prefix}cariperintah32
+│${setv} ${prefix}caridata32
+│${setv} ${prefix}cariaksi
+╭─┴❍「 *TURNAMEN* 」❍
+│${setv} ${prefix}skorgabungan
+│${setv} ${prefix}skorsumber
+│${setv} ${prefix}skorpapantepadu
+│${setv} ${prefix}skormusim32
+│${setv} ${prefix}ligaklasemen
+│${setv} ${prefix}ligajadwal
+│${setv} ${prefix}ligatransfer
+│${setv} ${prefix}ligajuara
+╭─┴❍「 *EKONOMI* 」❍
+│${setv} ${prefix}ekonomiringkas
+│${setv} ${prefix}ekonomiarus
+│${setv} ${prefix}ekonomiproyek
+│${setv} ${prefix}ekonomiutang
+│${setv} ${prefix}ekonomiasuransi
+│${setv} ${prefix}ekonomipajak
+│${setv} ${prefix}ekonomikoperasi
+│${setv} ${prefix}ekonomirekap
+╭─┴❍「 *KOMUNITAS* 」❍
+│${setv} ${prefix}komunitaspapan
+│${setv} ${prefix}komunitasanggota
+│${setv} ${prefix}komunitasreputasi
+│${setv} ${prefix}komunitasproyek
+│${setv} ${prefix}komunitassurvei
+│${setv} ${prefix}komunitasapresiasi
+│${setv} ${prefix}komunitasaturan
+│${setv} ${prefix}komunitasstatistik32
+╭─┴❍「 *MEDIA* 」❍
+│${setv} ${prefix}mediapapan
+│${setv} ${prefix}mediaalbum
+│${setv} ${prefix}mediastiker32
+│${setv} ${prefix}mediafavorit32
+│${setv} ${prefix}mediakartu32
+│${setv} ${prefix}mediaanimasi32
+│${setv} ${prefix}mediakonversi
+│${setv} ${prefix}mediastatistik32
+╭─┴❍「 *OWNER* 」❍
+│${setv} ${prefix}sistemgambaran
+│${setv} ${prefix}sistemkesehatan
+│${setv} ${prefix}sistemmodul
+│${setv} ${prefix}sistemstate
+│${setv} ${prefix}sistemantrean
+│${setv} ${prefix}sistemotomasi
+│${setv} ${prefix}sistembackup
+│${setv} ${prefix}sistemlaporan
+╭─┴❍「 *AI* 」❍
+│${setv} ${prefix}asistenringkas
+│${setv} ${prefix}asistensaran
+│${setv} ${prefix}asistenrencana
+│${setv} ${prefix}asistencatat
+│${setv} ${prefix}asistenpengingat
+│${setv} ${prefix}asistenpersona
+│${setv} ${prefix}asistenkuota
+│${setv} ${prefix}asistenriwayat
