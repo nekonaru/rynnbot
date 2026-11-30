@@ -9,15 +9,15 @@ test("router aksi spasi", () => {
 	assert.deepEqual(resolusiAksi("pengumuman", ["buat", "Judul"]), { command: "pengumumanbuat", args: ["Judul"] });
 	assert.deepEqual(resolusiAksi("pet", ["adopsi", "Kucing"]), { command: "petadopsi", args: ["Kucing"] });
 	assert.equal(resolusiAksi("pengumuman", []), null);
-	assert.equal(resolusiAksi("data", ["cari", "x"]), null);
-	assert.equal(daftarAksiDasar().length, 42);
+	assert.deepEqual(resolusiAksi("data", ["cari", "x"]), { command: "datacari", args: ["x"] });
+	assert.equal(daftarAksiDasar().length, 117);
 });
 
 test("case dasar keluarga terpasang", () => {
 	const daftar = daftarCommandV2();
 	const cases = new Set(daftar.map((e) => e.command));
 	for (const d of DASAR_AKSI) assert.equal(cases.has(d), true, d);
-	assert.equal(jumlahCase(), 1985);
+	assert.equal(jumlahCase(), 1988);
 });
 
 test("petunjuk keluarga tanpa aksi", () => {

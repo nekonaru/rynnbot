@@ -4,6 +4,13 @@ import fs from "fs";
 import { daftarCommandV2 } from "../lib/command-registry.js";
 import { keluargaDari } from "../lib/menu-builder.js";
 import { resolusiAksi, DASAR_AKSI } from "../lib/menu-aksi.js";
+import { execFileSync } from "child_process";
+
+const meta = JSON.parse(execFileSync(process.execPath, ["scripts/gen-metadata.js", "--check"], { encoding: "utf8" }));
+const metaCase = new Set(Object.keys(meta.meta));
+const mentah = fs.readFileSync("lib/daftar-perintah.txt", "utf8");
+const entriMentah = [...mentah.matchAll(/│\$\{setv\}\s+\$\{prefix\}([a-z0-9_]+)/g)].map((m) => m[1].toLowerCase());
+const tanpaCaseMentah = [...new Set(entriMentah.filter((n) => !metaCase.has(n)))];
 
 const semua = daftarCommandV2();
 const terlihat = semua.filter((e) => !e.hidden);
@@ -28,6 +35,7 @@ for (const [k, anggota] of keluargaMenu) {
 for (const nama of menu) {
 	if (!cases.has(nama)) masalah.push(`${nama}: entri menu tanpa case`);
 }
+for (const nama of tanpaCaseMentah) masalah.push(`${nama}: baris menu mentah tanpa case`);
 
 // allmenu harus menjadi bagian dari menu, bukan item terpisah.
 if (!menu.has("allmenu")) masalah.push("allmenu tidak ada di dalam daftar kategori");
@@ -55,8 +63,10 @@ if (!(iUser >= 0 && iBot > iUser && iAbout > iBot && iMenu > iAbout)) {
 
 const hasil = {
 	menu: terlihat.length,
+	entriMentah: entriMentah.length,
 	keluarga: keluargaMenu.size,
 	dasarAksi: DASAR_AKSI.size,
+	tanpaCaseMentah,
 	masalah,
 };
 console.log(JSON.stringify(hasil, null, 2));

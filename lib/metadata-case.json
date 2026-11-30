@@ -1,7 +1,7 @@
 {
 	"versi": 35,
-	"jumlah": 1985,
-	"ukuranHandler": 915555,
+	"jumlah": 1988,
+	"ukuranHandler": 915931,
 	"meta": {
 		"shutdown": {
 			"alias": [
@@ -12923,6 +12923,21 @@
 			"biayaLimit": 0
 		},
 		"edukuis": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kota": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"percobaan": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"pemulihan": {
 			"alias": [],
 			"role": "semua",
 			"biayaLimit": 0

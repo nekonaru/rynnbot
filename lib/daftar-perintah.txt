@@ -1,6 +1,5 @@
 ╭─┴❍「 *UMUM* 」❍
 │${setv} ${prefix}allmenu|
-│${setv} ${prefix}allmenu|
 │${setv} ${prefix}negara|
 │${setv} ${prefix}ibukota|
 │${setv} ${prefix}matauang|

@@ -2,7 +2,7 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 898 perintah dalam 14 kategori.
+Total 901 perintah dalam 14 kategori.
 
 ## AI
 
@@ -586,7 +586,9 @@ Total 898 perintah dalam 14 kategori.
 | `.poli` | `.poli` | semua | 0 |
 | `.kunciaplikasi` | `.kunciaplikasi` | semua | 0 |
 | `.daftarkunci` | `.daftarkunci` | semua | 0 |
+| `.percobaan` | `.percobaan` | semua | 0 |
 | `.kuncisementara` | `.kuncisementara` | semua | 0 |
+| `.pemulihan` | `.pemulihan` | semua | 0 |
 
 ## KOMUNITAS
 
@@ -813,6 +815,7 @@ Total 898 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.kota` | `.kota` | semua | 0 |
 | `.bahasadaerah` | `.bahasadaerah` | semua | 0 |
 | `.sains` | `.sains` | semua | 0 |
 | `.cari` | `.cari` | semua | 0 |

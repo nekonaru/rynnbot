@@ -9,7 +9,7 @@ Rynn v36.0.0 merapikan menu dan menyatukan perintah yang sama dengan aksi berbed
 - Isi `.allmenu` kini diawali *INFO USER*, *INFO BOT*, dan *ABOUT*, lalu *KATEGORI MENU*.
 - `.allmenu` ikut terdaftar di dalam daftar kategori, bukan item terpisah.
 - Satu keluarga perintah hanya muncul sekali per kategori. Entri aksi seperti `.pengumumanbuat` tidak lagi menumpuk di menu.
-- Jumlah entri menu turun dari 1650 menjadi 898.
+- Jumlah entri menu turun dari 1650 menjadi 901.
 
 ### Aksi dengan spasi
 
@@ -27,7 +27,11 @@ Rynn v36.0.0 merapikan menu dan menyatukan perintah yang sama dengan aksi berbed
 - 6 tes unit baru di `test/v36.test.js`. Total **349 tes lolos**.
 - `npm run check` lolos (394 berkas).
 - Sembilan audit gabungan: nol masalah.
-- Audit router: 1971 case, 898 perintah menu, nol duplikat.
+- Audit router: 1988 case, 901 perintah menu, nol duplikat.
+
+### Review
+
+Review independen menemukan tujuh masalah, semuanya diperbaiki sebelum rilis. Paling penting: router aksi kini memakai nama perintah awal untuk blacklist, akses, feature flag, PIN, dan otomasi, sehingga sintaks spasi tidak bisa melewati gerbang keamanan. Router juga mencakup 117 keluarga, termasuk `kartu`, `kota`, `percobaan`, dan `pemulihan`. Audit menu membaca sumber menu mentah agar baris tanpa case tidak luput.
 
 ### Batas
 

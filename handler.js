@@ -482,6 +482,7 @@ const sock = async (sock, m, store) => {
 			command = cleanBody.split(/ +/).shift().toLowerCase();
 			args = cleanBody.split(/ +/).slice(1);
 		}
+		const commandAwal = command;
 		if (isCmd) {
 			const diarahkan = resolusiAksi(command, args);
 			if (diarahkan) {
@@ -501,13 +502,13 @@ const sock = async (sock, m, store) => {
 		}
 
 		if (global.maintenance && !isCreator && isCmd) return m.reply(global.maintenancePesan || "Bot sedang dalam perbaikan. Silakan coba lagi nanti.");
-		if (isCmd && !isCreator && Array.isArray(global.db?.globalBlacklist) && global.db.globalBlacklist.includes(command)) return m.reply(`Perintah .${command} sedang dinonaktifkan owner.`);
+		if (isCmd && !isCreator && Array.isArray(global.db?.globalBlacklist) && global.db.globalBlacklist.includes(commandAwal)) return m.reply(`Perintah .${commandAwal} sedang dinonaktifkan owner.`);
 
 		const quoted = m.quoted ? m.quoted : m;
 		const text = (global.q = args.join(" "));
 		const otomasiHasil = [
 			...jalankanEventNyata(db, isCmd ? "perintah" : "pesan", { sender: m.sender, chat: m.chat }),
-			...evaluasiAturanNyata(db, { peristiwa: isCmd ? "perintah" : "pesan", command, role: isCreator ? "owner" : "semua", teks: budy, pengirim: m.sender, grup: m.chat }),
+			...evaluasiAturanNyata(db, { peristiwa: isCmd ? "perintah" : "pesan", command: commandAwal, role: isCreator ? "owner" : "semua", teks: budy, pengirim: m.sender, grup: m.chat }),
 		];
 		for (const a of otomasiHasil) if (a.tipe === "balas") m.reply(a.teks);
 		const mime = (quoted.msg || quoted).mimetype || "";
@@ -874,17 +875,17 @@ const sock = async (sock, m, store) => {
 
 			// Kontrol akses per perintah: role, perintah dimatikan, dan cooldown.
 			if (isCmd && command && !isCreator) {
-				const cek = cekAkses({ db, chat: m.chat, sender: m.sender, command, isCreator, isAdmin: Boolean(m.isAdmin), isPremium, isVip });
+				const cek = cekAkses({ db, chat: m.chat, sender: m.sender, command: commandAwal, isCreator, isAdmin: Boolean(m.isAdmin), isPremium, isVip });
 				if (!cek.ok) return m.reply(cek.alasan);
 			}
-			if (isCmd && command && db.featureFlag && Object.prototype.hasOwnProperty.call(db.featureFlag, command) && !aktifFitur(db, command)) {
-				return m.reply(`Fitur .${command} sedang tidak aktif.`);
+			if (isCmd && commandAwal && db.featureFlag && Object.prototype.hasOwnProperty.call(db.featureFlag, commandAwal) && !aktifFitur(db, command)) {
+				return m.reply(`Fitur .${commandAwal} sedang tidak aktif.`);
 			}
-			if (isCmd && command && butuhPin(db.users[m.sender], command)) {
+			if (isCmd && commandAwal && butuhPin(db.users[m.sender], commandAwal)) {
 				const pin = (budy || "").match(/(?:^|\s)(?:pin|#)(\d{4,6})(?:\s|$)/i)?.[1];
-				if (!pin || !cocokPin(db.users[m.sender], command, pin)) {
-					logKeamanan(db, `pin gagal: ${command}`);
-					return m.reply(`Perintah .${command} dikunci. Tambahkan pin <PIN> di akhir perintah.`);
+				if (!pin || !cocokPin(db.users[m.sender], commandAwal, pin)) {
+					logKeamanan(db, `pin gagal: ${commandAwal}`);
+					return m.reply(`Perintah .${commandAwal} dikunci. Tambahkan pin <PIN> di akhir perintah.`);
 				}
 			}
 			if (casesSet.has(command)) {
@@ -19750,6 +19751,23 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				break;
 
 			case "edukuis":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+			case "kota":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "percobaan":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "pemulihan":
 				{
 					return m.reply(petunjukAksi(command));
 				}
