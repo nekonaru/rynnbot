@@ -150,7 +150,7 @@ Total 1490 perintah dalam 14 kategori.
 | `.nightcore` | `.nightcore` | semua | 0 |
 | `.surat` | `.surat` | semua | 0 |
 | `.cekkhodam` | `.cekkhodam` | semua | 0 |
-| `.bot` | `.bot` | owner | 0 |
+| `.bot` | `.bot[set]` | owner | 0 |
 | `.botmenu` | `.botmenu` | semua | 0 |
 | `.botdiagnosis` | `.botdiagnosis` | owner | 0 |
 | `.botmetrik` | `.botmetrik` | owner | 0 |
@@ -461,7 +461,7 @@ Total 1490 perintah dalam 14 kategori.
 | `.karircuti` | `.karircuti` | semua | 0 |
 | `.karirpensiun` | `.karirpensiun` | semua | 0 |
 | `.claim` | `.claim` | semua | 0 |
-| `.buy` | `.buy` | semua | 0 |
+| `.buy` | `.buy[item]` | semua | 0 |
 | `.transfer` | `.transfer` | semua | 0 |
 | `.kurs` | `.kurs` | semua | 0 |
 | `.ekonomi` | `.ekonomi` | semua | 0 |
@@ -1561,5 +1561,5 @@ Total 1490 perintah dalam 14 kategori.
 | `.identitasbagikan` | `.identitasbagikan` | semua | 0 |
 | `.identitaspapan` | `.identitaspapan` | semua | 0 |
 | `.gelardaftar` | `.gelardaftar` | semua | 0 |
-| `.gelarberi` | `.gelarberi` | semua | 0 |
+| `.gelarberi` | `.gelarberi` | admin | 0 |
 | `.gelarpapan` | `.gelarpapan` | semua | 0 |

@@ -29,11 +29,15 @@ Rynn v31.0.0 menambah delapan keluarga fitur baru dan merapikan tampilan `allmen
 ### Audit
 
 - 6 tes unit baru di `test/v31.test.js`. Total **315 tes lolos**.
-- `npm run check` lolos (356 file).
-- Coverage: 93,48 persen baris, 75,02 persen cabang, 90,80 persen fungsi.
+- `npm run check` lolos (352 file).
+- Coverage: 93,45 persen baris, 75,03 persen cabang, 90,78 persen fungsi.
 - Audit router: 1783 case, 1490 perintah menu, nol duplikat.
 - Audit menu: 1490 perintah, 14 kategori, nol kategori asing.
 - Audit kategori, internal, dan deskripsi: nol masalah.
+
+### Review
+
+Review independen menemukan sembilan masalah, semuanya diperbaiki sebelum rilis, termasuk klaim asuransi yang bisa mencetak uang, deskripsi perintah yang rusak karena pemisah pipeline, petunjuk perintah dasar yang salah tempat, dan lelang yang membakar uang penawar kalah.
 
 ### Batas
 

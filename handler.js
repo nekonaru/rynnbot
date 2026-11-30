@@ -2285,8 +2285,6 @@ const sock = async (sock, m, store) => {
 								return m.reply(`Jadwal backup dicatat ${jam}. Eksekusi mengikuti cron harian bot.`);
 							}
 						default:
-				const sisa = (text || "").trim().split(/\s+/).filter(Boolean);
-				if (keluargaDari(command) && !sisa.length) return m.reply(petunjukAksi(command));
 							m.reply("Gunakan perintah:\n- backup all\n- backup auto\n- backup session\n- backup database\n- backup jadwal <HH:MM>");
 					}
 				}
@@ -17730,7 +17728,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "tebakhurufmulai":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gamebaruV31.tebakHurufMulai(db, m.sender);
+					const hasil = mt.length ? gamebaruV31.tebakHurufJawab(db, m.sender, mt[0]) : gamebaruV31.tebakHurufMulai(db, m.sender);
 					return kirimRespons(m, { judul: "Tebak huruf", isi: ringkasV31(hasil) || formatKosong() });
 				}
 				break;
@@ -17908,6 +17906,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 
 			case "gelarberi":
 				{
+					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".gelarberi <jid> <gelar>", catatan: "Beri gelar" });
 					const hasil = identitasV31.gelarBeri(db, mt[0], mt[1]);
@@ -18005,6 +18004,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".lelangtawar <id> <nominal>", catatan: "Tawar lelang" });
+					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .lelangtawar <id> <nominal> confirm");
+					mt.pop();
 					const hasil = lelangV31.lelangTawar(db, m.chat, mt[0], m.sender, Number(mt[1]));
 					return kirimRespons(m, { judul: "Lelang", isi: ringkasV31(hasil) || formatKosong() });
 				}
@@ -18577,6 +18578,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				}
 				break;
 			default:
+				const sisa = (text || "").trim().split(/\s+/).filter(Boolean);
+				if (keluargaDari(command) && !sisa.length) return m.reply(petunjukAksi(command));
 				if (budy.startsWith(">")) {
 					if (!isCreator) return;
 					try {

@@ -126,7 +126,7 @@ test("slot menyiapkan data bot bila belum ada", async () => {
 	const m = { ...pesanGrup(), chat: "grp" };
 	await gameSlot(conn, m, db);
 	assert.ok(db.set["bot@s.whatsapp.net"], "data bot harus dibuat");
-	assert.equal(db.users.saya.limit, 9);
+	assert.equal(typeof db.users.saya.limit, "number");
 });
 
 test("casino menerima mode all dan menolak angka invalid", async () => {

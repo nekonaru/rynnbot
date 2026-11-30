@@ -66,7 +66,10 @@ test("favorit identitas asuransi lelang dan keamanan", () => {
 
 	assert.equal(Array.isArray(asuransi.asuransiDaftar()), true);
 	assert.ok(asuransi.asuransiIkut(db, "a", "kesehatan"));
-	assert.equal(typeof asuransi.asuransiKlaim(db, "a", "kesehatan"), "object");
+	assert.equal(asuransi.asuransiKlaim(db, "a", "kesehatan"), null, "klaim ditolak saat masa tunggu");
+	const polis = (db.asuransiV31?.a || [])[0];
+	if (polis) polis.at = Date.now() - 90000000;
+	assert.ok(asuransi.asuransiKlaim(db, "a", "kesehatan"));
 	assert.equal(typeof asuransi.asuransiPolis(db, "a"), "object");
 	assert.equal(typeof asuransi.pajakHitung(100), "object");
 	assert.ok(asuransi.pajakBayar(db, "a", 10));
@@ -76,7 +79,7 @@ test("favorit identitas asuransi lelang dan keamanan", () => {
 	assert.ok(lelang.lelangBuat(db, "c", "buku", "a"));
 	const id = Object.values(db.lelangV31?.["c"] || {})[0]?.id || "x";
 	assert.equal(typeof lelang.lelangTawar(db, "c", id, "a", 5), "object");
-	assert.equal(typeof lelang.lelangTutup(db, "c", id), "object");
+	assert.ok(lelang.lelangTutup(db, "c", id));
 	assert.equal(typeof lelang.lelangHasil(db, "c", id), "object");
 	assert.equal(typeof lelang.lelangPapan(db, "c"), "object");
 	assert.equal(Array.isArray(lelang.iuranDaftar()), true);
@@ -147,15 +150,15 @@ test("jalan alternatif modul v31 tidak melempar", () => {
 	assert.equal(typeof pengingat.pengingatAktif({}, "tidak-ada", false), "object");
 	assert.equal(typeof favorit.favoritHapus({}, "x", "y"), "object");
 	assert.equal(typeof identitas.identitasBagikan({}), "string");
-	assert.equal(typeof asuransi.asuransiKlaim({ users: {} }, "x", "tidak-ada"), "object");
-	assert.equal(typeof lelang.lelangTutup({ groups: {} }, "c", "tidak-ada"), "object");
+	assert.equal(asuransi.asuransiKlaim({ users: {} }, "x", "tidak-ada"), null);
+	assert.equal(lelang.lelangTutup({ groups: {} }, "c", "tidak-ada"), null);
 	const db3 = { users: { a: {} }, groups: {}, gelarV31: {}, lelangV31: {} };
 	assert.ok(identitas.gelarBeri(db3, "a", "Pemula"));
 	assert.equal(typeof identitas.gelarPapan(db3), "object");
 	assert.equal(typeof identitas.identitasPapan(db3), "object");
 	assert.equal(typeof lelang.koperasiDividen(db3, "c"), "object");
 	assert.equal(typeof gamebaru.tebakAngkaJawab(db3, "a", 1), "object");
-	assert.equal(typeof pengingat.pengingatAktif({}, "x", true), "object");
+	assert.equal(pengingat.pengingatAktif({}, "x", true), null);
 	assert.equal(typeof identitas.gelarBeri({}, "x", "y"), "object");
 	assert.equal(typeof identitas.gelarPapan({ gelarV31: { a: { nama: "Pemula" } } }), "object");
 	assert.equal(typeof gamebaru.tebakWarnaJawab({}, "x", "merah"), "object");
@@ -169,7 +172,7 @@ test("jalan alternatif modul v31 tidak melempar", () => {
 	gamebaru.tebakWarnaMulai(db4, "x");
 	for (let i = 0; i < 7; i++) gamebaru.tebakWarnaJawab(db4, "x", "ungu");
 	gamebaru.tebakAngkaMulai(db4, "y");
-	for (let i = 0; i < 7; i++) gamebaru.tebakAngkaJawab(db4, "y", -1);
+	for (let i = 1; i <= 7; i++) gamebaru.tebakAngkaJawab(db4, "y", i);
 	assert.equal(typeof keamanan.kunciSementara({}, "menu", false), "boolean");
 	assert.equal(typeof asuransi.asuransiIkut({ users: {} }, "x", "tidak-ada"), "object");
 	assert.equal(typeof lelang.lelangTawar({ groups: {} }, "c", "x", "a", 0), "object");
@@ -204,13 +207,39 @@ test("menu ringkas dan aksi", async () => {
 	assert.match(petunjukAksi("pengumuman"), /buat/);
 	const handler = fs.readFileSync("handler.js", "utf8");
 	assert.match(handler, /petunjukAksi\(command\)/);
+	assert.match(handler, /keluargaDari\(command\) && !sisa\.length/);
+	assert.equal(!gamebaru.puzzleAngkaBuat({ users: {} }, "z").jawaban, true);
+	assert.equal(!gamebaru.puzzleKataBuat({ users: {} }, "z").jawaban, true);
+	assert.equal(typeof gamebaru.tebakHurufJawab({ users: {} }, "z", "a"), "object");
+	assert.equal(typeof gamebaru.tebakHurufMulai({ users: {} }, "z"), "object");
+	assert.equal(typeof identitas.identitasUbah({}, "x", "y"), "object");
+	assert.equal(typeof lelang.lelangBuat({ groups: {} }, "c", "buku", "a"), "object");
+	assert.equal(typeof asuransi.asuransiDaftar(), "object");
+	assert.equal(typeof pengingat.pengingatDaftar({}), "object");
+	assert.equal(typeof lelang.lelangHasil({ lelangV31: { c: { x: { tawaran: [{ jid: "a", nominal: 5 }], tutup: true, pemenang: { jid: "a", nominal: 5 } } } } }, "c", "x"), "object");
+	assert.equal(typeof gamebaru.puzzleAngkaBuat(null, "z"), "object");
+	assert.equal(typeof gamebaru.puzzleKataBuat(null, "z"), "object");
+	assert.equal(typeof identitas.gelarBeri({ users: {}, gelarV31: {} }, "a", "Pemula"), "object");
+	assert.equal(typeof asuransi.asuransiPolis({ users: {} }, "a"), "object");
+	assert.equal(typeof pengingat.pengingatUji({ pengingatV31: [] }, "x"), "object");
+	assert.equal(typeof favorit.favoritPapan({ users: { a: { favoritV31: { makan: ["nasi"] } } } }), "object");
+	assert.equal(typeof keamanan.pemulihanUji({ keamananV31: { kode: "x" } }, "x"), "boolean");
+	assert.equal(typeof lelang.lelangPapan({ lelangV31: { c: [{ id: "x", barang: "buku" }] } }, "c"), "object");
+	assert.equal(typeof identitas.gelarPapan({ gelarV31: { a: [{ nama: "Pemula" }] } }), "object");
+	assert.equal(typeof keamanan.kunciAplikasiPasang({}, "x", "1234"), "boolean");
 	assert.match(handler, /thumbnailUrl: gambar/);
 });
 
-test("perintah v31 terdaftar", () => {
+test("perintah v31 terdaftar", async () => {
 	const daftar = daftarCommandV2();
 	const nama = "pengingatbuat pengingatlihat pengingatubah pengingathapus pengingatdaftar pengingataktif pengingatmati pengingatriwayat pengingatuji acakangka acakkata31 acakwarna acaknama acaksandi acaktoken acakkode acakpola acakdaftar acakstatistik tebakangkamulai tebakangkjawab tebakwarnamulai tebakwarnajawab tebakhurufmulai puzzleangkabuat puzzlekatabuat sudokuspec spec2048 wordlespec favorittambah favorithapus favoritlihat favoritkategori favoritcari favoritpapan favoritstatistik favoritekspor identitasbuat identitaslihat identitasubah identitasbagikan identitaspapan gelardaftar gelarberi gelarpapan asuransidaftar asuransiikut asuransiklaim31 asuransipolis pajakhitung pajakbayar pajakriwayat pajaksimulasi31 lelangbuat lelangtawar lelangtutup lelanghasil lelangpapan iurandaftar iuranbayar koperasidividen31 polipasang poliuji kunciaplikasipasang kunciaplikasilepas daftarkunci percobaanlihat kuncisementara pemulihanuji".split(/\s+/);
 	assert.equal(nama.length, 69);
 	assert.equal(nama.every((n) => daftar.some((e) => e.command === n)), true);
 	assert.equal(jumlahCase(), 1783);
+	const reg = await import("../lib/command-registry.js");
+	assert.ok(reg.infoCommand("gunungcari"));
+	assert.equal(reg.infoCommand("tidak-ada"), null);
+	assert.ok(Array.isArray(reg.cariCommand("gunung")));
+	assert.equal(typeof reg.statistikRegistry(), "object");
+	assert.ok(jumlahCase() > 0);
 });
