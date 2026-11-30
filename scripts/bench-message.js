@@ -1,10 +1,11 @@
-// Benchmark jalur pesan v35. Mengukur biaya penyaringan dan pencarian aturan.
+// Benchmark jalur pesan v35. Mengukur biaya penyaringan dan pencarian aturan aktif.
 
-import { aturanUji, filterTambah } from "../lib/v15/aturan.js";
+import { aturanBuat, aturanUji, filterTambah } from "../lib/v15/aturan.js";
 
 const JUMLAH = Number(process.argv[2] || 1000);
 const db = { groups: {}, filterKata: {}, aturan: {} };
-filterTambah(db, "bench", "spam");
+filterTambah(db, "bench", "pagi");
+aturanBuat(db, "bench", "uji", "benchmark", "Balasan uji.");
 const pesan = "Selamat pagi, ini pesan biasa untuk benchmark.";
 const mulai = performance.now();
 let terfilter = 0;

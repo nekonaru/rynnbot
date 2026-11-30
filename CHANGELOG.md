@@ -6,7 +6,7 @@ Rynn v35.0.0 melanjutkan optimalisasi dan integrasi sistem. Fokus rilis ini adal
 
 ### Pemuatan malas
 
-- Modul v25 sampai v34 tidak lagi diimpor secara statis di `handler.js`. Modul dimuat hanya saat perintah keluarganya dipanggil, lalu disimpan di cache.
+- Modul v25 sampai v33 tidak lagi diimpor secara statis di `handler.js`. Modul dimuat hanya saat perintah keluarganya dipanggil, lalu disimpan di cache.
 - Waktu impor handler turun dari 1342 ms menjadi 756 ms. Memori heap awal turun dari 49 MB menjadi 33 MB.
 - Modul yang dimuat malas tidak memiliki efek samping saat import, sehingga perilaku tetap sama.
 
@@ -14,7 +14,7 @@ Rynn v35.0.0 melanjutkan optimalisasi dan integrasi sistem. Fokus rilis ini adal
 
 - `lib/v35/metrik.js` mencatat jumlah respons dan durasi dengan buffer 200 entri tanpa isi pesan.
 - Ringkasan metrik kini tampil pada perintah owner `.sistemawal`.
-- `lib/v35/state.js` menyediakan facade state dengan batas 20 entri dan TTL 15 menit.
+- `lib/v35/state.js` menyediakan facade state dengan batas 20 entri dan TTL 15 menit untuk state baru. State lama belum dipindahkan agar perilakunya tidak berubah.
 - `lib/v35/cache.js` menyimpan teks hasil pembangun mahal dan otomatis mengosongkan cache saat metadata berubah.
 
 ### Benchmark dan anggaran
@@ -34,9 +34,9 @@ Review independen menemukan beberapa masalah pada pemuatan malas, terutama audit
 
 ### Audit keseluruhan
 
-- 10 tes unit baru di `test/v35.test.js`. Total **342 tes lolos**.
+- 11 tes unit baru di `test/v35.test.js`. Total **343 tes lolos**.
 - `npm run check` lolos (391 berkas).
-- Coverage: 92,93 persen baris, 75,15 persen cabang, 90,51 persen fungsi.
+- Coverage: 92,92 persen baris, 75,15 persen cabang, 90,51 persen fungsi.
 - Audit router: 1943 case, 1650 perintah menu, nol duplikat.
 - Delapan audit gabungan: nol masalah.
 

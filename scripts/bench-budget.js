@@ -10,7 +10,7 @@ const BATAS = {
 };
 
 function ambilJson(teks) {
-	const mulai = teks.lastIndexOf("{");
+	const mulai = teks.indexOf("{");
 	if (mulai < 0) throw new Error(`Tidak ada JSON pada keluaran: ${teks.slice(0, 80)}`);
 	return JSON.parse(teks.slice(mulai));
 }
@@ -27,6 +27,9 @@ const hasil = {
 for (const [kunci, batas] of Object.entries(BATAS)) {
 	const nilai = kunci === "perPesanMs" ? pesan.perPesanMs : startup[kunci];
 	if (!(nilai <= batas)) hasil.masalah.push(`${kunci}: ${nilai} melebihi ${batas}`);
+}
+if (!(pesan.terfilter > 0 && pesan.teratur > 0)) {
+	hasil.masalah.push("benchmark jalur pesan tidak menjalankan filter atau aturan");
 }
 console.log(JSON.stringify(hasil, null, 2));
 if (hasil.masalah.length) process.exit(1);

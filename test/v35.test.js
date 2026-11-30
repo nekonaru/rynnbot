@@ -81,7 +81,7 @@ test("modul v35 terpasang", () => {
 	assert.match(r, /catatMetrik\("respons"/);
 });
 
-test("pemuatan malas v25 sampai v34", () => {
+test("pemuatan malas v25 sampai v33", () => {
 	const h = fs.readFileSync("handler.js", "utf8");
 	assert.match(h, /async function ambilModul\(versi\)/);
 	assert.match(h, /cacheModulV35/);

@@ -26,15 +26,15 @@ npm run bench:budget
 |---|---|---|
 | Waktu impor handler | 1342 ms | 756 ms |
 | Memori heap awal | 49 MB | 33 MB |
-| Memori RSS awal | 151 MB | 121 MB |
-| Waktu per pesan | 0,0005 ms | 0,0005 ms |
+| Memori RSS awal | 151 MB | 122 MB |
+| Waktu per pesan | 0,0006 ms | 0,0006 ms |
 
-Penurunan waktu impor dan memori berasal dari pemuatan malas modul v25 sampai v34. Modul hanya dimuat saat perintah keluarganya dipanggil, lalu disimpan di cache.
+Penurunan waktu impor dan memori berasal dari pemuatan malas modul v25 sampai v33. Modul hanya dimuat saat perintah keluarganya dipanggil, lalu disimpan di cache.
 
 ## Catatan
 
 - Penonton file hot reload hanya aktif saat `RYNN_DEV=1`. Mode produksi tidak membuat watcher.
 - Metadata case dibaca dari `lib/metadata-case.json`. Jalankan `npm run metadata:gen` setelah mengubah case di `handler.js`.
 - Metrik respons disimpan dalam buffer 200 entri tanpa isi pesan atau kunci.
-- State terpadu membatasi setiap ruang ke 20 entri dengan TTL 15 menit.
+- Facade state tersedia untuk state baru dengan batas 20 entri dan TTL 15 menit. State lama belum dipindahkan.
 - Cache teks dipakai oleh `.allmenu` dan indeks kategori, dan otomatis kosong saat metadata berubah.
