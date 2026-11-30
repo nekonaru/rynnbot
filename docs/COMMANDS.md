@@ -2,7 +2,7 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 1421 perintah dalam 14 kategori.
+Total 1490 perintah dalam 14 kategori.
 
 ## AI
 
@@ -523,6 +523,22 @@ Total 1421 perintah dalam 14 kategori.
 | `.kebunkirimtoko` | `.kebunkirimtoko` | semua | 0 |
 | `.kebunpesanan` | `.kebunpesanan` | semua | 0 |
 | `.kebunpengiriman` | `.kebunpengiriman` | semua | 0 |
+| `.asuransidaftar` | `.asuransidaftar` | semua | 0 |
+| `.asuransiikut` | `.asuransiikut` | semua | 0 |
+| `.asuransiklaim31` | `.asuransiklaim31` | semua | 0 |
+| `.asuransipolis` | `.asuransipolis` | semua | 0 |
+| `.pajakhitung` | `.pajakhitung` | semua | 0 |
+| `.pajakbayar` | `.pajakbayar` | semua | 0 |
+| `.pajakriwayat` | `.pajakriwayat` | semua | 0 |
+| `.pajaksimulasi31` | `.pajaksimulasi31` | semua | 0 |
+| `.lelangbuat` | `.lelangbuat` | semua | 0 |
+| `.lelangtawar` | `.lelangtawar` | semua | 0 |
+| `.lelangtutup` | `.lelangtutup` | semua | 0 |
+| `.lelanghasil` | `.lelanghasil` | semua | 0 |
+| `.lelangpapan` | `.lelangpapan` | semua | 0 |
+| `.iurandaftar` | `.iurandaftar` | semua | 0 |
+| `.iuranbayar` | `.iuranbayar` | semua | 0 |
+| `.koperasidividen31` | `.koperasidividen31` | semua | 0 |
 
 ## GAME
 
@@ -679,6 +695,26 @@ Total 1421 perintah dalam 14 kategori.
 | `.quotesmenu` | `.quotesmenu` | semua | 0 |
 | `.gamemenu` | `.gamemenu` | semua | 0 |
 | `.gametim` | `.gametim` | semua | 0 |
+| `.acakangka` | `.acakangka` | semua | 0 |
+| `.acakkata31` | `.acakkata31` | semua | 0 |
+| `.acakwarna` | `.acakwarna` | semua | 0 |
+| `.acaknama` | `.acaknama` | semua | 0 |
+| `.acaksandi` | `.acaksandi` | semua | 0 |
+| `.acaktoken` | `.acaktoken` | semua | 0 |
+| `.acakkode` | `.acakkode` | semua | 0 |
+| `.acakpola` | `.acakpola` | semua | 0 |
+| `.acakdaftar` | `.acakdaftar` | semua | 0 |
+| `.acakstatistik` | `.acakstatistik` | semua | 0 |
+| `.tebakangkamulai` | `.tebakangkamulai` | semua | 0 |
+| `.tebakangkjawab` | `.tebakangkjawab` | semua | 0 |
+| `.tebakwarnamulai` | `.tebakwarnamulai` | semua | 0 |
+| `.tebakwarnajawab` | `.tebakwarnajawab` | semua | 0 |
+| `.tebakhurufmulai` | `.tebakhurufmulai` | semua | 0 |
+| `.puzzleangkabuat` | `.puzzleangkabuat` | semua | 0 |
+| `.puzzlekatabuat` | `.puzzlekatabuat` | semua | 0 |
+| `.sudokuspec` | `.sudokuspec` | semua | 0 |
+| `.spec2048` | `.spec2048` | semua | 0 |
+| `.wordlespec` | `.wordlespec` | semua | 0 |
 
 ## GRUP
 
@@ -838,13 +874,21 @@ Total 1421 perintah dalam 14 kategori.
 | `.aksesaudit` | `.aksesaudit` | owner | 0 |
 | `.aksesuji` | `.aksesuji` | owner | 0 |
 | `.aksespulihkan` | `.aksespulihkan` | owner | 0 |
+| `.polipasang` | `.polipasang` | semua | 0 |
+| `.poliuji` | `.poliuji` | semua | 0 |
+| `.kunciaplikasipasang` | `.kunciaplikasipasang` | semua | 0 |
+| `.kunciaplikasilepas` | `.kunciaplikasilepas` | semua | 0 |
+| `.daftarkunci` | `.daftarkunci` | semua | 0 |
+| `.percobaanlihat` | `.percobaanlihat` | semua | 0 |
+| `.kuncisementara` | `.kuncisementara` | semua | 0 |
+| `.pemulihanuji` | `.pemulihanuji` | semua | 0 |
 
 ## KOMUNITAS
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
 | `.questlihat` | `.questlihat` | semua | 0 |
-| `.questtandai` | `.questtandai` | semua | 0 |
+| `.questtandai` | `.questtandai` | admin | 0 |
 | `.questklaim` | `.questklaim` | semua | 0 |
 | `.questharian` | `.questharian` | semua | 0 |
 | `.questminggu` | `.questminggu` | semua | 0 |
@@ -1494,3 +1538,28 @@ Total 1421 perintah dalam 14 kategori.
 | `.ownermenu` | `.ownermenu` | semua | 0 |
 | `.authormenu` | `.authormenu` | semua | 0 |
 | `.profilkartu` | `.profilkartu` | owner | 0 |
+| `.pengingatbuat` | `.pengingatbuat` | semua | 0 |
+| `.pengingatlihat` | `.pengingatlihat` | semua | 0 |
+| `.pengingatubah` | `.pengingatubah` | semua | 0 |
+| `.pengingathapus` | `.pengingathapus` | semua | 0 |
+| `.pengingatdaftar` | `.pengingatdaftar` | semua | 0 |
+| `.pengingataktif` | `.pengingataktif` | semua | 0 |
+| `.pengingatmati` | `.pengingatmati` | semua | 0 |
+| `.pengingatriwayat` | `.pengingatriwayat` | semua | 0 |
+| `.pengingatuji` | `.pengingatuji` | semua | 0 |
+| `.favorittambah` | `.favorittambah` | semua | 0 |
+| `.favorithapus` | `.favorithapus` | semua | 0 |
+| `.favoritlihat` | `.favoritlihat` | semua | 0 |
+| `.favoritkategori` | `.favoritkategori` | semua | 0 |
+| `.favoritcari` | `.favoritcari` | semua | 0 |
+| `.favoritpapan` | `.favoritpapan` | semua | 0 |
+| `.favoritstatistik` | `.favoritstatistik` | semua | 0 |
+| `.favoritekspor` | `.favoritekspor` | semua | 0 |
+| `.identitasbuat` | `.identitasbuat` | semua | 0 |
+| `.identitaslihat` | `.identitaslihat` | semua | 0 |
+| `.identitasubah` | `.identitasubah` | semua | 0 |
+| `.identitasbagikan` | `.identitasbagikan` | semua | 0 |
+| `.identitaspapan` | `.identitaspapan` | semua | 0 |
+| `.gelardaftar` | `.gelardaftar` | semua | 0 |
+| `.gelarberi` | `.gelarberi` | admin | 0 |
+| `.gelarpapan` | `.gelarpapan` | semua | 0 |

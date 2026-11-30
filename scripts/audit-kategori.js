@@ -3,6 +3,10 @@
 import { daftarCommandV2 } from "../lib/command-registry.js";
 
 const ATURAN = [
+	[/^(pengingatbuat|pengingatlihat|pengingatubah|pengingathapus|pengingatdaftar|pengingataktif|pengingatmati|pengingatriwayat|pengingatuji|favorittambah|favorithapus|favoritlihat|favoritkategori|favoritcari|favoritpapan|favoritstatistik|favoritekspor|identitasbuat|identitaslihat|identitasubah|identitasbagikan|identitaspapan|gelardaftar|gelarberi|gelarpapan)$/, "UMUM"],
+	[/^(acakangka|acakkata31|acakwarna|acaknama|acaksandi|acaktoken|acakkode|acakpola|acakdaftar|acakstatistik|tebakangkamulai|tebakangkjawab|tebakwarnamulai|tebakwarnajawab|tebakhurufmulai|puzzleangkabuat|puzzlekatabuat|sudokuspec|spec2048|wordlespec)$/, "GAME"],
+	[/^(asuransidaftar|asuransiikut|asuransiklaim31|asuransipolis|pajakhitung|pajakbayar|pajakriwayat|pajaksimulasi31|lelangbuat|lelangtawar|lelangtutup|lelanghasil|lelangpapan|iurandaftar|iuranbayar|koperasidividen31)$/, "EKONOMI"],
+	[/^(polipasang|poliuji|kunciaplikasipasang|kunciaplikasilepas|daftarkunci|percobaanlihat|kuncisementara|pemulihanuji)$/, "KEAMANAN"],
 	[/^(antreantambah|antreanlihat|antreanjalan|antreanjeda|antreanlanjut|antreanhapus|antreanstatistik|antreanuji|prosescek|prosestambah|proseslepas|prosesstatistik|prosesuji|jalurcek|jalurbbersih|jalurdftar)$/, "BOT"],
 	[/^(cacheinfov30|cacheukuran|cachekunci|cachehapus|logringkasv30|logcariv30|logeksporv30|logstatistik|waktulokal|waktuserver30|waktuzona|jadwalinternal|jadwaltambah|jadwalhapus|jadwalstatus|jadwaluji|statedaftar|stateukuran|statebersihv30|stateuji|statebatas|stateriwayat|statepapan|stateaudit)$/, "OWNER"],
 	[/^(questlihat|questtandai|questklaim|questharian|questminggu|questpapan|questhadiah|queststatistik)$/, "KOMUNITAS"],

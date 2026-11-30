@@ -11,12 +11,13 @@ for (let i = 0; i < baris.length; i++) {
 	if (!m) continue;
 	let j = i + 1;
 	while (j < baris.length && !baris[j].startsWith("\t\t\tcase ") && !baris[j].startsWith("\t\t}")) {
-		if (baris[j].includes("V30.")) v30.add(m[1]);
+		if (baris[j].includes("V30.") || baris[j].includes("V31.")) v30.add(m[1]);
 		j++;
 	}
 }
 const tanpaDeskripsi = [...v30].filter((nama) => !DESKRIPSI[nama]);
-const berdeskripsi = daftarCommandV2().filter((e) => e.deskripsi).length;
+const deskripsiRusak = daftarCommandV2().filter((e) => e.deskripsi === "|").map((e) => e.command);
+const berdeskripsi = daftarCommandV2().filter((e) => e.deskripsi && e.deskripsi !== "|").length;
 const keteranganMenu = baris.filter((x) => /^\│\$\{setv\} \$\{prefix\}[a-z0-9_]+ \(/.test(x)).length;
-console.log(JSON.stringify({ perintahV30: v30.size, berdeskripsi, tanpaDeskripsi, keteranganMenu }, null, 2));
-if (v30.size < 64 || tanpaDeskripsi.length || keteranganMenu) process.exit(1);
+console.log(JSON.stringify({ perintahV30: v30.size, berdeskripsi, tanpaDeskripsi, deskripsiRusak, keteranganMenu }, null, 2));
+if (v30.size < 133 || tanpaDeskripsi.length || deskripsiRusak.length || keteranganMenu) process.exit(1);
