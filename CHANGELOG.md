@@ -1,6 +1,48 @@
 # Changelog
 
-﻿## v33.0.0
+﻿## v34.0.0
+
+Rynn v34.0.0 fokus pada audit mendalam, optimalisasi startup, dan kestabilan fitur yang sudah ada. Tidak ada keluarga fitur baru yang ditambahkan.
+
+### Optimasi startup
+
+- `lib/metadata-case.json` menjadi sumber metadata case untuk registry. Handler besar tidak lagi di-parse saat registry dibangun.
+- Penonton file hot reload pada `settings.js`, `lib/template_menu.js`, dan `src/message.js` hanya aktif saat `RYNN_DEV=1`.
+- `chokidar` dimuat dinamis hanya saat mode pengembangan.
+- Waktu impor handler turun menjadi sekitar satu detik dengan memori awal sekitar 49 MB pada host penguji.
+
+### Audit baru
+
+- `scripts/gen-metadata.js` dan `npm run audit:metadata` memastikan metadata selalu sinkron dengan case handler.
+- `scripts/audit-performa.js` dan `npm run audit:performa` memastikan tidak ada penonton file aktif di produksi serta tidak ada `readFileSync` pada modul fitur.
+- Kedua audit ditambahkan ke CI.
+
+### Perbaikan pada fitur existing
+
+- Mode ringkas bisa diaktifkan dan dimatikan lewat perintah BOT yang sudah ada.
+- Informasi metadata, lingkungan awal, jumlah perintah, ukuran berkas, dan memori tersedia lewat perintah OWNER dan STATISTIK yang sudah ada.
+- Hot reload kini opsional lewat `RYNN_DEV=1`. Perintah lama tidak berubah perilakunya.
+
+### Audit keseluruhan
+
+- 4 tes unit baru di `test/v34.test.js`. Total **332 tes lolos**.
+- `npm run check` lolos (381 file).
+- Coverage: 92,85 persen baris, 75,18 persen cabang, 90,44 persen fungsi.
+- Audit router: 1943 case, 1650 perintah menu, nol duplikat.
+- Audit menu: 1650 perintah, 14 kategori, nol kategori asing.
+- Audit kategori, internal, deskripsi, metadata, dan performa: nol masalah.
+
+### Review
+
+Review independen menemukan delapan masalah, semuanya diperbaiki sebelum rilis, termasuk audit performa yang menggagalkan CI sendiri, perintah mode global tanpa gate owner, metadata yang tidak sinkron saat runtime, dan direktori kerja pada pembacaan metadata.
+
+### Batas
+
+- Tidak menambah kategori di luar 14 kategori baku.
+- Hot reload kini opsional lewat `RYNN_DEV=1`. Perintah lama tidak berubah perilakunya.
+- Tidak menambah dependency berat.
+
+## v33.0.0
 
 Rynn v33.0.0 menambah fitur baru hanya di tiga bidang: game, data, dan edukasi.
 

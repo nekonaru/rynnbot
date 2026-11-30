@@ -1672,3 +1672,14 @@
 │${setv} ${prefix}mikromulai
 │${setv} ${prefix}mikrolanjut
 │${setv} ${prefix}mikroselesai
+╭─┴❍「 *BOT* 」❍
+│${setv} ${prefix}ringanaktif
+│${setv} ${prefix}ringanmati
+│${setv} ${prefix}ringanstatus
+╭─┴❍「 *OWNER* 」❍
+│${setv} ${prefix}sistemmetadata
+│${setv} ${prefix}sistemawal
+╭─┴❍「 *STATISTIK* 」❍
+│${setv} ${prefix}statistikperintah34
+│${setv} ${prefix}statistikukuran
+│${setv} ${prefix}statistikmemori

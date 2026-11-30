@@ -1,4 +1,5 @@
 import "./settings.js";
+import { ringanAktif, ringanMati, ringanStatus, sistemMetadata, sistemAwal, statistikPerintah, statistikUkuran, statistikMemori } from "./lib/v34/ringan.js";
 import { ringkasV33, statusV33, datakata as datakataV33, datakreatif as datakreatifV33, datageo as datageoV33, databudaya as databudayaV33, datasejarah as datasejarahV33, dataaudit as dataauditV33, arcade as arcadeV33, teki as tekiV33, edukuis as edukuisV33, flashcard as flashcardV33 } from "./lib/v33/indeks.js";
 import { ringkasV32, statusV32, progres as progresV32, skor as skorV32, belajar as belajarV32, ekonomi as ekonomiV32, komunitas as komunitasV32, media as mediaV32, sistem as sistemV32, asisten as asistenV32, lapor as laporV32 } from "./lib/v32/indeks.js";
 import { ringkasV31, statusV31, pengingat as pengingatV31, acak as acakV31, gamebaru as gamebaruV31, favorit as favoritV31, identitas as identitasV31, asuransi as asuransiV31, lelang as lelangV31, keamanan as keamananV31 } from "./lib/v31/indeks.js";
@@ -19427,6 +19428,65 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const hasil = flashcardV33.mikroSelesai(u, db);
 					return kirimRespons(m, { judul: "Mikro", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+			case "ringanaktif":
+				{
+					if (!isCreator) return m.reply(mess.owner);
+					const hasil = ringanAktif();
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ringanmati":
+				{
+					if (!isCreator) return m.reply(mess.owner);
+					const hasil = ringanMati();
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ringanstatus":
+				{
+					const hasil = ringanStatus();
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sistemmetadata":
+				{
+					if (!isCreator) return m.reply(mess.owner);
+					const hasil = await sistemMetadata();
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sistemawal":
+				{
+					if (!isCreator) return m.reply(mess.owner);
+					const hasil = sistemAwal();
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "statistikperintah34":
+				{
+					const hasil = statistikPerintah(daftarCommandV2());
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "statistikukuran":
+				{
+					const hasil = await statistikUkuran();
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "statistikmemori":
+				{
+					const hasil = statistikMemori();
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 			case "bantuan":

@@ -5,7 +5,6 @@ import fs from "fs";
 import path from "path";
 import chalk from "chalk";
 import crypto from "crypto";
-import chokidar from "chokidar";
 import { Readable } from "stream";
 import { fileURLToPath } from "url";
 import { parsePhoneNumber } from "awesome-phonenumber";
@@ -2461,16 +2460,20 @@ export {
 	usernameMap,
 };
 
-const watcher = chokidar.watch(handlerPath, {
-	ignored: /^\./,
-	persistent: true,
-	awaitWriteFinish: {
-		stabilityThreshold: 100,
-		pollInterval: 100,
-	},
-});
-
-watcher.on("change", async (filePath) => {
-	console.log(chalk.yellowBright(`[UPDATE] ${filePath}`));
-	await reloadHandler();
-});
+// Hot reload handler hanya saat RYNN_DEV=1. Di produksi penonton file tidak
+// dibuat supaya startup lebih cepat, memori lebih kecil, dan tidak ada reload liar.
+if (process.env.RYNN_DEV === "1") {
+	const { default: chokidar } = await import("chokidar");
+	const watcher = chokidar.watch(handlerPath, {
+		ignored: /^\./,
+		persistent: true,
+		awaitWriteFinish: {
+			stabilityThreshold: 100,
+			pollInterval: 100,
+		},
+	});
+	watcher.on("change", async (filePath) => {
+		console.log(chalk.yellowBright(`[UPDATE] ${filePath}`));
+		await reloadHandler();
+	});
+}

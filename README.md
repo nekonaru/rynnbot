@@ -66,6 +66,7 @@ Berbasis Hitori Bot karya [Nazedev](https://github.com/nazedev/hitori), yang dir
 | Menu & Umum | **Fitur baru v31** | Pengingat, generator, mini game, favorit, identitas, asuransi, lelang, dan keamanan |
 | Menu & Umum | **Integrasi v32** | Progres, skor, belajar, ekonomi, komunitas, media, sistem, asisten, dan laporan |
 | Menu & Umum | **Game Data Edukasi v33** | Arcade, teka-teki, kuis, flashcard, dan audit data |
+| Menu & Umum | **Optimalisasi v34** | Startup lebih ringan, metadata terpisah, penonton file hanya di mode pengembangan |
 | Menu & Umum | **Menu dan bantuan** | Menu berkategori, daftar perintah, info bot, ping |
 | Menu & Umum | **CLI interaktif** | Wizard setup pertama, manajer pengaturan, dashboard status, pembaca log |
 | Menu & Umum | **Navigasi v8** | `.jelajah`, `.cmdbaru`, `.peta`, `.aliasglobal`, `.statcmd` |
@@ -977,8 +978,11 @@ case "ping": {
 break;
 ```
 
-3. Daftarkan perintah di template menu (`lib/template_menu.js`) jika ingin muncul di menu.
-4. Jalankan `npm run check` sebelum commit (cek sintaks + pemindai secret).
+3. Daftarkan perintah di `lib/daftar-perintah.txt` jika ingin muncul di menu.
+4. Jalankan `npm run metadata:gen` setelah mengubah case.
+5. Jalankan `npm run check` sebelum commit (cek sintaks + pemindai secret).
+
+Hot reload hanya aktif pada mode pengembangan. Jalankan `npm run dev` untuk menyalakan `RYNN_DEV=1`, atau set variabel tersebut sendiri saat menjalankan bot langsung.
 
 Jangan restrukturisasi blok `switch` utama. Tambah perintah sebagai entri `case` terpisah saja.
 
