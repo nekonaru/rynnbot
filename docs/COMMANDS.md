@@ -2,7 +2,7 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 1642 perintah dalam 14 kategori.
+Total 1650 perintah dalam 14 kategori.
 
 ## AI
 
@@ -168,6 +168,9 @@ Total 1642 perintah dalam 14 kategori.
 | `.botuji` | `.botuji` | owner | 0 |
 | `.bothentikan` | `.bothentikan` | owner | 0 |
 | `.botjadwal` | `.botjadwal` | owner | 0 |
+| `.ringanaktif` | `.ringanaktif` | semua | 0 |
+| `.ringanmati` | `.ringanmati` | semua | 0 |
+| `.ringanstatus` | `.ringanstatus` | semua | 0 |
 
 ## EDUKASI
 
@@ -1321,6 +1324,8 @@ Total 1642 perintah dalam 14 kategori.
 | `.sistemotomasi` | `.sistemotomasi` | semua | 0 |
 | `.sistembackup` | `.sistembackup` | semua | 0 |
 | `.sistemlaporan` | `.sistemlaporan` | semua | 0 |
+| `.sistemmetadata` | `.sistemmetadata` | semua | 0 |
+| `.sistemawal` | `.sistemawal` | semua | 0 |
 
 ## PENCARIAN
 
@@ -1548,6 +1553,9 @@ Total 1642 perintah dalam 14 kategori.
 | `.datastatistik33` | `.datastatistik33` | semua | 0 |
 | `.databanding` | `.databanding` | semua | 0 |
 | `.dataekspor33` | `.dataekspor33` | semua | 0 |
+| `.statistikperintah34` | `.statistikperintah34` | semua | 0 |
+| `.statistikukuran` | `.statistikukuran` | semua | 0 |
+| `.statistikmemori` | `.statistikmemori` | semua | 0 |
 
 ## TURNAMEN
 

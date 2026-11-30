@@ -48,6 +48,12 @@ jobs:
       - name: Description audit
         run: npm run audit:deskripsi
 
+      - name: Metadata audit
+        run: npm run audit:metadata
+
+      - name: Performance audit
+        run: npm run audit:performa
+
       - name: Audit dependencies
         run: npm audit --omit=dev --audit-level=high
         continue-on-error: true

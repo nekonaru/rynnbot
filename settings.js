@@ -257,8 +257,12 @@ global.chatLength = 1000;
 	}
 }
 
-fs.watchFile(__filename, { persistent: false }, async () => {
-	fs.unwatchFile(__filename);
-	console.log(chalk.yellowBright(`[UPDATE] ${__filename}`));
-	await import(`${import.meta.url}?update=${Date.now()}`);
-});
+// Hot reload hanya untuk pengembangan. Di produksi penonton file dimatikan agar
+// proses lebih ringan dan tidak memuat ulang modul tanpa sengaja.
+if (process.env.RYNN_DEV === "1") {
+	fs.watchFile(__filename, { persistent: false }, async () => {
+		fs.unwatchFile(__filename);
+		console.log(chalk.yellowBright(`[UPDATE] ${__filename}`));
+		await import(`${import.meta.url}?update=${Date.now()}`);
+	});
+}
