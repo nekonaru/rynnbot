@@ -1,4 +1,5 @@
 import "./settings.js";
+import { ringkasV32, statusV32, progres as progresV32, skor as skorV32, belajar as belajarV32, ekonomi as ekonomiV32, komunitas as komunitasV32, media as mediaV32, sistem as sistemV32, asisten as asistenV32, lapor as laporV32 } from "./lib/v32/indeks.js";
 import { ringkasV31, statusV31, pengingat as pengingatV31, acak as acakV31, gamebaru as gamebaruV31, favorit as favoritV31, identitas as identitasV31, asuransi as asuransiV31, lelang as lelangV31, keamanan as keamananV31 } from "./lib/v31/indeks.js";
 import { ringkasV30, statusV30, antrean as antreanV30, proses as prosesV30, cache as cacheV30, log as logV30, quest as questV30, saldo as saldoV30, data as dataV30, waktu as waktuV30, state as stateV30 } from "./lib/v30/indeks.js";
 import { ringkasV29, statusV29, geografi as geografiV29, sejarah as sejarahV29, bahasa as bahasaV29, owner as ownerV29, keamanan as keamananV29, media as mediaV29 } from "./lib/v29/indeks.js";
@@ -18137,6 +18138,622 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const hasil = keamananV31.pemulihanUji(u, mt[0]);
 					return kirimRespons(m, { judul: "Keamanan", isi: ringkasV31(hasil) || formatKosong() });
+				}
+				break;
+			case "progreslihat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = progresV32.progresLihat(u, db);
+					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "progresrincian":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = progresV32.progresRincian(u);
+					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "progrestarget":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = progresV32.progresTarget(u);
+					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "progreshadiah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = progresV32.progresHadiah(u);
+					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "progresklaim":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".progresklaim confirm", catatan: "Klaim hadiah progres" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = progresV32.progresKlaim(u, db, m.sender);
+					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "progrespapan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = progresV32.progresPapan(db);
+					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "progresriwayat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = progresV32.progresRiwayat(u);
+					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "progresstatistik":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = progresV32.progresStatistik(u);
+					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "skorgabungan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = skorV32.skorGabungan(db, m.sender);
+					return kirimRespons(m, { judul: "Skor", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "skorsumber":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = skorV32.skorSumber(u);
+					return kirimRespons(m, { judul: "Skor", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "skorpapantepadu":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = skorV32.skorPapanTerpadu(db);
+					return kirimRespons(m, { judul: "Skor", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "skormusim32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = skorV32.skorMusim(db, m.sender);
+					return kirimRespons(m, { judul: "Skor", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ligaklasemen":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = skorV32.ligaKlasemen(db, m.chat);
+					return kirimRespons(m, { judul: "Liga", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ligajadwal":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = skorV32.ligaJadwal(db, m.chat);
+					return kirimRespons(m, { judul: "Liga", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ligatransfer":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ligatransfer <dari> <ke> <nama>", catatan: "Transfer pemain liga" });
+					const hasil = skorV32.ligaTransfer(db, m.chat, mt[0], mt[1], mt[2]);
+					return kirimRespons(m, { judul: "Liga", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ligajuara":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = skorV32.ligaJuara(db, m.chat);
+					return kirimRespons(m, { judul: "Liga", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "belajarjalur32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = belajarV32.belajarJalur(u, db);
+					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "belajarmateri32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".belajarmateri32 <kata>", catatan: "Materi belajar" });
+					const hasil = belajarV32.belajarMateri(db, mt.join(' '));
+					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "belajarkuis32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".belajarkuis32 <kategori>", catatan: "Kuis belajar" });
+					const hasil = belajarV32.belajarKuis(db, mt.join(' '));
+					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "belajarnilai32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = belajarV32.belajarNilai(u);
+					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "belajarsertifikat32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = belajarV32.belajarSertifikat(u);
+					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kartustatistik32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = belajarV32.kartuStatistik(u);
+					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kartulanju":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = belajarV32.kartuLanjut(u);
+					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "bahasaharian32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = belajarV32.bahasaHarian();
+					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ekonomiringkas":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = ekonomiV32.ekonomiRingkas(u);
+					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ekonomiarus":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ekonomiarus <field>", catatan: "Arus uang" });
+					const hasil = ekonomiV32.ekonomiArus(db, mt[0]);
+					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ekonomiproyek":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ekonomiproyek <hari>", catatan: "Proyeksi tabungan" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = ekonomiV32.ekonomiProyeksi(u, Number(mt[0]) || 30);
+					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ekonomiutang":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ekonomiV32.ekonomiUtang(db, m.sender);
+					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ekonomiasuransi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ekonomiV32.ekonomiAsuransi(db, m.sender);
+					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ekonomipajak":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ekonomiV32.ekonomiPajak(db, m.sender);
+					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ekonomikoperasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ekonomiV32.ekonomiKoperasi(db, m.chat, m.sender);
+					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ekonomirekap":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = ekonomiV32.ekonomiRekap(db, m.sender);
+					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "komunitaspapan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = komunitasV32.komunitasPapan(db, m.chat);
+					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "komunitasanggota":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = komunitasV32.komunitasAnggota(db, m.chat);
+					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "komunitasreputasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = komunitasV32.komunitasReputasi(db, m.sender);
+					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "komunitasproyek":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = komunitasV32.komunitasProyek(db, m.chat);
+					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "komunitassurvei":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = komunitasV32.komunitasSurvei(db, m.chat);
+					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "komunitasapresiasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = komunitasV32.komunitasApresiasi(db, m.chat);
+					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "komunitasaturan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = komunitasV32.komunitasAturan(db, m.chat);
+					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "komunitasstatistik32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = komunitasV32.komunitasStatistik(db, m.chat);
+					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediapapan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = mediaV32.mediaPapan(db);
+					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediaalbum":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = mediaV32.mediaAlbum(u);
+					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediastiker32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = mediaV32.mediaStiker(u);
+					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediafavorit32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = mediaV32.mediaFavorit(u);
+					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediakartu32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = mediaV32.mediaKartu(u);
+					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediaanimasi32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = mediaV32.mediaAnimasi(u);
+					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediakonversi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = mediaV32.mediaKonversi();
+					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mediastatistik32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = mediaV32.mediaStatistik(u);
+					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sistemgambaran":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = sistemV32.sistemGambaran(global, db);
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sistemkesehatan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = sistemV32.sistemKesehatan(global, db);
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sistemmodul":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = sistemV32.sistemModul();
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sistemstate":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = sistemV32.sistemState(db);
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sistemantrean":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = sistemV32.sistemAntrean(db);
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sistemotomasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = sistemV32.sistemOtomasi(db);
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sistembackup":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = sistemV32.sistemBackup(db);
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "sistemlaporan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = sistemV32.sistemLaporan(global, db);
+					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "asistenringkas":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = asistenV32.asistenRingkas(u, db);
+					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "asistensaran":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = asistenV32.asistenSaran(u, db);
+					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "asistenrencana":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = asistenV32.asistenRencana(u, db);
+					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "asistencatat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".asistencatat <teks>", catatan: "Catat dari teks" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = asistenV32.asistenCatat(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "asistenpengingat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".asistenpengingat <teks>", catatan: "Pengingat dari teks" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = asistenV32.asistenPengingat(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "asistenpersona":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = asistenV32.asistenPersona(u);
+					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "asistenkuota":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = asistenV32.asistenKuota(u);
+					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "asistenriwayat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = asistenV32.asistenRiwayat(u);
+					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "laporharian32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = laporV32.laporHarian(db, m.sender);
+					return kirimRespons(m, { judul: "Laporan", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "lapormingguan32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = laporV32.laporMingguan(db, m.sender);
+					return kirimRespons(m, { judul: "Laporan", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "laporbulanan32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = laporV32.laporBulanan(db, m.sender);
+					return kirimRespons(m, { judul: "Laporan", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "laporekspor32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = laporV32.laporEkspor(db, m.sender);
+					return kirimRespons(m, { judul: "Laporan", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "carisemua":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".carisemua <kata>", catatan: "Cari semua" });
+					const hasil = laporV32.cariSemua(mt.join(' '));
+					return kirimRespons(m, { judul: "Pencarian", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "cariperintah32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".cariperintah32 <kata>", catatan: "Cari perintah" });
+					const hasil = laporV32.cariPerintah(mt.join(' '));
+					return kirimRespons(m, { judul: "Pencarian", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "caridata32":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".caridata32 <kata>", catatan: "Cari data" });
+					const hasil = laporV32.cariData(mt.join(' '));
+					return kirimRespons(m, { judul: "Pencarian", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+
+			case "cariaksi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".cariaksi <nama>", catatan: "Cari aksi perintah" });
+					const hasil = laporV32.cariAksi(mt[0]);
+					return kirimRespons(m, { judul: "Pencarian", isi: ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 			case "bantuan":

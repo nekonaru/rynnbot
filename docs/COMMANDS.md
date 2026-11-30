@@ -2,7 +2,7 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 1490 perintah dalam 14 kategori.
+Total 1562 perintah dalam 14 kategori.
 
 ## AI
 
@@ -100,6 +100,14 @@ Total 1490 perintah dalam 14 kategori.
 | `.sungai` | `.sungai` | semua | 0 |
 | `.hitungteks` | `.hitungteks` | semua | 0 |
 | `.urlcode` | `.urlcode` | semua | 0 |
+| `.asistenringkas` | `.asistenringkas` | semua | 0 |
+| `.asistensaran` | `.asistensaran` | semua | 0 |
+| `.asistenrencana` | `.asistenrencana` | semua | 0 |
+| `.asistencatat` | `.asistencatat` | semua | 0 |
+| `.asistenpengingat` | `.asistenpengingat` | semua | 0 |
+| `.asistenpersona` | `.asistenpersona` | semua | 0 |
+| `.asistenkuota` | `.asistenkuota` | semua | 0 |
+| `.asistenriwayat` | `.asistenriwayat` | semua | 0 |
 
 ## BOT
 
@@ -539,6 +547,14 @@ Total 1490 perintah dalam 14 kategori.
 | `.iurandaftar` | `.iurandaftar` | semua | 0 |
 | `.iuranbayar` | `.iuranbayar` | semua | 0 |
 | `.koperasidividen31` | `.koperasidividen31` | semua | 0 |
+| `.ekonomiringkas` | `.ekonomiringkas` | semua | 0 |
+| `.ekonomiarus` | `.ekonomiarus` | semua | 0 |
+| `.ekonomiproyek` | `.ekonomiproyek` | semua | 0 |
+| `.ekonomiutang` | `.ekonomiutang` | semua | 0 |
+| `.ekonomiasuransi` | `.ekonomiasuransi` | semua | 0 |
+| `.ekonomipajak` | `.ekonomipajak` | semua | 0 |
+| `.ekonomikoperasi` | `.ekonomikoperasi` | semua | 0 |
+| `.ekonomirekap` | `.ekonomirekap` | semua | 0 |
 
 ## GAME
 
@@ -988,6 +1004,14 @@ Total 1490 perintah dalam 14 kategori.
 | `.quest` | `.quest` | semua | 0 |
 | `.sapaan` | `.sapaan` | semua | 0 |
 | `.setbio` | `.setbio` | owner | 0 |
+| `.komunitaspapan` | `.komunitaspapan` | semua | 0 |
+| `.komunitasanggota` | `.komunitasanggota` | semua | 0 |
+| `.komunitasreputasi` | `.komunitasreputasi` | semua | 0 |
+| `.komunitasproyek` | `.komunitasproyek` | semua | 0 |
+| `.komunitassurvei` | `.komunitassurvei` | semua | 0 |
+| `.komunitasapresiasi` | `.komunitasapresiasi` | semua | 0 |
+| `.komunitasaturan` | `.komunitasaturan` | semua | 0 |
+| `.komunitasstatistik32` | `.komunitasstatistik32` | semua | 0 |
 
 ## MEDIA
 
@@ -1092,6 +1116,14 @@ Total 1490 perintah dalam 14 kategori.
 | `.progress` | `.progress` | semua | 0 |
 | `.downloadmenu` | `.downloadmenu` | semua | 0 |
 | `.animemenu` | `.animemenu` | semua | 0 |
+| `.mediapapan` | `.mediapapan` | semua | 0 |
+| `.mediaalbum` | `.mediaalbum` | semua | 0 |
+| `.mediastiker32` | `.mediastiker32` | semua | 0 |
+| `.mediafavorit32` | `.mediafavorit32` | semua | 0 |
+| `.mediakartu32` | `.mediakartu32` | semua | 0 |
+| `.mediaanimasi32` | `.mediaanimasi32` | semua | 0 |
+| `.mediakonversi` | `.mediakonversi` | semua | 0 |
+| `.mediastatistik32` | `.mediastatistik32` | semua | 0 |
 
 ## OWNER
 
@@ -1265,6 +1297,14 @@ Total 1490 perintah dalam 14 kategori.
 | `.maintenance` | `.maintenance` | owner | 0 |
 | `.backupverifikasi` | `.backupverifikasi` | owner | 0 |
 | `.backupinkremental` | `.backupinkremental` | owner | 0 |
+| `.sistemgambaran` | `.sistemgambaran` | semua | 0 |
+| `.sistemkesehatan` | `.sistemkesehatan` | semua | 0 |
+| `.sistemmodul` | `.sistemmodul` | semua | 0 |
+| `.sistemstate` | `.sistemstate` | semua | 0 |
+| `.sistemantrean` | `.sistemantrean` | semua | 0 |
+| `.sistemotomasi` | `.sistemotomasi` | semua | 0 |
+| `.sistembackup` | `.sistembackup` | semua | 0 |
+| `.sistemlaporan` | `.sistemlaporan` | semua | 0 |
 
 ## PENCARIAN
 
@@ -1404,6 +1444,30 @@ Total 1490 perintah dalam 14 kategori.
 | `.statistik` | `.statistik` | semua | 0 |
 | `.diagnosa` | `.diagnosa` | owner | 0 |
 | `.laporanuang` | `.laporanuang` | semua | 0 |
+| `.progreslihat` | `.progreslihat` | semua | 0 |
+| `.progresrincian` | `.progresrincian` | semua | 0 |
+| `.progrestarget` | `.progrestarget` | semua | 0 |
+| `.progreshadiah` | `.progreshadiah` | semua | 0 |
+| `.progresklaim` | `.progresklaim` | semua | 0 |
+| `.progrespapan` | `.progrespapan` | semua | 0 |
+| `.progresriwayat` | `.progresriwayat` | semua | 0 |
+| `.progresstatistik` | `.progresstatistik` | semua | 0 |
+| `.belajarjalur32` | `.belajarjalur32` | semua | 0 |
+| `.belajarmateri32` | `.belajarmateri32` | semua | 0 |
+| `.belajarkuis32` | `.belajarkuis32` | semua | 0 |
+| `.belajarnilai32` | `.belajarnilai32` | semua | 0 |
+| `.belajarsertifikat32` | `.belajarsertifikat32` | semua | 0 |
+| `.kartustatistik32` | `.kartustatistik32` | semua | 0 |
+| `.kartulanju` | `.kartulanju` | semua | 0 |
+| `.bahasaharian32` | `.bahasaharian32` | semua | 0 |
+| `.laporharian32` | `.laporharian32` | semua | 0 |
+| `.lapormingguan32` | `.lapormingguan32` | semua | 0 |
+| `.laporbulanan32` | `.laporbulanan32` | semua | 0 |
+| `.laporekspor32` | `.laporekspor32` | semua | 0 |
+| `.carisemua` | `.carisemua` | semua | 0 |
+| `.cariperintah32` | `.cariperintah32` | semua | 0 |
+| `.caridata32` | `.caridata32` | semua | 0 |
+| `.cariaksi` | `.cariaksi` | semua | 0 |
 
 ## TURNAMEN
 
@@ -1443,6 +1507,14 @@ Total 1490 perintah dalam 14 kategori.
 | `.team` | `.team` | semua | 0 |
 | `.turnamen` | `.turnamen` | admin | 0 |
 | `.pair` | `.pair` | grup | 0 |
+| `.skorgabungan` | `.skorgabungan` | semua | 0 |
+| `.skorsumber` | `.skorsumber` | semua | 0 |
+| `.skorpapantepadu` | `.skorpapantepadu` | semua | 0 |
+| `.skormusim32` | `.skormusim32` | semua | 0 |
+| `.ligaklasemen` | `.ligaklasemen` | semua | 0 |
+| `.ligajadwal` | `.ligajadwal` | semua | 0 |
+| `.ligatransfer` | `.ligatransfer` | semua | 0 |
+| `.ligajuara` | `.ligajuara` | semua | 0 |
 
 ## UMUM
 
