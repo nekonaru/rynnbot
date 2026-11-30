@@ -91,6 +91,14 @@ test("pemuatan malas v25 sampai v34", () => {
 	assert.match(h, /await ambilModul\(33\)\)/);
 });
 
+test("menu memakai cache teks", async () => {
+	const menu = await import("../lib/menu-builder.js");
+	const a = menu.bangunIndeksMenu("", ".");
+	const b = menu.bangunIndeksMenu("", ".");
+	assert.equal(a, b);
+	assert.ok(a.includes("KATEGORI MENU"));
+});
+
 test("benchmark dan audit gabungan tersedia", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	for (const nama of ["bench:startup", "bench:message", "bench:budget", "audit"]) {

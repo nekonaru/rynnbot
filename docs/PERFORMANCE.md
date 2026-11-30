@@ -37,4 +37,4 @@ Penurunan waktu impor dan memori berasal dari pemuatan malas modul v25 sampai v3
 - Metadata case dibaca dari `lib/metadata-case.json`. Jalankan `npm run metadata:gen` setelah mengubah case di `handler.js`.
 - Metrik respons disimpan dalam buffer 200 entri tanpa isi pesan atau kunci.
 - State terpadu membatasi setiap ruang ke 20 entri dengan TTL 15 menit.
-- Cache teks otomatis kosong saat metadata berubah.
+- Cache teks dipakai oleh `.allmenu` dan indeks kategori, dan otomatis kosong saat metadata berubah.
