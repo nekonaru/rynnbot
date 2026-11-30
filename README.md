@@ -65,6 +65,7 @@ Berbasis Hitori Bot karya [Nazedev](https://github.com/nazedev/hitori), yang dir
 | Menu & Umum | **Pendalaman v30** | Antrean, proses, cache, log, quest, saldo, data, waktu, dan state |
 | Menu & Umum | **Fitur baru v31** | Pengingat, generator, mini game, favorit, identitas, asuransi, lelang, dan keamanan |
 | Menu & Umum | **Integrasi v32** | Progres, skor, belajar, ekonomi, komunitas, media, sistem, asisten, dan laporan |
+| Menu & Umum | **Game Data Edukasi v33** | Arcade, teka-teki, kuis, flashcard, dan audit data |
 | Menu & Umum | **Menu dan bantuan** | Menu berkategori, daftar perintah, info bot, ping |
 | Menu & Umum | **CLI interaktif** | Wizard setup pertama, manajer pengaturan, dashboard status, pembaca log |
 | Menu & Umum | **Navigasi v8** | `.jelajah`, `.cmdbaru`, `.peta`, `.aliasglobal`, `.statcmd` |

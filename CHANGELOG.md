@@ -1,6 +1,54 @@
 # Changelog
 
-﻿## v32.0.0
+﻿## v33.0.0
+
+Rynn v33.0.0 menambah fitur baru hanya di tiga bidang: game, data, dan edukasi.
+
+### Data
+
+- 48 perintah data untuk kosakata, konten kreatif, geografi, budaya, sejarah, dan audit. Perintah tambah pada budaya dan sejarah hanya mencari entri yang sudah ada di sumber, bukan menambah fakta baru.
+- Struktur data baru menyimpan metadata sumber, kelas, dan batas entri sampai 5000 per kelas.
+- Audit data memeriksa duplikat, entri kosong, dan sumber. Ekspansi mengikuti data yang sudah terverifikasi, bukan entri karangan.
+
+### Game
+
+- 8 perintah arcade: ular tangga, memori, dan tebak kata dengan state lokal.
+- 8 perintah teka-teki dari dataset existing: peribahasa, tokoh, gunung, dan kuliner.
+- Hadiah teka-teki lewat modul poin terpusat. Tidak ada taruhan nyata.
+
+### Edukasi
+
+- 8 perintah kuis edukasi untuk bahasa, sejarah, geografi, dan budaya.
+- 8 perintah flashcard dan pelajaran mikro dari dataset yang ada.
+- Sertifikat pelajaran mikro berupa teks, bukan poin.
+
+### Arsitektur
+
+- Sepuluh modul murni di `lib/v33/` plus `indeks.js` sebagai registi.
+- Audit kategori, internal, dan deskripsi diperluas untuk perintah v33.
+- Menu tetap satu pesan, diringkas per keluarga aksi, dengan petunjuk bertingkat.
+
+### Audit
+
+- 7 tes unit baru di `test/v33.test.js`. Total **328 tes lolos**.
+- `npm run check` lolos (375 file).
+- Coverage: 92,92 persen baris, 75,23 persen cabang, 90,46 persen fungsi.
+- Audit router: 1935 case, 1642 perintah menu, nol duplikat.
+- Audit menu: 1642 perintah, 14 kategori, nol kategori asing.
+- Audit kategori, internal, dan deskripsi: nol masalah.
+
+### Review
+
+Review independen menemukan sembilan masalah, semuanya diperbaiki sebelum rilis, termasuk audit internal yang tidak mencakup v33, penghitungan duplikat yang terpotong, dan sertifikat mikro yang bisa diambil tanpa menyelesaikan materi.
+
+### Batas
+
+- Hanya game, data, dan edukasi yang dikembangkan.
+- Tidak ada data cuaca, horoskop, kesehatan, tokoh karangan, atau fakta buatan.
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency berat. Perintah lama dan alias tetap bekerja.
+
+## v32.0.0
 
 Rynn v32.0.0 menyatukan fitur yang sudah ada yang sebelumnya berjalan terpisah. Tidak ada keluarga fitur baru yang ditambahkan.
 

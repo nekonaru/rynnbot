@@ -235,7 +235,7 @@ test("perintah v31 terdaftar", async () => {
 	const nama = "pengingatbuat pengingatlihat pengingatubah pengingathapus pengingatdaftar pengingataktif pengingatmati pengingatriwayat pengingatuji acakangka acakkata31 acakwarna acaknama acaksandi acaktoken acakkode acakpola acakdaftar acakstatistik tebakangkamulai tebakangkjawab tebakwarnamulai tebakwarnajawab tebakhurufmulai puzzleangkabuat puzzlekatabuat sudokuspec spec2048 wordlespec favorittambah favorithapus favoritlihat favoritkategori favoritcari favoritpapan favoritstatistik favoritekspor identitasbuat identitaslihat identitasubah identitasbagikan identitaspapan gelardaftar gelarberi gelarpapan asuransidaftar asuransiikut asuransiklaim31 asuransipolis pajakhitung pajakbayar pajakriwayat pajaksimulasi31 lelangbuat lelangtawar lelangtutup lelanghasil lelangpapan iurandaftar iuranbayar koperasidividen31 polipasang poliuji kunciaplikasipasang kunciaplikasilepas daftarkunci percobaanlihat kuncisementara pemulihanuji".split(/\s+/);
 	assert.equal(nama.length, 69);
 	assert.equal(nama.every((n) => daftar.some((e) => e.command === n)), true);
-	assert.equal(jumlahCase(), 1855);
+	assert.equal(jumlahCase(), 1935);
 	const reg = await import("../lib/command-registry.js");
 	assert.ok(reg.infoCommand("gunungcari"));
 	assert.equal(reg.infoCommand("tidak-ada"), null);
