@@ -33,7 +33,7 @@
   },
   "scripts": {
     "start": "node --expose-gc start.js",
-    "dev": "nodemon --expose-gc index.js",
+    "dev": "node --expose-gc -e \"process.env.RYNN_DEV='1'; import('./index.js')\"",
     "debug": "DEBUG=* node --expose-gc start.js",
     "cli": "node cli.js",
     "setup": "node cli.js --setup",

@@ -978,8 +978,11 @@ case "ping": {
 break;
 ```
 
-3. Daftarkan perintah di template menu (`lib/template_menu.js`) jika ingin muncul di menu.
-4. Jalankan `npm run check` sebelum commit (cek sintaks + pemindai secret).
+3. Daftarkan perintah di `lib/daftar-perintah.txt` jika ingin muncul di menu.
+4. Jalankan `npm run metadata:gen` setelah mengubah case.
+5. Jalankan `npm run check` sebelum commit (cek sintaks + pemindai secret).
+
+Hot reload hanya aktif pada mode pengembangan. Jalankan `npm run dev` untuk menyalakan `RYNN_DEV=1`, atau set variabel tersebut sendiri saat menjalankan bot langsung.
 
 Jangan restrukturisasi blok `switch` utama. Tambah perintah sebagai entri `case` terpisah saja.
 

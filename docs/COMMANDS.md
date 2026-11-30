@@ -168,8 +168,8 @@ Total 1650 perintah dalam 14 kategori.
 | `.botuji` | `.botuji` | owner | 0 |
 | `.bothentikan` | `.bothentikan` | owner | 0 |
 | `.botjadwal` | `.botjadwal` | owner | 0 |
-| `.ringanaktif` | `.ringanaktif` | semua | 0 |
-| `.ringanmati` | `.ringanmati` | semua | 0 |
+| `.ringanaktif` | `.ringanaktif` | owner | 0 |
+| `.ringanmati` | `.ringanmati` | owner | 0 |
 | `.ringanstatus` | `.ringanstatus` | semua | 0 |
 
 ## EDUKASI
@@ -1324,8 +1324,8 @@ Total 1650 perintah dalam 14 kategori.
 | `.sistemotomasi` | `.sistemotomasi` | semua | 0 |
 | `.sistembackup` | `.sistembackup` | semua | 0 |
 | `.sistemlaporan` | `.sistemlaporan` | semua | 0 |
-| `.sistemmetadata` | `.sistemmetadata` | semua | 0 |
-| `.sistemawal` | `.sistemawal` | semua | 0 |
+| `.sistemmetadata` | `.sistemmetadata` | owner | 0 |
+| `.sistemawal` | `.sistemawal` | owner | 0 |
 
 ## PENCARIAN
 

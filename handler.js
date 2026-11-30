@@ -19432,6 +19432,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				break;
 			case "ringanaktif":
 				{
+					if (!isCreator) return m.reply(mess.owner);
 					const hasil = ringanAktif();
 					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
 				}
@@ -19439,6 +19440,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 
 			case "ringanmati":
 				{
+					if (!isCreator) return m.reply(mess.owner);
 					const hasil = ringanMati();
 					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
 				}
@@ -19453,6 +19455,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 
 			case "sistemmetadata":
 				{
+					if (!isCreator) return m.reply(mess.owner);
 					const hasil = await sistemMetadata();
 					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
 				}
@@ -19460,6 +19463,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 
 			case "sistemawal":
 				{
+					if (!isCreator) return m.reply(mess.owner);
 					const hasil = sistemAwal();
 					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
 				}

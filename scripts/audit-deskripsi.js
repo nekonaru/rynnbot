@@ -11,7 +11,7 @@ for (let i = 0; i < baris.length; i++) {
 	if (!m) continue;
 	let j = i + 1;
 	while (j < baris.length && !baris[j].startsWith("\t\t\tcase ") && !baris[j].startsWith("\t\t}")) {
-		if (baris[j].includes("V30.") || baris[j].includes("V31.") || baris[j].includes("V32.") || baris[j].includes("V33.") || baris[j].includes("ringanAktif")) v30.add(m[1]);
+		if (baris[j].includes("V30.") || baris[j].includes("V31.") || baris[j].includes("V32.") || baris[j].includes("V33.") || /ringanAktif|ringanMati|ringanStatus|sistemMetadata|sistemAwal|statistikPerintah|statistikUkuran|statistikMemori/.test(baris[j])) v30.add(m[1]);
 		j++;
 	}
 }
