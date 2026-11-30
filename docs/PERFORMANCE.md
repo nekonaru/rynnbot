@@ -34,7 +34,7 @@ Penurunan waktu impor dan memori berasal dari pemuatan malas modul v25 sampai v3
 ## Catatan
 
 - Penonton file hot reload hanya aktif saat `RYNN_DEV=1`. Mode produksi tidak membuat watcher.
-- Metadata case dibaca dari `lib/metadata-case.json`. Jalankan `npm run metadata:gen` setelah mengubah case di `handler.js`.
+- Metadata case dibaca dari `lib/metadata-case.json`. Jalankan `npm run metadata:gen` setelah mengubah case di `handler.js`. Registry memberi peringatan bila ukuran `handler.js` berbeda dari metadata.
 - Metrik respons disimpan dalam buffer 200 entri tanpa isi pesan atau kunci.
 - Facade state tersedia untuk state baru dengan batas 20 entri dan TTL 15 menit. State lama belum dipindahkan.
 - Cache teks dipakai oleh `.allmenu` dan indeks kategori, dan otomatis kosong saat metadata berubah.
