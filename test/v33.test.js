@@ -11,7 +11,7 @@ test("modul v33 tersedia", () => {
 });
 
 test("data kata kreatif dan geografi", () => {
-	assert.equal(typeof datakata.datakataTambah("sinonim", "senang", "gembira"), "object");
+	assert.ok(datakata.datakataTambah("sinonim", "pulang", "kembali"));
 	assert.equal(Array.isArray(datakata.datakataCari("senang")), true);
 	assert.equal(typeof datakata.datakataValidasi(), "object");
 	assert.equal(typeof datakata.datakataStatistik(), "object");
@@ -49,7 +49,7 @@ test("data budaya sejarah dan audit", () => {
 	assert.equal(Array.isArray(databudaya.databudayaDuplikat()), true);
 	assert.equal(typeof databudaya.databudayaEkspor(), "string");
 
-	assert.equal(typeof datasejarah.datasejarahTambah("tokoh", "Soekarno", "tokoh"), "object");
+	assert.ok(datasejarah.datasejarahTambah("tokoh", "Soekarno", "tokoh"));
 	assert.equal(Array.isArray(datasejarah.datasejarahCari("Soekarno")), true);
 	assert.equal(Array.isArray(datasejarah.datasejarahTahun("1945")), true);
 	assert.equal(Array.isArray(datasejarah.datasejarahTanggal("17 Agustus")), true);
@@ -86,7 +86,7 @@ test("arcade teki kuis dan kartu", () => {
 	assert.equal(typeof teki.tekiGunung(db, "a"), "object");
 	assert.equal(typeof teki.tekiKuliner(db, "a"), "object");
 	assert.equal(typeof teki.tekiPapan(db), "object");
-	assert.equal(typeof teki.tekiHadiah(db, "a"), "object");
+	assert.equal(teki.tekiHadiah(db, "a"), null, "belum ada sesi teki yang menang");
 
 	assert.equal(typeof edukuis.edukuisMulai(db, "a", "bahasa"), "object");
 	assert.equal(typeof edukuis.edukuisJawab(db, "a", "x"), "object");

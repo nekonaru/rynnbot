@@ -6,20 +6,20 @@ Rynn v33.0.0 menambah fitur baru hanya di tiga bidang: game, data, dan edukasi.
 
 ### Data
 
-- 48 perintah data untuk kosakata, konten kreatif, geografi, budaya, sejarah, dan audit.
+- 48 perintah data untuk kosakata, konten kreatif, geografi, budaya, sejarah, dan audit. Perintah tambah pada budaya dan sejarah hanya mencari entri yang sudah ada di sumber, bukan menambah fakta baru.
 - Struktur data baru menyimpan metadata sumber, kelas, dan batas entri sampai 5000 per kelas.
 - Audit data memeriksa duplikat, entri kosong, dan sumber. Ekspansi mengikuti data yang sudah terverifikasi, bukan entri karangan.
 
 ### Game
 
-- 16 perintah arcade: ular tangga, memori, dan tebak kata dengan state lokal.
-- 16 perintah teka-teki dari dataset existing: peribahasa, tokoh, gunung, dan kuliner.
+- 8 perintah arcade: ular tangga, memori, dan tebak kata dengan state lokal.
+- 8 perintah teka-teki dari dataset existing: peribahasa, tokoh, gunung, dan kuliner.
 - Hadiah teka-teki lewat modul poin terpusat. Tidak ada taruhan nyata.
 
 ### Edukasi
 
-- 16 perintah kuis edukasi untuk bahasa, sejarah, geografi, dan budaya.
-- 16 perintah flashcard dan pelajaran mikro dari dataset yang ada.
+- 8 perintah kuis edukasi untuk bahasa, sejarah, geografi, dan budaya.
+- 8 perintah flashcard dan pelajaran mikro dari dataset yang ada.
 - Sertifikat pelajaran mikro berupa teks, bukan poin.
 
 ### Arsitektur
@@ -30,12 +30,16 @@ Rynn v33.0.0 menambah fitur baru hanya di tiga bidang: game, data, dan edukasi.
 
 ### Audit
 
-- 8 tes unit baru di `test/v33.test.js`. Total **328 tes lolos**.
-- `npm run check` lolos (379 file).
-- Coverage: 92,99 persen baris, 75,18 persen cabang, 90,48 persen fungsi.
+- 7 tes unit baru di `test/v33.test.js`. Total **328 tes lolos**.
+- `npm run check` lolos (375 file).
+- Coverage: 92,92 persen baris, 75,23 persen cabang, 90,46 persen fungsi.
 - Audit router: 1935 case, 1642 perintah menu, nol duplikat.
 - Audit menu: 1642 perintah, 14 kategori, nol kategori asing.
 - Audit kategori, internal, dan deskripsi: nol masalah.
+
+### Review
+
+Review independen menemukan sembilan masalah, semuanya diperbaiki sebelum rilis, termasuk audit internal yang tidak mencakup v33, penghitungan duplikat yang terpotong, dan sertifikat mikro yang bisa diambil tanpa menyelesaikan materi.
 
 ### Batas
 
