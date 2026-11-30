@@ -1,14 +1,15 @@
 import "./settings.js";
 import { ringanAktif, ringanMati, ringanStatus, sistemMetadata, sistemAwal, statistikPerintah, statistikUkuran, statistikMemori } from "./lib/v34/ringan.js";
-import { ringkasV33, statusV33, datakata as datakataV33, datakreatif as datakreatifV33, datageo as datageoV33, databudaya as databudayaV33, datasejarah as datasejarahV33, dataaudit as dataauditV33, arcade as arcadeV33, teki as tekiV33, edukuis as edukuisV33, flashcard as flashcardV33 } from "./lib/v33/indeks.js";
-import { ringkasV32, statusV32, progres as progresV32, skor as skorV32, belajar as belajarV32, ekonomi as ekonomiV32, komunitas as komunitasV32, media as mediaV32, sistem as sistemV32, asisten as asistenV32, lapor as laporV32 } from "./lib/v32/indeks.js";
-import { ringkasV31, statusV31, pengingat as pengingatV31, acak as acakV31, gamebaru as gamebaruV31, favorit as favoritV31, identitas as identitasV31, asuransi as asuransiV31, lelang as lelangV31, keamanan as keamananV31 } from "./lib/v31/indeks.js";
-import { ringkasV30, statusV30, antrean as antreanV30, proses as prosesV30, cache as cacheV30, log as logV30, quest as questV30, saldo as saldoV30, data as dataV30, waktu as waktuV30, state as stateV30 } from "./lib/v30/indeks.js";
-import { ringkasV29, statusV29, geografi as geografiV29, sejarah as sejarahV29, bahasa as bahasaV29, owner as ownerV29, keamanan as keamananV29, media as mediaV29 } from "./lib/v29/indeks.js";
-import { ringkasV28, statusV28, matematika as matematikaV28, sains as sainsV28, media as mediaV28, game as gameV28, prestasi as prestasiV28, konsistensi as konsistensiV28 } from "./lib/v28/indeks.js";
-import { ringkasV27, statusV27, produktivitas as produktivitasV27, arsip as arsipV27, kursus as kursusV27, inventaris as inventarisV27, sosial as sosialV27, keamanan as keamananV27, teks as teksV27 } from "./lib/v27/indeks.js";
-import { ringkasV26, statusV26, ai as aiV26, laporan as laporanV26, pencarian as pencarianV26, game as gameV26, moderasi as moderasiV26, media as mediaV26, profil as profilV26, bot as botV26 } from "./lib/v26/indeks.js";
-import { ringkasV25, statusV25, dompet as dompetV25, koperasi as koperasiV25, kompetisi as kompetisiV25, rantai as rantaiV25, pembelajaran as pembelajaranV25, komunitas as komunitasV25, pengawasan as pengawasanV25, studio as studioV25 } from "./lib/v25/indeks.js";
+import { ringkasMetrik } from "./lib/v35/indeks.js";
+
+
+
+
+
+
+
+
+
 import { ringkasan as otomasiRingkasan, validasi as otomasiValidasi, kering as otomasiKering, batas as otomasiBatas, izin as otomasiIzin, catatAudit as otomasiCatat, audit as otomasiAudit, hentikanSemua as otomasiHentikan, penjadwal, event as eventOtomasi, aturan as aturanOtomasi, workflow as workflowOtomasi, templat as templatOtomasi, orkestrasi, jalankanEventNyata, evaluasiAturanNyata } from "./lib/v24/indeks.js";
 import { datasetV23, ambilDataset, cariDataset, totalV23 } from "./lib/data-v23/indeks.js";
 import { daftarJenis, daftarMakanan, daftarObat, adopsi, gantiNama, beriMakan, minum, main, latih, istirahat, mandi, obat, beliBarang, evolusi, statusPet, papanPet, lepasPet } from "./lib/v22/pet.js";
@@ -153,6 +154,12 @@ import {
 	tarBackup,
 	rotateBackups,
 } from "./lib/function.js";
+const cacheModulV35 = new Map();
+async function ambilModul(versi) {
+	if (!cacheModulV35.has(versi)) cacheModulV35.set(versi, import(`./lib/v${versi}/indeks.js`));
+	return cacheModulV35.get(versi);
+}
+
 
 // Pembersih state dipindah ke lib/handler/state-sweeper.js.
 pasangSweeperState();
@@ -13410,50 +13417,50 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "dompetringkas":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = dompetV25.ringkas(u);
-					return kirimRespons(m, { judul: "Dompet", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).dompet.ringkas(u);
+					return kirimRespons(m, { judul: "Dompet", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "dompetrincian":
 				{
-					const hasil = dompetV25.rincian(db.users[m.sender] || {}, (text || '').trim().toLowerCase());
+					const hasil = (await ambilModul(25)).dompet.rincian(db.users[m.sender] || {}, (text || '').trim().toLowerCase());
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Saldo", isi: String(hasil) });
 				}
 				break;
 
 			case "dompetpindah":
 				{
-					const hasil = dompetV25.pindah(db, m.sender, args[0], args[1], Number(args[2]));
+					const hasil = (await ambilModul(25)).dompet.pindah(db, m.sender, args[0], args[1], Number(args[2]));
 					return hasil ? m.reply("Saldo dipindah.") : m.reply("Field atau nominal tidak valid.");
 				}
 				break;
 
 			case "dompetrekap":
 				{
-					const hasil = dompetV25.rekap(db, (args[0] || 'money').toLowerCase());
-					return kirimRespons(m, { judul: "Rekap dompet", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).dompet.rekap(db, (args[0] || 'money').toLowerCase());
+					return kirimRespons(m, { judul: "Rekap dompet", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "dompetlog":
 				{
-					const hasil = dompetV25.log(db, (args[0] || 'money').toLowerCase());
-					return kirimRespons(m, { judul: "Riwayat transaksi", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).dompet.log(db, (args[0] || 'money').toLowerCase());
+					return kirimRespons(m, { judul: "Riwayat transaksi", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "dompetrekonsiliasi":
 				{
-					const hasil = dompetV25.rekonsiliasiDompet(db);
-					return kirimRespons(m, { judul: "Rekonsiliasi", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).dompet.rekonsiliasiDompet(db);
+					return kirimRespons(m, { judul: "Rekonsiliasi", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "anggaranbuat":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = dompetV25.anggaranBuat(u, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).dompet.anggaranBuat(u, args[0], Number(args[1]));
 					return hasil ? m.reply("Anggaran dibuat.") : m.reply("Anggaran gagal dibuat.");
 				}
 				break;
@@ -13461,14 +13468,14 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "anggaranisi":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = dompetV25.anggaranIsi(u, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).dompet.anggaranIsi(u, args[0], Number(args[1]));
 					return hasil ? m.reply("Anggaran ditambah.") : m.reply("Anggaran tidak ditemukan.");
 				}
 				break;
 
 			case "anggaranpakai":
 				{
-					const hasil = dompetV25.anggaranPakai(db, m.sender, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).dompet.anggaranPakai(db, m.sender, args[0], Number(args[1]));
 					return hasil ? m.reply("Anggaran dipakai.") : m.reply("Anggaran atau dana tidak cukup.");
 				}
 				break;
@@ -13476,7 +13483,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "anggaransisa":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = dompetV25.anggaranSisa(u, args[0]);
+					const hasil = (await ambilModul(25)).dompet.anggaranSisa(u, args[0]);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Sisa anggaran", isi: String(hasil) });
 				}
 				break;
@@ -13484,8 +13491,8 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "anggaranlaporan":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = dompetV25.anggaranLaporan(u);
-					return kirimRespons(m, { judul: "Anggaran", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).dompet.anggaranLaporan(u);
+					return kirimRespons(m, { judul: "Anggaran", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
@@ -13494,36 +13501,36 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .anggaranhapus [nama] confirm");
-					const hasil = dompetV25.anggaranHapus(u, args[0]);
+					const hasil = (await ambilModul(25)).dompet.anggaranHapus(u, args[0]);
 					return hasil ? m.reply("Anggaran dihapus.") : m.reply("Gagal.");
 				}
 				break;
 
 			case "utangcatat":
 				{
-					const hasil = dompetV25.utangCatat(db, m.sender, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).dompet.utangCatat(db, m.sender, args[0], Number(args[1]));
 					return hasil ? m.reply("Utang dicatat.") : m.reply("Utang gagal dicatat.");
 				}
 				break;
 
 			case "utangbayar":
 				{
-					const hasil = dompetV25.utangBayar(db, m.sender, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).dompet.utangBayar(db, m.sender, args[0], Number(args[1]));
 					return hasil ? m.reply("Utang dibayar.") : m.reply("Utang atau dana tidak cukup.");
 				}
 				break;
 
 			case "utangtagih":
 				{
-					const hasil = dompetV25.utangTagih(db, args[0]);
-					return kirimRespons(m, { judul: "Tagihan", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).dompet.utangTagih(db, args[0]);
+					return kirimRespons(m, { judul: "Tagihan", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "utangdaftar":
 				{
-					const hasil = dompetV25.utangDaftar(db, m.sender);
-					return kirimRespons(m, { judul: "Utang", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).dompet.utangDaftar(db, m.sender);
+					return kirimRespons(m, { judul: "Utang", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
@@ -13531,43 +13538,43 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 				{
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .utanghapus [nama] confirm");
-					const hasil = dompetV25.utangHapus(db, m.sender, args[0]);
+					const hasil = (await ambilModul(25)).dompet.utangHapus(db, m.sender, args[0]);
 					return hasil ? m.reply("Utang dihapus.") : m.reply("Gagal.");
 				}
 				break;
 
 			case "koperasisimpan":
 				{
-					const hasil = koperasiV25.simpan(db, m.chat, args[0], m.sender, Number(args[1]));
+					const hasil = (await ambilModul(25)).koperasi.simpan(db, m.chat, args[0], m.sender, Number(args[1]));
 					return hasil ? m.reply("Modal disimpan.") : m.reply("Koperasi atau dana tidak valid.");
 				}
 				break;
 
 			case "koperasitarik":
 				{
-					const hasil = koperasiV25.tarik(db, m.chat, args[0], m.sender, Number(args[1]));
+					const hasil = (await ambilModul(25)).koperasi.tarik(db, m.chat, args[0], m.sender, Number(args[1]));
 					return hasil ? m.reply("Modal ditarik.") : m.reply("Simpanan tidak cukup.");
 				}
 				break;
 
 			case "koperasidividen":
 				{
-					const hasil = koperasiV25.dividen(db, m.chat, args[0]);
-					return kirimRespons(m, { judul: "Dividen koperasi", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).koperasi.dividen(db, m.chat, args[0]);
+					return kirimRespons(m, { judul: "Dividen koperasi", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "koperasianggota":
 				{
-					const hasil = koperasiV25.anggota(db, m.chat, args[0]);
-					return kirimRespons(m, { judul: "Anggota koperasi", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).koperasi.anggota(db, m.chat, args[0]);
+					return kirimRespons(m, { judul: "Anggota koperasi", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "koperasirapat":
 				{
-					const hasil = koperasiV25.rapat(db, m.chat, args[0]);
-					return kirimRespons(m, { judul: "Rapat koperasi", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).koperasi.rapat(db, m.chat, args[0]);
+					return kirimRespons(m, { judul: "Rapat koperasi", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
@@ -13575,22 +13582,22 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 				{
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .koperasitutup [nama] confirm");
-					const hasil = koperasiV25.tutup(db, m.chat, args[0]);
+					const hasil = (await ambilModul(25)).koperasi.tutup(db, m.chat, args[0]);
 					return hasil ? m.reply("Koperasi ditutup.") : m.reply("Gagal.");
 				}
 				break;
 
 			case "tokostok":
 				{
-					const hasil = koperasiV25.tokoStok(db, m.chat, args[0]);
-					return kirimRespons(m, { judul: "Stok toko", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).koperasi.tokoStok(db, m.chat, args[0]);
+					return kirimRespons(m, { judul: "Stok toko", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tokorestok":
 				{
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
-					const hasil = koperasiV25.tokoRestok(db, m.chat, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).koperasi.tokoRestok(db, m.chat, args[0], Number(args[1]));
 					return hasil ? m.reply("Stok ditambah.") : m.reply("Toko tidak ditemukan.");
 				}
 				break;
@@ -13598,7 +13605,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "tokoharga":
 				{
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
-					const hasil = koperasiV25.tokoHarga(db, m.chat, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).koperasi.tokoHarga(db, m.chat, args[0], Number(args[1]));
 					return hasil ? m.reply("Harga diatur.") : m.reply("Toko tidak ditemukan.");
 				}
 				break;
@@ -13606,14 +13613,14 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "tokodiskon":
 				{
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
-					const hasil = koperasiV25.tokoDiskon(db, m.chat, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).koperasi.tokoDiskon(db, m.chat, args[0], Number(args[1]));
 					return hasil ? m.reply("Diskon diatur.") : m.reply("Diskon tidak valid.");
 				}
 				break;
 
 			case "tokobeli":
 				{
-					const hasil = koperasiV25.tokoBeliV25(db, m.chat, m.sender, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).koperasi.tokoBeliV25(db, m.chat, m.sender, args[0], Number(args[1]));
 					return hasil ? m.reply("Barang dibeli.") : m.reply("Stok atau dana tidak cukup.");
 				}
 				break;
@@ -13621,15 +13628,15 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "tokobjual":
 				{
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
-					const hasil = koperasiV25.tokoJual(db, m.chat, m.sender, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).koperasi.tokoJual(db, m.chat, m.sender, args[0], Number(args[1]));
 					return hasil ? m.reply("Barang dijual.") : m.reply("Barang tidak tersedia.");
 				}
 				break;
 
 			case "tokohlaporan":
 				{
-					const hasil = koperasiV25.tokoLaporan(db, m.chat);
-					return kirimRespons(m, { judul: "Laporan toko", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).koperasi.tokoLaporan(db, m.chat);
+					return kirimRespons(m, { judul: "Laporan toko", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
@@ -13638,77 +13645,77 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .tokoktutup [nama] confirm");
-					const hasil = koperasiV25.tokoTutup(db, m.chat, args[0]);
+					const hasil = (await ambilModul(25)).koperasi.tokoTutup(db, m.chat, args[0]);
 					return hasil ? m.reply("Toko ditutup.") : m.reply("Gagal.");
 				}
 				break;
 
 			case "skortotal":
 				{
-					const hasil = kompetisiV25.skorTotal(db, m.sender);
+					const hasil = (await ambilModul(25)).kompetisi.skorTotal(db, m.sender);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Skor total", isi: String(hasil) });
 				}
 				break;
 
 			case "skorrincian":
 				{
-					const hasil = kompetisiV25.skorRincian(db.users[m.sender] || {});
-					return kirimRespons(m, { judul: "Rincian skor", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).kompetisi.skorRincian(db.users[m.sender] || {});
+					return kirimRespons(m, { judul: "Rincian skor", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "skorpapan":
 				{
-					const hasil = kompetisiV25.skorPapan(db);
-					return kirimRespons(m, { judul: "Papan skor", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).kompetisi.skorPapan(db);
+					return kirimRespons(m, { judul: "Papan skor", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "skormusim":
 				{
-					const hasil = kompetisiV25.skorMusim(db);
-					return kirimRespons(m, { judul: "Musim berjalan", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).kompetisi.skorMusim(db);
+					return kirimRespons(m, { judul: "Musim berjalan", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "skorarsip":
 				{
-					const hasil = kompetisiV25.skorArsip(db);
-					return kirimRespons(m, { judul: "Arsip skor", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).kompetisi.skorArsip(db);
+					return kirimRespons(m, { judul: "Arsip skor", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "turnamenjadwal":
 				{
-					const hasil = kompetisiV25.jadwal(db, m.chat);
-					return kirimRespons(m, { judul: "Jadwal turnamen", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).kompetisi.jadwal(db, m.chat);
+					return kirimRespons(m, { judul: "Jadwal turnamen", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "turnamenpeserta":
 				{
-					const hasil = kompetisiV25.peserta(db, m.chat);
-					return kirimRespons(m, { judul: "Peserta", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).kompetisi.peserta(db, m.chat);
+					return kirimRespons(m, { judul: "Peserta", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "turnamenunggulan":
 				{
-					const hasil = kompetisiV25.unggulan(db, m.chat);
-					return kirimRespons(m, { judul: "Unggulan", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).kompetisi.unggulan(db, m.chat);
+					return kirimRespons(m, { judul: "Unggulan", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "turnamenbracket":
 				{
-					const hasil = kompetisiV25.bracket(db, m.chat);
-					return kirimRespons(m, { judul: "Bracket", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).kompetisi.bracket(db, m.chat);
+					return kirimRespons(m, { judul: "Bracket", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "turnamenhasil":
 				{
-					const hasil = kompetisiV25.hasil(db, m.chat, args[0], args[1], args[2]);
+					const hasil = (await ambilModul(25)).kompetisi.hasil(db, m.chat, args[0], args[1], args[2]);
 					return hasil ? m.reply("Hasil dicatat.") : m.reply("Turnamen tidak aktif.");
 				}
 				break;
@@ -13716,43 +13723,43 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "turnamenpoin":
 				{
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
-					const hasil = kompetisiV25.poin(db, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).kompetisi.poin(db, args[0], Number(args[1]));
 					return hasil ? m.reply("Poin diberikan.") : m.reply("Poin gagal diberikan.");
 				}
 				break;
 
 			case "turnamenarsip":
 				{
-					const hasil = kompetisiV25.arsip(db, m.chat);
-					return kirimRespons(m, { judul: "Arsip turnamen", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).kompetisi.arsip(db, m.chat);
+					return kirimRespons(m, { judul: "Arsip turnamen", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "lagacari":
 				{
-					const hasil = kompetisiV25.lagaCari(db, m.chat, text);
-					return kirimRespons(m, { judul: "Hasil laga", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).kompetisi.lagaCari(db, m.chat, text);
+					return kirimRespons(m, { judul: "Hasil laga", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "lagajadwal":
 				{
-					const hasil = kompetisiV25.lagaJadwal(db, m.chat, text);
-					return kirimRespons(m, { judul: "Jadwal laga", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).kompetisi.lagaJadwal(db, m.chat, text);
+					return kirimRespons(m, { judul: "Jadwal laga", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "lagapapan":
 				{
-					const hasil = kompetisiV25.lagaPapan(db, m.chat);
-					return kirimRespons(m, { judul: "Papan laga", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).kompetisi.lagaPapan(db, m.chat);
+					return kirimRespons(m, { judul: "Papan laga", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "petbantukebun":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = rantaiV25.bantuKebun(u, db, m.sender);
+					const hasil = (await ambilModul(25)).rantai.bantuKebun(u, db, m.sender);
 					return hasil ? m.reply("Hewan membantu kebun.") : m.reply("Hewan atau kebun tidak ada.");
 				}
 				break;
@@ -13760,14 +13767,14 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "petpakaipesul":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = rantaiV25.pakaiHasil(u, db, m.sender);
+					const hasil = (await ambilModul(25)).rantai.pakaiHasil(u, db, m.sender);
 					return hasil ? m.reply("Hasol dipakai.") : m.reply("Hasil kebun tidak ada.");
 				}
 				break;
 
 			case "pethadiahpanen":
 				{
-					const hasil = rantaiV25.hadiahPanen(db.users[m.sender] || {}, db, m.sender);
+					const hasil = (await ambilModul(25)).rantai.hadiahPanen(db.users[m.sender] || {}, db, m.sender);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Hadiah panen", isi: String(hasil) });
 				}
 				break;
@@ -13775,22 +13782,22 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "petprestasilintas":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = rantaiV25.prestasiLintas(u);
-					return kirimRespons(m, { judul: "Prestasi", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).rantai.prestasiLintas(u);
+					return kirimRespons(m, { judul: "Prestasi", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "kebunkompos":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = rantaiV25.kompos(u, db, m.sender);
+					const hasil = (await ambilModul(25)).rantai.kompos(u, db, m.sender);
 					return hasil ? m.reply("Kompos dipakai.") : m.reply("Kebun tidak ada.");
 				}
 				break;
 
 			case "kebunkirimtoko":
 				{
-					const hasil = rantaiV25.kirimToko(db.users[m.sender] || {}, db, m.sender, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).rantai.kirimToko(db.users[m.sender] || {}, db, m.sender, args[0], Number(args[1]));
 					return hasil ? m.reply("Hasil dikirim.") : m.reply("Hasil tidak tersedia.");
 				}
 				break;
@@ -13798,7 +13805,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "kebunpesanan":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = rantaiV25.pesananBuat(u, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).rantai.pesananBuat(u, args[0], Number(args[1]));
 					return hasil ? m.reply("Pesanan dibuat.") : m.reply("Pesanan penuh.");
 				}
 				break;
@@ -13806,8 +13813,8 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "kebunpengiriman":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = rantaiV25.pengiriman(u);
-					return kirimRespons(m, { judul: "Pengiriman", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).rantai.pengiriman(u);
+					return kirimRespons(m, { judul: "Pengiriman", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
@@ -13823,7 +13830,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 
 			case "kardandakebun":
 				{
-					const hasil = rantaiV25.danaKebun(db, m.sender, Number(args[0]));
+					const hasil = (await ambilModul(25)).rantai.danaKebun(db, m.sender, Number(args[0]));
 					return hasil ? m.reply("Dana masuk kebun.") : m.reply("Dana tidak cukup.");
 				}
 				break;
@@ -13831,7 +13838,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "karkinerjapet":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = rantaiV25.kinerjaPet(u);
+					const hasil = (await ambilModul(25)).rantai.kinerjaPet(u);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Kinerja", isi: String(hasil) });
 				}
 				break;
@@ -13839,7 +13846,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "karsertifikat":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = rantaiV25.sertifikatKarir(u);
+					const hasil = (await ambilModul(25)).rantai.sertifikatKarir(u);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -13847,21 +13854,21 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "rantaistatus":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = rantaiV25.statusRantai(u);
-					return kirimRespons(m, { judul: "Rantai produksi", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).rantai.statusRantai(u);
+					return kirimRespons(m, { judul: "Rantai produksi", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "rantaipapan":
 				{
-					const hasil = rantaiV25.papanRantai(db);
-					return kirimRespons(m, { judul: "Papan rantai", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).rantai.papanRantai(db);
+					return kirimRespons(m, { judul: "Papan rantai", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "rantaihadiah":
 				{
-					const hasil = rantaiV25.hadiahRantai(db, m.sender);
+					const hasil = (await ambilModul(25)).rantai.hadiahRantai(db, m.sender);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Hadiah rantai", isi: String(hasil) });
 				}
 				break;
@@ -13869,31 +13876,31 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "belajarjalur":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pembelajaranV25.jalur(u);
-					return kirimRespons(m, { judul: "Jalur belajar", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pembelajaran.jalur(u);
+					return kirimRespons(m, { judul: "Jalur belajar", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "belajarharian":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pembelajaranV25.harian(u);
-					return kirimRespons(m, { judul: "Materi harian", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pembelajaran.harian(u);
+					return kirimRespons(m, { judul: "Materi harian", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "belajarujian":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pembelajaranV25.ujian(u, args[0], args.slice(1));
-					return kirimRespons(m, { judul: "Hasil ujian", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pembelajaran.ujian(u, args[0], args.slice(1));
+					return kirimRespons(m, { judul: "Hasil ujian", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "belajarnilai":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pembelajaranV25.nilai(u);
+					const hasil = (await ambilModul(25)).pembelajaran.nilai(u);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Nilai", isi: String(hasil) });
 				}
 				break;
@@ -13901,7 +13908,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "belajarsertifikat":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pembelajaranV25.sertifikatBelajar(u);
+					const hasil = (await ambilModul(25)).pembelajaran.sertifikatBelajar(u);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -13909,7 +13916,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "kartubuat":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pembelajaranV25.kartuBuat(u, args[0]);
+					const hasil = (await ambilModul(25)).pembelajaran.kartuBuat(u, args[0]);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Kartu dibuat", isi: String(hasil) });
 				}
 				break;
@@ -13917,24 +13924,24 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "kartuulang":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pembelajaranV25.kartuUlang(u);
-					return kirimRespons(m, { judul: "Kartu ulang", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pembelajaran.kartuUlang(u);
+					return kirimRespons(m, { judul: "Kartu ulang", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "kartukategori":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pembelajaranV25.kartuKategori(u);
-					return kirimRespons(m, { judul: "Kategori kartu", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pembelajaran.kartuKategori(u);
+					return kirimRespons(m, { judul: "Kategori kartu", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "kartustatistik":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pembelajaranV25.kartuStatistik(u);
-					return kirimRespons(m, { judul: "Statistik kartu", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pembelajaran.kartuStatistik(u);
+					return kirimRespons(m, { judul: "Statistik kartu", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
@@ -13943,99 +13950,99 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .kartuhapus [kategori] confirm");
-					const hasil = pembelajaranV25.kartuHapus(u, args[0]);
+					const hasil = (await ambilModul(25)).pembelajaran.kartuHapus(u, args[0]);
 					return hasil ? m.reply("Kartu dihapus.") : m.reply("Gagal.");
 				}
 				break;
 
 			case "kuiskategori":
 				{
-					const hasil = pembelajaranV25.kuisKategori(args[0]);
-					return kirimRespons(m, { judul: "Soal kuis", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pembelajaran.kuisKategori(args[0]);
+					return kirimRespons(m, { judul: "Soal kuis", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "kuisturnamen":
 				{
-					const hasil = pembelajaranV25.kuisTurnamen(db, m.chat, text);
+					const hasil = (await ambilModul(25)).pembelajaran.kuisTurnamen(db, m.chat, text);
 					return hasil ? m.reply("Turnamen kuis dibuat.") : m.reply("Turnamen gagal dibuat.");
 				}
 				break;
 
 			case "kuispapan":
 				{
-					const hasil = pembelajaranV25.kuisPapan(db);
-					return kirimRespons(m, { judul: "Papan kuis", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pembelajaran.kuisPapan(db);
+					return kirimRespons(m, { judul: "Papan kuis", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "kuishadiah":
 				{
-					const hasil = pembelajaranV25.kuisHadiah(db, m.sender, Number(args[0]));
+					const hasil = (await ambilModul(25)).pembelajaran.kuisHadiah(db, m.sender, Number(args[0]));
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Poin kuis", isi: String(hasil) });
 				}
 				break;
 
 			case "gruppipapan":
 				{
-					const hasil = komunitasV25.papanGrupV25(db, m.chat);
-					return kirimRespons(m, { judul: "Papan grup", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).komunitas.papanGrupV25(db, m.chat);
+					return kirimRespons(m, { judul: "Papan grup", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "gruppianggota":
 				{
-					const hasil = komunitasV25.anggotaGrup(db, m.chat);
-					return kirimRespons(m, { judul: "Anggota grup", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).komunitas.anggotaGrup(db, m.chat);
+					return kirimRespons(m, { judul: "Anggota grup", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "gruppiperan":
 				{
-					const hasil = komunitasV25.peranGrup(db, m.chat);
-					return kirimRespons(m, { judul: "Peran grup", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).komunitas.peranGrup(db, m.chat);
+					return kirimRespons(m, { judul: "Peran grup", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "gruppiaturan":
 				{
-					const hasil = komunitasV25.aturanGrup(db, m.chat);
-					return kirimRespons(m, { judul: "Aturan grup", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).komunitas.aturanGrup(db, m.chat);
+					return kirimRespons(m, { judul: "Aturan grup", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "gruppinotifikasi":
 				{
-					const hasil = komunitasV25.notifikasiGrup(db, m.chat);
-					return kirimRespons(m, { judul: "Notifikasi grup", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).komunitas.notifikasiGrup(db, m.chat);
+					return kirimRespons(m, { judul: "Notifikasi grup", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "proyektugas":
 				{
-					const hasil = komunitasV25.proyekTugasV25(db, m.chat, args[0], args.slice(1).join(' '));
+					const hasil = (await ambilModul(25)).komunitas.proyekTugasV25(db, m.chat, args[0], args.slice(1).join(' '));
 					return hasil ? m.reply("Tugas ditambah.") : m.reply("Proyek tidak ditemukan.");
 				}
 				break;
 
 			case "proyekprogres":
 				{
-					const hasil = komunitasV25.proyekProgres(db, m.chat, args[0]);
-					return kirimRespons(m, { judul: "Progres proyek", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).komunitas.proyekProgres(db, m.chat, args[0]);
+					return kirimRespons(m, { judul: "Progres proyek", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "proyekanggota":
 				{
-					const hasil = komunitasV25.proyekAnggota(db, m.chat, args[0]);
-					return kirimRespons(m, { judul: "Anggota proyek", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).komunitas.proyekAnggota(db, m.chat, args[0]);
+					return kirimRespons(m, { judul: "Anggota proyek", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "proyektenggat":
 				{
-					const hasil = komunitasV25.proyekTenggat(db, m.chat, args[0], args[1]);
-					return kirimRespons(m, { judul: "Tenggat proyek", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).komunitas.proyekTenggat(db, m.chat, args[0], args[1]);
+					return kirimRespons(m, { judul: "Tenggat proyek", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14043,7 +14050,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 				{
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .proyekarsip [nama] confirm");
-					const hasil = komunitasV25.proyekArsipV25(db, m.chat, args[0]);
+					const hasil = (await ambilModul(25)).komunitas.proyekArsipV25(db, m.chat, args[0]);
 					return hasil ? m.reply("Proyek diarsipkan.") : m.reply("Gagal.");
 				}
 				break;
@@ -14051,22 +14058,22 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "surveibuat":
 				{
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
-					const hasil = komunitasV25.surveiBaru(db, m.chat, text);
+					const hasil = (await ambilModul(25)).komunitas.surveiBaru(db, m.chat, text);
 					return hasil ? m.reply("Survei dibuat.") : m.reply("Survei gagal dibuat.");
 				}
 				break;
 
 			case "surveipilih":
 				{
-					const hasil = komunitasV25.surveiPilih(db, args[0], args[1], m.sender);
+					const hasil = (await ambilModul(25)).komunitas.surveiPilih(db, args[0], args[1], m.sender);
 					return hasil ? m.reply("Pilihan dicatat.") : m.reply("Survei tidak aktif.");
 				}
 				break;
 
 			case "surveihasil":
 				{
-					const hasil = komunitasV25.surveiHasilV25(db, args[0]);
-					return kirimRespons(m, { judul: "Hasil survei", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).komunitas.surveiHasilV25(db, args[0]);
+					return kirimRespons(m, { judul: "Hasil survei", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14075,43 +14082,43 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .surveitutup [id] confirm");
-					const hasil = komunitasV25.surveiTutupV25(db, args[0]);
+					const hasil = (await ambilModul(25)).komunitas.surveiTutupV25(db, args[0]);
 					return hasil ? m.reply("Survei ditutup.") : m.reply("Gagal.");
 				}
 				break;
 
 			case "reputasilihat":
 				{
-					const hasil = komunitasV25.reputasiLihat(db, m.sender);
+					const hasil = (await ambilModul(25)).komunitas.reputasiLihat(db, m.sender);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Reputasi", isi: String(hasil) });
 				}
 				break;
 
 			case "reputasiberi":
 				{
-					const hasil = komunitasV25.reputasiBeriV25(db, m.sender, args[0], Number(args[1]));
+					const hasil = (await ambilModul(25)).komunitas.reputasiBeriV25(db, m.sender, args[0], Number(args[1]));
 					return hasil ? m.reply("Reputasi diberikan.") : m.reply("Reputasi gagal diberikan.");
 				}
 				break;
 
 			case "reputasipapan":
 				{
-					const hasil = komunitasV25.reputasiPapanV25(db);
-					return kirimRespons(m, { judul: "Papan reputasi", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).komunitas.reputasiPapanV25(db);
+					return kirimRespons(m, { judul: "Papan reputasi", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "reputasiaturan":
 				{
-					const hasil = komunitasV25.reputasiAturan();
-					return kirimRespons(m, { judul: "Aturan reputasi", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).komunitas.reputasiAturan();
+					return kirimRespons(m, { judul: "Aturan reputasi", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "kesehatanskor":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = pengawasanV25.skorKesehatan(db, global);
+					const hasil = (await ambilModul(25)).pengawasan.skorKesehatan(db, global);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Skor kesehatan", isi: String(hasil) });
 				}
 				break;
@@ -14119,32 +14126,32 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "kesehatanrincian":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = pengawasanV25.rincianKesehatan(db, global);
-					return kirimRespons(m, { judul: "Rincian kesehatan", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pengawasan.rincianKesehatan(db, global);
+					return kirimRespons(m, { judul: "Rincian kesehatan", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "kesehatansejarah":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = pengawasanV25.sejarahKesehatan(db);
-					return kirimRespons(m, { judul: "Riwayat kesehatan", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pengawasan.sejarahKesehatan(db);
+					return kirimRespons(m, { judul: "Riwayat kesehatan", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "aksesaudit":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = pengawasanV25.auditAkses(db);
-					return kirimRespons(m, { judul: "Audit akses", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pengawasan.auditAkses(db);
+					return kirimRespons(m, { judul: "Audit akses", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "aksesuji":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = pengawasanV25.ujiAkses(db, args[0]);
-					return kirimRespons(m, { judul: "Uji akses", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pengawasan.ujiAkses(db, args[0]);
+					return kirimRespons(m, { judul: "Uji akses", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14153,7 +14160,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[0] !== "confirm") return m.reply("Ketik .aksespulihkan confirm");
-					const hasil = pengawasanV25.pulihkanAkses(db);
+					const hasil = (await ambilModul(25)).pengawasan.pulihkanAkses(db);
 					return hasil ? m.reply("Akses dipulihkan.") : m.reply("Gagal.");
 				}
 				break;
@@ -14161,16 +14168,16 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "backupjadwal":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = pengawasanV25.jadwalBackup(db);
-					return kirimRespons(m, { judul: "Jadwal backup", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pengawasan.jadwalBackup(db);
+					return kirimRespons(m, { judul: "Jadwal backup", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "backupuji":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = pengawasanV25.ujiBackup(db);
-					return kirimRespons(m, { judul: "Uji backup", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pengawasan.ujiBackup(db);
+					return kirimRespons(m, { judul: "Uji backup", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14179,7 +14186,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .backuppulihkan [berkas] confirm");
-					const hasil = pengawasanV25.pulihkanBackup(db, args[0]);
+					const hasil = (await ambilModul(25)).pengawasan.pulihkanBackup(db, args[0]);
 					return hasil ? m.reply("Permintaan pemulihan dicatat.") : m.reply("Gagal.");
 				}
 				break;
@@ -14187,16 +14194,16 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "pengawaslaporan":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = pengawasanV25.laporanPengawas(db, global);
-					return kirimRespons(m, { judul: "Laporan pengawas", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pengawasan.laporanPengawas(db, global);
+					return kirimRespons(m, { judul: "Laporan pengawas", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "pengawasambang":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = pengawasanV25.aturAmbang(db, args[0], Number(args[1]));
-					return kirimRespons(m, { judul: "Ambang pengawas", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).pengawasan.aturAmbang(db, args[0], Number(args[1]));
+					return kirimRespons(m, { judul: "Ambang pengawas", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14205,22 +14212,22 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[0] !== "confirm") return m.reply("Ketik .pengawashentikan confirm");
-					const hasil = pengawasanV25.hentikanPengawas(db);
+					const hasil = (await ambilModul(25)).pengawasan.hentikanPengawas(db);
 					return hasil ? m.reply("Pengawas dihentikan.") : m.reply("Gagal.");
 				}
 				break;
 
 			case "studiodaftar":
 				{
-					const hasil = studioV25.daftarStudio();
-					return kirimRespons(m, { judul: "Studio", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).studio.daftarStudio();
+					return kirimRespons(m, { judul: "Studio", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 
 			case "studiobuat":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = studioV25.buatStudio(u, args[0]);
+					const hasil = (await ambilModul(25)).studio.buatStudio(u, args[0]);
 					return hasil ? m.reply("Karya dibuat.") : m.reply("Karya penuh atau jenis salah.");
 				}
 				break;
@@ -14228,7 +14235,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "studioisi":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = studioV25.isiStudio(u, args[0], args.slice(1).join(' '));
+					const hasil = (await ambilModul(25)).studio.isiStudio(u, args[0], args.slice(1).join(' '));
 					return hasil ? m.reply("Isi ditambah.") : m.reply("Karya tidak ditemukan.");
 				}
 				break;
@@ -14236,7 +14243,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "studiagaya":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = studioV25.gayaStudio(u, args[0], args[1]);
+					const hasil = (await ambilModul(25)).studio.gayaStudio(u, args[0], args[1]);
 					return hasil ? m.reply("Gaya diubah.") : m.reply("Karya tidak ditemukan.");
 				}
 				break;
@@ -14244,7 +14251,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "studiojadwalkan":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = studioV25.jadwalkanStudio(u, args[0]);
+					const hasil = (await ambilModul(25)).studio.jadwalkanStudio(u, args[0]);
 					return hasil ? m.reply("Karya dijadwalkan.") : m.reply("Karya tidak ditemukan.");
 				}
 				break;
@@ -14252,7 +14259,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "studioterbit":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = studioV25.terbitStudio(u, args[0]);
+					const hasil = (await ambilModul(25)).studio.terbitStudio(u, args[0]);
 					return hasil ? m.reply("Karya diterbitkan.") : m.reply("Karya tidak ditemukan.");
 				}
 				break;
@@ -14262,7 +14269,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .studioarsip [id] confirm");
-					const hasil = studioV25.arsipStudio(u, args[0]);
+					const hasil = (await ambilModul(25)).studio.arsipStudio(u, args[0]);
 					return hasil ? m.reply("Karya diarsipkan.") : m.reply("Gagal.");
 				}
 				break;
@@ -14270,21 +14277,21 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "studiolaporan":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = studioV25.laporanStudio(u);
-					return kirimRespons(m, { judul: "Laporan studio", isi: ringkasV25(hasil) || formatKosong() });
+					const hasil = (await ambilModul(25)).studio.laporanStudio(u);
+					return kirimRespons(m, { judul: "Laporan studio", isi: (await ambilModul(25)).ringkasV25(hasil) || formatKosong() });
 				}
 				break;
 			case "ailaporandompet":
 				{
-					const hasil = aiV26.ringkasDompet(db, m.sender);
-					return kirimRespons(m, { judul: "Ringkasan dompet", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).ai.ringkasDompet(db, m.sender);
+					return kirimRespons(m, { judul: "Ringkasan dompet", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "aipet":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = aiV26.saranPet(u);
+					const hasil = (await ambilModul(26)).ai.saranPet(u);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -14292,7 +14299,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "aikebun":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = aiV26.saranKebun(u);
+					const hasil = (await ambilModul(26)).ai.saranKebun(u);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -14300,7 +14307,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "aikarir":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = aiV26.saranKarir(u);
+					const hasil = (await ambilModul(26)).ai.saranKarir(u);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -14308,7 +14315,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "aibelajar":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = aiV26.saranBelajar(u);
+					const hasil = (await ambilModul(26)).ai.saranBelajar(u);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -14316,14 +14323,14 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "aigame":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = aiV26.ulasGame(u);
+					const hasil = (await ambilModul(26)).ai.ulasGame(u);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
 
 			case "aigrup":
 				{
-					const hasil = aiV26.ringkasGrup(db, m.chat);
+					const hasil = (await ambilModul(26)).ai.ringkasGrup(db, m.chat);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -14331,71 +14338,71 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "aikarya":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = aiV26.ulasKarya(u);
+					const hasil = (await ambilModul(26)).ai.ulasKarya(u);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
 
 			case "aikodeulas":
 				{
-					const hasil = aiV26.ulasKode(text);
+					const hasil = (await ambilModul(26)).ai.ulasKode(text);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
 
 			case "airingkasfitur":
 				{
-					const hasil = aiV26.ringkasFitur(text);
+					const hasil = (await ambilModul(26)).ai.ringkasFitur(text);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
 
 			case "laporanharian":
 				{
-					const hasil = laporanV26.harian(db, m.sender);
-					return kirimRespons(m, { judul: "Laporan harian", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).laporan.harian(db, m.sender);
+					return kirimRespons(m, { judul: "Laporan harian", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "laporanmingguan":
 				{
-					const hasil = laporanV26.mingguan(db, m.sender);
-					return kirimRespons(m, { judul: "Laporan mingguan", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).laporan.mingguan(db, m.sender);
+					return kirimRespons(m, { judul: "Laporan mingguan", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "laporanbulan":
 				{
-					const hasil = laporanV26.bulanan(db, m.sender);
-					return kirimRespons(m, { judul: "Laporan bulanan", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).laporan.bulanan(db, m.sender);
+					return kirimRespons(m, { judul: "Laporan bulanan", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "laporanpertumbuhan":
 				{
-					const hasil = laporanV26.pertumbuhan(db, m.sender);
-					return kirimRespons(m, { judul: "Pertumbuhan", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).laporan.pertumbuhan(db, m.sender);
+					return kirimRespons(m, { judul: "Pertumbuhan", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "laporanperbandingan":
 				{
-					const hasil = laporanV26.perbandingan(db, m.sender, args[0], args[1]);
-					return kirimRespons(m, { judul: "Perbandingan", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).laporan.perbandingan(db, m.sender, args[0], args[1]);
+					return kirimRespons(m, { judul: "Perbandingan", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "laporanekspor":
 				{
-					const hasil = laporanV26.ekspor(db, m.sender);
+					const hasil = (await ambilModul(26)).laporan.ekspor(db, m.sender);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
 
 			case "laporanjadwalkan":
 				{
-					const hasil = laporanV26.jadwalkan(db, m.sender, args[0]);
-					return kirimRespons(m, { judul: "Jadwal laporan", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).laporan.jadwalkan(db, m.sender, args[0]);
+					return kirimRespons(m, { judul: "Jadwal laporan", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14403,58 +14410,58 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 				{
 					const mt = (text || "").trim().split(/\s+/);
 					if (args[0] !== "confirm") return m.reply("Ketik .laporanberhenti confirm");
-					const hasil = laporanV26.berhenti(db, m.sender);
+					const hasil = (await ambilModul(26)).laporan.berhenti(db, m.sender);
 					return hasil ? m.reply("Jadwal laporan dihentikan.") : m.reply("Gagal.");
 				}
 				break;
 
 			case "carilintasfitur":
 				{
-					const hasil = pencarianV26.lintas(text);
-					return kirimRespons(m, { judul: "Hasil pencarian", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).pencarian.lintas(text);
+					return kirimRespons(m, { judul: "Hasil pencarian", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "cariperintah":
 				{
-					const hasil = pencarianV26.perintah(text);
-					return kirimRespons(m, { judul: "Perintah", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).pencarian.perintah(text);
+					return kirimRespons(m, { judul: "Perintah", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "caridata":
 				{
-					const hasil = pencarianV26.data(text);
-					return kirimRespons(m, { judul: "Data", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).pencarian.data(text);
+					return kirimRespons(m, { judul: "Data", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "caripengguna":
 				{
-					const hasil = pencarianV26.pengguna(db, text);
-					return kirimRespons(m, { judul: "Pengguna", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).pencarian.pengguna(db, text);
+					return kirimRespons(m, { judul: "Pengguna", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "carigrup":
 				{
-					const hasil = pencarianV26.grup(db, text);
-					return kirimRespons(m, { judul: "Grup", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).pencarian.grup(db, text);
+					return kirimRespons(m, { judul: "Grup", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "caririwayat":
 				{
-					const hasil = pencarianV26.riwayat(db, m.sender, text);
-					return kirimRespons(m, { judul: "Riwayat", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).pencarian.riwayat(db, m.sender, text);
+					return kirimRespons(m, { judul: "Riwayat", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "caritersimpan":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pencarianV26.simpan(u, text);
-					return kirimRespons(m, { judul: "Tersimpan", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).pencarian.simpan(u, text);
+					return kirimRespons(m, { judul: "Tersimpan", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14463,58 +14470,58 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .carihapus [kata] confirm");
-					const hasil = pencarianV26.hapus(u, args[0]);
+					const hasil = (await ambilModul(26)).pencarian.hapus(u, args[0]);
 					return hasil ? m.reply("Pencarian dihapus.") : m.reply("Gagal.");
 				}
 				break;
 
 			case "gamiharian":
 				{
-					const hasil = gameV26.harian(Date.now());
-					return kirimRespons(m, { judul: "Tantangan harian", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).game.harian(Date.now());
+					return kirimRespons(m, { judul: "Tantangan harian", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "gametantangan":
 				{
-					const hasil = gameV26.tantangan(Date.now());
-					return kirimRespons(m, { judul: "Tantangan", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).game.tantangan(Date.now());
+					return kirimRespons(m, { judul: "Tantangan", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "gameturnamen":
 				{
-					const hasil = gameV26.daftarTurnamen();
-					return kirimRespons(m, { judul: "Game turnamen", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).game.daftarTurnamen();
+					return kirimRespons(m, { judul: "Game turnamen", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "gamerekor":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = gameV26.rekor(u);
-					return kirimRespons(m, { judul: "Rekor", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).game.rekor(u);
+					return kirimRespons(m, { judul: "Rekor", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "gamematihan":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = gameV26.latihan(u, args[0]);
+					const hasil = (await ambilModul(26)).game.latihan(u, args[0]);
 					return hasil ? m.reply("Latihan dicatat tanpa hadiah.") : m.reply("Game tidak ditemukan.");
 				}
 				break;
 
 			case "gamepapan":
 				{
-					const hasil = gameV26.papan(db);
-					return kirimRespons(m, { judul: "Papan game", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).game.papan(db);
+					return kirimRespons(m, { judul: "Papan game", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "gamehadiah":
 				{
-					const hasil = gameV26.hadiah(db, m.sender);
+					const hasil = (await ambilModul(26)).game.hadiah(db, m.sender);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Hadiah game", isi: String(hasil) });
 				}
 				break;
@@ -14523,7 +14530,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 				{
 					const mt = (text || "").trim().split(/\s+/);
 					if (args[2] !== "confirm") return m.reply("Ketik .gamemberi [jid] [jumlah] confirm");
-					const hasil = gameV26.beri(db, m.sender, args[0], Number(args[1]));
+					const hasil = (await ambilModul(26)).game.beri(db, m.sender, args[0], Number(args[1]));
 					return hasil ? m.reply("Poin diberikan.") : m.reply("Gagal.");
 				}
 				break;
@@ -14531,7 +14538,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "moderatoraturan":
 				{
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
-					const hasil = moderasiV26.aturan(db, m.chat);
+					const hasil = (await ambilModul(26)).moderasi.aturan(db, m.chat);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -14539,16 +14546,16 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "moderasipingatan":
 				{
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
-					const hasil = moderasiV26.peringatan(db, m.chat, args[0], args.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Peringatan", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).moderasi.peringatan(db, m.chat, args[0], args.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Peringatan", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "moderatemute":
 				{
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
-					const hasil = moderasiV26.mute(db, m.chat, args[0], Number(args[1]));
-					return kirimRespons(m, { judul: "Mute", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).moderasi.mute(db, m.chat, args[0], Number(args[1]));
+					return kirimRespons(m, { judul: "Mute", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14557,7 +14564,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .moderasiunmute [jid] confirm");
-					const hasil = moderasiV26.unmute(db, m.chat, args[0]);
+					const hasil = (await ambilModul(26)).moderasi.unmute(db, m.chat, args[0]);
 					return hasil ? m.reply("Mute dilepas.") : m.reply("Gagal.");
 				}
 				break;
@@ -14565,31 +14572,31 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "moderasilog":
 				{
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
-					const hasil = moderasiV26.log(db, m.chat);
-					return kirimRespons(m, { judul: "Log moderasi", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).moderasi.log(db, m.chat);
+					return kirimRespons(m, { judul: "Log moderasi", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "moderasistatistik":
 				{
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
-					const hasil = moderasiV26.statistik(db, m.chat);
-					return kirimRespons(m, { judul: "Statistik moderasi", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).moderasi.statistik(db, m.chat);
+					return kirimRespons(m, { judul: "Statistik moderasi", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "moderasiauto":
 				{
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
-					const hasil = moderasiV26.auto(db, m.chat, args[0] === 'on');
-					return kirimRespons(m, { judul: "Moderasi otomatis", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).moderasi.auto(db, m.chat, args[0] === 'on');
+					return kirimRespons(m, { judul: "Moderasi otomatis", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "moderasiuji":
 				{
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
-					const hasil = moderasiV26.uji(db, m.chat, text);
+					const hasil = (await ambilModul(26)).moderasi.uji(db, m.chat, text);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -14597,8 +14604,8 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "mediakartu":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV26.kartu(args[0], args.slice(1).join(' '));
-					const simpan = mediaV26.simpan(u, 'kartu', hasil);
+					const hasil = (await ambilModul(26)).media.kartu(args[0], args.slice(1).join(' '));
+					const simpan = (await ambilModul(26)).media.simpan(u, 'kartu', hasil);
 					return m.reply(`${String(hasil)}\n\nID: ${simpan?.id || '-'}`);
 				}
 				break;
@@ -14606,8 +14613,8 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "mediaposter":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV26.poster(args[0], args.slice(1).join(' '), 'ungu');
-					const simpan = mediaV26.simpan(u, 'poster', hasil);
+					const hasil = (await ambilModul(26)).media.poster(args[0], args.slice(1).join(' '), 'ungu');
+					const simpan = (await ambilModul(26)).media.simpan(u, 'poster', hasil);
 					return m.reply(`${String(hasil)}\n\nID: ${simpan?.id || '-'}`);
 				}
 				break;
@@ -14615,40 +14622,40 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "mediastiker":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV26.stiker(text);
-					const simpan = mediaV26.simpan(u, 'stiker', JSON.stringify(hasil));
-					return kirimRespons(m, { judul: "Stiker", isi: ringkasV26(hasil) || formatKosong(), footer: `ID: ${simpan?.id || '-'}` });
+					const hasil = (await ambilModul(26)).media.stiker(text);
+					const simpan = (await ambilModul(26)).media.simpan(u, 'stiker', JSON.stringify(hasil));
+					return kirimRespons(m, { judul: "Stiker", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong(), footer: `ID: ${simpan?.id || '-'}` });
 				}
 				break;
 
 			case "mediagaleri":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV26.galeri(u);
-					return kirimRespons(m, { judul: "Galeri", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).media.galeri(u);
+					return kirimRespons(m, { judul: "Galeri", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "mediaanimasi":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV26.animasi(args[0], Number(args[1]));
-					const simpan = mediaV26.simpan(u, 'animasi', JSON.stringify(hasil));
-					return kirimRespons(m, { judul: "Animasi", isi: ringkasV26(hasil) || formatKosong(), footer: `ID: ${simpan?.id || '-'}` });
+					const hasil = (await ambilModul(26)).media.animasi(args[0], Number(args[1]));
+					const simpan = (await ambilModul(26)).media.simpan(u, 'animasi', JSON.stringify(hasil));
+					return kirimRespons(m, { judul: "Animasi", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong(), footer: `ID: ${simpan?.id || '-'}` });
 				}
 				break;
 
 			case "mediameta":
 				{
-					const hasil = mediaV26.meta(text);
-					return kirimRespons(m, { judul: "Metadata", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).media.meta(text);
+					return kirimRespons(m, { judul: "Metadata", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "mediauji":
 				{
-					const hasil = mediaV26.uji(text);
-					return kirimRespons(m, { judul: "Uji media", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).media.uji(text);
+					return kirimRespons(m, { judul: "Uji media", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14657,7 +14664,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .mediahapus [id] confirm");
-					const hasil = mediaV26.hapus(u, args[0]);
+					const hasil = (await ambilModul(26)).media.hapus(u, args[0]);
 					return hasil ? m.reply("Media dihapus.") : m.reply("Gagal.");
 				}
 				break;
@@ -14665,39 +14672,39 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "profillengkap":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = profilV26.lengkap(u, db, m.sender);
-					return kirimRespons(m, { judul: "Profil", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).profil.lengkap(u, db, m.sender);
+					return kirimRespons(m, { judul: "Profil", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "profilpencapaian":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = profilV26.pencapaian(u);
-					return kirimRespons(m, { judul: "Pencapaian", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).profil.pencapaian(u);
+					return kirimRespons(m, { judul: "Pencapaian", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "profilriwayat":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = profilV26.riwayat(u);
-					return kirimRespons(m, { judul: "Riwayat", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).profil.riwayat(u);
+					return kirimRespons(m, { judul: "Riwayat", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "profilpengaturan":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = args[0] ? profilV26.aturPengaturan(u, args[0], args[1]) : profilV26.pengaturan(u);
-					return kirimRespons(m, { judul: "Pengaturan", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = args[0] ? (await ambilModul(26)).profil.aturPengaturan(u, args[0], args[1]) : (await ambilModul(26)).profil.pengaturan(u);
+					return kirimRespons(m, { judul: "Pengaturan", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "profilmode":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = profilV26.mode(u, args[0]);
+					const hasil = (await ambilModul(26)).profil.mode(u, args[0]);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Mode", isi: String(hasil) });
 				}
 				break;
@@ -14705,7 +14712,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "profilbahasa":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = profilV26.bahasa(u, args[0]);
+					const hasil = (await ambilModul(26)).profil.bahasa(u, args[0]);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Bahasa", isi: String(hasil) });
 				}
 				break;
@@ -14713,8 +14720,8 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "profilcadangan":
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = profilV26.cadangan(u);
-					return kirimRespons(m, { judul: "Cadangan", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).profil.cadangan(u);
+					return kirimRespons(m, { judul: "Cadangan", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14723,7 +14730,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .profilpulihkan [kode] confirm");
-					const hasil = profilV26.pulihkan(u, args[0]);
+					const hasil = (await ambilModul(26)).profil.pulihkan(u, args[0]);
 					return hasil ? m.reply("Profil dipulihkan.") : m.reply("Gagal.");
 				}
 				break;
@@ -14731,48 +14738,48 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "botdiagnosis":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = botV26.diagnosis(global, db);
-					return kirimRespons(m, { judul: "Diagnosis bot", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).bot.diagnosis(global, db);
+					return kirimRespons(m, { judul: "Diagnosis bot", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "botmetrik":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = botV26.metrik(db);
-					return kirimRespons(m, { judul: "Metrik bot", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).bot.metrik(db);
+					return kirimRespons(m, { judul: "Metrik bot", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "botpanas":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = botV26.panas(db);
-					return kirimRespons(m, { judul: "State terberat", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).bot.panas(db);
+					return kirimRespons(m, { judul: "State terberat", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "botbeban":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = botV26.beban(global);
-					return kirimRespons(m, { judul: "Beban bot", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).bot.beban(global);
+					return kirimRespons(m, { judul: "Beban bot", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "botcache":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = botV26.cache(global);
-					return kirimRespons(m, { judul: "Cache bot", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).bot.cache(global);
+					return kirimRespons(m, { judul: "Cache bot", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
 			case "botuji":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = botV26.uji(args[0]);
-					return kirimRespons(m, { judul: "Uji modul", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).bot.uji(args[0]);
+					return kirimRespons(m, { judul: "Uji modul", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14781,7 +14788,7 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/);
 					if (mt[1] !== "confirm") return m.reply("Ketik .bothentikan [nama] confirm");
-					const hasil = botV26.hentikan(db, args[0]);
+					const hasil = (await ambilModul(26)).bot.hentikan(db, args[0]);
 					return hasil ? m.reply("Layanan ditandai berhenti.") : m.reply("Gagal.");
 				}
 				break;
@@ -14789,8 +14796,8 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 			case "botjadwal":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = botV26.jadwal(db);
-					return kirimRespons(m, { judul: "Jadwal bot", isi: ringkasV26(hasil) || formatKosong() });
+					const hasil = (await ambilModul(26)).bot.jadwal(db);
+					return kirimRespons(m, { judul: "Jadwal bot", isi: (await ambilModul(26)).ringkasV26(hasil) || formatKosong() });
 				}
 				break;
 			case "agendatambah":
@@ -14798,8 +14805,8 @@ ${bangunAllMenuRingkas(setv, prefix)}`;
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".agendatambah <acara>", catatan: "Tambah acara ke agenda" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = produktivitasV27.agendaTambah(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Agenda", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).produktivitas.agendaTambah(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Agenda", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14807,8 +14814,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = produktivitasV27.agendaLihat(u);
-					return kirimRespons(m, { judul: "Agenda", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).produktivitas.agendaLihat(u);
+					return kirimRespons(m, { judul: "Agenda", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14817,8 +14824,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tugasbaru <tugas>", catatan: "Tambah tugas" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = produktivitasV27.tugasTambah(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Tugas", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).produktivitas.tugasTambah(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Tugas", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14827,8 +14834,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tugasselesaiv27 <id>", catatan: "Tandai tugas selesai" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = produktivitasV27.tugasSelesai(u, mt[0]);
-					return kirimRespons(m, { judul: "Tugas selesai", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).produktivitas.tugasSelesai(u, mt[0]);
+					return kirimRespons(m, { judul: "Tugas selesai", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14837,8 +14844,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".absencatat <hadir|izin|alfa>", catatan: "Catat kehadiran" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = produktivitasV27.absenCatat(u, mt[0]);
-					return kirimRespons(m, { judul: "Absen", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).produktivitas.absenCatat(u, mt[0]);
+					return kirimRespons(m, { judul: "Absen", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14846,8 +14853,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = produktivitasV27.absenRekap(u);
-					return kirimRespons(m, { judul: "Rekap absen", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).produktivitas.absenRekap(u);
+					return kirimRespons(m, { judul: "Rekap absen", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14856,8 +14863,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".rapatbuat <judul>", catatan: "Buat rapat" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = produktivitasV27.rapatBuat(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Rapat", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).produktivitas.rapatBuat(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Rapat", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14866,8 +14873,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".rapatnotulen <id> <teks>", catatan: "Isi notulen rapat" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = produktivitasV27.rapatNotulen(u, mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Notulen", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).produktivitas.rapatNotulen(u, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Notulen", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14876,8 +14883,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".notulencariv27 <kata>", catatan: "Cari notulen" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = produktivitasV27.notulenCari(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Notulen", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).produktivitas.notulenCari(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Notulen", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14885,8 +14892,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".keputusanbuat <judul>", catatan: "Buat keputusan grup" });
-					const hasil = produktivitasV27.keputusanBuat(db, m.chat, mt.join(' '));
-					return kirimRespons(m, { judul: "Keputusan", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).produktivitas.keputusanBuat(db, m.chat, mt.join(' '));
+					return kirimRespons(m, { judul: "Keputusan", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14894,8 +14901,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".keputusansetuju <id>", catatan: "Setujui keputusan" });
-					const hasil = (db.keputusanV27?.[m.chat] || []).find((k) => k.id === mt[0]) ? produktivitasV27.keputusanSetuju((db.keputusanV27?.[m.chat] || []).find((k) => k.id === mt[0]), m.sender) : null;
-					return kirimRespons(m, { judul: "Persetujuan", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (db.keputusanV27?.[m.chat] || []).find((k) => k.id === mt[0]) ? (await ambilModul(27)).produktivitas.keputusanSetuju((db.keputusanV27?.[m.chat] || []).find((k) => k.id === mt[0]), m.sender) : null;
+					return kirimRespons(m, { judul: "Persetujuan", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14904,7 +14911,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".keputusanarsip <id> confirm", catatan: "Arsipkan keputusan" });
 					if (mt[1] !== "confirm") return m.reply("Ketik .keputusanarsip <id> confirm");
-					const hasil = (db.keputusanV27?.[m.chat] || []).find((k) => k.id === mt[0]) ? produktivitasV27.keputusanArsip((db.keputusanV27?.[m.chat] || []).find((k) => k.id === mt[0])) : false;
+					const hasil = (db.keputusanV27?.[m.chat] || []).find((k) => k.id === mt[0]) ? (await ambilModul(27)).produktivitas.keputusanArsip((db.keputusanV27?.[m.chat] || []).find((k) => k.id === mt[0])) : false;
 					return hasil ? m.reply("Keputusan diarsipkan.") : m.reply("Gagal.");
 				}
 				break;
@@ -14914,8 +14921,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".arsipcari <kata>", catatan: "Cari arsip" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = arsipV27.cari(u, mt.join(' '), db.tiketV27?.[m.chat] || []);
-					return kirimRespons(m, { judul: "Arsip", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).arsip.cari(u, mt.join(' '), db.tiketV27?.[m.chat] || []);
+					return kirimRespons(m, { judul: "Arsip", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14924,8 +14931,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".arsiptanggal <YYYY-MM-DD>", catatan: "Arsip berdasarkan tanggal" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = arsipV27.tanggal(u, mt[0]);
-					return kirimRespons(m, { judul: "Arsip", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).arsip.tanggal(u, mt[0]);
+					return kirimRespons(m, { judul: "Arsip", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14933,8 +14940,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = arsipV27.ringkas(u, db.tiketV27?.[m.chat] || []);
-					return kirimRespons(m, { judul: "Arsip", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).arsip.ringkas(u, db.tiketV27?.[m.chat] || []);
+					return kirimRespons(m, { judul: "Arsip", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14942,8 +14949,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tiketbuat <judul>", catatan: "Buat tiket" });
-					const hasil = arsipV27.tiketBuat(db, m.chat, mt.join(' '), m.sender);
-					return kirimRespons(m, { judul: "Tiket", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).arsip.tiketBuat(db, m.chat, mt.join(' '), m.sender);
+					return kirimRespons(m, { judul: "Tiket", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14951,8 +14958,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tiketbalas <id> <teks>", catatan: "Balas tiket" });
-					const hasil = (db.tiketV27?.[m.chat] || []).find((t) => t.id === mt[0]) ? arsipV27.tiketBalas((db.tiketV27?.[m.chat] || []).find((t) => t.id === mt[0]), m.sender, mt.slice(1).join(' ')) : null;
-					return kirimRespons(m, { judul: "Tiket", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (db.tiketV27?.[m.chat] || []).find((t) => t.id === mt[0]) ? (await ambilModul(27)).arsip.tiketBalas((db.tiketV27?.[m.chat] || []).find((t) => t.id === mt[0]), m.sender, mt.slice(1).join(' ')) : null;
+					return kirimRespons(m, { judul: "Tiket", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14961,7 +14968,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tikettutup <id> confirm", catatan: "Tutup tiket" });
 					if (mt[1] !== "confirm") return m.reply("Ketik .tikettutup <id> confirm");
-					const hasil = (db.tiketV27?.[m.chat] || []).find((t) => t.id === mt[0]) ? arsipV27.tiketTutup((db.tiketV27?.[m.chat] || []).find((t) => t.id === mt[0])) : false;
+					const hasil = (db.tiketV27?.[m.chat] || []).find((t) => t.id === mt[0]) ? (await ambilModul(27)).arsip.tiketTutup((db.tiketV27?.[m.chat] || []).find((t) => t.id === mt[0])) : false;
 					return hasil ? m.reply("Tiket ditutup.") : m.reply("Gagal.");
 				}
 				break;
@@ -14969,8 +14976,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "tiketpapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = arsipV27.tiketPapan(db, m.chat);
-					return kirimRespons(m, { judul: "Tiket", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).arsip.tiketPapan(db, m.chat);
+					return kirimRespons(m, { judul: "Tiket", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14979,8 +14986,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".cadanganbuat", catatan: "Buat cadangan lokal" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = arsipV27.cadanganBuat(u);
-					return kirimRespons(m, { judul: "Cadangan", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).arsip.cadanganBuat(u);
+					return kirimRespons(m, { judul: "Cadangan", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -14990,7 +14997,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".cadanganpulihkan <id> confirm", catatan: "Pulihkan cadangan" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (mt[1] !== "confirm") return m.reply("Ketik .cadanganpulihkan <id> confirm");
-					const hasil = arsipV27.cadanganPulihkan(u, mt[0]);
+					const hasil = (await ambilModul(27)).arsip.cadanganPulihkan(u, mt[0]);
 					return hasil ? m.reply("Cadangan dipulihkan.") : m.reply("Gagal.");
 				}
 				break;
@@ -14999,8 +15006,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = arsipV27.cadanganList(u);
-					return kirimRespons(m, { judul: "Cadangan", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).arsip.cadanganList(u);
+					return kirimRespons(m, { judul: "Cadangan", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15008,8 +15015,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursusbaru <nama> <langkah...>", catatan: "Buat kursus baru" });
-					const hasil = kursusV27.kursusBuatV27(db, mt[0], mt.slice(1).filter(Boolean));
-					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).kursus.kursusBuatV27(db, mt[0], mt.slice(1).filter(Boolean));
+					return kirimRespons(m, { judul: "Kursus", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15018,8 +15025,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursusmulai <nama>", catatan: "Mulai kursus" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = kursusV27.kursusMulaiV27(u, db, mt.join(' '));
-					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).kursus.kursusMulaiV27(u, db, mt.join(' '));
+					return kirimRespons(m, { judul: "Kursus", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15027,8 +15034,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = kursusV27.kursusLanjutV27(u, db);
-					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).kursus.kursusLanjutV27(u, db);
+					return kirimRespons(m, { judul: "Kursus", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15036,8 +15043,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = kursusV27.kursusSelesaiV27(u);
-					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).kursus.kursusSelesaiV27(u);
+					return kirimRespons(m, { judul: "Kursus", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15045,8 +15052,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".materitambah <judul> <isi>", catatan: "Tambah materi" });
-					const hasil = kursusV27.materiTambahV27(db, mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Materi", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).kursus.materiTambahV27(db, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Materi", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15054,16 +15061,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matericari <kata>", catatan: "Cari materi" });
-					const hasil = kursusV27.materiCariV27(db, mt.join(' '));
-					return kirimRespons(m, { judul: "Materi", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).kursus.materiCariV27(db, mt.join(' '));
+					return kirimRespons(m, { judul: "Materi", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
 			case "materiringkas":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = kursusV27.materiRingkas(db);
-					return kirimRespons(m, { judul: "Materi", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).kursus.materiRingkas(db);
+					return kirimRespons(m, { judul: "Materi", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15071,7 +15078,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = kursusV27.sertifikatLihat(u);
+					const hasil = (await ambilModul(27)).kursus.sertifikatLihat(u);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -15079,8 +15086,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "kursuspapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = kursusV27.kursusPapan(db);
-					return kirimRespons(m, { judul: "Kursus", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).kursus.kursusPapan(db);
+					return kirimRespons(m, { judul: "Kursus", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15089,7 +15096,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kursushapus <nama> confirm", catatan: "Hapus kursus" });
 					if (mt[1] !== "confirm") return m.reply("Ketik .kursushapus <nama> confirm");
-					const hasil = kursusV27.kursusHapus(db, mt[0]);
+					const hasil = (await ambilModul(27)).kursus.kursusHapus(db, mt[0]);
 					return hasil ? m.reply("Kursus dihapus.") : m.reply("Gagal.");
 				}
 				break;
@@ -15099,8 +15106,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".inventarisbaru <nama>", catatan: "Buat inventaris" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = inventarisV27.inventarisBuatV27(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Inventaris", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).inventaris.inventarisBuatV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Inventaris", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15109,8 +15116,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".inventaristambah <nama> <barang>", catatan: "Tambah barang" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = inventarisV27.inventarisTambahV27(u, mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Inventaris", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).inventaris.inventarisTambahV27(u, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Inventaris", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15119,8 +15126,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".inventarispakai <barang>", catatan: "Pakai barang" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = inventarisV27.inventarisPakaiV27(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Inventaris", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).inventaris.inventarisPakaiV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Inventaris", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15129,8 +15136,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".inventarisjual <barang>", catatan: "Jual barang" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = inventarisV27.inventarisJualV27(u, db, m.sender, mt.join(' '));
-					return kirimRespons(m, { judul: "Inventaris", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).inventaris.inventarisJualV27(u, db, m.sender, mt.join(' '));
+					return kirimRespons(m, { judul: "Inventaris", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15139,8 +15146,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".inventariscari <kata>", catatan: "Cari barang" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = inventarisV27.inventarisCariV27(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Inventaris", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).inventaris.inventarisCariV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Inventaris", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15149,8 +15156,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".avatarbaru <nama>", catatan: "Buat avatar" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = inventarisV27.avatarBuatV27(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Avatar", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).inventaris.avatarBuatV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Avatar", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15159,8 +15166,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".avatarpakai <nama>", catatan: "Pakai avatar" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = inventarisV27.avatarPakaiV27(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Avatar", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).inventaris.avatarPakaiV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Avatar", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15169,8 +15176,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".paketbaru <nama>", catatan: "Buat paket" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = inventarisV27.paketBuatV27(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Paket", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).inventaris.paketBuatV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Paket", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15179,8 +15186,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".paketpilih <nama>", catatan: "Pilih paket" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = inventarisV27.paketPilihV27(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Paket", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).inventaris.paketPilihV27(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Paket", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15189,8 +15196,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".paketbanding <a> <b>", catatan: "Bandingkan paket" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = inventarisV27.paketBandingV27(u, mt[0], mt[1]);
-					return kirimRespons(m, { judul: "Paket", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).inventaris.paketBandingV27(u, mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Paket", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15198,16 +15205,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".apresiasiberi <jid> <teks>", catatan: "Beri apresiasi" });
-					const hasil = sosialV27.apresiasiBeriV27(db, m.chat, m.sender, mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Apresiasi", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).sosial.apresiasiBeriV27(db, m.chat, m.sender, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Apresiasi", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
 			case "apresiasipapanv27":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sosialV27.apresiasiPapanV27(db, m.chat);
-					return kirimRespons(m, { judul: "Apresiasi", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).sosial.apresiasiPapanV27(db, m.chat);
+					return kirimRespons(m, { judul: "Apresiasi", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15215,7 +15222,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".salampersonal <jid>", catatan: "Salam personal" });
-					const hasil = sosialV27.salamPersonalV27(mt[0]);
+					const hasil = (await ambilModul(27)).sosial.salamPersonalV27(mt[0]);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -15224,15 +15231,15 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ceritalanjutv27 <kalimat>", catatan: "Lanjutkan cerita grup" });
-					const hasil = sosialV27.ceritaLanjutV27(db, m.chat, mt.join(' '));
-					return kirimRespons(m, { judul: "Cerita", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).sosial.ceritaLanjutV27(db, m.chat, mt.join(' '));
+					return kirimRespons(m, { judul: "Cerita", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
 			case "ceritabacav27":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sosialV27.ceritaBacaV27(db, m.chat);
+					const hasil = (await ambilModul(27)).sosial.ceritaBacaV27(db, m.chat);
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -15242,7 +15249,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ceritaresetv27 confirm", catatan: "Reset cerita grup" });
 					if (mt[0] !== "confirm") return m.reply("Ketik .ceritaresetv27 confirm");
-					const hasil = sosialV27.ceritaResetV27(db, m.chat);
+					const hasil = (await ambilModul(27)).sosial.ceritaResetV27(db, m.chat);
 					return hasil ? m.reply("Cerita direset.") : m.reply("Gagal.");
 				}
 				break;
@@ -15251,8 +15258,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".siaranbuat <judul>", catatan: "Buat siaran" });
-					const hasil = sosialV27.siaranBuatV27(db, m.chat, mt.join(' '));
-					return kirimRespons(m, { judul: "Siaran", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).sosial.siaranBuatV27(db, m.chat, mt.join(' '));
+					return kirimRespons(m, { judul: "Siaran", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15260,8 +15267,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".siaranjadwal <id> <waktu>", catatan: "Catat jadwal siaran" });
-					const hasil = sosialV27.siaranJadwalV27(db, m.chat, mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Siaran", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).sosial.siaranJadwalV27(db, m.chat, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Siaran", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15269,16 +15276,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".siaranhasil <id>", catatan: "Hasil siaran" });
-					const hasil = sosialV27.siaranHasilV27(db, m.chat, mt[0]);
-					return kirimRespons(m, { judul: "Siaran", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).sosial.siaranHasilV27(db, m.chat, mt[0]);
+					return kirimRespons(m, { judul: "Siaran", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
 			case "referralpapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sosialV27.referralPapanV27(db);
-					return kirimRespons(m, { judul: "Undangan", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).sosial.referralPapanV27(db);
+					return kirimRespons(m, { judul: "Undangan", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15286,8 +15293,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = keamananV27.privasiLihat(u);
-					return kirimRespons(m, { judul: "Privasi", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).keamanan.privasiLihat(u);
+					return kirimRespons(m, { judul: "Privasi", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15295,8 +15302,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = keamananV27.privasiEkspor(u);
-					return kirimRespons(m, { judul: "Ekspor privasi", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).keamanan.privasiEkspor(u);
+					return kirimRespons(m, { judul: "Ekspor privasi", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15306,7 +15313,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".privasihapus confirm", catatan: "Hapus data pribadi" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (mt[0] !== "confirm") return m.reply("Ketik .privasihapus confirm");
-					const hasil = keamananV27.privasiHapus(u);
+					const hasil = (await ambilModul(27)).keamanan.privasiHapus(u);
 					return hasil ? m.reply("Data pribadi dihapus.") : m.reply("Gagal.");
 				}
 				break;
@@ -15316,8 +15323,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pinpasang <pin>", catatan: "Pasang PIN" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = keamananV27.pinPasang(u, mt[0]);
-					return kirimRespons(m, { judul: "PIN", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).keamanan.pinPasang(u, mt[0]);
+					return kirimRespons(m, { judul: "PIN", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15327,7 +15334,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pinlepas <pin> confirm", catatan: "Lepas PIN" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (mt[1] !== "confirm") return m.reply("Ketik .pinlepas <pin> confirm");
-					const hasil = keamananV27.pinLepas(u, mt[0]);
+					const hasil = (await ambilModul(27)).keamanan.pinLepas(u, mt[0]);
 					return hasil ? m.reply("PIN dilepas.") : m.reply("Gagal.");
 				}
 				break;
@@ -15337,8 +15344,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pinuji <pin>", catatan: "Uji PIN" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = keamananV27.pinUji(u, mt[0]);
-					return kirimRespons(m, { judul: "PIN", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).keamanan.pinUji(u, mt[0]);
+					return kirimRespons(m, { judul: "PIN", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15347,8 +15354,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kunciperintah <nama> <pin>", catatan: "Kunci perintah dengan PIN" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = keamananV27.kunciPerintahV27(u, mt[0], mt[1]);
-					return kirimRespons(m, { judul: "Kunci", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).keamanan.kunciPerintahV27(u, mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Kunci", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15358,7 +15365,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kuncilepas <nama> <pin> confirm", catatan: "Lepas kunci perintah" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (mt[2] !== "confirm") return m.reply("Ketik .kuncilepas <nama> <pin> confirm");
-					const hasil = keamananV27.kunciLepasV27(u, mt[0], mt[1]);
+					const hasil = (await ambilModul(27)).keamanan.kunciLepasV27(u, mt[0], mt[1]);
 					return hasil ? m.reply("Kunci dilepas.") : m.reply("Gagal.");
 				}
 				break;
@@ -15366,8 +15373,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "logkeamananv27":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = keamananV27.logKeamananV27(db.users[m.sender] || (db.users[m.sender] = {}), { aksi: 'baca', at: Date.now() });
-					return kirimRespons(m, { judul: "Log keamanan", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).keamanan.logKeamananV27(db.users[m.sender] || (db.users[m.sender] = {}), { aksi: 'baca', at: Date.now() });
+					return kirimRespons(m, { judul: "Log keamanan", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15375,8 +15382,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = keamananV27.skorKeamanan(u);
-					return kirimRespons(m, { judul: "Skor keamanan", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).keamanan.skorKeamanan(u);
+					return kirimRespons(m, { judul: "Skor keamanan", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15384,7 +15391,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksrapikan <teks>", catatan: "Rapikan teks" });
-					const hasil = teksV27.rapi(mt.join(' '));
+					const hasil = (await ambilModul(27)).teks.rapi(mt.join(' '));
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -15393,7 +15400,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksbalikan <teks>", catatan: "Balik teks" });
-					const hasil = teksV27.balik(mt.join(' '));
+					const hasil = (await ambilModul(27)).teks.balik(mt.join(' '));
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -15402,7 +15409,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksulangi <n> <teks>", catatan: "Ulang teks" });
-					const hasil = teksV27.ulang(mt.join(' '), Number(mt[0]));
+					const hasil = (await ambilModul(27)).teks.ulang(mt.join(' '), Number(mt[0]));
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -15411,7 +15418,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tekspotongan <n> <teks>", catatan: "Potong teks" });
-					const hasil = teksV27.potong(mt.join(' '), Number(mt[0]));
+					const hasil = (await ambilModul(27)).teks.potong(mt.join(' '), Number(mt[0]));
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -15420,7 +15427,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksbersihkan <teks>", catatan: "Bersihkan teks" });
-					const hasil = teksV27.bersih(mt.join(' '));
+					const hasil = (await ambilModul(27)).teks.bersih(mt.join(' '));
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -15429,7 +15436,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tekskeheksa <teks>", catatan: "Ke heksadesimal" });
-					const hasil = teksV27.keHeksa(mt.join(' '));
+					const hasil = (await ambilModul(27)).teks.keHeksa(mt.join(' '));
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -15438,7 +15445,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksheksadari <kode>", catatan: "Dari heksadesimal" });
-					const hasil = teksV27.dariHeksa(mt.join(' '));
+					const hasil = (await ambilModul(27)).teks.dariHeksa(mt.join(' '));
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -15447,7 +15454,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tekslug <teks>", catatan: "Buat slug" });
-					const hasil = teksV27.slug(mt.join(' '));
+					const hasil = (await ambilModul(27)).teks.slug(mt.join(' '));
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -15456,7 +15463,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksbandingkan <a> <b>", catatan: "Bandingkan teks" });
-					const hasil = teksV27.banding(mt[0], mt.slice(1).join(' '));
+					const hasil = (await ambilModul(27)).teks.banding(mt[0], mt.slice(1).join(' '));
 					return m.reply(hasil === null || hasil === undefined ? "Data tidak tersedia." : String(hasil));
 				}
 				break;
@@ -15465,15 +15472,15 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".teksstatistik <teks>", catatan: "Statistik teks" });
-					const hasil = teksV27.statistik(mt.join(' '));
-					return kirimRespons(m, { judul: "Statistik teks", isi: ringkasV27(hasil) || formatKosong() });
+					const hasil = (await ambilModul(27)).teks.statistik(mt.join(' '));
+					return kirimRespons(m, { judul: "Statistik teks", isi: (await ambilModul(27)).ringkasV27(hasil) || formatKosong() });
 				}
 				break;
 			case "hitungstatistik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungstatistik <angka...>", catatan: "Statistik deskriptif" });
-					const hasil = matematikaV28.statistik(mt.map(Number));
+					const hasil = (await ambilModul(28)).matematika.statistik(mt.map(Number));
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Statistik", isi: String(hasil) });
 				}
 				break;
@@ -15482,8 +15489,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungvarians <angka...>", catatan: "Varians dan simpangan" });
-					const hasil = matematikaV28.varians(mt.map(Number));
-					return kirimRespons(m, { judul: "Varians", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).matematika.varians(mt.map(Number));
+					return kirimRespons(m, { judul: "Varians", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15491,7 +15498,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungmedian <angka...>", catatan: "Nilai tengah" });
-					const hasil = matematikaV28.median(mt.map(Number));
+					const hasil = (await ambilModul(28)).matematika.median(mt.map(Number));
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Median", isi: String(hasil) });
 				}
 				break;
@@ -15500,8 +15507,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungmodus <angka...>", catatan: "Nilai paling sering" });
-					const hasil = matematikaV28.modus(mt.map(Number));
-					return kirimRespons(m, { judul: "Modus", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).matematika.modus(mt.map(Number));
+					return kirimRespons(m, { judul: "Modus", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15509,7 +15516,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungpeluang <sukses> <total>", catatan: "Peluang sederhana" });
-					const hasil = matematikaV28.peluang(Number(mt[0]), Number(mt[1]));
+					const hasil = (await ambilModul(28)).matematika.peluang(Number(mt[0]), Number(mt[1]));
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Peluang", isi: String(hasil) });
 				}
 				break;
@@ -15518,7 +15525,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungkombinasi <n> <r>", catatan: "Kombinasi" });
-					const hasil = matematikaV28.kombinasi(Number(mt[0]), Number(mt[1]));
+					const hasil = (await ambilModul(28)).matematika.kombinasi(Number(mt[0]), Number(mt[1]));
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Kombinasi", isi: String(hasil) });
 				}
 				break;
@@ -15527,7 +15534,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungpermutasi <n> <r>", catatan: "Permutasi" });
-					const hasil = matematikaV28.permutasi(Number(mt[0]), Number(mt[1]));
+					const hasil = (await ambilModul(28)).matematika.permutasi(Number(mt[0]), Number(mt[1]));
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Permutasi", isi: String(hasil) });
 				}
 				break;
@@ -15536,7 +15543,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungfaktorial <n>", catatan: "Faktorial" });
-					const hasil = matematikaV28.faktorial(Number(mt[0]));
+					const hasil = (await ambilModul(28)).matematika.faktorial(Number(mt[0]));
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Faktorial", isi: String(hasil) });
 				}
 				break;
@@ -15545,7 +15552,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungfpb <a> <b>", catatan: "Faktor persekutuan terbesar" });
-					const hasil = matematikaV28.fpb(Number(mt[0]), Number(mt[1]));
+					const hasil = (await ambilModul(28)).matematika.fpb(Number(mt[0]), Number(mt[1]));
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "FPB", isi: String(hasil) });
 				}
 				break;
@@ -15554,7 +15561,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungkpk <a> <b>", catatan: "Kelipatan persekutuan terkecil" });
-					const hasil = matematikaV28.kpk(Number(mt[0]), Number(mt[1]));
+					const hasil = (await ambilModul(28)).matematika.kpk(Number(mt[0]), Number(mt[1]));
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "KPK", isi: String(hasil) });
 				}
 				break;
@@ -15563,8 +15570,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungprima <n>", catatan: "Uji bilangan prima" });
-					const hasil = matematikaV28.prima(Number(mt[0]));
-					return kirimRespons(m, { judul: "Prima", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).matematika.prima(Number(mt[0]));
+					return kirimRespons(m, { judul: "Prima", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15572,8 +15579,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".hitungfaktor <n>", catatan: "Daftar faktor" });
-					const hasil = matematikaV28.faktor(Number(mt[0]));
-					return kirimRespons(m, { judul: "Faktor", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).matematika.faktor(Number(mt[0]));
+					return kirimRespons(m, { judul: "Faktor", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15581,7 +15588,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matriksdeterminan <a,b;c,d>", catatan: "Determinan matriks" });
-					const hasil = matematikaV28.determinan(matematikaV28.parseMatriks(mt.join(' ')));
+					const hasil = (await ambilModul(28)).matematika.determinan((await ambilModul(28)).matematika.parseMatriks(mt.join(' ')));
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Determinan", isi: String(hasil) });
 				}
 				break;
@@ -15590,8 +15597,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matriksinvers <a,b;c,d>", catatan: "Invers matriks" });
-					const hasil = matematikaV28.invers(matematikaV28.parseMatriks(mt.join(' ')));
-					return kirimRespons(m, { judul: "Invers", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).matematika.invers((await ambilModul(28)).matematika.parseMatriks(mt.join(' ')));
+					return kirimRespons(m, { judul: "Invers", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15599,8 +15606,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matrikstranspose <a,b;c,d>", catatan: "Transpose matriks" });
-					const hasil = matematikaV28.transpose(matematikaV28.parseMatriks(mt.join(' ')));
-					return kirimRespons(m, { judul: "Transpose", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).matematika.transpose((await ambilModul(28)).matematika.parseMatriks(mt.join(' ')));
+					return kirimRespons(m, { judul: "Transpose", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15608,8 +15615,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matrikskali <a,b;c,d> <e,f;g,h>", catatan: "Perkalian matriks" });
-					const hasil = matematikaV28.kaliMatriks(matematikaV28.parseMatriks(mt[0]), matematikaV28.parseMatriks(mt[1]));
-					return kirimRespons(m, { judul: "Hasil kali", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).matematika.kaliMatriks((await ambilModul(28)).matematika.parseMatriks(mt[0]), (await ambilModul(28)).matematika.parseMatriks(mt[1]));
+					return kirimRespons(m, { judul: "Hasil kali", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15617,7 +15624,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".vektordot <1,2,3> <4,5,6>", catatan: "Dot product" });
-					const hasil = matematikaV28.dot(matematikaV28.parseVektor(mt[0]), matematikaV28.parseVektor(mt[1]));
+					const hasil = (await ambilModul(28)).matematika.dot((await ambilModul(28)).matematika.parseVektor(mt[0]), (await ambilModul(28)).matematika.parseVektor(mt[1]));
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Dot product", isi: String(hasil) });
 				}
 				break;
@@ -15626,8 +15633,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".vektorcross <1,2,3> <4,5,6>", catatan: "Cross product" });
-					const hasil = matematikaV28.cross(matematikaV28.parseVektor(mt[0]), matematikaV28.parseVektor(mt[1]));
-					return kirimRespons(m, { judul: "Cross product", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).matematika.cross((await ambilModul(28)).matematika.parseVektor(mt[0]), (await ambilModul(28)).matematika.parseVektor(mt[1]));
+					return kirimRespons(m, { judul: "Cross product", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15635,7 +15642,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".vektorpanjang <1,2,3>", catatan: "Panjang vektor" });
-					const hasil = matematikaV28.panjang(matematikaV28.parseVektor(mt[0]));
+					const hasil = (await ambilModul(28)).matematika.panjang((await ambilModul(28)).matematika.parseVektor(mt[0]));
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Panjang", isi: String(hasil) });
 				}
 				break;
@@ -15644,8 +15651,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".vektorkompleks <a,b> <c,d> <operasi>", catatan: "Operasi bilangan kompleks" });
-					const hasil = matematikaV28.kompleks(matematikaV28.parseVektor(mt[0]), matematikaV28.parseVektor(mt[1]), mt[2]);
-					return kirimRespons(m, { judul: "Kompleks", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).matematika.kompleks((await ambilModul(28)).matematika.parseVektor(mt[0]), (await ambilModul(28)).matematika.parseVektor(mt[1]), mt[2]);
+					return kirimRespons(m, { judul: "Kompleks", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15653,8 +15660,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".geometriluas <jenis> <ukuran...>", catatan: "Luas bangun datar" });
-					const hasil = matematikaV28.luas(mt[0], mt.slice(1).map(Number));
-					return kirimRespons(m, { judul: "Luas", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).matematika.luas(mt[0], mt.slice(1).map(Number));
+					return kirimRespons(m, { judul: "Luas", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15662,8 +15669,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".geometrivolume <jenis> <ukuran...>", catatan: "Volume bangun ruang" });
-					const hasil = matematikaV28.volume(mt[0], mt.slice(1).map(Number));
-					return kirimRespons(m, { judul: "Volume", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).matematika.volume(mt[0], mt.slice(1).map(Number));
+					return kirimRespons(m, { judul: "Volume", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15671,7 +15678,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".geometrisudut <nilai> <dari> <ke>", catatan: "Konversi sudut" });
-					const hasil = matematikaV28.sudut(Number(mt[0]), mt[1], mt[2]);
+					const hasil = (await ambilModul(28)).matematika.sudut(Number(mt[0]), mt[1], mt[2]);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Sudut", isi: String(hasil) });
 				}
 				break;
@@ -15680,7 +15687,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".basiskonversi <nilai> <dari> <ke>", catatan: "Konversi basis bilangan" });
-					const hasil = matematikaV28.konversiBasis(mt[0], mt[1], mt[2]);
+					const hasil = (await ambilModul(28)).matematika.konversiBasis(mt[0], mt[1], mt[2]);
 					return hasil === null || hasil === undefined ? m.reply("Data tidak tersedia.") : kirimRespons(m, { judul: "Konversi basis", isi: String(hasil) });
 				}
 				break;
@@ -15689,8 +15696,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".deretaritmetika <a> <b> <n>", catatan: "Deret aritmetika" });
-					const hasil = matematikaV28.deretAritmetika(Number(mt[0]), Number(mt[1]), Number(mt[2]));
-					return kirimRespons(m, { judul: "Deret aritmetika", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).matematika.deretAritmetika(Number(mt[0]), Number(mt[1]), Number(mt[2]));
+					return kirimRespons(m, { judul: "Deret aritmetika", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15698,8 +15705,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".deretgeometri <a> <r> <n>", catatan: "Deret geometri" });
-					const hasil = matematikaV28.deretGeometri(Number(mt[0]), Number(mt[1]), Number(mt[2]));
-					return kirimRespons(m, { judul: "Deret geometri", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).matematika.deretGeometri(Number(mt[0]), Number(mt[1]), Number(mt[2]));
+					return kirimRespons(m, { judul: "Deret geometri", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15707,10 +15714,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) sainsV28.catat(u, db, mt.join(' '));
+					if (!mt.length) (await ambilModul(28)).sains.catat(u, db, mt.join(' '));
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".sainsunsur <nama>", catatan: "Detail unsur" });
-					const hasil = sainsV28.unsur(mt.join(' '));
-					return kirimRespons(m, { judul: "Unsur", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).sains.unsur(mt.join(' '));
+					return kirimRespons(m, { judul: "Unsur", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15718,10 +15725,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) sainsV28.catat(u, db, mt.join(' '));
+					if (!mt.length) (await ambilModul(28)).sains.catat(u, db, mt.join(' '));
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".sainsplanet <nama>", catatan: "Detail planet" });
-					const hasil = sainsV28.planet(mt.join(' '));
-					return kirimRespons(m, { judul: "Planet", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).sains.planet(mt.join(' '));
+					return kirimRespons(m, { judul: "Planet", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15729,10 +15736,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) sainsV28.catat(u, db, mt.join(' '));
+					if (!mt.length) (await ambilModul(28)).sains.catat(u, db, mt.join(' '));
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".sainsfauna <nama>", catatan: "Detail fauna" });
-					const hasil = sainsV28.fauna(mt.join(' '));
-					return kirimRespons(m, { judul: "Fauna", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).sains.fauna(mt.join(' '));
+					return kirimRespons(m, { judul: "Fauna", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15740,10 +15747,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) sainsV28.catat(u, db, mt.join(' '));
+					if (!mt.length) (await ambilModul(28)).sains.catat(u, db, mt.join(' '));
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".sainsflora <nama>", catatan: "Detail flora" });
-					const hasil = sainsV28.flora(mt.join(' '));
-					return kirimRespons(m, { judul: "Flora", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).sains.flora(mt.join(' '));
+					return kirimRespons(m, { judul: "Flora", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15751,8 +15758,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sainsbanding <a> <b>", catatan: "Bandingkan dua entri" });
-					const hasil = sainsV28.banding(mt[0], mt[1]);
-					return kirimRespons(m, { judul: "Perbandingan", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).sains.banding(mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Perbandingan", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15760,26 +15767,26 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) sainsV28.catat(u, db, mt.join(' '));
+					if (!mt.length) (await ambilModul(28)).sains.catat(u, db, mt.join(' '));
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".sainskuis <kategori>", catatan: "Kuis sains" });
-					const hasil = sainsV28.kuis(mt.join(' '));
-					return kirimRespons(m, { judul: "Kuis sains", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).sains.kuis(mt.join(' '));
+					return kirimRespons(m, { judul: "Kuis sains", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sainsacak":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sainsV28.acak();
-					return kirimRespons(m, { judul: "Sains acak", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).sains.acak();
+					return kirimRespons(m, { judul: "Sains acak", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sainspapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sainsV28.papan(db);
-					return kirimRespons(m, { judul: "Papan sains", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).sains.papan(db);
+					return kirimRespons(m, { judul: "Papan sains", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15787,10 +15794,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) sainsV28.catat(u, db, mt.join(' '));
+					if (!mt.length) (await ambilModul(28)).sains.catat(u, db, mt.join(' '));
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".sainsdetail <topik>", catatan: "Penjelasan singkat topik" });
-					const hasil = sainsV28.detail(mt.join(' '));
-					return kirimRespons(m, { judul: "Detail sains", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).sains.detail(mt.join(' '));
+					return kirimRespons(m, { judul: "Detail sains", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15798,26 +15805,26 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) sainsV28.catat(u, db, mt.join(' '));
+					if (!mt.length) (await ambilModul(28)).sains.catat(u, db, mt.join(' '));
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".sainscari <kata>", catatan: "Cari data sains" });
-					const hasil = sainsV28.cari(mt.join(' '));
-					return kirimRespons(m, { judul: "Cari sains", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).sains.cari(mt.join(' '));
+					return kirimRespons(m, { judul: "Cari sains", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sainsrekomendasi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sainsV28.rekomendasi(u);
-					return kirimRespons(m, { judul: "Rekomendasi", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).sains.rekomendasi(u);
+					return kirimRespons(m, { judul: "Rekomendasi", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sainsstatistik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sainsV28.statistik(db);
-					return kirimRespons(m, { judul: "Statistik sains", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).sains.statistik(db);
+					return kirimRespons(m, { judul: "Statistik sains", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15825,10 +15832,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) mediaV28.simpan(u, 'mediaaudiospesifikasi', hasil);
+					if (!mt.length) (await ambilModul(28)).media.simpan(u, 'mediaaudiospesifikasi', hasil);
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".mediaaudiospesifikasi <format>", catatan: "Spesifikasi audio" });
-					const hasil = mediaV28.audioSpec(mt[0]);
-					return kirimRespons(m, { judul: "Spesifikasi audio", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).media.audioSpec(mt[0]);
+					return kirimRespons(m, { judul: "Spesifikasi audio", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15836,10 +15843,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) mediaV28.simpan(u, 'mediapttspesifikasi', hasil);
+					if (!mt.length) (await ambilModul(28)).media.simpan(u, 'mediapttspesifikasi', hasil);
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".mediapttspesifikasi <durasi>", catatan: "Spesifikasi pesan suara" });
-					const hasil = mediaV28.pttSpec(Number(mt[0]));
-					return kirimRespons(m, { judul: "Spesifikasi PTT", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).media.pttSpec(Number(mt[0]));
+					return kirimRespons(m, { judul: "Spesifikasi PTT", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15847,10 +15854,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) mediaV28.simpan(u, 'mediagifspesifikasi', hasil);
+					if (!mt.length) (await ambilModul(28)).media.simpan(u, 'mediagifspesifikasi', hasil);
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".mediagifspesifikasi <ukuran>", catatan: "Spesifikasi GIF" });
-					const hasil = mediaV28.gifSpec(mt[0]);
-					return kirimRespons(m, { judul: "Spesifikasi GIF", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).media.gifSpec(mt[0]);
+					return kirimRespons(m, { judul: "Spesifikasi GIF", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15858,10 +15865,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) mediaV28.simpan(u, 'mediagambarspesifikasi', hasil);
+					if (!mt.length) (await ambilModul(28)).media.simpan(u, 'mediagambarspesifikasi', hasil);
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".mediagambarspesifikasi <lebar> <tinggi>", catatan: "Spesifikasi gambar" });
-					const hasil = mediaV28.gambarSpec(Number(mt[0]), Number(mt[1]));
-					return kirimRespons(m, { judul: "Spesifikasi gambar", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).media.gambarSpec(Number(mt[0]), Number(mt[1]));
+					return kirimRespons(m, { judul: "Spesifikasi gambar", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15869,10 +15876,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) mediaV28.simpan(u, 'mediametadata', hasil);
+					if (!mt.length) (await ambilModul(28)).media.simpan(u, 'mediametadata', hasil);
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".mediametadata <teks>", catatan: "Metadata teks" });
-					const hasil = mediaV28.metadata(mt.join(' '));
-					return kirimRespons(m, { judul: "Metadata", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).media.metadata(mt.join(' '));
+					return kirimRespons(m, { judul: "Metadata", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15880,10 +15887,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) mediaV28.simpan(u, 'mediaexif', hasil);
+					if (!mt.length) (await ambilModul(28)).media.simpan(u, 'mediaexif', hasil);
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".mediaexif <teks>", catatan: "Info EXIF lokal" });
-					const hasil = mediaV28.exif(mt.join(' '));
-					return kirimRespons(m, { judul: "EXIF", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).media.exif(mt.join(' '));
+					return kirimRespons(m, { judul: "EXIF", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15891,10 +15898,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) mediaV28.simpan(u, 'mediaunggahspesifikasi', hasil);
+					if (!mt.length) (await ambilModul(28)).media.simpan(u, 'mediaunggahspesifikasi', hasil);
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".mediaunggahspesifikasi <nama>", catatan: "Spesifikasi unggah" });
-					const hasil = mediaV28.unggahSpec(mt[0]);
-					return kirimRespons(m, { judul: "Spesifikasi unggah", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).media.unggahSpec(mt[0]);
+					return kirimRespons(m, { judul: "Spesifikasi unggah", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15902,10 +15909,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) mediaV28.simpan(u, 'mediaunduhspesifikasi', hasil);
+					if (!mt.length) (await ambilModul(28)).media.simpan(u, 'mediaunduhspesifikasi', hasil);
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".mediaunduhspesifikasi <url>", catatan: "Spesifikasi unduh" });
-					const hasil = mediaV28.unduhSpec(mt[0]);
-					return kirimRespons(m, { judul: "Spesifikasi unduh", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).media.unduhSpec(mt[0]);
+					return kirimRespons(m, { judul: "Spesifikasi unduh", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15913,10 +15920,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) mediaV28.simpan(u, 'mediaanimasilanjut', hasil);
+					if (!mt.length) (await ambilModul(28)).media.simpan(u, 'mediaanimasilanjut', hasil);
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".mediaanimasilanjut <nama> <frame>", catatan: "Spesifikasi animasi lanjutan" });
-					const hasil = mediaV28.animasiLanjut(mt[0], Number(mt[1]));
-					return kirimRespons(m, { judul: "Animasi", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).media.animasiLanjut(mt[0], Number(mt[1]));
+					return kirimRespons(m, { judul: "Animasi", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15924,10 +15931,10 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) mediaV28.simpan(u, 'mediapalet', hasil);
+					if (!mt.length) (await ambilModul(28)).media.simpan(u, 'mediapalet', hasil);
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".mediapalet <teks>", catatan: "Palet warna dari teks" });
-					const hasil = mediaV28.palet(mt.join(' '));
-					return kirimRespons(m, { judul: "Palet", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).media.palet(mt.join(' '));
+					return kirimRespons(m, { judul: "Palet", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15935,26 +15942,26 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					if (!mt.length) mediaV28.simpan(u, 'mediaujikonversi', hasil);
+					if (!mt.length) (await ambilModul(28)).media.simpan(u, 'mediaujikonversi', hasil);
 					return kirimRespons(m, { judul: "Cara pakai", isi: ".mediaujikonversi <teks>", catatan: "Uji konversi lokal" });
-					const hasil = mediaV28.ujiKonversi(mt.join(' '));
-					return kirimRespons(m, { judul: "Uji konversi", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).media.ujiKonversi(mt.join(' '));
+					return kirimRespons(m, { judul: "Uji konversi", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "mediarywayat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = mediaV28.riwayat(u);
-					return kirimRespons(m, { judul: "Riwayat media", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).media.riwayat(u);
+					return kirimRespons(m, { judul: "Riwayat media", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "gamekoordinator":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gameV28.daftarGame();
-					return kirimRespons(m, { judul: "Game", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.daftarGame();
+					return kirimRespons(m, { judul: "Game", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15962,24 +15969,24 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".werewolfmulai <pemain...>", catatan: "Mulai werewolf" });
-					const hasil = gameV28.werewolfMulai(db, m.chat, mt);
-					return kirimRespons(m, { judul: "Werewolf", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.werewolfMulai(db, m.chat, mt);
+					return kirimRespons(m, { judul: "Werewolf", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "werewolfpemain":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gameV28.werewolfPemain(db.werewolfV28?.[m.chat] || null);
-					return kirimRespons(m, { judul: "Pemain", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.werewolfPemain(db.werewolfV28?.[m.chat] || null);
+					return kirimRespons(m, { judul: "Pemain", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "werewolfgiliran":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gameV28.werewolfGiliran(db.werewolfV28?.[m.chat] || null);
-					return kirimRespons(m, { judul: "Giliran", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.werewolfGiliran(db.werewolfV28?.[m.chat] || null);
+					return kirimRespons(m, { judul: "Giliran", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -15987,24 +15994,24 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".werewolfsuara <target>", catatan: "Pilih pemain" });
-					const hasil = gameV28.werewolfSuara(db.werewolfV28?.[m.chat] || null, m.sender, mt[0]);
-					return kirimRespons(m, { judul: "Suara", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.werewolfSuara(db.werewolfV28?.[m.chat] || null, m.sender, mt[0]);
+					return kirimRespons(m, { judul: "Suara", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "werewolfhasil":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gameV28.werewolfHasil(db.werewolfV28?.[m.chat] || null);
-					return kirimRespons(m, { judul: "Hasil", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.werewolfHasil(db.werewolfV28?.[m.chat] || null);
+					return kirimRespons(m, { judul: "Hasil", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tictactoebuat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gameV28.tictactoeBuat(db, m.chat, m.sender, mt[0] || 'O');
-					return kirimRespons(m, { judul: "Tic tac toe", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.tictactoeBuat(db, m.chat, m.sender, mt[0] || 'O');
+					return kirimRespons(m, { judul: "Tic tac toe", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16012,24 +16019,24 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tictactoelangkah <posisi>", catatan: "Langkah tic tac toe" });
-					const hasil = gameV28.tictactoeLangkah(db.tictactoeV28?.[m.chat]?.papan || null, gameV28.tictactoeTanda(db.tictactoeV28?.[m.chat], m.sender), Number(mt[0]));
-					return kirimRespons(m, { judul: "Langkah", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.tictactoeLangkah(db.tictactoeV28?.[m.chat]?.papan || null, (await ambilModul(28)).game.tictactoeTanda(db.tictactoeV28?.[m.chat], m.sender), Number(mt[0]));
+					return kirimRespons(m, { judul: "Langkah", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tictactoepapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gameV28.tictactoePapan(db.tictactoeV28?.[m.chat]?.papan || null);
-					return kirimRespons(m, { judul: "Papan", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.tictactoePapan(db.tictactoeV28?.[m.chat]?.papan || null);
+					return kirimRespons(m, { judul: "Papan", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tictactoehasil":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gameV28.tictactoeHasil(db.tictactoeV28?.[m.chat]?.papan || null);
-					return kirimRespons(m, { judul: "Hasil", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.tictactoeHasil(db.tictactoeV28?.[m.chat]?.papan || null);
+					return kirimRespons(m, { judul: "Hasil", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16037,16 +16044,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tebakjawabanv28 <jawaban>", catatan: "Jawab tebakan" });
-					const hasil = gameV28.tebakJawab(db, m.sender, mt.join(' '));
-					return kirimRespons(m, { judul: "Jawaban", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.tebakJawab(db, m.sender, mt.join(' '));
+					return kirimRespons(m, { judul: "Jawaban", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tebakskor":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gameV28.tebakSkor(db, m.sender);
-					return kirimRespons(m, { judul: "Skor tebakan", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.tebakSkor(db, m.sender);
+					return kirimRespons(m, { judul: "Skor tebakan", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16054,40 +16061,40 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mbtiuji <jawaban...>", catatan: "Mulai tes MBTI" });
-					const hasil = gameV28.mbtiUji(u, mt);
-					return kirimRespons(m, { judul: "MBTI", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.mbtiUji(u, mt);
+					return kirimRespons(m, { judul: "MBTI", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "mbtihasil":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gameV28.mbtiHasil(u);
-					return kirimRespons(m, { judul: "Hasil MBTI", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.mbtiHasil(u);
+					return kirimRespons(m, { judul: "Hasil MBTI", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "mbtipapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gameV28.mbtiPapan(db);
-					return kirimRespons(m, { judul: "Papan MBTI", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).game.mbtiPapan(db);
+					return kirimRespons(m, { judul: "Papan MBTI", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "prestasidaftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = prestasiV28.daftarPrestasi();
-					return kirimRespons(m, { judul: "Prestasi", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).prestasi.daftarPrestasi();
+					return kirimRespons(m, { judul: "Prestasi", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "prestasicek":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = prestasiV28.cekPrestasi(u);
-					return kirimRespons(m, { judul: "Prestasi", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).prestasi.cekPrestasi(u);
+					return kirimRespons(m, { judul: "Prestasi", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16096,48 +16103,48 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".prestasiberi <jid> <nama>", catatan: "Beri prestasi" });
-					const hasil = prestasiV28.beriPrestasi(db, mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Prestasi", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).prestasi.beriPrestasi(db, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Prestasi", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "prestasipapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = prestasiV28.papanPrestasi(db);
-					return kirimRespons(m, { judul: "Papan prestasi", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).prestasi.papanPrestasi(db);
+					return kirimRespons(m, { judul: "Papan prestasi", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "prestasiringkas":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = prestasiV28.ringkasPrestasi(u);
-					return kirimRespons(m, { judul: "Ringkasan", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).prestasi.ringkasPrestasi(u);
+					return kirimRespons(m, { judul: "Ringkasan", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "levellihat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = prestasiV28.levelLihat(u);
-					return kirimRespons(m, { judul: "Level", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).prestasi.levelLihat(u);
+					return kirimRespons(m, { judul: "Level", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "levelnaik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = prestasiV28.levelNaik(u);
-					return kirimRespons(m, { judul: "Naik level", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).prestasi.levelNaik(u);
+					return kirimRespons(m, { judul: "Naik level", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
 			case "levelpapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = prestasiV28.levelPapan(db);
-					return kirimRespons(m, { judul: "Papan level", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).prestasi.levelPapan(db);
+					return kirimRespons(m, { judul: "Papan level", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16146,8 +16153,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".levelhadiah <level>", catatan: "Hadiah naik level" });
-					const hasil = prestasiV28.levelHadiah(db, m.sender, Number(mt[0]));
-					return kirimRespons(m, { judul: "Hadiah level", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).prestasi.levelHadiah(db, m.sender, Number(mt[0]));
+					return kirimRespons(m, { judul: "Hadiah level", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16155,16 +16162,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".levelsyarat <level>", catatan: "Syarat tiap level" });
-					const hasil = prestasiV28.levelSyarat(Number(mt[0]));
-					return kirimRespons(m, { judul: "Syarat level", isi: ringkasV28(hasil) || formatKosong() });
+					const hasil = (await ambilModul(28)).prestasi.levelSyarat(Number(mt[0]));
+					return kirimRespons(m, { judul: "Syarat level", isi: (await ambilModul(28)).ringkasV28(hasil) || formatKosong() });
 				}
 				break;
 			case "gunungcari":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".gunungcari <kata>", catatan: "Cari gunung" });
-					const hasil = geografiV29.gunungCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Gunung", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.gunungCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Gunung", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16172,8 +16179,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".gunungdetail <nama>", catatan: "Detail gunung" });
-					const hasil = geografiV29.gunungDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Gunung", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.gunungDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Gunung", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16181,16 +16188,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".gunungbanding <a> <b>", catatan: "Bandingkan gunung" });
-					const hasil = geografiV29.gunungBanding(mt[0], mt[1]);
-					return kirimRespons(m, { judul: "Perbandingan", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.gunungBanding(mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Perbandingan", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "gunungacak":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = geografiV29.gunungAcak();
-					return kirimRespons(m, { judul: "Gunung acak", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.gunungAcak();
+					return kirimRespons(m, { judul: "Gunung acak", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16198,8 +16205,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".danaucari <kata>", catatan: "Cari danau" });
-					const hasil = geografiV29.danauCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Danau", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.danauCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Danau", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16207,8 +16214,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".danauDetail <nama>", catatan: "Detail danau" });
-					const hasil = geografiV29.danauDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Danau", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.danauDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Danau", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16216,8 +16223,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pulaucari <kata>", catatan: "Cari pulau" });
-					const hasil = geografiV29.pulauCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Pulau", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.pulauCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Pulau", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16225,8 +16232,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pulauDetail <nama>", catatan: "Detail pulau" });
-					const hasil = geografiV29.pulauDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Pulau", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.pulauDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Pulau", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16234,8 +16241,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sungaicari <kata>", catatan: "Cari sungai" });
-					const hasil = geografiV29.sungaiCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Sungai", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.sungaiCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Sungai", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16243,8 +16250,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sungaiDetail <nama>", catatan: "Detail sungai" });
-					const hasil = geografiV29.sungaiDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Sungai", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.sungaiDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Sungai", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16252,8 +16259,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".provinsicari <kata>", catatan: "Cari provinsi" });
-					const hasil = geografiV29.provinsiCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Provinsi", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.provinsiCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Provinsi", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16261,8 +16268,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".provinsiDetail <nama>", catatan: "Detail provinsi" });
-					const hasil = geografiV29.provinsiDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Provinsi", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.provinsiDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Provinsi", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16270,8 +16277,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kotacari <kata>", catatan: "Cari kota" });
-					const hasil = geografiV29.kotaCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Kota", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.kotaCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Kota", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16279,8 +16286,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".budayacari <kata>", catatan: "Cari budaya" });
-					const hasil = geografiV29.budayaCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Budaya", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.budayaCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Budaya", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16288,8 +16295,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".budayaDetail <nama>", catatan: "Detail budaya" });
-					const hasil = geografiV29.budayaDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Budaya", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.budayaDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Budaya", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16297,8 +16304,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".bahasadaerahcari <kata>", catatan: "Cari bahasa daerah" });
-					const hasil = geografiV29.bahasaDaerahCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Bahasa daerah", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.bahasaDaerahCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Bahasa daerah", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16306,8 +16313,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".bahasadaerahDetail <nama>", catatan: "Detail bahasa daerah" });
-					const hasil = geografiV29.bahasaDaerahDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Bahasa daerah", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.bahasaDaerahDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Bahasa daerah", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16315,8 +16322,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".lagudaerahcari <kata>", catatan: "Cari lagu daerah" });
-					const hasil = geografiV29.laguDaerahCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Lagu daerah", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.laguDaerahCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Lagu daerah", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16324,8 +16331,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kulinerCari <kata>", catatan: "Cari kuliner" });
-					const hasil = geografiV29.kulinerCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Kuliner", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.kulinerCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Kuliner", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16333,8 +16340,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kulinerdetail <nama>", catatan: "Detail kuliner" });
-					const hasil = geografiV29.kulinerDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Kuliner", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).geografi.kulinerDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Kuliner", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16342,8 +16349,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".negaraCari <kata>", catatan: "Cari negara" });
-					const hasil = sejarahV29.negaraCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Negara", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).sejarah.negaraCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Negara", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16351,8 +16358,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".negaraDetail <nama>", catatan: "Detail negara" });
-					const hasil = sejarahV29.negaraDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Negara", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).sejarah.negaraDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Negara", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16360,8 +16367,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ibukotaCari <kata>", catatan: "Cari ibu kota" });
-					const hasil = sejarahV29.ibukotaCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Ibu kota", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).sejarah.ibukotaCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Ibu kota", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16369,8 +16376,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matauangCari <kata>", catatan: "Cari mata uang" });
-					const hasil = sejarahV29.mataUangCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Mata uang", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).sejarah.mataUangCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Mata uang", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16378,8 +16385,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".matauangKonversi <dari> <ke> <jumlah>", catatan: "Konversi mata uang simulasi" });
-					const hasil = sejarahV29.mataUangKonversi(mt[0], mt[1], Number(mt[2]));
-					return kirimRespons(m, { judul: "Konversi", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).sejarah.mataUangKonversi(mt[0], mt[1], Number(mt[2]));
+					return kirimRespons(m, { judul: "Konversi", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16387,8 +16394,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sejarahcari <kata>", catatan: "Cari sejarah" });
-					const hasil = sejarahV29.sejarahCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Sejarah", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).sejarah.sejarahCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Sejarah", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16396,8 +16403,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sejarahtahun <tahun>", catatan: "Sejarah berdasarkan tahun" });
-					const hasil = sejarahV29.sejarahTahun(mt[0]);
-					return kirimRespons(m, { judul: "Sejarah", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).sejarah.sejarahTahun(mt[0]);
+					return kirimRespons(m, { judul: "Sejarah", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16405,8 +16412,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tokohCari <kata>", catatan: "Cari tokoh" });
-					const hasil = sejarahV29.tokohCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Tokoh", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).sejarah.tokohCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Tokoh", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16414,8 +16421,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tokohdetail <nama>", catatan: "Detail tokoh" });
-					const hasil = sejarahV29.tokohDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Tokoh", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).sejarah.tokohDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Tokoh", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16423,16 +16430,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".haribersejarahtanggal <tanggal>", catatan: "Peristiwa berdasarkan tanggal" });
-					const hasil = sejarahV29.hariBersejarahTanggal(mt.join(' '));
-					return kirimRespons(m, { judul: "Hari bersejarah", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).sejarah.hariBersejarahTanggal(mt.join(' '));
+					return kirimRespons(m, { judul: "Hari bersejarah", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "haribersejarahhariini":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sejarahV29.hariBersejarahHariIni();
-					return kirimRespons(m, { judul: "Hari ini", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).sejarah.hariBersejarahHariIni();
+					return kirimRespons(m, { judul: "Hari ini", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16440,8 +16447,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".olahragacari <kata>", catatan: "Cari olahraga" });
-					const hasil = sejarahV29.olahragaCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Olahraga", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).sejarah.olahragaCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Olahraga", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16449,8 +16456,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".olahragadetail <nama>", catatan: "Detail olahraga" });
-					const hasil = sejarahV29.olahragaDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Olahraga", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).sejarah.olahragaDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Olahraga", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16458,8 +16465,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".peribahasacari <kata>", catatan: "Cari peribahasa" });
-					const hasil = bahasaV29.peribahasaCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Peribahasa", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.peribahasaCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Peribahasa", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16467,16 +16474,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".peribahasamakna <nama>", catatan: "Makna peribahasa" });
-					const hasil = bahasaV29.peribahasaMakna(mt.join(' '));
-					return kirimRespons(m, { judul: "Makna", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.peribahasaMakna(mt.join(' '));
+					return kirimRespons(m, { judul: "Makna", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "peribahasaacak":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = bahasaV29.peribahasaAcak();
-					return kirimRespons(m, { judul: "Peribahasa", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.peribahasaAcak();
+					return kirimRespons(m, { judul: "Peribahasa", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16484,8 +16491,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pantunBuat <teks>", catatan: "Buat pantun" });
-					const hasil = bahasaV29.pantunBuat(mt.join(' '));
-					return kirimRespons(m, { judul: "Pantun", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.pantunBuat(mt.join(' '));
+					return kirimRespons(m, { judul: "Pantun", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16493,16 +16500,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".puisiBuat <teks>", catatan: "Buat puisi" });
-					const hasil = bahasaV29.puisiBuat(mt.join(' '));
-					return kirimRespons(m, { judul: "Puisi", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.puisiBuat(mt.join(' '));
+					return kirimRespons(m, { judul: "Puisi", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "surattemplat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = bahasaV29.suratTemplat();
-					return kirimRespons(m, { judul: "Surat", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.suratTemplat();
+					return kirimRespons(m, { judul: "Surat", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16510,8 +16517,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".suratBuat <nama> <isi>", catatan: "Isi templat surat" });
-					const hasil = bahasaV29.suratBuat(mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Surat", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.suratBuat(mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Surat", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16519,8 +16526,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".namaBayiCari <kata>", catatan: "Cari nama bayi" });
-					const hasil = bahasaV29.namaBayiCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Nama bayi", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.namaBayiCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Nama bayi", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16528,8 +16535,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".namaBayiRekomendasi <awalan>", catatan: "Rekomendasi nama bayi" });
-					const hasil = bahasaV29.namaBayiRekomendasi(mt[0]);
-					return kirimRespons(m, { judul: "Rekomendasi", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.namaBayiRekomendasi(mt[0]);
+					return kirimRespons(m, { judul: "Rekomendasi", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16537,8 +16544,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".sinonimCari <kata>", catatan: "Cari sinonim" });
-					const hasil = bahasaV29.sinonimCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Sinonim", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.sinonimCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Sinonim", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16546,8 +16553,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".antonimCari <kata>", catatan: "Cari antonim" });
-					const hasil = bahasaV29.antonimCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Antonim", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.antonimCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Antonim", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16555,24 +16562,24 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".singkatanCari <kata>", catatan: "Cari singkatan" });
-					const hasil = bahasaV29.singkatanCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Singkatan", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.singkatanCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Singkatan", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "kataacak":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = bahasaV29.kataAcak();
-					return kirimRespons(m, { judul: "Kata", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.kataAcak();
+					return kirimRespons(m, { judul: "Kata", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "katastatistik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = bahasaV29.kataStatistik(db);
-					return kirimRespons(m, { judul: "Statistik kata", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.kataStatistik(db);
+					return kirimRespons(m, { judul: "Statistik kata", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16580,32 +16587,32 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".terjemahCepat <kata>", catatan: "Terjemah cepat lokal" });
-					const hasil = bahasaV29.terjemahCepat(mt.join(' '));
-					return kirimRespons(m, { judul: "Terjemahan", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).bahasa.terjemahCepat(mt.join(' '));
+					return kirimRespons(m, { judul: "Terjemahan", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "backupbuat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ownerV29.backupBuat(db);
-					return kirimRespons(m, { judul: "Backup", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.backupBuat(db);
+					return kirimRespons(m, { judul: "Backup", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "backupverifikasiv29":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ownerV29.backupVerifikasi(db);
-					return kirimRespons(m, { judul: "Verifikasi", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.backupVerifikasi(db);
+					return kirimRespons(m, { judul: "Verifikasi", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "backupdaftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ownerV29.backupDaftar(db);
-					return kirimRespons(m, { judul: "Backup", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.backupDaftar(db);
+					return kirimRespons(m, { judul: "Backup", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16614,32 +16621,32 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".restoreuji <berkas>", catatan: "Uji restore" });
-					const hasil = ownerV29.restoreUji(db, mt[0]);
-					return kirimRespons(m, { judul: "Uji restore", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.restoreUji(db, mt[0]);
+					return kirimRespons(m, { judul: "Uji restore", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "relaystatusv29":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ownerV29.relayStatus(db);
-					return kirimRespons(m, { judul: "Relay", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.relayStatus(db);
+					return kirimRespons(m, { judul: "Relay", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "deploystatusv29":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ownerV29.deployStatus(db);
-					return kirimRespons(m, { judul: "Deploy", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.deployStatus(db);
+					return kirimRespons(m, { judul: "Deploy", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "modedaftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ownerV29.modeDaftar();
-					return kirimRespons(m, { judul: "Mode", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.modeDaftar();
+					return kirimRespons(m, { judul: "Mode", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16648,16 +16655,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".modepakai <nama>", catatan: "Pakai mode" });
-					const hasil = ownerV29.modePakai(db, mt[0]);
-					return kirimRespons(m, { judul: "Mode", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.modePakai(db, mt[0]);
+					return kirimRespons(m, { judul: "Mode", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "modesekarang":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ownerV29.modeSekarang(db);
-					return kirimRespons(m, { judul: "Mode", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.modeSekarang(db);
+					return kirimRespons(m, { judul: "Mode", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16665,16 +16672,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ownerV29.cacheBersih(db);
-					return kirimRespons(m, { judul: "Cache", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.cacheBersih(db);
+					return kirimRespons(m, { judul: "Cache", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "logringkasv29":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ownerV29.logRingkas(db, 10);
-					return kirimRespons(m, { judul: "Log", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.logRingkas(db, 10);
+					return kirimRespons(m, { judul: "Log", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16682,40 +16689,40 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".logcari <kata>", catatan: "Cari log" });
-					const hasil = ownerV29.logCari(db, mt.join(' '));
-					return kirimRespons(m, { judul: "Log", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.logCari(db, mt.join(' '));
+					return kirimRespons(m, { judul: "Log", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "diagnosapenuhv29":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ownerV29.diagnosaPenuh(global, db);
-					return kirimRespons(m, { judul: "Diagnosa", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.diagnosaPenuh(global, db);
+					return kirimRespons(m, { judul: "Diagnosa", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "waktuserver":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ownerV29.waktuServer(global);
-					return kirimRespons(m, { judul: "Waktu server", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.waktuServer(global);
+					return kirimRespons(m, { judul: "Waktu server", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "papanowner":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ownerV29.papanOwner(db);
-					return kirimRespons(m, { judul: "Papan owner", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).owner.papanOwner(db);
+					return kirimRespons(m, { judul: "Papan owner", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "aksesdaftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = keamananV29.aksesDaftar(db);
-					return kirimRespons(m, { judul: "Akses", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).keamanan.aksesDaftar(db);
+					return kirimRespons(m, { judul: "Akses", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16723,8 +16730,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".aksescek <perintah>", catatan: "Cek akses" });
-					const hasil = keamananV29.aksesCek(db, mt[0]);
-					return kirimRespons(m, { judul: "Akses", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).keamanan.aksesCek(db, mt[0]);
+					return kirimRespons(m, { judul: "Akses", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16733,16 +16740,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".aksesatur <perintah> <role>", catatan: "Atur akses" });
-					const hasil = keamananV29.aksesAtur(db, mt[0], mt[1]);
-					return kirimRespons(m, { judul: "Akses", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).keamanan.aksesAtur(db, mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Akses", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "blacklistdaftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = keamananV29.blacklistDaftar(db);
-					return kirimRespons(m, { judul: "Blacklist", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).keamanan.blacklistDaftar(db);
+					return kirimRespons(m, { judul: "Blacklist", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16753,8 +16760,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".blacklisttambah <jid> <alasan> confirm", catatan: "Tambah blacklist" });
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .blacklisttambah <jid> <alasan> confirm");
 					mt.pop();
-					const hasil = keamananV29.blacklistTambah(db, mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Blacklist", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).keamanan.blacklistTambah(db, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Blacklist", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16765,24 +16772,24 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".blacklistlepas <jid> confirm", catatan: "Lepas blacklist" });
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .blacklistlepas <jid> confirm");
 					mt.pop();
-					const hasil = keamananV29.blacklistLepas(db, mt[0]);
-					return kirimRespons(m, { judul: "Blacklist", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).keamanan.blacklistLepas(db, mt[0]);
+					return kirimRespons(m, { judul: "Blacklist", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "whitelistdaftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = keamananV29.whitelistDaftar(db);
-					return kirimRespons(m, { judul: "Whitelist", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).keamanan.whitelistDaftar(db);
+					return kirimRespons(m, { judul: "Whitelist", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "filterdaftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = keamananV29.filterDaftar(db, m.chat);
-					return kirimRespons(m, { judul: "Filter", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).keamanan.filterDaftar(db, m.chat);
+					return kirimRespons(m, { judul: "Filter", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16791,8 +16798,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".filtertambah <kata>", catatan: "Tambah kata terfilter" });
-					const hasil = keamananV29.filterTambah(db, m.chat, mt.join(' '));
-					return kirimRespons(m, { judul: "Filter", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).keamanan.filterTambah(db, m.chat, mt.join(' '));
+					return kirimRespons(m, { judul: "Filter", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16801,24 +16808,24 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".filterlepas <kata>", catatan: "Lepas kata terfilter" });
-					const hasil = keamananV29.filterLepas(db, m.chat, mt.join(' '));
-					return kirimRespons(m, { judul: "Filter", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).keamanan.filterLepas(db, m.chat, mt.join(' '));
+					return kirimRespons(m, { judul: "Filter", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "aturangrup":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = keamananV29.aturanGrup(db, m.chat);
-					return kirimRespons(m, { judul: "Aturan grup", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).keamanan.aturanGrup(db, m.chat);
+					return kirimRespons(m, { judul: "Aturan grup", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "spamstatistik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = keamananV29.spamStatistik(db, m.chat);
-					return kirimRespons(m, { judul: "Spam", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).keamanan.spamStatistik(db, m.chat);
+					return kirimRespons(m, { judul: "Spam", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16826,24 +16833,24 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ytinfo <url>", catatan: "Info tautan video" });
-					const hasil = mediaV29.ytInfo(mt[0]);
-					return kirimRespons(m, { judul: "Info video", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).media.ytInfo(mt[0]);
+					return kirimRespons(m, { judul: "Info video", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "ytdaftarformat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = mediaV29.ytDaftarFormat();
-					return kirimRespons(m, { judul: "Format", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).media.ytDaftarFormat();
+					return kirimRespons(m, { judul: "Format", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "uploadinfo":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = mediaV29.uploadInfo();
-					return kirimRespons(m, { judul: "Unggah", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).media.uploadInfo();
+					return kirimRespons(m, { judul: "Unggah", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16851,16 +16858,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV29.uploadRiwayat(u);
-					return kirimRespons(m, { judul: "Riwayat unggah", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).media.uploadRiwayat(u);
+					return kirimRespons(m, { judul: "Riwayat unggah", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
 			case "konversidaftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = mediaV29.konversiDaftar();
-					return kirimRespons(m, { judul: "Konversi", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).media.konversiDaftar();
+					return kirimRespons(m, { judul: "Konversi", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16868,8 +16875,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".konversiinfo <nama>", catatan: "Info konversi" });
-					const hasil = mediaV29.konversiInfo(mt[0]);
-					return kirimRespons(m, { judul: "Konversi", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).media.konversiInfo(mt[0]);
+					return kirimRespons(m, { judul: "Konversi", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16877,8 +16884,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".gambarinfo <teks>", catatan: "Info gambar lokal" });
-					const hasil = mediaV29.gambarInfo(mt.join(' '));
-					return kirimRespons(m, { judul: "Gambar", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).media.gambarInfo(mt.join(' '));
+					return kirimRespons(m, { judul: "Gambar", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16886,8 +16893,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV29.stikerPaket(u);
-					return kirimRespons(m, { judul: "Paket stiker", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).media.stikerPaket(u);
+					return kirimRespons(m, { judul: "Paket stiker", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16896,8 +16903,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".stikertambah <paket> <nama>", catatan: "Tambah stiker" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV29.stikerTambah(u, mt[0], mt[1]);
-					return kirimRespons(m, { judul: "Stiker", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).media.stikerTambah(u, mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Stiker", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16905,8 +16912,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".wallpaperteksv29 <teks>", catatan: "Wallpaper teks" });
-					const hasil = mediaV29.wallpaperTeks(mt.join(' '));
-					return kirimRespons(m, { judul: "Wallpaper", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).media.wallpaperTeks(mt.join(' '));
+					return kirimRespons(m, { judul: "Wallpaper", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16914,8 +16921,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kartuposbuat <nama> <pesan>", catatan: "Buat kartu pos" });
-					const hasil = mediaV29.kartuPosBuat(mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Kartu pos", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).media.kartuPosBuat(mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Kartu pos", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16923,25 +16930,25 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV29.mediaStatistik(u);
-					return kirimRespons(m, { judul: "Statistik media", isi: ringkasV29(hasil) || formatKosong() });
+					const hasil = (await ambilModul(29)).media.mediaStatistik(u);
+					return kirimRespons(m, { judul: "Statistik media", isi: (await ambilModul(29)).ringkasV29(hasil) || formatKosong() });
 				}
 				break;
 			case "antreantambah":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".antreantambah <nama>", catatan: "Tambah antrean" });
-					const hasil = antreanV30.antreanTambah(db, mt.join(' '), {});
-					logV30.logTambahV30(db, command, mt.join(' '));
-					return kirimRespons(m, { judul: "Antrean", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).antrean.antreanTambah(db, mt.join(' '), {});
+					(await ambilModul(30)).log.logTambahV30(db, command, mt.join(' '));
+					return kirimRespons(m, { judul: "Antrean", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
 			case "antreanlihat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = antreanV30.antreanLihat(db);
-					return kirimRespons(m, { judul: "Antrean", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).antrean.antreanLihat(db);
+					return kirimRespons(m, { judul: "Antrean", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16950,8 +16957,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".antreanjalan <id>", catatan: "Jalankan antrean" });
-					const hasil = antreanV30.antreanJalan(db, mt[0]);
-					return kirimRespons(m, { judul: "Antrean", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).antrean.antreanJalan(db, mt[0]);
+					return kirimRespons(m, { judul: "Antrean", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16960,8 +16967,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".antreanjeda <id>", catatan: "Jeda antrean" });
-					const hasil = antreanV30.antreanJeda(db, mt[0]);
-					return kirimRespons(m, { judul: "Antrean", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).antrean.antreanJeda(db, mt[0]);
+					return kirimRespons(m, { judul: "Antrean", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16970,8 +16977,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".antreanlanjut <id>", catatan: "Lanjut antrean" });
-					const hasil = antreanV30.antreanLanjut(db, mt[0]);
-					return kirimRespons(m, { judul: "Antrean", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).antrean.antreanLanjut(db, mt[0]);
+					return kirimRespons(m, { judul: "Antrean", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16982,16 +16989,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".antreanhapus <id> confirm", catatan: "Hapus antrean" });
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .antreanhapus confirm sebelum menjalankan perintah ini.");
 					mt.pop();
-					const hasil = antreanV30.antreanHapus(db, mt[0]);
-					return kirimRespons(m, { judul: "Antrean", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).antrean.antreanHapus(db, mt[0]);
+					return kirimRespons(m, { judul: "Antrean", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
 			case "antreanstatistik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = antreanV30.antreanStatistik(db);
-					return kirimRespons(m, { judul: "Antrean", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).antrean.antreanStatistik(db);
+					return kirimRespons(m, { judul: "Antrean", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -16999,8 +17006,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".antreanuji <id>", catatan: "Uji antrean" });
-					const hasil = antreanV30.antreanUji(db, mt[0]);
-					return kirimRespons(m, { judul: "Antrean", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).antrean.antreanUji(db, mt[0]);
+					return kirimRespons(m, { judul: "Antrean", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17008,8 +17015,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".prosescek <nama>", catatan: "Cek proses" });
-					const hasil = prosesV30.prosesCek(db, mt[0]);
-					return kirimRespons(m, { judul: "Proses", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).proses.prosesCek(db, mt[0]);
+					return kirimRespons(m, { judul: "Proses", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17018,9 +17025,9 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".prosestambah <nama> <keterangan>", catatan: "Tambah proses" });
-					const hasil = prosesV30.prosesTambah(db, mt[0], mt.slice(1).join(' '));
-					logV30.logTambahV30(db, command, mt.join(' '));
-					return kirimRespons(m, { judul: "Proses", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).proses.prosesTambah(db, mt[0], mt.slice(1).join(' '));
+					(await ambilModul(30)).log.logTambahV30(db, command, mt.join(' '));
+					return kirimRespons(m, { judul: "Proses", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17031,16 +17038,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".proseslepas <nama>", catatan: "Lepas proses" });
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .proseslepas confirm setelah argumen.");
 					mt.pop();
-					const hasil = prosesV30.prosesLepas(db, mt[0]);
-					return kirimRespons(m, { judul: "Proses", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).proses.prosesLepas(db, mt[0]);
+					return kirimRespons(m, { judul: "Proses", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
 			case "prosesstatistik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = prosesV30.prosesStatistik(db);
-					return kirimRespons(m, { judul: "Proses", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).proses.prosesStatistik(db);
+					return kirimRespons(m, { judul: "Proses", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17048,8 +17055,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".prosesuji <nama>", catatan: "Uji proses" });
-					const hasil = prosesV30.prosesUji(db, mt[0]);
-					return kirimRespons(m, { judul: "Proses", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).proses.prosesUji(db, mt[0]);
+					return kirimRespons(m, { judul: "Proses", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17057,8 +17064,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".jalurcek <jalur>", catatan: "Cek jalur aman" });
-					const hasil = prosesV30.jalurCek(mt.join(' '));
-					return kirimRespons(m, { judul: "Jalur", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).proses.jalurCek(mt.join(' '));
+					return kirimRespons(m, { judul: "Jalur", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17066,16 +17073,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".jalurbbersih <jalur>", catatan: "Bersihkan jalur" });
-					const hasil = prosesV30.jalurBersih(mt.join(' '));
-					return kirimRespons(m, { judul: "Jalur", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).proses.jalurBersih(mt.join(' '));
+					return kirimRespons(m, { judul: "Jalur", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
 			case "jalurdftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = prosesV30.jalurDaftar(db);
-					return kirimRespons(m, { judul: "Jalur", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).proses.jalurDaftar(db);
+					return kirimRespons(m, { judul: "Jalur", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17083,8 +17090,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = cacheV30.cacheInfo(db);
-					return kirimRespons(m, { judul: "Cache", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).cache.cacheInfo(db);
+					return kirimRespons(m, { judul: "Cache", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17092,8 +17099,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = cacheV30.cacheUkuran(db);
-					return kirimRespons(m, { judul: "Cache", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).cache.cacheUkuran(db);
+					return kirimRespons(m, { judul: "Cache", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17101,8 +17108,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = cacheV30.cacheKunci(db);
-					return kirimRespons(m, { judul: "Cache", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).cache.cacheKunci(db);
+					return kirimRespons(m, { judul: "Cache", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17113,8 +17120,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".cachehapus <kunci> confirm", catatan: "Hapus cache" });
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .cachehapus confirm sebelum menjalankan perintah ini.");
 					mt.pop();
-					const hasil = cacheV30.cacheHapus(db, mt[0]);
-					return kirimRespons(m, { judul: "Cache", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).cache.cacheHapus(db, mt[0]);
+					return kirimRespons(m, { judul: "Cache", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17122,8 +17129,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = logV30.logRingkasV30(db, 10);
-					return kirimRespons(m, { judul: "Log", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).log.logRingkasV30(db, 10);
+					return kirimRespons(m, { judul: "Log", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17132,8 +17139,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".logcariv30 <kata>", catatan: "Cari log" });
-					const hasil = logV30.logCariV30(db, mt.join(' '));
-					return kirimRespons(m, { judul: "Log", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).log.logCariV30(db, mt.join(' '));
+					return kirimRespons(m, { judul: "Log", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17141,8 +17148,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = logV30.logEksporV30(db);
-					return kirimRespons(m, { judul: "Log", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).log.logEksporV30(db);
+					return kirimRespons(m, { judul: "Log", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17150,8 +17157,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = logV30.logStatistikV30(db);
-					return kirimRespons(m, { judul: "Log", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).log.logStatistikV30(db);
+					return kirimRespons(m, { judul: "Log", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17159,8 +17166,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = questV30.questLihat(u);
-					return kirimRespons(m, { judul: "Quest", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).quest.questLihat(u);
+					return kirimRespons(m, { judul: "Quest", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17170,8 +17177,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".questtandai <jenis>", catatan: "Tandai quest" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = questV30.questTandai(u, mt[0]);
-					return kirimRespons(m, { judul: "Quest", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).quest.questTandai(u, mt[0]);
+					return kirimRespons(m, { judul: "Quest", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17182,8 +17189,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .questklaim <jenis> confirm");
 					mt.pop();
-					const hasil = questV30.questKlaim(u, db, m.sender, mt[0]);
-					return kirimRespons(m, { judul: "Quest", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).quest.questKlaim(u, db, m.sender, mt[0]);
+					return kirimRespons(m, { judul: "Quest", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17191,8 +17198,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = questV30.questHarian(u);
-					return kirimRespons(m, { judul: "Quest", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).quest.questHarian(u);
+					return kirimRespons(m, { judul: "Quest", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17200,24 +17207,24 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = questV30.questMingguan(u);
-					return kirimRespons(m, { judul: "Quest", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).quest.questMingguan(u);
+					return kirimRespons(m, { judul: "Quest", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
 			case "questpapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = questV30.questPapan(db);
-					return kirimRespons(m, { judul: "Quest", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).quest.questPapan(db);
+					return kirimRespons(m, { judul: "Quest", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
 			case "questhadiah":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = questV30.questHadiah();
-					return kirimRespons(m, { judul: "Quest", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).quest.questHadiah();
+					return kirimRespons(m, { judul: "Quest", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17225,8 +17232,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = questV30.questStatistik(u);
-					return kirimRespons(m, { judul: "Quest", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).quest.questStatistik(u);
+					return kirimRespons(m, { judul: "Quest", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17234,8 +17241,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = saldoV30.saldoRingkas(u);
-					return kirimRespons(m, { judul: "Saldo", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).saldo.saldoRingkas(u);
+					return kirimRespons(m, { judul: "Saldo", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17244,8 +17251,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".saldodetail <field>", catatan: "Detail saldo" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = saldoV30.saldoDetail(u, mt[0]);
-					return kirimRespons(m, { judul: "Saldo", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).saldo.saldoDetail(u, mt[0]);
+					return kirimRespons(m, { judul: "Saldo", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17255,8 +17262,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".saldopindah <dari> <ke> <nominal>", catatan: "Pindah saldo" });
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .saldopindah confirm setelah argumen.");
 					mt.pop();
-					const hasil = saldoV30.saldoPindah(db, m.sender, mt[0], mt[1], Number(mt[2]));
-					return kirimRespons(m, { judul: "Saldo", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).saldo.saldoPindah(db, m.sender, mt[0], mt[1], Number(mt[2]));
+					return kirimRespons(m, { judul: "Saldo", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17264,8 +17271,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".saldoriwayat <field>", catatan: "Riwayat saldo" });
-					const hasil = saldoV30.saldoRiwayat(db, mt[0]);
-					return kirimRespons(m, { judul: "Saldo", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).saldo.saldoRiwayat(db, mt[0]);
+					return kirimRespons(m, { judul: "Saldo", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17273,16 +17280,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".saldorekap <field>", catatan: "Rekap saldo" });
-					const hasil = saldoV30.saldoRekap(db, mt[0]);
-					return kirimRespons(m, { judul: "Saldo", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).saldo.saldoRekap(db, mt[0]);
+					return kirimRespons(m, { judul: "Saldo", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
 			case "saldorekonsiliasi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = saldoV30.saldoRekonsiliasi(db);
-					return kirimRespons(m, { judul: "Saldo", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).saldo.saldoRekonsiliasi(db);
+					return kirimRespons(m, { judul: "Saldo", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17290,8 +17297,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = saldoV30.saldoLimit(u);
-					return kirimRespons(m, { judul: "Saldo", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).saldo.saldoLimit(u);
+					return kirimRespons(m, { judul: "Saldo", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17299,16 +17306,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = saldoV30.saldoPoin(u);
-					return kirimRespons(m, { judul: "Saldo", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).saldo.saldoPoin(u);
+					return kirimRespons(m, { judul: "Saldo", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datasumberv30":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = dataV30.dataSumber();
-					return kirimRespons(m, { judul: "Data", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).data.dataSumber();
+					return kirimRespons(m, { judul: "Data", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17316,8 +17323,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datacari <kata>", catatan: "Cari data" });
-					const hasil = dataV30.dataCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Data", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).data.dataCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Data", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17325,48 +17332,48 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datadetail <nama>", catatan: "Detail dataset" });
-					const hasil = dataV30.dataDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Data", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).data.dataDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Data", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
 			case "dataacak":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = dataV30.dataAcak();
-					return kirimRespons(m, { judul: "Data", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).data.dataAcak();
+					return kirimRespons(m, { judul: "Data", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datastatistik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = dataV30.dataStatistik();
-					return kirimRespons(m, { judul: "Data", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).data.dataStatistik();
+					return kirimRespons(m, { judul: "Data", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datavalidasiv30":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = dataV30.dataValidasi();
-					return kirimRespons(m, { judul: "Data", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).data.dataValidasi();
+					return kirimRespons(m, { judul: "Data", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
 			case "dataduplikat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = dataV30.dataDuplikat();
-					return kirimRespons(m, { judul: "Data", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).data.dataDuplikat();
+					return kirimRespons(m, { judul: "Data", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
 			case "dataeksporv30":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = dataV30.dataEkspor();
-					return kirimRespons(m, { judul: "Data", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).data.dataEkspor();
+					return kirimRespons(m, { judul: "Data", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17374,8 +17381,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = waktuV30.waktuLokal();
-					return kirimRespons(m, { judul: "Waktu", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).waktu.waktuLokal();
+					return kirimRespons(m, { judul: "Waktu", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17383,8 +17390,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = waktuV30.waktuServer();
-					return kirimRespons(m, { judul: "Waktu", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).waktu.waktuServer();
+					return kirimRespons(m, { judul: "Waktu", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17392,8 +17399,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = waktuV30.waktuZona();
-					return kirimRespons(m, { judul: "Waktu", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).waktu.waktuZona();
+					return kirimRespons(m, { judul: "Waktu", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17401,8 +17408,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = waktuV30.jadwalInternal(db);
-					return kirimRespons(m, { judul: "Jadwal", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).waktu.jadwalInternal(db);
+					return kirimRespons(m, { judul: "Jadwal", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17411,8 +17418,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".jadwaltambah <nama> <waktu>", catatan: "Tambah jadwal" });
-					const hasil = waktuV30.jadwalTambah(db, mt[0], mt[1]);
-					return kirimRespons(m, { judul: "Jadwal", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).waktu.jadwalTambah(db, mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Jadwal", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17423,8 +17430,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".jadwalhapus <id> confirm", catatan: "Hapus jadwal" });
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .jadwalhapus confirm sebelum menjalankan perintah ini.");
 					mt.pop();
-					const hasil = waktuV30.jadwalHapus(db, mt[0]);
-					return kirimRespons(m, { judul: "Jadwal", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).waktu.jadwalHapus(db, mt[0]);
+					return kirimRespons(m, { judul: "Jadwal", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17432,8 +17439,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = waktuV30.jadwalStatus(db);
-					return kirimRespons(m, { judul: "Jadwal", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).waktu.jadwalStatus(db);
+					return kirimRespons(m, { judul: "Jadwal", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17442,8 +17449,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".jadwaluji <id>", catatan: "Uji jadwal" });
-					const hasil = waktuV30.jadwalUji(db, mt[0]);
-					return kirimRespons(m, { judul: "Jadwal", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).waktu.jadwalUji(db, mt[0]);
+					return kirimRespons(m, { judul: "Jadwal", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17451,8 +17458,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = stateV30.stateDaftar(db);
-					return kirimRespons(m, { judul: "State", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).state.stateDaftar(db);
+					return kirimRespons(m, { judul: "State", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17460,8 +17467,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = stateV30.stateUkuran(db);
-					return kirimRespons(m, { judul: "State", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).state.stateUkuran(db);
+					return kirimRespons(m, { judul: "State", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17472,8 +17479,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".statebersihv30 confirm", catatan: "Bersihkan state" });
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .statebersihv30 confirm sebelum menjalankan perintah ini.");
 					mt.pop();
-					const hasil = stateV30.stateBersih(db);
-					return kirimRespons(m, { judul: "State", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).state.stateBersih(db);
+					return kirimRespons(m, { judul: "State", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17481,8 +17488,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = stateV30.stateUji(db);
-					return kirimRespons(m, { judul: "State", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).state.stateUji(db);
+					return kirimRespons(m, { judul: "State", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17490,8 +17497,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = stateV30.stateBatas();
-					return kirimRespons(m, { judul: "State", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).state.stateBatas();
+					return kirimRespons(m, { judul: "State", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17499,8 +17506,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = stateV30.stateRiwayat(db);
-					return kirimRespons(m, { judul: "State", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).state.stateRiwayat(db);
+					return kirimRespons(m, { judul: "State", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17508,8 +17515,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = stateV30.statePapan(db);
-					return kirimRespons(m, { judul: "State", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).state.statePapan(db);
+					return kirimRespons(m, { judul: "State", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17517,8 +17524,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = stateV30.stateAudit(db);
-					return kirimRespons(m, { judul: "State", isi: ringkasV30(hasil) || formatKosong() });
+					const hasil = (await ambilModul(30)).state.stateAudit(db);
+					return kirimRespons(m, { judul: "State", isi: (await ambilModul(30)).ringkasV30(hasil) || formatKosong() });
 				}
 				break;
 			case "pengingatbuat":
@@ -17526,8 +17533,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pengingatbuat <isi>", catatan: "Buat pengingat" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pengingatV31.pengingatBuat(u, mt.join(' '), Date.now() + 3600000);
-					return kirimRespons(m, { judul: "Pengingat", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).pengingat.pengingatBuat(u, mt.join(' '), Date.now() + 3600000);
+					return kirimRespons(m, { judul: "Pengingat", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17536,8 +17543,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pengingatlihat <id>", catatan: "Lihat pengingat" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pengingatV31.pengingatLihat(u, mt[0]);
-					return kirimRespons(m, { judul: "Pengingat", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).pengingat.pengingatLihat(u, mt[0]);
+					return kirimRespons(m, { judul: "Pengingat", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17546,8 +17553,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pengingatubah <id> <isi>", catatan: "Ubah pengingat" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pengingatV31.pengingatUbah(u, mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Pengingat", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).pengingat.pengingatUbah(u, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Pengingat", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17558,8 +17565,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .pengingathapus <argumen> confirm");
 					mt.pop();
-					const hasil = pengingatV31.pengingatHapus(u, mt[0]);
-					return kirimRespons(m, { judul: "Pengingat", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).pengingat.pengingatHapus(u, mt[0]);
+					return kirimRespons(m, { judul: "Pengingat", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17567,8 +17574,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pengingatV31.pengingatDaftar(u);
-					return kirimRespons(m, { judul: "Pengingat", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).pengingat.pengingatDaftar(u);
+					return kirimRespons(m, { judul: "Pengingat", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17577,8 +17584,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pengingataktif <id>", catatan: "Aktifkan pengingat" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pengingatV31.pengingatAktif(u, mt[0], true);
-					return kirimRespons(m, { judul: "Pengingat", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).pengingat.pengingatAktif(u, mt[0], true);
+					return kirimRespons(m, { judul: "Pengingat", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17587,8 +17594,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pengingatmati <id>", catatan: "Matikan pengingat" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pengingatV31.pengingatAktif(u, mt[0], false);
-					return kirimRespons(m, { judul: "Pengingat", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).pengingat.pengingatAktif(u, mt[0], false);
+					return kirimRespons(m, { judul: "Pengingat", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17596,8 +17603,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pengingatV31.pengingatRiwayat(u);
-					return kirimRespons(m, { judul: "Pengingat", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).pengingat.pengingatRiwayat(u);
+					return kirimRespons(m, { judul: "Pengingat", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17606,8 +17613,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pengingatuji <id>", catatan: "Uji pengingat" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = pengingatV31.pengingatUji(u, mt[0]);
-					return kirimRespons(m, { judul: "Pengingat", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).pengingat.pengingatUji(u, mt[0]);
+					return kirimRespons(m, { judul: "Pengingat", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17615,32 +17622,32 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".acakangka <min> <maks>", catatan: "Angka acak" });
-					const hasil = acakV31.acakAngka(Number(mt[0]), Number(mt[1]));
-					return kirimRespons(m, { judul: "Acak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).acak.acakAngka(Number(mt[0]), Number(mt[1]));
+					return kirimRespons(m, { judul: "Acak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "acakkata31":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = acakV31.acakKata();
-					return kirimRespons(m, { judul: "Acak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).acak.acakKata();
+					return kirimRespons(m, { judul: "Acak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "acakwarna":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = acakV31.acakWarna();
-					return kirimRespons(m, { judul: "Acak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).acak.acakWarna();
+					return kirimRespons(m, { judul: "Acak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "acaknama":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = acakV31.acakNama();
-					return kirimRespons(m, { judul: "Acak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).acak.acakNama();
+					return kirimRespons(m, { judul: "Acak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17648,16 +17655,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".acaksandi <panjang>", catatan: "Kata sandi acak" });
-					const hasil = acakV31.acakSandi(Number(mt[0]) || 12);
-					return kirimRespons(m, { judul: "Acak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).acak.acakSandi(Number(mt[0]) || 12);
+					return kirimRespons(m, { judul: "Acak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "acaktoken":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = acakV31.acakToken();
-					return kirimRespons(m, { judul: "Acak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).acak.acakToken();
+					return kirimRespons(m, { judul: "Acak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17665,40 +17672,40 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".acakkode <panjang>", catatan: "Kode acak" });
-					const hasil = acakV31.acakKode(Number(mt[0]) || 8);
-					return kirimRespons(m, { judul: "Acak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).acak.acakKode(Number(mt[0]) || 8);
+					return kirimRespons(m, { judul: "Acak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "acakpola":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = acakV31.acakPola();
-					return kirimRespons(m, { judul: "Acak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).acak.acakPola();
+					return kirimRespons(m, { judul: "Acak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "acakdaftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = acakV31.acakDaftar();
-					return kirimRespons(m, { judul: "Acak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).acak.acakDaftar();
+					return kirimRespons(m, { judul: "Acak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "acakstatistik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = acakV31.acakStatistik(db);
-					return kirimRespons(m, { judul: "Acak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).acak.acakStatistik(db);
+					return kirimRespons(m, { judul: "Acak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tebakangkamulai":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gamebaruV31.tebakAngkaMulai(db, m.sender);
-					return kirimRespons(m, { judul: "Tebak angka", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).gamebaru.tebakAngkaMulai(db, m.sender);
+					return kirimRespons(m, { judul: "Tebak angka", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17706,16 +17713,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tebakangkjawab <angka>", catatan: "Jawab tebak angka" });
-					const hasil = gamebaruV31.tebakAngkaJawab(db, m.sender, Number(mt[0]));
-					return kirimRespons(m, { judul: "Tebak angka", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).gamebaru.tebakAngkaJawab(db, m.sender, Number(mt[0]));
+					return kirimRespons(m, { judul: "Tebak angka", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tebakwarnamulai":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gamebaruV31.tebakWarnaMulai(db, m.sender);
-					return kirimRespons(m, { judul: "Tebak warna", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).gamebaru.tebakWarnaMulai(db, m.sender);
+					return kirimRespons(m, { judul: "Tebak warna", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17723,56 +17730,56 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tebakwarnajawab <warna>", catatan: "Jawab tebak warna" });
-					const hasil = gamebaruV31.tebakWarnaJawab(db, m.sender, mt[0]);
-					return kirimRespons(m, { judul: "Tebak warna", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).gamebaru.tebakWarnaJawab(db, m.sender, mt[0]);
+					return kirimRespons(m, { judul: "Tebak warna", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tebakhurufmulai":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = mt.length ? gamebaruV31.tebakHurufJawab(db, m.sender, mt[0]) : gamebaruV31.tebakHurufMulai(db, m.sender);
-					return kirimRespons(m, { judul: "Tebak huruf", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = mt.length ? (await ambilModul(31)).gamebaru.tebakHurufJawab(db, m.sender, mt[0]) : (await ambilModul(31)).gamebaru.tebakHurufMulai(db, m.sender);
+					return kirimRespons(m, { judul: "Tebak huruf", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "puzzleangkabuat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gamebaruV31.puzzleAngkaBuat(db, m.sender);
-					return kirimRespons(m, { judul: "Puzzle", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).gamebaru.puzzleAngkaBuat(db, m.sender);
+					return kirimRespons(m, { judul: "Puzzle", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "puzzlekatabuat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gamebaruV31.puzzleKataBuat(db, m.sender);
-					return kirimRespons(m, { judul: "Puzzle", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).gamebaru.puzzleKataBuat(db, m.sender);
+					return kirimRespons(m, { judul: "Puzzle", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sudokuspec":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gamebaruV31.sudokuSpec();
-					return kirimRespons(m, { judul: "Sudoku", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).gamebaru.sudokuSpec();
+					return kirimRespons(m, { judul: "Sudoku", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "spec2048":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gamebaruV31.spec2048();
-					return kirimRespons(m, { judul: "2048", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).gamebaru.spec2048();
+					return kirimRespons(m, { judul: "2048", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "wordlespec":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = gamebaruV31.wordleSpec();
-					return kirimRespons(m, { judul: "Wordle", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).gamebaru.wordleSpec();
+					return kirimRespons(m, { judul: "Wordle", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17781,8 +17788,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".favorittambah <kategori> <nama>", catatan: "Tambah favorit" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = favoritV31.favoritTambah(u, mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Favorit", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).favorit.favoritTambah(u, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Favorit", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17793,8 +17800,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .favorithapus <argumen> confirm");
 					mt.pop();
-					const hasil = favoritV31.favoritHapus(u, mt[0], mt[1]);
-					return kirimRespons(m, { judul: "Favorit", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).favorit.favoritHapus(u, mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Favorit", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17803,8 +17810,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".favoritlihat <kategori>", catatan: "Lihat favorit" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = favoritV31.favoritLihat(u, mt[0]);
-					return kirimRespons(m, { judul: "Favorit", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).favorit.favoritLihat(u, mt[0]);
+					return kirimRespons(m, { judul: "Favorit", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17812,8 +17819,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = favoritV31.favoritKategori(u);
-					return kirimRespons(m, { judul: "Favorit", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).favorit.favoritKategori(u);
+					return kirimRespons(m, { judul: "Favorit", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17822,16 +17829,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".favoritcari <kata>", catatan: "Cari favorit" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = favoritV31.favoritCari(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Favorit", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).favorit.favoritCari(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Favorit", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "favoritpapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = favoritV31.favoritPapan(db);
-					return kirimRespons(m, { judul: "Favorit", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).favorit.favoritPapan(db);
+					return kirimRespons(m, { judul: "Favorit", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17839,8 +17846,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = favoritV31.favoritStatistik(u);
-					return kirimRespons(m, { judul: "Favorit", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).favorit.favoritStatistik(u);
+					return kirimRespons(m, { judul: "Favorit", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17848,8 +17855,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = favoritV31.favoritEkspor(u);
-					return kirimRespons(m, { judul: "Favorit", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).favorit.favoritEkspor(u);
+					return kirimRespons(m, { judul: "Favorit", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17858,8 +17865,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".identitasbuat <nama>", catatan: "Buat identitas" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = identitasV31.identitasBuat(u, mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Identitas", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).identitas.identitasBuat(u, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Identitas", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17867,8 +17874,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = identitasV31.identitasLihat(u);
-					return kirimRespons(m, { judul: "Identitas", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).identitas.identitasLihat(u);
+					return kirimRespons(m, { judul: "Identitas", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17877,8 +17884,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".identitasubah <bidang> <nilai>", catatan: "Ubah identitas" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = identitasV31.identitasUbah(u, mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Identitas", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).identitas.identitasUbah(u, mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Identitas", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17886,24 +17893,24 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = identitasV31.identitasBagikan(u);
-					return kirimRespons(m, { judul: "Identitas", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).identitas.identitasBagikan(u);
+					return kirimRespons(m, { judul: "Identitas", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "identitaspapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = identitasV31.identitasPapan(db);
-					return kirimRespons(m, { judul: "Identitas", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).identitas.identitasPapan(db);
+					return kirimRespons(m, { judul: "Identitas", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "gelardaftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = identitasV31.gelarDaftar();
-					return kirimRespons(m, { judul: "Gelar", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).identitas.gelarDaftar();
+					return kirimRespons(m, { judul: "Gelar", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17912,24 +17919,24 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!isCreator && !m.isAdmin) return m.reply(global.mess.admin);
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".gelarberi <jid> <gelar>", catatan: "Beri gelar" });
-					const hasil = identitasV31.gelarBeri(db, mt[0], mt[1]);
-					return kirimRespons(m, { judul: "Gelar", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).identitas.gelarBeri(db, mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Gelar", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "gelarpapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = identitasV31.gelarPapan(db);
-					return kirimRespons(m, { judul: "Gelar", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).identitas.gelarPapan(db);
+					return kirimRespons(m, { judul: "Gelar", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "asuransidaftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = asuransiV31.asuransiDaftar();
-					return kirimRespons(m, { judul: "Asuransi", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).asuransi.asuransiDaftar();
+					return kirimRespons(m, { judul: "Asuransi", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17937,8 +17944,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".asuransiikut <jenis>", catatan: "Ikut asuransi" });
-					const hasil = asuransiV31.asuransiIkut(db, m.sender, mt[0]);
-					return kirimRespons(m, { judul: "Asuransi", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).asuransi.asuransiIkut(db, m.sender, mt[0]);
+					return kirimRespons(m, { judul: "Asuransi", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17946,16 +17953,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".asuransiklaim31 <jenis>", catatan: "Klaim asuransi" });
-					const hasil = asuransiV31.asuransiKlaim(db, m.sender, mt[0]);
-					return kirimRespons(m, { judul: "Asuransi", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).asuransi.asuransiKlaim(db, m.sender, mt[0]);
+					return kirimRespons(m, { judul: "Asuransi", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "asuransipolis":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = asuransiV31.asuransiPolis(db, m.sender);
-					return kirimRespons(m, { judul: "Asuransi", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).asuransi.asuransiPolis(db, m.sender);
+					return kirimRespons(m, { judul: "Asuransi", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17963,8 +17970,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pajakhitung <nominal>", catatan: "Hitung pajak" });
-					const hasil = asuransiV31.pajakHitung(Number(mt[0]));
-					return kirimRespons(m, { judul: "Pajak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).asuransi.pajakHitung(Number(mt[0]));
+					return kirimRespons(m, { judul: "Pajak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17972,16 +17979,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pajakbayar <nominal>", catatan: "Bayar pajak" });
-					const hasil = asuransiV31.pajakBayar(db, m.sender, Number(mt[0]));
-					return kirimRespons(m, { judul: "Pajak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).asuransi.pajakBayar(db, m.sender, Number(mt[0]));
+					return kirimRespons(m, { judul: "Pajak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "pajakriwayat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = asuransiV31.pajakRiwayat(db, m.sender);
-					return kirimRespons(m, { judul: "Pajak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).asuransi.pajakRiwayat(db, m.sender);
+					return kirimRespons(m, { judul: "Pajak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17989,8 +17996,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pajaksimulasi31 <nominal>", catatan: "Simulasi pajak" });
-					const hasil = asuransiV31.pajakSimulasi(Number(mt[0]));
-					return kirimRespons(m, { judul: "Pajak", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).asuransi.pajakSimulasi(Number(mt[0]));
+					return kirimRespons(m, { judul: "Pajak", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -17998,8 +18005,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".lelangbuat <barang>", catatan: "Buat lelang" });
-					const hasil = lelangV31.lelangBuat(db, m.chat, mt.join(' '), m.sender);
-					return kirimRespons(m, { judul: "Lelang", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).lelang.lelangBuat(db, m.chat, mt.join(' '), m.sender);
+					return kirimRespons(m, { judul: "Lelang", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18009,8 +18016,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".lelangtawar <id> <nominal>", catatan: "Tawar lelang" });
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .lelangtawar <id> <nominal> confirm");
 					mt.pop();
-					const hasil = lelangV31.lelangTawar(db, m.chat, mt[0], m.sender, Number(mt[1]));
-					return kirimRespons(m, { judul: "Lelang", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).lelang.lelangTawar(db, m.chat, mt[0], m.sender, Number(mt[1]));
+					return kirimRespons(m, { judul: "Lelang", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18020,8 +18027,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".lelangtutup <id> confirm", catatan: "Tutup lelang" });
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .lelangtutup <argumen> confirm");
 					mt.pop();
-					const hasil = lelangV31.lelangTutup(db, m.chat, mt[0]);
-					return kirimRespons(m, { judul: "Lelang", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).lelang.lelangTutup(db, m.chat, mt[0]);
+					return kirimRespons(m, { judul: "Lelang", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18029,24 +18036,24 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".lelanghasil <id>", catatan: "Hasil lelang" });
-					const hasil = lelangV31.lelangHasil(db, m.chat, mt[0]);
-					return kirimRespons(m, { judul: "Lelang", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).lelang.lelangHasil(db, m.chat, mt[0]);
+					return kirimRespons(m, { judul: "Lelang", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "lelangpapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = lelangV31.lelangPapan(db, m.chat);
-					return kirimRespons(m, { judul: "Lelang", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).lelang.lelangPapan(db, m.chat);
+					return kirimRespons(m, { judul: "Lelang", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "iurandaftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = lelangV31.iuranDaftar();
-					return kirimRespons(m, { judul: "Iuran", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).lelang.iuranDaftar();
+					return kirimRespons(m, { judul: "Iuran", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18054,16 +18061,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".iuranbayar <jumlah>", catatan: "Bayar iuran" });
-					const hasil = lelangV31.iuranBayar(db, m.sender, Number(mt[0]));
-					return kirimRespons(m, { judul: "Iuran", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).lelang.iuranBayar(db, m.sender, Number(mt[0]));
+					return kirimRespons(m, { judul: "Iuran", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
 			case "koperasidividen31":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = lelangV31.koperasiDividen(db, m.chat);
-					return kirimRespons(m, { judul: "Koperasi", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).lelang.koperasiDividen(db, m.chat);
+					return kirimRespons(m, { judul: "Koperasi", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18071,8 +18078,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".polipasang <pola>", catatan: "Pasang pola" });
-					const hasil = keamananV31.poliPasang(u, mt[0]);
-					return kirimRespons(m, { judul: "Keamanan", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).keamanan.poliPasang(u, mt[0]);
+					return kirimRespons(m, { judul: "Keamanan", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18080,8 +18087,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".poliuji <pola>", catatan: "Uji pola" });
-					const hasil = keamananV31.poliUji(u, mt[0]);
-					return kirimRespons(m, { judul: "Keamanan", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).keamanan.poliUji(u, mt[0]);
+					return kirimRespons(m, { judul: "Keamanan", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18089,8 +18096,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kunciaplikasipasang <nama> <pin>", catatan: "Kunci aplikasi" });
-					const hasil = keamananV31.kunciAplikasiPasang(u, mt[0], mt[1]);
-					return kirimRespons(m, { judul: "Keamanan", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).keamanan.kunciAplikasiPasang(u, mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Keamanan", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18100,8 +18107,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kunciaplikasilepas <nama> <pin> confirm", catatan: "Lepas kunci aplikasi" });
 					if (mt[mt.length - 1] !== "confirm") return m.reply("Ketik .kunciaplikasilepas <argumen> confirm");
 					mt.pop();
-					const hasil = keamananV31.kunciAplikasiLepas(u, mt[0], mt[1]);
-					return kirimRespons(m, { judul: "Keamanan", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).keamanan.kunciAplikasiLepas(u, mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Keamanan", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18109,8 +18116,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = keamananV31.daftarKunciLihat(u);
-					return kirimRespons(m, { judul: "Keamanan", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).keamanan.daftarKunciLihat(u);
+					return kirimRespons(m, { judul: "Keamanan", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18118,8 +18125,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = keamananV31.percobaanLihat(u);
-					return kirimRespons(m, { judul: "Keamanan", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).keamanan.percobaanLihat(u);
+					return kirimRespons(m, { judul: "Keamanan", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18128,8 +18135,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kuncisementara <nama> <on|off>", catatan: "Kunci sementara" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = keamananV31.kunciSementara(u, mt[0], mt[1] === 'on');
-					return kirimRespons(m, { judul: "Keamanan", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).keamanan.kunciSementara(u, mt[0], mt[1] === 'on');
+					return kirimRespons(m, { judul: "Keamanan", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18138,16 +18145,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".pemulihanuji <kode>", catatan: "Uji pemulihan" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = keamananV31.pemulihanUji(u, mt[0]);
-					return kirimRespons(m, { judul: "Keamanan", isi: ringkasV31(hasil) || formatKosong() });
+					const hasil = (await ambilModul(31)).keamanan.pemulihanUji(u, mt[0]);
+					return kirimRespons(m, { judul: "Keamanan", isi: (await ambilModul(31)).ringkasV31(hasil) || formatKosong() });
 				}
 				break;
 			case "progreslihat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = progresV32.progresLihat(u, db);
-					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).progres.progresLihat(u, db);
+					return kirimRespons(m, { judul: "Progres", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18155,8 +18162,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = progresV32.progresRincian(u);
-					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).progres.progresRincian(u);
+					return kirimRespons(m, { judul: "Progres", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18164,8 +18171,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = progresV32.progresTarget(u);
-					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).progres.progresTarget(u);
+					return kirimRespons(m, { judul: "Progres", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18173,8 +18180,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = progresV32.progresHadiah(u);
-					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).progres.progresHadiah(u);
+					return kirimRespons(m, { judul: "Progres", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18184,16 +18191,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".progresklaim confirm", catatan: "Klaim hadiah progres" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (mt[0]?.toLowerCase() !== "confirm") return kirimRespons(m, { judul: "Cara pakai", isi: ".progresklaim confirm", catatan: "Klaim hadiah progres" });
-					const hasil = progresV32.progresKlaim(u, db, m.sender);
-					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).progres.progresKlaim(u, db, m.sender);
+					return kirimRespons(m, { judul: "Progres", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "progrespapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = progresV32.progresPapan(db);
-					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).progres.progresPapan(db);
+					return kirimRespons(m, { judul: "Progres", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18201,8 +18208,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = progresV32.progresRiwayat(u);
-					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).progres.progresRiwayat(u);
+					return kirimRespons(m, { judul: "Progres", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18210,16 +18217,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = progresV32.progresStatistik(u);
-					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).progres.progresStatistik(u);
+					return kirimRespons(m, { judul: "Progres", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "skorgabungan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = skorV32.skorGabungan(db, m.sender);
-					return kirimRespons(m, { judul: "Skor", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).skor.skorGabungan(db, m.sender);
+					return kirimRespons(m, { judul: "Skor", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18227,40 +18234,40 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = skorV32.skorSumber(u);
-					return kirimRespons(m, { judul: "Skor", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).skor.skorSumber(u);
+					return kirimRespons(m, { judul: "Skor", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "skorpapantepadu":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = skorV32.skorPapanTerpadu(db);
-					return kirimRespons(m, { judul: "Skor", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).skor.skorPapanTerpadu(db);
+					return kirimRespons(m, { judul: "Skor", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "skormusim32":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = skorV32.skorMusim(db, m.sender);
-					return kirimRespons(m, { judul: "Skor", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).skor.skorMusim(db, m.sender);
+					return kirimRespons(m, { judul: "Skor", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "ligaklasemen":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = skorV32.ligaKlasemen(db, m.chat);
-					return kirimRespons(m, { judul: "Liga", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).skor.ligaKlasemen(db, m.chat);
+					return kirimRespons(m, { judul: "Liga", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "ligajadwal":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = skorV32.ligaJadwal(db, m.chat);
-					return kirimRespons(m, { judul: "Liga", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).skor.ligaJadwal(db, m.chat);
+					return kirimRespons(m, { judul: "Liga", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18268,16 +18275,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ligatransfer <dari> <ke> <nama>", catatan: "Transfer pemain liga" });
-					const hasil = skorV32.ligaTransfer(db, m.chat, mt[0], mt[1], mt[2]);
-					return kirimRespons(m, { judul: "Liga", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).skor.ligaTransfer(db, m.chat, mt[0], mt[1], mt[2]);
+					return kirimRespons(m, { judul: "Liga", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "ligajuara":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = skorV32.ligaJuara(db, m.chat);
-					return kirimRespons(m, { judul: "Liga", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).skor.ligaJuara(db, m.chat);
+					return kirimRespons(m, { judul: "Liga", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18285,8 +18292,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = belajarV32.belajarJalur(u, db);
-					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).belajar.belajarJalur(u, db);
+					return kirimRespons(m, { judul: "Belajar", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18294,8 +18301,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".belajarmateri32 <kata>", catatan: "Materi belajar" });
-					const hasil = belajarV32.belajarMateri(db, mt.join(' '));
-					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).belajar.belajarMateri(db, mt.join(' '));
+					return kirimRespons(m, { judul: "Belajar", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18303,8 +18310,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".belajarkuis32 <kategori>", catatan: "Kuis belajar" });
-					const hasil = belajarV32.belajarKuis(db, mt.join(' '));
-					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).belajar.belajarKuis(db, mt.join(' '));
+					return kirimRespons(m, { judul: "Belajar", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18312,8 +18319,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = belajarV32.belajarNilai(u);
-					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).belajar.belajarNilai(u);
+					return kirimRespons(m, { judul: "Belajar", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18321,8 +18328,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = belajarV32.belajarSertifikat(u);
-					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).belajar.belajarSertifikat(u);
+					return kirimRespons(m, { judul: "Belajar", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18330,8 +18337,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = belajarV32.kartuStatistik(u);
-					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).belajar.kartuStatistik(u);
+					return kirimRespons(m, { judul: "Belajar", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18339,16 +18346,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = belajarV32.kartuLanjut(u);
-					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).belajar.kartuLanjut(u);
+					return kirimRespons(m, { judul: "Belajar", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "bahasaharian32":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = belajarV32.bahasaHarian();
-					return kirimRespons(m, { judul: "Belajar", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).belajar.bahasaHarian();
+					return kirimRespons(m, { judul: "Belajar", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18356,8 +18363,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = ekonomiV32.ekonomiRingkas(u);
-					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).ekonomi.ekonomiRingkas(u);
+					return kirimRespons(m, { judul: "Ekonomi", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18365,8 +18372,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ekonomiarus <field>", catatan: "Arus uang" });
-					const hasil = ekonomiV32.ekonomiArus(db, mt[0]);
-					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).ekonomi.ekonomiArus(db, mt[0]);
+					return kirimRespons(m, { judul: "Ekonomi", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18375,120 +18382,120 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".ekonomiproyek <hari>", catatan: "Proyeksi tabungan" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = ekonomiV32.ekonomiProyeksi(u, Number(mt[0]) || 30);
-					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).ekonomi.ekonomiProyeksi(u, Number(mt[0]) || 30);
+					return kirimRespons(m, { judul: "Ekonomi", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "ekonomiutang":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ekonomiV32.ekonomiUtang(db, m.sender);
-					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).ekonomi.ekonomiUtang(db, m.sender);
+					return kirimRespons(m, { judul: "Ekonomi", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "ekonomiasuransi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ekonomiV32.ekonomiAsuransi(db, m.sender);
-					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).ekonomi.ekonomiAsuransi(db, m.sender);
+					return kirimRespons(m, { judul: "Ekonomi", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "ekonomipajak":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ekonomiV32.ekonomiPajak(db, m.sender);
-					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).ekonomi.ekonomiPajak(db, m.sender);
+					return kirimRespons(m, { judul: "Ekonomi", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "ekonomikoperasi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ekonomiV32.ekonomiKoperasi(db, m.chat, m.sender);
-					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).ekonomi.ekonomiKoperasi(db, m.chat, m.sender);
+					return kirimRespons(m, { judul: "Ekonomi", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "ekonomirekap":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = ekonomiV32.ekonomiRekap(db, m.sender);
-					return kirimRespons(m, { judul: "Ekonomi", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).ekonomi.ekonomiRekap(db, m.sender);
+					return kirimRespons(m, { judul: "Ekonomi", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "komunitaspapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = komunitasV32.komunitasPapan(db, m.chat, m.metadata?.participants || []);
-					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).komunitas.komunitasPapan(db, m.chat, m.metadata?.participants || []);
+					return kirimRespons(m, { judul: "Komunitas", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "komunitasanggota":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = komunitasV32.komunitasAnggota(db, m.chat, m.metadata?.participants || []);
-					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).komunitas.komunitasAnggota(db, m.chat, m.metadata?.participants || []);
+					return kirimRespons(m, { judul: "Komunitas", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "komunitasreputasi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = komunitasV32.komunitasReputasi(db, m.sender);
-					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).komunitas.komunitasReputasi(db, m.sender);
+					return kirimRespons(m, { judul: "Komunitas", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "komunitasproyek":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = komunitasV32.komunitasProyek(db, m.chat);
-					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).komunitas.komunitasProyek(db, m.chat);
+					return kirimRespons(m, { judul: "Komunitas", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "komunitassurvei":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = komunitasV32.komunitasSurvei(db, m.chat);
-					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).komunitas.komunitasSurvei(db, m.chat);
+					return kirimRespons(m, { judul: "Komunitas", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "komunitasapresiasi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = komunitasV32.komunitasApresiasi(db, m.chat);
-					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).komunitas.komunitasApresiasi(db, m.chat);
+					return kirimRespons(m, { judul: "Komunitas", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "komunitasaturan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = komunitasV32.komunitasAturan(db, m.chat);
-					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).komunitas.komunitasAturan(db, m.chat);
+					return kirimRespons(m, { judul: "Komunitas", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "komunitasstatistik32":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = komunitasV32.komunitasStatistik(db, m.chat, m.metadata?.participants || []);
-					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).komunitas.komunitasStatistik(db, m.chat, m.metadata?.participants || []);
+					return kirimRespons(m, { judul: "Komunitas", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "mediapapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = mediaV32.mediaPapan(db);
-					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).media.mediaPapan(db);
+					return kirimRespons(m, { judul: "Media", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18496,8 +18503,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV32.mediaAlbum(u);
-					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).media.mediaAlbum(u);
+					return kirimRespons(m, { judul: "Media", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18505,8 +18512,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV32.mediaStiker(u);
-					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).media.mediaStiker(u);
+					return kirimRespons(m, { judul: "Media", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18514,8 +18521,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV32.mediaFavorit(u);
-					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).media.mediaFavorit(u);
+					return kirimRespons(m, { judul: "Media", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18523,8 +18530,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV32.mediaKartu(u);
-					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).media.mediaKartu(u);
+					return kirimRespons(m, { judul: "Media", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18532,16 +18539,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV32.mediaAnimasi(u);
-					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).media.mediaAnimasi(u);
+					return kirimRespons(m, { judul: "Media", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "mediakonversi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = mediaV32.mediaKonversi();
-					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).media.mediaKonversi();
+					return kirimRespons(m, { judul: "Media", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18549,72 +18556,72 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = mediaV32.mediaStatistik(u);
-					return kirimRespons(m, { judul: "Media", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).media.mediaStatistik(u);
+					return kirimRespons(m, { judul: "Media", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sistemgambaran":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sistemV32.sistemGambaran(global, db);
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).sistem.sistemGambaran(global, db);
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sistemkesehatan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sistemV32.sistemKesehatan(global, db);
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).sistem.sistemKesehatan(global, db);
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sistemmodul":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sistemV32.sistemModul();
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).sistem.sistemModul();
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sistemstate":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sistemV32.sistemState(db);
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).sistem.sistemState(db);
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sistemantrean":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sistemV32.sistemAntrean(db);
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).sistem.sistemAntrean(db);
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sistemotomasi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sistemV32.sistemOtomasi(db);
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).sistem.sistemOtomasi(db);
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sistembackup":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sistemV32.sistemBackup(db);
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).sistem.sistemBackup(db);
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sistemlaporan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = sistemV32.sistemLaporan(global, db);
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).sistem.sistemLaporan(global, db);
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18622,8 +18629,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = asistenV32.asistenRingkas(u, db);
-					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).asisten.asistenRingkas(u, db);
+					return kirimRespons(m, { judul: "Asisten", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18631,8 +18638,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = asistenV32.asistenSaran(u, db);
-					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).asisten.asistenSaran(u, db);
+					return kirimRespons(m, { judul: "Asisten", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18640,8 +18647,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = asistenV32.asistenRencana(u, db);
-					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).asisten.asistenRencana(u, db);
+					return kirimRespons(m, { judul: "Asisten", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18650,8 +18657,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".asistencatat <teks>", catatan: "Catat dari teks" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = asistenV32.asistenCatat(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).asisten.asistenCatat(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Asisten", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18660,8 +18667,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".asistenpengingat <teks>", catatan: "Pengingat dari teks" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = asistenV32.asistenPengingat(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).asisten.asistenPengingat(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Asisten", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18669,8 +18676,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = asistenV32.asistenPersona(u);
-					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).asisten.asistenPersona(u);
+					return kirimRespons(m, { judul: "Asisten", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18678,8 +18685,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = asistenV32.asistenKuota(u);
-					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).asisten.asistenKuota(u);
+					return kirimRespons(m, { judul: "Asisten", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18687,40 +18694,40 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = asistenV32.asistenRiwayat(u);
-					return kirimRespons(m, { judul: "Asisten", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).asisten.asistenRiwayat(u);
+					return kirimRespons(m, { judul: "Asisten", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "laporharian32":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = laporV32.laporHarian(db, m.sender);
-					return kirimRespons(m, { judul: "Laporan", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).lapor.laporHarian(db, m.sender);
+					return kirimRespons(m, { judul: "Laporan", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "lapormingguan32":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = laporV32.laporMingguan(db, m.sender);
-					return kirimRespons(m, { judul: "Laporan", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).lapor.laporMingguan(db, m.sender);
+					return kirimRespons(m, { judul: "Laporan", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "laporbulanan32":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = laporV32.laporBulanan(db, m.sender);
-					return kirimRespons(m, { judul: "Laporan", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).lapor.laporBulanan(db, m.sender);
+					return kirimRespons(m, { judul: "Laporan", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
 			case "laporekspor32":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = laporV32.laporEkspor(db, m.sender);
-					return kirimRespons(m, { judul: "Laporan", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).lapor.laporEkspor(db, m.sender);
+					return kirimRespons(m, { judul: "Laporan", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18728,8 +18735,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".carisemua <kata>", catatan: "Cari semua" });
-					const hasil = laporV32.cariSemua(mt.join(' '));
-					return kirimRespons(m, { judul: "Pencarian", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).lapor.cariSemua(mt.join(' '));
+					return kirimRespons(m, { judul: "Pencarian", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18737,8 +18744,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".cariperintah32 <kata>", catatan: "Cari perintah" });
-					const hasil = laporV32.cariPerintah(mt.join(' '));
-					return kirimRespons(m, { judul: "Pencarian", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).lapor.cariPerintah(mt.join(' '));
+					return kirimRespons(m, { judul: "Pencarian", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18746,8 +18753,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".caridata32 <kata>", catatan: "Cari data" });
-					const hasil = laporV32.cariData(mt.join(' '));
-					return kirimRespons(m, { judul: "Pencarian", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).lapor.cariData(mt.join(' '));
+					return kirimRespons(m, { judul: "Pencarian", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18755,16 +18762,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".cariaksi <nama>", catatan: "Cari aksi perintah" });
-					const hasil = laporV32.cariAksi(mt[0]);
-					return kirimRespons(m, { judul: "Pencarian", isi: ringkasV32(hasil) || formatKosong() });
+					const hasil = (await ambilModul(32)).lapor.cariAksi(mt[0]);
+					return kirimRespons(m, { judul: "Pencarian", isi: (await ambilModul(32)).ringkasV32(hasil) || formatKosong() });
 				}
 				break;
 			case "datakatatambah":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datakatatambah <kelas> <kunci> <nilai>", catatan: "Tambah data kata" });
-					const hasil = datakataV33.datakataTambah(mt[0], mt[1], mt.slice(2).join(' '));
-					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakata.datakataTambah(mt[0], mt[1], mt.slice(2).join(' '));
+					return kirimRespons(m, { judul: "Data kata", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18772,24 +18779,24 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datakatacari <kata>", catatan: "Cari data kata" });
-					const hasil = datakataV33.datakataCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakata.datakataCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Data kata", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datakatavalidasi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datakataV33.datakataValidasi();
-					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakata.datakataValidasi();
+					return kirimRespons(m, { judul: "Data kata", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datakatastatistik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datakataV33.datakataStatistik();
-					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakata.datakataStatistik();
+					return kirimRespons(m, { judul: "Data kata", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18797,32 +18804,32 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datakatacontoh <kelas>", catatan: "Contoh data kata" });
-					const hasil = datakataV33.datakataContoh(mt[0]);
-					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakata.datakataContoh(mt[0]);
+					return kirimRespons(m, { judul: "Data kata", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datakataduplikat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datakataV33.datakataDuplikat();
-					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakata.datakataDuplikat();
+					return kirimRespons(m, { judul: "Data kata", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datakataekspor":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datakataV33.datakataEkspor();
-					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakata.datakataEkspor();
+					return kirimRespons(m, { judul: "Data kata", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datakatasumber":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datakataV33.datakataSumber();
-					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakata.datakataSumber();
+					return kirimRespons(m, { judul: "Data kata", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18830,8 +18837,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datakreatiftambah <kelas> <isi>", catatan: "Tambah data kreatif" });
-					const hasil = datakreatifV33.datakreatifTambah(mt[0], mt.slice(1).join(' '));
-					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakreatif.datakreatifTambah(mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Data kreatif", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18839,56 +18846,56 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datakreatifcari <kata>", catatan: "Cari data kreatif" });
-					const hasil = datakreatifV33.datakreatifCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakreatif.datakreatifCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Data kreatif", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datakreatifacak":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datakreatifV33.datakreatifAcak();
-					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakreatif.datakreatifAcak();
+					return kirimRespons(m, { judul: "Data kreatif", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datakreatifvalidasi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datakreatifV33.datakreatifValidasi();
-					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakreatif.datakreatifValidasi();
+					return kirimRespons(m, { judul: "Data kreatif", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datakreatifstatistik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datakreatifV33.datakreatifStatistik();
-					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakreatif.datakreatifStatistik();
+					return kirimRespons(m, { judul: "Data kreatif", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datakreatifduplikat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datakreatifV33.datakreatifDuplikat();
-					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakreatif.datakreatifDuplikat();
+					return kirimRespons(m, { judul: "Data kreatif", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datakreatifekspor":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datakreatifV33.datakreatifEkspor();
-					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakreatif.datakreatifEkspor();
+					return kirimRespons(m, { judul: "Data kreatif", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datakreatifsumber":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datakreatifV33.datakreatifSumber();
-					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datakreatif.datakreatifSumber();
+					return kirimRespons(m, { judul: "Data kreatif", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18896,8 +18903,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datageocari <kata>", catatan: "Cari data geografi" });
-					const hasil = datageoV33.datageoCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datageo.datageoCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Data geografi", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18905,8 +18912,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datageodetail <nama>", catatan: "Detail geografi" });
-					const hasil = datageoV33.datageoDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datageo.datageoDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Data geografi", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18914,48 +18921,48 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datageobanding <a> <b>", catatan: "Bandingkan geografi" });
-					const hasil = datageoV33.datageoBanding(mt[0], mt[1]);
-					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datageo.datageoBanding(mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Data geografi", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datageovalidasi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datageoV33.datageoValidasi();
-					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datageo.datageoValidasi();
+					return kirimRespons(m, { judul: "Data geografi", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datageostatistik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datageoV33.datageoStatistik();
-					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datageo.datageoStatistik();
+					return kirimRespons(m, { judul: "Data geografi", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datageoduplikat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datageoV33.datageoDuplikat();
-					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datageo.datageoDuplikat();
+					return kirimRespons(m, { judul: "Data geografi", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datageoekspor":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datageoV33.datageoEkspor();
-					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datageo.datageoEkspor();
+					return kirimRespons(m, { judul: "Data geografi", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datageosumber":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datageoV33.datageoSumber();
-					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datageo.datageoSumber();
+					return kirimRespons(m, { judul: "Data geografi", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18963,8 +18970,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".databudayatambah <kelas> <nama>", catatan: "Tambah data budaya" });
-					const hasil = databudayaV33.databudayaTambah(mt[0], mt[1], mt.slice(2).join(' '));
-					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).databudaya.databudayaTambah(mt[0], mt[1], mt.slice(2).join(' '));
+					return kirimRespons(m, { judul: "Data budaya", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18972,8 +18979,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".databudayacari <kata>", catatan: "Cari data budaya" });
-					const hasil = databudayaV33.databudayaCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).databudaya.databudayaCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Data budaya", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -18981,48 +18988,48 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".databudayadetail <nama>", catatan: "Detail budaya" });
-					const hasil = databudayaV33.databudayaDetail(mt.join(' '));
-					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).databudaya.databudayaDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Data budaya", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "databudayaacak":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = databudayaV33.databudayaAcak();
-					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).databudaya.databudayaAcak();
+					return kirimRespons(m, { judul: "Data budaya", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "databudayavalidasi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = databudayaV33.databudayaValidasi();
-					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).databudaya.databudayaValidasi();
+					return kirimRespons(m, { judul: "Data budaya", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "databudayastatistik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = databudayaV33.databudayaStatistik();
-					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).databudaya.databudayaStatistik();
+					return kirimRespons(m, { judul: "Data budaya", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "databudayaduplikat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = databudayaV33.databudayaDuplikat();
-					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).databudaya.databudayaDuplikat();
+					return kirimRespons(m, { judul: "Data budaya", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "databudayaekspor":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = databudayaV33.databudayaEkspor();
-					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).databudaya.databudayaEkspor();
+					return kirimRespons(m, { judul: "Data budaya", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19030,8 +19037,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datasejarahtambah <kelas> <nama>", catatan: "Tambah data sejarah" });
-					const hasil = datasejarahV33.datasejarahTambah(mt[0], mt[1], mt.slice(2).join(' '));
-					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datasejarah.datasejarahTambah(mt[0], mt[1], mt.slice(2).join(' '));
+					return kirimRespons(m, { judul: "Data sejarah", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19039,8 +19046,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datasejarahcari <kata>", catatan: "Cari data sejarah" });
-					const hasil = datasejarahV33.datasejarahCari(mt.join(' '));
-					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datasejarah.datasejarahCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Data sejarah", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19048,8 +19055,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datasejarahtahun33 <tahun>", catatan: "Sejarah berdasarkan tahun" });
-					const hasil = datasejarahV33.datasejarahTahun(mt[0]);
-					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datasejarah.datasejarahTahun(mt[0]);
+					return kirimRespons(m, { judul: "Data sejarah", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19057,88 +19064,88 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datasejarahtanggal33 <tanggal>", catatan: "Sejarah berdasarkan tanggal" });
-					const hasil = datasejarahV33.datasejarahTanggal(mt[0]);
-					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datasejarah.datasejarahTanggal(mt[0]);
+					return kirimRespons(m, { judul: "Data sejarah", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datasejarahvalidasi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datasejarahV33.datasejarahValidasi();
-					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datasejarah.datasejarahValidasi();
+					return kirimRespons(m, { judul: "Data sejarah", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datasejarahstatistik":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datasejarahV33.datasejarahStatistik();
-					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datasejarah.datasejarahStatistik();
+					return kirimRespons(m, { judul: "Data sejarah", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datasejarahduplikat":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datasejarahV33.datasejarahDuplikat();
-					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datasejarah.datasejarahDuplikat();
+					return kirimRespons(m, { judul: "Data sejarah", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datasejarahekspor":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = datasejarahV33.datasejarahEkspor();
-					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).datasejarah.datasejarahEkspor();
+					return kirimRespons(m, { judul: "Data sejarah", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "dataaudit":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = dataauditV33.dataAudit();
-					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).dataaudit.dataAudit();
+					return kirimRespons(m, { judul: "Audit data", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "dataduplikat33":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = dataauditV33.dataDuplikat();
-					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).dataaudit.dataDuplikat();
+					return kirimRespons(m, { judul: "Audit data", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datakosong":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = dataauditV33.dataKosong();
-					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).dataaudit.dataKosong();
+					return kirimRespons(m, { judul: "Audit data", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datasumber33":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = dataauditV33.dataSumber();
-					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).dataaudit.dataSumber();
+					return kirimRespons(m, { judul: "Audit data", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datakelas33":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = dataauditV33.dataKelas();
-					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).dataaudit.dataKelas();
+					return kirimRespons(m, { judul: "Audit data", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "datastatistik33":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = dataauditV33.dataStatistik();
-					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).dataaudit.dataStatistik();
+					return kirimRespons(m, { judul: "Audit data", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19146,48 +19153,48 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".databanding <a> <b>", catatan: "Bandingkan dataset" });
-					const hasil = dataauditV33.dataBanding(mt[0], mt[1]);
-					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).dataaudit.dataBanding(mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Audit data", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "dataekspor33":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = dataauditV33.dataEkspor();
-					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).dataaudit.dataEkspor();
+					return kirimRespons(m, { judul: "Audit data", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "arcadedaftar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = arcadeV33.arcadeDaftar();
-					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).arcade.arcadeDaftar();
+					return kirimRespons(m, { judul: "Arcade", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "ulartanggamulai":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = arcadeV33.ularTanggaMulai(db, m.sender);
-					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).arcade.ularTanggaMulai(db, m.sender);
+					return kirimRespons(m, { judul: "Arcade", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "ulartanggalempar":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = arcadeV33.ularTanggaLempar(db, m.sender);
-					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).arcade.ularTanggaLempar(db, m.sender);
+					return kirimRespons(m, { judul: "Arcade", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "memorymulai":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = arcadeV33.memoryMulai(db, m.sender);
-					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).arcade.memoryMulai(db, m.sender);
+					return kirimRespons(m, { judul: "Arcade", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19195,16 +19202,16 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".memorypilih <indeks>", catatan: "Pilih kartu memori" });
-					const hasil = arcadeV33.memoryPilih(db, m.sender, Number(mt[0]));
-					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).arcade.memoryPilih(db, m.sender, Number(mt[0]));
+					return kirimRespons(m, { judul: "Arcade", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tebakkatamulai33":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = arcadeV33.tebakKataMulai(db, m.sender);
-					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).arcade.tebakKataMulai(db, m.sender);
+					return kirimRespons(m, { judul: "Arcade", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19212,24 +19219,24 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tebakkatajawab33 <kata>", catatan: "Jawab tebak kata" });
-					const hasil = arcadeV33.tebakKataJawab(db, m.sender, mt[0]);
-					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).arcade.tebakKataJawab(db, m.sender, mt[0]);
+					return kirimRespons(m, { judul: "Arcade", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "arcadeskor":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = arcadeV33.arcadeSkor(db, m.sender);
-					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).arcade.arcadeSkor(db, m.sender);
+					return kirimRespons(m, { judul: "Arcade", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tekitebakan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = tekiV33.tekiTebakan(db, m.sender);
-					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).teki.tekiTebakan(db, m.sender);
+					return kirimRespons(m, { judul: "Teki", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19237,56 +19244,56 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tekijawab <jawaban>", catatan: "Jawab tebakan" });
-					const hasil = tekiV33.tekiJawab(db, m.sender, mt.join(' '));
-					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).teki.tekiJawab(db, m.sender, mt.join(' '));
+					return kirimRespons(m, { judul: "Teki", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tekiperibahasa":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = tekiV33.tekiPeribahasa(db, m.sender);
-					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).teki.tekiPeribahasa(db, m.sender);
+					return kirimRespons(m, { judul: "Teki", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tekitokoh":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = tekiV33.tekiTokoh(db, m.sender);
-					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).teki.tekiTokoh(db, m.sender);
+					return kirimRespons(m, { judul: "Teki", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tekigunung":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = tekiV33.tekiGunung(db, m.sender);
-					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).teki.tekiGunung(db, m.sender);
+					return kirimRespons(m, { judul: "Teki", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tekikuliner":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = tekiV33.tekiKuliner(db, m.sender);
-					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).teki.tekiKuliner(db, m.sender);
+					return kirimRespons(m, { judul: "Teki", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tekipapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = tekiV33.tekiPapan(db);
-					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).teki.tekiPapan(db);
+					return kirimRespons(m, { judul: "Teki", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "tekihadiah":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = tekiV33.tekiHadiah(db, m.sender);
-					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).teki.tekiHadiah(db, m.sender);
+					return kirimRespons(m, { judul: "Teki", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19294,8 +19301,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".edukuismulai <tema>", catatan: "Mulai kuis edukasi" });
-					const hasil = edukuisV33.edukuisMulai(db, m.sender, mt[0]);
-					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).edukuis.edukuisMulai(db, m.sender, mt[0]);
+					return kirimRespons(m, { judul: "Edukuis", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19303,56 +19310,56 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".edukuisjawab <jawaban>", catatan: "Jawab kuis" });
-					const hasil = edukuisV33.edukuisJawab(db, m.sender, mt.join(' '));
-					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).edukuis.edukuisJawab(db, m.sender, mt.join(' '));
+					return kirimRespons(m, { judul: "Edukuis", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "edukuisbahasa":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = edukuisV33.edukuisBahasa(db, m.sender);
-					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).edukuis.edukuisBahasa(db, m.sender);
+					return kirimRespons(m, { judul: "Edukuis", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "edukuissejarah":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = edukuisV33.edukuisSejarah(db, m.sender);
-					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).edukuis.edukuisSejarah(db, m.sender);
+					return kirimRespons(m, { judul: "Edukuis", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "edukuisgeografi":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = edukuisV33.edukuisGeografi(db, m.sender);
-					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).edukuis.edukuisGeografi(db, m.sender);
+					return kirimRespons(m, { judul: "Edukuis", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "edukuisbudaya":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = edukuisV33.edukuisBudaya(db, m.sender);
-					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).edukuis.edukuisBudaya(db, m.sender);
+					return kirimRespons(m, { judul: "Edukuis", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "edukuisskor":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = edukuisV33.edukuisSkor(db, m.sender);
-					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).edukuis.edukuisSkor(db, m.sender);
+					return kirimRespons(m, { judul: "Edukuis", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "edukuispapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = edukuisV33.edukuisPapan(db);
-					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).edukuis.edukuisPapan(db);
+					return kirimRespons(m, { judul: "Edukuis", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19361,8 +19368,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kartudeck <kelas>", catatan: "Buat deck kartu" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = flashcardV33.kartuDeck(u, mt[0]);
-					return kirimRespons(m, { judul: "Flashcard", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).flashcard.kartuDeck(u, mt[0]);
+					return kirimRespons(m, { judul: "Flashcard", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19370,8 +19377,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = flashcardV33.kartuBelajar(u);
-					return kirimRespons(m, { judul: "Flashcard", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).flashcard.kartuBelajar(u);
+					return kirimRespons(m, { judul: "Flashcard", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19380,8 +19387,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kartujawab33 <jawaban>", catatan: "Jawab kartu" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = flashcardV33.kartuJawab(u, mt.join(' '));
-					return kirimRespons(m, { judul: "Flashcard", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).flashcard.kartuJawab(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Flashcard", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19389,8 +19396,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = flashcardV33.kartuUlang(u);
-					return kirimRespons(m, { judul: "Flashcard", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).flashcard.kartuUlang(u);
+					return kirimRespons(m, { judul: "Flashcard", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19398,8 +19405,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = flashcardV33.kartuStatistik(u);
-					return kirimRespons(m, { judul: "Flashcard", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).flashcard.kartuStatistik(u);
+					return kirimRespons(m, { judul: "Flashcard", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19408,8 +19415,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mikromulai <topik>", catatan: "Mulai pelajaran mikro" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = flashcardV33.mikroMulai(u, mt[0]);
-					return kirimRespons(m, { judul: "Mikro", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).flashcard.mikroMulai(u, mt[0]);
+					return kirimRespons(m, { judul: "Mikro", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19417,8 +19424,8 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = flashcardV33.mikroLanjut(u);
-					return kirimRespons(m, { judul: "Mikro", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).flashcard.mikroLanjut(u);
+					return kirimRespons(m, { judul: "Mikro", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19426,15 +19433,15 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 const u = db.users[m.sender] || (db.users[m.sender] = {});
-					const hasil = flashcardV33.mikroSelesai(u, db);
-					return kirimRespons(m, { judul: "Mikro", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = (await ambilModul(33)).flashcard.mikroSelesai(u, db);
+					return kirimRespons(m, { judul: "Mikro", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 			case "ringanaktif":
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const hasil = ringanAktif();
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19442,14 +19449,14 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const hasil = ringanMati();
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "ringanstatus":
 				{
 					const hasil = ringanStatus();
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
@@ -19457,36 +19464,36 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					if (!isCreator) return m.reply(mess.owner);
 					const hasil = await sistemMetadata();
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "sistemawal":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = sistemAwal();
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+					const hasil = { ...sistemAwal(), metrik: ringkasMetrik() };
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "statistikperintah34":
 				{
 					const hasil = statistikPerintah(daftarCommandV2());
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "statistikukuran":
 				{
 					const hasil = await statistikUkuran();
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 
 			case "statistikmemori":
 				{
 					const hasil = statistikMemori();
-					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
+					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 			case "bantuan":

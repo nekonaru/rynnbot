@@ -1,6 +1,6 @@
 {
   "name": "rynnbot",
-  "version": "34.0.0",
+  "version": "35.0.0",
   "description": "Bot WhatsApp self-hosted dengan ratusan perintah, game, perkakas AI, CLI interaktif, dan penyimpanan multi-database",
   "keywords": [
     "whatsapp-bot",
@@ -50,7 +50,11 @@
     "audit:deskripsi": "node scripts/audit-deskripsi.js",
     "metadata:gen": "node scripts/gen-metadata.js",
     "audit:metadata": "node scripts/audit-metadata.js",
-    "audit:performa": "node scripts/audit-performa.js"
+    "audit:performa": "node scripts/audit-performa.js",
+    "bench:startup": "node scripts/bench-startup.js",
+    "bench:message": "node scripts/bench-message.js",
+    "bench:budget": "node scripts/bench-budget.js",
+    "audit": "node scripts/audit-semua.js"
   },
   "dependencies": {
     "@hapi/boom": "^10.0.1",

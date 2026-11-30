@@ -174,7 +174,7 @@ test("jalan alternatif modul v29 tidak melempar", () => {
 
 test("regresi review v29", () => {
 	const h = fs.readFileSync("handler.js", "utf8");
-	assert.match(h, /sejarahV29\.hariBersejarahTanggal\(mt\.join\(' '\)/);
+	assert.match(h, /hariBersejarahTanggal\(mt\.join\(' '\)/);
 	const cache = h.indexOf('case "cachebersihv29":');
 	assert.match(h.slice(cache, cache + 200), /if \(!isCreator\)/);
 	for (const c of ["blacklisttambah", "blacklistlepas"]) {
