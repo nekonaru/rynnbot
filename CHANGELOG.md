@@ -25,15 +25,15 @@ Rynn v32.0.0 menyatukan fitur yang sudah ada yang sebelumnya berjalan terpisah. 
 ### Arsitektur
 
 - Sembilan modul murni di `lib/v32/` plus `indeks.js` sebagai registi.
-- Modul hanya membaca dan menggabungkan state existing. Satu-satunya tulisan adalah klaim progres lewat `ubahSaldo`.
+- Modul membaca dan menggabungkan state existing. Tulisan yang ada terbatas pada klaim progres lewat `ubahSaldo`, catatan asisten, dan simulasi transfer liga tanpa mutasi database asli.
 - Audit deskripsi diperluas untuk perintah v32. Audit kategori, internal, dan router tetap berjalan di CI.
 - Menu tetap satu pesan dan diringkas per keluarga aksi.
 
 ### Audit
 
 - 6 tes unit baru di `test/v32.test.js`. Total **321 tes lolos**.
-- `npm run check` lolos (367 file).
-- Coverage: 92,74 persen baris, 75,09 persen cabang, 89,72 persen fungsi.
+- `npm run check` lolos (363 file).
+- Coverage: 92,73 persen baris, 75,00 persen cabang, 89,75 persen fungsi.
 - Audit router: 1855 case, 1562 perintah menu, nol duplikat.
 - Audit menu: 1562 perintah, 14 kategori, nol kategori asing.
 - Audit kategori, internal, dan deskripsi: nol masalah.

@@ -18181,6 +18181,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".progresklaim confirm", catatan: "Klaim hadiah progres" });
 const u = db.users[m.sender] || (db.users[m.sender] = {});
+					if (mt[0]?.toLowerCase() !== "confirm") return kirimRespons(m, { judul: "Cara pakai", isi: ".progresklaim confirm", catatan: "Klaim hadiah progres" });
 					const hasil = progresV32.progresKlaim(u, db, m.sender);
 					return kirimRespons(m, { judul: "Progres", isi: ringkasV32(hasil) || formatKosong() });
 				}
@@ -18420,7 +18421,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "komunitaspapan":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = komunitasV32.komunitasPapan(db, m.chat);
+					const hasil = komunitasV32.komunitasPapan(db, m.chat, m.metadata?.participants || []);
 					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
 				}
 				break;
@@ -18428,7 +18429,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "komunitasanggota":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = komunitasV32.komunitasAnggota(db, m.chat);
+					const hasil = komunitasV32.komunitasAnggota(db, m.chat, m.metadata?.participants || []);
 					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
 				}
 				break;
@@ -18476,7 +18477,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "komunitasstatistik32":
 				{
 					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
-					const hasil = komunitasV32.komunitasStatistik(db, m.chat);
+					const hasil = komunitasV32.komunitasStatistik(db, m.chat, m.metadata?.participants || []);
 					return kirimRespons(m, { judul: "Komunitas", isi: ringkasV32(hasil) || formatKosong() });
 				}
 				break;

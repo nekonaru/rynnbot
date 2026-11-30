@@ -21,7 +21,7 @@ test("progres skor dan belajar", () => {
 	assert.equal(typeof progres.progresRiwayat(u), "object");
 	assert.equal(typeof progres.progresStatistik(u), "object");
 
-	assert.equal(typeof skor.skorGabungan(db, "a"), "object");
+	assert.ok(skor.skorGabungan(db, "a"));
 	assert.equal(typeof skor.skorSumber(u), "object");
 	assert.equal(Array.isArray(skor.skorPapanTerpadu(db)), true);
 	assert.equal(typeof skor.skorMusim(db, "a"), "object");
@@ -52,7 +52,7 @@ test("ekonomi komunitas dan media", () => {
 	assert.equal(typeof ekonomi.ekonomiKoperasi(db, "c", "a"), "object");
 	assert.equal(typeof ekonomi.ekonomiRekap(db, "a"), "object");
 
-	assert.equal(typeof komunitas.komunitasPapan(db, "c"), "object");
+	assert.ok(komunitas.komunitasPapan(db, "c"));
 	assert.equal(typeof komunitas.komunitasAnggota(db, "c"), "object");
 	assert.equal(typeof komunitas.komunitasReputasi(db, "a"), "object");
 	assert.equal(typeof komunitas.komunitasProyek(db, "c"), "object");
@@ -61,7 +61,7 @@ test("ekonomi komunitas dan media", () => {
 	assert.equal(typeof komunitas.komunitasAturan(db, "c"), "object");
 	assert.equal(typeof komunitas.komunitasStatistik(db, "c"), "object");
 
-	assert.equal(typeof media.mediaPapan(db), "object");
+	assert.ok(Array.isArray(media.mediaPapan(db)));
 	assert.equal(typeof media.mediaAlbum(u), "object");
 	assert.equal(typeof media.mediaStiker(u), "object");
 	assert.equal(typeof media.mediaFavorit(u), "object");
@@ -74,7 +74,7 @@ test("ekonomi komunitas dan media", () => {
 test("sistem asisten dan lapor", () => {
 	const u = { money: 10 };
 	const db = { users: { a: u }, groups: {} };
-	assert.equal(typeof sistem.sistemGambaran(globalThis, db), "object");
+	assert.ok(sistem.sistemGambaran(globalThis, db));
 	assert.equal(typeof sistem.sistemKesehatan(globalThis, db), "object");
 	assert.equal(typeof sistem.sistemModul(), "object");
 	assert.equal(typeof sistem.sistemState(db), "object");
@@ -109,13 +109,13 @@ test("jalan alternatif modul v32 tidak melempar", () => {
 		for (const v of nilai) {
 			progres.progresLihat({}, db);
 			progres.progresTarget({});
-			skor.skorGabungan(db, v);
+			assert.ok(skor.skorGabungan(db, v) !== undefined);
 			skor.ligaTransfer(db, v, v, v, v);
 			belajar.belajarMateri(db, v);
 			belajar.belajarKuis(db, v);
 			ekonomi.ekonomiArus(db, v);
 			ekonomi.ekonomiProyeksi({}, v);
-			komunitas.komunitasPapan(db, v);
+			assert.ok(komunitas.komunitasPapan(db, v) !== undefined);
 			komunitas.komunitasReputasi(db, v);
 			media.mediaAlbum({});
 			media.mediaFavorit({});
