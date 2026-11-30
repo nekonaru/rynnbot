@@ -200,7 +200,7 @@ test("menu ringkas dan aksi", async () => {
 	assert.equal(mb.kategoriDariNama("uang"), "EKONOMI");
 	assert.equal(mb.kategoriDariNama("tidak-ada"), null);
 	const ringkas = bangunAllMenuRingkas(">", ".");
-	assert.match(ringkas, /INDEKS KATEGORI/);
+	assert.match(ringkas, /KATEGORI MENU/);
 	assert.match(ringkas, /\.pengumuman\b/);
 	assert.equal(keluargaDari("pengumumanbuat"), "pengumuman");
 	assert.ok(daftarAksi("pengumuman").length > 0);
@@ -235,7 +235,7 @@ test("perintah v31 terdaftar", async () => {
 	const nama = "pengingatbuat pengingatlihat pengingatubah pengingathapus pengingatdaftar pengingataktif pengingatmati pengingatriwayat pengingatuji acakangka acakkata31 acakwarna acaknama acaksandi acaktoken acakkode acakpola acakdaftar acakstatistik tebakangkamulai tebakangkjawab tebakwarnamulai tebakwarnajawab tebakhurufmulai puzzleangkabuat puzzlekatabuat sudokuspec spec2048 wordlespec favorittambah favorithapus favoritlihat favoritkategori favoritcari favoritpapan favoritstatistik favoritekspor identitasbuat identitaslihat identitasubah identitasbagikan identitaspapan gelardaftar gelarberi gelarpapan asuransidaftar asuransiikut asuransiklaim31 asuransipolis pajakhitung pajakbayar pajakriwayat pajaksimulasi31 lelangbuat lelangtawar lelangtutup lelanghasil lelangpapan iurandaftar iuranbayar koperasidividen31 polipasang poliuji kunciaplikasipasang kunciaplikasilepas daftarkunci percobaanlihat kuncisementara pemulihanuji".split(/\s+/);
 	assert.equal(nama.length, 69);
 	assert.equal(nama.every((n) => daftar.some((e) => e.command === n)), true);
-	assert.equal(jumlahCase(), 1943);
+	assert.equal(jumlahCase(), 1985);
 	const reg = await import("../lib/command-registry.js");
 	assert.ok(reg.infoCommand("gunungcari"));
 	assert.equal(reg.infoCommand("tidak-ada"), null);

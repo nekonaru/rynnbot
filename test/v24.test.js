@@ -162,7 +162,7 @@ test("perintah v24 terdaftar sebagai owner", () => {
 	const nama = "tugasdaftar tugasinfo tugasstatus tugasjeda tugaslanjut tugasjalankan tugasnonaktif tugasaktifkan tugasriwayat tugasgagal eventlist eventpasang eventlihat eventlepas eventmatikan eventhidupkan eventuji eventriwayat aturanbaru aturanketika aturanmaka aturanuji aturanaktif aturanlist aturandetail aturanhapus workflowbaru workflowlangkah workflowurut workflowjalankan workflowuji workflowstatus workflowlist workflowhapus templatlist templatpakai templatsimpan templatlihat templathapus otomasivalidasi otomasikering otomasibatas otomasiizin otomasiaudit otomasistop orkestrasistatus orkestrasimodul orkestrasiinfo orkestrasiuji orkestrasiuru orkestrasiketergantungan".split(/\s+/);
 	const baru = nama.map((c) => daftar.find((e) => e.command === c));
 	assert.equal(baru.filter(Boolean).length, 51);
-	assert.equal(baru.every((e) => e?.role === "owner" && e?.kategori === "OWNER"), true);
-	assert.equal(jumlahCase(), 1943);
+	assert.equal(baru.every((e) => e && (e.hidden || (e.role === "owner" && e.kategori === "OWNER"))), true);
+	assert.equal(jumlahCase(), 1985);
 	assert.match(bangunIndeksMenu(), /owner/i);
 });

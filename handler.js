@@ -1,6 +1,7 @@
 import "./settings.js";
 import { ringanAktif, ringanMati, ringanStatus, sistemMetadata, sistemAwal, statistikPerintah, statistikUkuran, statistikMemori } from "./lib/v34/ringan.js";
 import { ringkasMetrik } from "./lib/v35/indeks.js";
+import { resolusiAksi } from "./lib/menu-aksi.js";
 
 
 
@@ -480,6 +481,13 @@ const sock = async (sock, m, store) => {
 			const cleanBody = detectedPrefix ? body.slice(detectedPrefix.length).trim() : body.trim();
 			command = cleanBody.split(/ +/).shift().toLowerCase();
 			args = cleanBody.split(/ +/).slice(1);
+		}
+		if (isCmd) {
+			const diarahkan = resolusiAksi(command, args);
+			if (diarahkan) {
+				command = diarahkan.command;
+				args = diarahkan.args;
+			}
 		}
 
 			const filter = db?.filterKata?.[m.chat] || [];
@@ -19494,6 +19502,256 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const hasil = statistikMemori();
 					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+			case "pengumuman":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "mode":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "pet":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "antrean":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "proses":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "log":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "skor":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "gruppi":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "utang":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "kebun":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "karir":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "pajak":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "laga":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "geometri":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "belajar":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "kuis":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "kata":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "acak":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "bahasadaerah":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "prestasi":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "cache":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "state":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "pengingat":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "favorit":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "gelar":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "iuran":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "poli":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "kunciaplikasi":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+			case "profil":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "tugas":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "media":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "studi":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "sains":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "cerita":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "laporan":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "komunitas":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "event":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "workflow":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "sistem":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "asisten":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "teki":
+				{
+					return m.reply(petunjukAksi(command));
+				}
+				break;
+
+			case "edukuis":
+				{
+					return m.reply(petunjukAksi(command));
 				}
 				break;
 			case "bantuan":

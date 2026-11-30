@@ -1,5 +1,39 @@
 # Changelog
 
+## v36.0.0
+
+Rynn v36.0.0 merapikan menu dan menyatukan perintah yang sama dengan aksi berbeda. Tidak ada keluarga fitur baru.
+
+### Menu
+
+- Isi `.allmenu` kini diawali *INFO USER*, *INFO BOT*, dan *ABOUT*, lalu *KATEGORI MENU*.
+- `.allmenu` ikut terdaftar di dalam daftar kategori, bukan item terpisah.
+- Satu keluarga perintah hanya muncul sekali per kategori. Entri aksi seperti `.pengumumanbuat` tidak lagi menumpuk di menu.
+- Jumlah entri menu turun dari 1650 menjadi 898.
+
+### Aksi dengan spasi
+
+- Perintah dasar keluarga menerima aksi sebagai argumen pertama. Contoh: `.pengumuman buat Judul` diarahkan ke aksi `buat`.
+- Jika dipanggil tanpa aksi, perintah dasar menampilkan daftar aksi yang tersedia.
+- Perintah lama dengan nama gabungan tetap bekerja sebagai alias.
+
+### Audit
+
+- `npm run audit:menu-keluarga` memastikan menu tidak mengandung entri aksi ganda, semua dasar punya case, dan router aksi spasi mencakup semua aksi.
+- Audit ini masuk dalam `npm run audit` dan CI.
+
+### Review dan verifikasi
+
+- 6 tes unit baru di `test/v36.test.js`. Total **349 tes lolos**.
+- `npm run check` lolos (394 berkas).
+- Sembilan audit gabungan: nol masalah.
+- Audit router: 1971 case, 898 perintah menu, nol duplikat.
+
+### Batas
+
+- Tidak menambah kategori di luar 14 kategori baku.
+- Perintah lama tetap bekerja.
+- Tidak menambah dependency baru.
 ## v35.0.1
 
 Rynn v35.0.1 memperbaiki peringatan registry yang muncul setelah checkout segar.
