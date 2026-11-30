@@ -1,4 +1,5 @@
 import "./settings.js";
+import { ringkasV33, statusV33, datakata as datakataV33, datakreatif as datakreatifV33, datageo as datageoV33, databudaya as databudayaV33, datasejarah as datasejarahV33, dataaudit as dataauditV33, arcade as arcadeV33, teki as tekiV33, edukuis as edukuisV33, flashcard as flashcardV33 } from "./lib/v33/indeks.js";
 import { ringkasV32, statusV32, progres as progresV32, skor as skorV32, belajar as belajarV32, ekonomi as ekonomiV32, komunitas as komunitasV32, media as mediaV32, sistem as sistemV32, asisten as asistenV32, lapor as laporV32 } from "./lib/v32/indeks.js";
 import { ringkasV31, statusV31, pengingat as pengingatV31, acak as acakV31, gamebaru as gamebaruV31, favorit as favoritV31, identitas as identitasV31, asuransi as asuransiV31, lelang as lelangV31, keamanan as keamananV31 } from "./lib/v31/indeks.js";
 import { ringkasV30, statusV30, antrean as antreanV30, proses as prosesV30, cache as cacheV30, log as logV30, quest as questV30, saldo as saldoV30, data as dataV30, waktu as waktuV30, state as stateV30 } from "./lib/v30/indeks.js";
@@ -18755,6 +18756,677 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".cariaksi <nama>", catatan: "Cari aksi perintah" });
 					const hasil = laporV32.cariAksi(mt[0]);
 					return kirimRespons(m, { judul: "Pencarian", isi: ringkasV32(hasil) || formatKosong() });
+				}
+				break;
+			case "datakatatambah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datakatatambah <kelas> <kunci> <nilai>", catatan: "Tambah data kata" });
+					const hasil = datakataV33.datakataTambah(mt[0], mt[1], mt.slice(2).join(' '));
+					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakatacari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datakatacari <kata>", catatan: "Cari data kata" });
+					const hasil = datakataV33.datakataCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakatavalidasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datakataV33.datakataValidasi();
+					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakatastatistik":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datakataV33.datakataStatistik();
+					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakatacontoh":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datakatacontoh <kelas>", catatan: "Contoh data kata" });
+					const hasil = datakataV33.datakataContoh(mt[0]);
+					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakataduplikat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datakataV33.datakataDuplikat();
+					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakataekspor":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datakataV33.datakataEkspor();
+					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakatasumber":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datakataV33.datakataSumber();
+					return kirimRespons(m, { judul: "Data kata", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakreatiftambah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datakreatiftambah <kelas> <isi>", catatan: "Tambah data kreatif" });
+					const hasil = datakreatifV33.datakreatifTambah(mt[0], mt.slice(1).join(' '));
+					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakreatifcari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datakreatifcari <kata>", catatan: "Cari data kreatif" });
+					const hasil = datakreatifV33.datakreatifCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakreatifacak":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datakreatifV33.datakreatifAcak();
+					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakreatifvalidasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datakreatifV33.datakreatifValidasi();
+					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakreatifstatistik":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datakreatifV33.datakreatifStatistik();
+					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakreatifduplikat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datakreatifV33.datakreatifDuplikat();
+					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakreatifekspor":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datakreatifV33.datakreatifEkspor();
+					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakreatifsumber":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datakreatifV33.datakreatifSumber();
+					return kirimRespons(m, { judul: "Data kreatif", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datageocari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datageocari <kata>", catatan: "Cari data geografi" });
+					const hasil = datageoV33.datageoCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datageodetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datageodetail <nama>", catatan: "Detail geografi" });
+					const hasil = datageoV33.datageoDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datageobanding":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datageobanding <a> <b>", catatan: "Bandingkan geografi" });
+					const hasil = datageoV33.datageoBanding(mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datageovalidasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datageoV33.datageoValidasi();
+					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datageostatistik":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datageoV33.datageoStatistik();
+					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datageoduplikat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datageoV33.datageoDuplikat();
+					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datageoekspor":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datageoV33.datageoEkspor();
+					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datageosumber":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datageoV33.datageoSumber();
+					return kirimRespons(m, { judul: "Data geografi", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "databudayatambah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".databudayatambah <kelas> <nama>", catatan: "Tambah data budaya" });
+					const hasil = databudayaV33.databudayaTambah(mt[0], mt[1], mt.slice(2).join(' '));
+					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "databudayacari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".databudayacari <kata>", catatan: "Cari data budaya" });
+					const hasil = databudayaV33.databudayaCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "databudayadetail":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".databudayadetail <nama>", catatan: "Detail budaya" });
+					const hasil = databudayaV33.databudayaDetail(mt.join(' '));
+					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "databudayaacak":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = databudayaV33.databudayaAcak();
+					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "databudayavalidasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = databudayaV33.databudayaValidasi();
+					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "databudayastatistik":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = databudayaV33.databudayaStatistik();
+					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "databudayaduplikat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = databudayaV33.databudayaDuplikat();
+					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "databudayaekspor":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = databudayaV33.databudayaEkspor();
+					return kirimRespons(m, { judul: "Data budaya", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datasejarahtambah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datasejarahtambah <kelas> <nama>", catatan: "Tambah data sejarah" });
+					const hasil = datasejarahV33.datasejarahTambah(mt[0], mt[1], mt.slice(2).join(' '));
+					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datasejarahcari":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datasejarahcari <kata>", catatan: "Cari data sejarah" });
+					const hasil = datasejarahV33.datasejarahCari(mt.join(' '));
+					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datasejarahtahun33":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datasejarahtahun33 <tahun>", catatan: "Sejarah berdasarkan tahun" });
+					const hasil = datasejarahV33.datasejarahTahun(mt[0]);
+					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datasejarahtanggal33":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".datasejarahtanggal33 <tanggal>", catatan: "Sejarah berdasarkan tanggal" });
+					const hasil = datasejarahV33.datasejarahTanggal(mt[0]);
+					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datasejarahvalidasi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datasejarahV33.datasejarahValidasi();
+					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datasejarahstatistik":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datasejarahV33.datasejarahStatistik();
+					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datasejarahduplikat":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datasejarahV33.datasejarahDuplikat();
+					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datasejarahekspor":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = datasejarahV33.datasejarahEkspor();
+					return kirimRespons(m, { judul: "Data sejarah", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "dataaudit":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = dataauditV33.dataAudit();
+					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "dataduplikat33":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = dataauditV33.dataDuplikat();
+					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakosong":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = dataauditV33.dataKosong();
+					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datasumber33":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = dataauditV33.dataSumber();
+					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datakelas33":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = dataauditV33.dataKelas();
+					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "datastatistik33":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = dataauditV33.dataStatistik();
+					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "databanding":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".databanding <a> <b>", catatan: "Bandingkan dataset" });
+					const hasil = dataauditV33.dataBanding(mt[0], mt[1]);
+					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "dataekspor33":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = dataauditV33.dataEkspor();
+					return kirimRespons(m, { judul: "Audit data", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "arcadedaftar":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = arcadeV33.arcadeDaftar();
+					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ulartanggamulai":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = arcadeV33.ularTanggaMulai(db, m.sender);
+					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "ulartanggalempar":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = arcadeV33.ularTanggaLempar(db, m.sender);
+					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "memorymulai":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = arcadeV33.memoryMulai(db, m.sender);
+					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "memorypilih":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".memorypilih <indeks>", catatan: "Pilih kartu memori" });
+					const hasil = arcadeV33.memoryPilih(db, m.sender, Number(mt[0]));
+					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tebakkatamulai33":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = arcadeV33.tebakKataMulai(db, m.sender);
+					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tebakkatajawab33":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tebakkatajawab33 <kata>", catatan: "Jawab tebak kata" });
+					const hasil = arcadeV33.tebakKataJawab(db, m.sender, mt[0]);
+					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "arcadeskor":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = arcadeV33.arcadeSkor(db, m.sender);
+					return kirimRespons(m, { judul: "Arcade", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tekitebakan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = tekiV33.tekiTebakan(db, m.sender);
+					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tekijawab":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".tekijawab <jawaban>", catatan: "Jawab tebakan" });
+					const hasil = tekiV33.tekiJawab(db, m.sender, mt.join(' '));
+					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tekiperibahasa":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = tekiV33.tekiPeribahasa(db, m.sender);
+					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tekitokoh":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = tekiV33.tekiTokoh(db, m.sender);
+					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tekigunung":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = tekiV33.tekiGunung(db, m.sender);
+					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tekikuliner":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = tekiV33.tekiKuliner(db, m.sender);
+					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tekipapan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = tekiV33.tekiPapan(db);
+					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "tekihadiah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = tekiV33.tekiHadiah(db, m.sender);
+					return kirimRespons(m, { judul: "Teki", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "edukuismulai":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".edukuismulai <tema>", catatan: "Mulai kuis edukasi" });
+					const hasil = edukuisV33.edukuisMulai(db, m.sender, mt[0]);
+					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "edukuisjawab":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".edukuisjawab <jawaban>", catatan: "Jawab kuis" });
+					const hasil = edukuisV33.edukuisJawab(db, m.sender, mt.join(' '));
+					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "edukuisbahasa":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = edukuisV33.edukuisBahasa(db, m.sender);
+					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "edukuissejarah":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = edukuisV33.edukuisSejarah(db, m.sender);
+					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "edukuisgeografi":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = edukuisV33.edukuisGeografi(db, m.sender);
+					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "edukuisbudaya":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = edukuisV33.edukuisBudaya(db, m.sender);
+					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "edukuisskor":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = edukuisV33.edukuisSkor(db, m.sender);
+					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "edukuispapan":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					const hasil = edukuisV33.edukuisPapan(db);
+					return kirimRespons(m, { judul: "Edukuis", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kartudeck":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kartudeck <kelas>", catatan: "Buat deck kartu" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = flashcardV33.kartuDeck(u, mt[0]);
+					return kirimRespons(m, { judul: "Flashcard", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kartubelajar33":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = flashcardV33.kartuBelajar(u);
+					return kirimRespons(m, { judul: "Flashcard", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kartujawab33":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".kartujawab33 <jawaban>", catatan: "Jawab kartu" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = flashcardV33.kartuJawab(u, mt.join(' '));
+					return kirimRespons(m, { judul: "Flashcard", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kartuulang33":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = flashcardV33.kartuUlang(u);
+					return kirimRespons(m, { judul: "Flashcard", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "kartustatistik33":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = flashcardV33.kartuStatistik(u);
+					return kirimRespons(m, { judul: "Flashcard", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mikromulai":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+					if (!mt.length) return kirimRespons(m, { judul: "Cara pakai", isi: ".mikromulai <topik>", catatan: "Mulai pelajaran mikro" });
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = flashcardV33.mikroMulai(u, mt[0]);
+					return kirimRespons(m, { judul: "Mikro", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mikrolanjut":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = flashcardV33.mikroLanjut(u);
+					return kirimRespons(m, { judul: "Mikro", isi: ringkasV33(hasil) || formatKosong() });
+				}
+				break;
+
+			case "mikroselesai":
+				{
+					const mt = (text || "").trim().split(/\s+/).filter(Boolean);
+const u = db.users[m.sender] || (db.users[m.sender] = {});
+					const hasil = flashcardV33.mikroSelesai(u, db);
+					return kirimRespons(m, { judul: "Mikro", isi: ringkasV33(hasil) || formatKosong() });
 				}
 				break;
 			case "bantuan":

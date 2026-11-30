@@ -2,7 +2,7 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 1562 perintah dalam 14 kategori.
+Total 1642 perintah dalam 14 kategori.
 
 ## AI
 
@@ -731,6 +731,22 @@ Total 1562 perintah dalam 14 kategori.
 | `.sudokuspec` | `.sudokuspec` | semua | 0 |
 | `.spec2048` | `.spec2048` | semua | 0 |
 | `.wordlespec` | `.wordlespec` | semua | 0 |
+| `.arcadedaftar` | `.arcadedaftar` | semua | 0 |
+| `.ulartanggamulai` | `.ulartanggamulai` | semua | 0 |
+| `.ulartanggalempar` | `.ulartanggalempar` | semua | 0 |
+| `.memorymulai` | `.memorymulai` | semua | 0 |
+| `.memorypilih` | `.memorypilih` | semua | 0 |
+| `.tebakkatamulai33` | `.tebakkatamulai33` | semua | 0 |
+| `.tebakkatajawab33` | `.tebakkatajawab33` | semua | 0 |
+| `.arcadeskor` | `.arcadeskor` | semua | 0 |
+| `.tekitebakan` | `.tekitebakan` | semua | 0 |
+| `.tekijawab` | `.tekijawab` | semua | 0 |
+| `.tekiperibahasa` | `.tekiperibahasa` | semua | 0 |
+| `.tekitokoh` | `.tekitokoh` | semua | 0 |
+| `.tekigunung` | `.tekigunung` | semua | 0 |
+| `.tekikuliner` | `.tekikuliner` | semua | 0 |
+| `.tekipapan` | `.tekipapan` | semua | 0 |
+| `.tekihadiah` | `.tekihadiah` | semua | 0 |
 
 ## GRUP
 
@@ -1369,6 +1385,22 @@ Total 1562 perintah dalam 14 kategori.
 | `.githubstalk` | `.githubstalk` | semua | 0 |
 | `.searchmenu` | `.searchmenu` | semua | 0 |
 | `.stalkermenu` | `.stalkermenu` | semua | 0 |
+| `.edukuismulai` | `.edukuismulai` | semua | 0 |
+| `.edukuisjawab` | `.edukuisjawab` | semua | 0 |
+| `.edukuisbahasa` | `.edukuisbahasa` | semua | 0 |
+| `.edukuissejarah` | `.edukuissejarah` | semua | 0 |
+| `.edukuisgeografi` | `.edukuisgeografi` | semua | 0 |
+| `.edukuisbudaya` | `.edukuisbudaya` | semua | 0 |
+| `.edukuisskor` | `.edukuisskor` | semua | 0 |
+| `.edukuispapan` | `.edukuispapan` | semua | 0 |
+| `.kartudeck` | `.kartudeck` | semua | 0 |
+| `.kartubelajar33` | `.kartubelajar33` | semua | 0 |
+| `.kartujawab33` | `.kartujawab33` | semua | 0 |
+| `.kartuulang33` | `.kartuulang33` | semua | 0 |
+| `.kartustatistik33` | `.kartustatistik33` | semua | 0 |
+| `.mikromulai` | `.mikromulai` | semua | 0 |
+| `.mikrolanjut` | `.mikrolanjut` | semua | 0 |
+| `.mikroselesai` | `.mikroselesai` | semua | 0 |
 
 ## STATISTIK
 
@@ -1468,6 +1500,54 @@ Total 1562 perintah dalam 14 kategori.
 | `.cariperintah32` | `.cariperintah32` | semua | 0 |
 | `.caridata32` | `.caridata32` | semua | 0 |
 | `.cariaksi` | `.cariaksi` | semua | 0 |
+| `.datakatatambah` | `.datakatatambah` | semua | 0 |
+| `.datakatacari` | `.datakatacari` | semua | 0 |
+| `.datakatavalidasi` | `.datakatavalidasi` | semua | 0 |
+| `.datakatastatistik` | `.datakatastatistik` | semua | 0 |
+| `.datakatacontoh` | `.datakatacontoh` | semua | 0 |
+| `.datakataduplikat` | `.datakataduplikat` | semua | 0 |
+| `.datakataekspor` | `.datakataekspor` | semua | 0 |
+| `.datakatasumber` | `.datakatasumber` | semua | 0 |
+| `.datakreatiftambah` | `.datakreatiftambah` | semua | 0 |
+| `.datakreatifcari` | `.datakreatifcari` | semua | 0 |
+| `.datakreatifacak` | `.datakreatifacak` | semua | 0 |
+| `.datakreatifvalidasi` | `.datakreatifvalidasi` | semua | 0 |
+| `.datakreatifstatistik` | `.datakreatifstatistik` | semua | 0 |
+| `.datakreatifduplikat` | `.datakreatifduplikat` | semua | 0 |
+| `.datakreatifekspor` | `.datakreatifekspor` | semua | 0 |
+| `.datakreatifsumber` | `.datakreatifsumber` | semua | 0 |
+| `.datageocari` | `.datageocari` | semua | 0 |
+| `.datageodetail` | `.datageodetail` | semua | 0 |
+| `.datageobanding` | `.datageobanding` | semua | 0 |
+| `.datageovalidasi` | `.datageovalidasi` | semua | 0 |
+| `.datageostatistik` | `.datageostatistik` | semua | 0 |
+| `.datageoduplikat` | `.datageoduplikat` | semua | 0 |
+| `.datageoekspor` | `.datageoekspor` | semua | 0 |
+| `.datageosumber` | `.datageosumber` | semua | 0 |
+| `.databudayatambah` | `.databudayatambah` | semua | 0 |
+| `.databudayacari` | `.databudayacari` | semua | 0 |
+| `.databudayadetail` | `.databudayadetail` | semua | 0 |
+| `.databudayaacak` | `.databudayaacak` | semua | 0 |
+| `.databudayavalidasi` | `.databudayavalidasi` | semua | 0 |
+| `.databudayastatistik` | `.databudayastatistik` | semua | 0 |
+| `.databudayaduplikat` | `.databudayaduplikat` | semua | 0 |
+| `.databudayaekspor` | `.databudayaekspor` | semua | 0 |
+| `.datasejarahtambah` | `.datasejarahtambah` | semua | 0 |
+| `.datasejarahcari` | `.datasejarahcari` | semua | 0 |
+| `.datasejarahtahun33` | `.datasejarahtahun33` | semua | 0 |
+| `.datasejarahtanggal33` | `.datasejarahtanggal33` | semua | 0 |
+| `.datasejarahvalidasi` | `.datasejarahvalidasi` | semua | 0 |
+| `.datasejarahstatistik` | `.datasejarahstatistik` | semua | 0 |
+| `.datasejarahduplikat` | `.datasejarahduplikat` | semua | 0 |
+| `.datasejarahekspor` | `.datasejarahekspor` | semua | 0 |
+| `.dataaudit` | `.dataaudit` | semua | 0 |
+| `.dataduplikat33` | `.dataduplikat33` | semua | 0 |
+| `.datakosong` | `.datakosong` | semua | 0 |
+| `.datasumber33` | `.datasumber33` | semua | 0 |
+| `.datakelas33` | `.datakelas33` | semua | 0 |
+| `.datastatistik33` | `.datastatistik33` | semua | 0 |
+| `.databanding` | `.databanding` | semua | 0 |
+| `.dataekspor33` | `.dataekspor33` | semua | 0 |
 
 ## TURNAMEN
 

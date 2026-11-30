@@ -3,6 +3,9 @@
 import { daftarCommandV2 } from "../lib/command-registry.js";
 
 const ATURAN = [
+	[/^(datakatatambah|datakatacari|datakatavalidasi|datakatastatistik|datakatacontoh|datakataduplikat|datakataekspor|datakatasumber|datakreatiftambah|datakreatifcari|datakreatifacak|datakreatifvalidasi|datakreatifstatistik|datakreatifduplikat|datakreatifekspor|datakreatifsumber|datageocari|datageodetail|datageobanding|datageovalidasi|datageostatistik|datageoduplikat|datageoekspor|datageosumber|databudayatambah|databudayacari|databudayadetail|databudayaacak|databudayavalidasi|databudayastatistik|databudayaduplikat|databudayaekspor|datasejarahtambah|datasejarahcari|datasejarahtahun33|datasejarahtanggal33|datasejarahvalidasi|datasejarahstatistik|datasejarahduplikat|datasejarahekspor|dataaudit|dataduplikat33|datakosong|datasumber33|datakelas33|datastatistik33|databanding|dataekspor33)$/, "STATISTIK"],
+	[/^(arcadedaftar|ulartanggamulai|ulartanggalempar|memorymulai|memorypilih|tebakkatamulai33|tebakkatajawab33|arcadeskor|tekitebakan|tekijawab|tekiperibahasa|tekitokoh|tekigunung|tekikuliner|tekipapan|tekihadiah)$/, "GAME"],
+	[/^(edukuismulai|edukuisjawab|edukuisbahasa|edukuissejarah|edukuisgeografi|edukuisbudaya|edukuisskor|edukuispapan|kartudeck|kartubelajar33|kartujawab33|kartuulang33|kartustatistik33|mikromulai|mikrolanjut|mikroselesai)$/, "PENCARIAN"],
 	[/^(progreslihat|progresrincian|progrestarget|progreshadiah|progresklaim|progrespapan|progresriwayat|progresstatistik|belajarjalur32|belajarmateri32|belajarkuis32|belajarnilai32|belajarsertifikat32|kartustatistik32|kartulanju|bahasaharian32|laporharian32|lapormingguan32|laporbulanan32|laporekspor32|carisemua|cariperintah32|caridata32|cariaksi)$/, "STATISTIK"],
 	[/^(skorgabungan|skorsumber|skorpapantepadu|skormusim32|ligaklasemen|ligajadwal|ligatransfer|ligajuara)$/, "TURNAMEN"],
 	[/^(ekonomiringkas|ekonomiarus|ekonomiproyek|ekonomiutang|ekonomiasuransi|ekonomipajak|ekonomikoperasi|ekonomirekap)$/, "EKONOMI"],
