@@ -1,7 +1,7 @@
 {
 	"versi": 35,
-	"jumlah": 1943,
-	"ukuranHandler": 891465,
+	"jumlah": 1988,
+	"ukuranHandler": 915931,
 	"meta": {
 		"shutdown": {
 			"alias": [
@@ -12713,6 +12713,231 @@
 			"biayaLimit": 0
 		},
 		"statistikmemori": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"pengumuman": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"mode": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"pet": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"antrean": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"proses": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"log": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"skor": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"gruppi": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"utang": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kebun": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"karir": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"pajak": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"laga": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"geometri": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"belajar": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kuis": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kata": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"acak": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"bahasadaerah": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"prestasi": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"cache": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"state": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"pengingat": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"favorit": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"gelar": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"iuran": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"poli": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kunciaplikasi": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"profil": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"tugas": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"media": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"studi": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sains": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"cerita": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"laporan": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"komunitas": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"event": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"workflow": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sistem": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"asisten": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"teki": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"edukuis": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kota": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"percobaan": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"pemulihan": {
 			"alias": [],
 			"role": "semua",
 			"biayaLimit": 0

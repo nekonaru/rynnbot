@@ -167,5 +167,5 @@ test("perintah v30 terdaftar di kategori baku", () => {
 	const nama = "antreantambah antreanlihat antreanjalan antreanjeda antreanlanjut antreanhapus antreanstatistik antreanuji prosescek prosestambah proseslepas prosesstatistik prosesuji jalurcek jalurbbersih jalurdftar cacheinfov30 cacheukuran cachekunci cachehapus logringkasv30 logcariv30 logeksporv30 logstatistik questlihat questtandai questklaim questharian questminggu questpapan questhadiah queststatistik saldoringkas saldodetail saldopindah saldoriwayat saldorekap saldorekonsiliasi saldolimit saldopoin datasumberv30 datacari datadetail dataacak datastatistik datavalidasiv30 dataduplikat dataeksporv30 waktulokal waktuserver30 waktuzona jadwalinternal jadwaltambah jadwalhapus jadwalstatus jadwaluji statedaftar stateukuran statebersihv30 stateuji statebatas stateriwayat statepapan stateaudit".split(/\s+/);
 	assert.equal(nama.length, 64);
 	assert.equal(nama.every((n) => daftar.some((e) => e.command === n)), true);
-	assert.equal(jumlahCase(), 1943);
+	assert.equal(jumlahCase(), 1988);
 });

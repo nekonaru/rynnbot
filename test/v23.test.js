@@ -37,7 +37,7 @@ test("indeks menu menampilkan kategori baku", () => {
 	assert.match(indeks, /ekonomi/i);
 	assert.match(indeks, /allmenu/);
 	const semua = bangunAllMenu("❯", ".");
-	assert.match(semua, /INDEKS KATEGORI/);
+	assert.match(semua, /KATEGORI MENU/);
 	assert.match(semua, /OWNER/);
 	assert.match(bangunMenu("EKONOMI", "❯", "."), /EKONOMI/);
 	assert.equal(kategoriDariNama("edukasi"), "EDUKASI");
