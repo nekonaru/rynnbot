@@ -19453,7 +19453,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 
 			case "sistemmetadata":
 				{
-					const hasil = sistemMetadata();
+					const hasil = await sistemMetadata();
 					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
 				}
 				break;
@@ -19474,7 +19474,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 
 			case "statistikukuran":
 				{
-					const hasil = statistikUkuran();
+					const hasil = await statistikUkuran();
 					return kirimRespons(m, { judul: "Sistem", isi: ringkasV33(hasil) || formatKosong() });
 				}
 				break;

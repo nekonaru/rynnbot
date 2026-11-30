@@ -11,18 +11,18 @@ test("mode ringan", () => {
 	assert.equal(ringanStatus(g).status, "mati");
 });
 
-test("statistik internal", () => {
-	assert.ok(sistemMetadata().jumlah > 0);
+test("statistik internal", async () => {
+	assert.ok((await sistemMetadata()).jumlah > 0);
 	assert.equal(typeof sistemAwal().uptime, "number");
 	assert.equal(statistikPerintah(daftarCommandV2()).total > 0, true);
-	assert.equal(Array.isArray(statistikUkuran(["handler.js"])), true);
+	assert.equal(Array.isArray(await statistikUkuran(["handler.js"])), true);
 	assert.equal(typeof statistikMemori().heapMB, "number");
 });
 
-test("jalan alternatif v34", () => {
+test("jalan alternatif v34", async () => {
 	assert.equal(statistikPerintah(null).total, 0);
-	assert.equal(Array.isArray(statistikUkuran(["tidak-ada.js"])), true);
-	assert.equal(sistemMetadata().versi >= 34, true);
+	assert.equal(Array.isArray(await statistikUkuran(["tidak-ada.js"])), true);
+	assert.equal((await sistemMetadata()).versi >= 34, true);
 });
 
 test("perintah v34 terdaftar", () => {
