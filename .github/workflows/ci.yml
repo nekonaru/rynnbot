@@ -30,29 +30,11 @@ jobs:
       - name: Coverage
         run: npm run test:coverage
 
-      - name: Router audit
-        run: npm run audit:router
+      - name: Full audit
+        run: npm run audit
 
-      - name: State audit
-        run: npm run audit:state
-
-      - name: Menu audit
-        run: npm run audit:menu
-
-      - name: Category audit
-        run: npm run audit:kategori
-
-      - name: Internal audit
-        run: npm run audit:internal
-
-      - name: Description audit
-        run: npm run audit:deskripsi
-
-      - name: Metadata audit
-        run: npm run audit:metadata
-
-      - name: Performance audit
-        run: npm run audit:performa
+      - name: Performance budget
+        run: npm run bench:budget
 
       - name: Audit dependencies
         run: npm audit --omit=dev --audit-level=high

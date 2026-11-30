@@ -30,10 +30,12 @@ const masalah = [];
 let diperiksa = 0;
 for (const [versi, mods] of Object.entries(ruang)) {
 	for (const [nama, modul] of Object.entries(mods)) {
-		const pola = new RegExp(`${nama}${versi}\\.([A-Za-z0-9_]+)\\s*\\(`, "g");
+		const angka = versi.slice(1);
+		const pola = new RegExp(`(?:${nama}${versi}|ambilModul\\(${angka}\\)\\)(?:\\.${nama}))\\.([A-Za-z0-9_]+)\\s*\\(`, "g");
+		const indeksFungsi = 1;
 		for (const cocok of handler.matchAll(pola)) {
 			diperiksa++;
-			if (typeof modul[cocok[1]] !== "function") masalah.push(`${nama}${versi}.${cocok[1]}: tidak diekspor`);
+			if (typeof modul[cocok[indeksFungsi]] !== "function") masalah.push(`${nama}${versi}.${cocok[indeksFungsi]}: tidak diekspor`);
 		}
 	}
 }

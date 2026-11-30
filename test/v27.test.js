@@ -292,9 +292,9 @@ test("wiring handler v27 sesuai review", () => {
 		const blok = h.slice(i, h.indexOf("\n\t\t\t\t}", i));
 		assert.equal(blok.includes('if (!mt.length) return kirimRespons'), false, nama);
 	}
-	assert.match(h, /kursusV27\.kursusBuatV27\(db, mt\[0\], mt\.slice\(1\)/);
-	assert.match(h, /arsipV27\.cari\(u, mt\.join\(' '\), db\.tiketV27\?\.\[m\.chat\] \|\| \[\]\)/);
-	assert.match(h, /arsipV27\.ringkas\(u, db\.tiketV27\?\.\[m\.chat\] \|\| \[\]\)/);
+	assert.match(h, /ambilModul\(27\)\)\.kursus\.kursusBuatV27\(db, mt\[0\], mt\.slice\(1\)/);
+	assert.match(h, /ambilModul\(27\)\)\.arsip\.cari\(u, mt\.join\(' '\), db\.tiketV27\?\.\[m\.chat\] \|\| \[\]\)/);
+	assert.match(h, /ambilModul\(27\)\)\.arsip\.ringkas\(u, db\.tiketV27\?\.\[m\.chat\] \|\| \[\]\)/);
 	assert.equal(h.includes("Object.values(db.tiketV27 || {}).flat().find"), false);
 	assert.equal(h.includes("Object.values(db.keputusanV27 || {}).find"), false);
 	assert.equal(h.includes("(url) 🔸️"), false);

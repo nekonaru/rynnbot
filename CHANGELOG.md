@@ -1,5 +1,51 @@
 # Changelog
 
+## v35.0.0
+
+Rynn v35.0.0 melanjutkan optimalisasi dan integrasi sistem. Fokus rilis ini adalah startup yang lebih ringan, jalur pesan yang lebih cepat, dan audit yang menyatu. Tidak ada keluarga fitur baru dan perilaku perintah lama tetap dipertahankan.
+
+### Pemuatan malas
+
+- Modul v25 sampai v34 tidak lagi diimpor secara statis di `handler.js`. Modul dimuat hanya saat perintah keluarganya dipanggil, lalu disimpan di cache.
+- Waktu impor handler turun dari 1342 ms menjadi 756 ms. Memori heap awal turun dari 49 MB menjadi 33 MB.
+- Modul yang dimuat malas tidak memiliki efek samping saat import, sehingga perilaku tetap sama.
+
+### Integrasi sistem
+
+- `lib/v35/metrik.js` mencatat jumlah respons dan durasi dengan buffer 200 entri tanpa isi pesan.
+- Ringkasan metrik kini tampil pada perintah owner `.sistemawal`.
+- `lib/v35/state.js` menyediakan facade state dengan batas 20 entri dan TTL 15 menit.
+- `lib/v35/cache.js` menyimpan teks hasil pembangun mahal dan otomatis mengosongkan cache saat metadata berubah.
+
+### Benchmark dan anggaran
+
+- `npm run bench:startup`, `npm run bench:message`, dan `npm run bench:budget` tersedia.
+- Anggaran CI: impor 3000 ms, heap 48 MB, per pesan 0,05 ms.
+- Hasil lengkap ada di `docs/PERFORMANCE.md`.
+
+### Audit gabungan
+
+- `npm run audit` menjalankan delapan audit sekaligus. CI memakai satu perintah itu.
+- Audit internal dan deskripsi diperbarui agar mengenali panggilan modul malas.
+
+### Review
+
+Review independen menemukan beberapa masalah pada pemuatan malas, terutama audit yang mem-parse sumber handler lama. Semuanya diperbaiki sebelum rilis.
+
+### Audit keseluruhan
+
+- 10 tes unit baru di `test/v35.test.js`. Total **342 tes lolos**.
+- `npm run check` lolos (391 berkas).
+- Coverage: 92,93 persen baris, 75,15 persen cabang, 90,51 persen fungsi.
+- Audit router: 1943 case, 1650 perintah menu, nol duplikat.
+- Delapan audit gabungan: nol masalah.
+
+### Batas
+
+- Tidak menambah kategori di luar 14 kategori baku.
+- Perilaku perintah lama tidak berubah, kecuali ringkasan metrik pada `.sistemawal`.
+- Tidak menambah dependency baru.
+
 ﻿## v34.0.0
 
 Rynn v34.0.0 fokus pada audit mendalam, optimalisasi startup, dan kestabilan fitur yang sudah ada. Tidak ada keluarga fitur baru yang ditambahkan.
