@@ -322,18 +322,23 @@ async function loadSessionLidMappings(sessionPath = "./rynn-session") {
  */
 
 let _reloadTimer = null;
+let _reloadPromise = null;
 const reloadHandler = async () => {
 	if (_reloadTimer) clearTimeout(_reloadTimer);
-	return new Promise((resolve) => {
+	if (_reloadPromise) return _reloadPromise;
+	_reloadPromise = new Promise((resolve) => {
 		_reloadTimer = setTimeout(async () => {
+			const url = process.env.RYNN_DEV === "1" ? `../handler.js?update=${Date.now()}` : "../handler.js";
 			try {
-				sockHandler = (await import(`../handler.js?update=${Date.now()}`)).default;
+				sockHandler = (await import(url)).default;
 			} catch (err) {
 				console.error(chalk.redBright(`[ERROR] ${err}`));
 			}
 			resolve(sockHandler);
+			setTimeout(() => { _reloadPromise = null; }, 0);
 		}, 300);
 	});
+	return _reloadPromise;
 };
 
 reloadHandler();

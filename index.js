@@ -20,7 +20,6 @@ import { showBanner, logSuccess, logInfo } from "./src/cli/helpers.js";
 import { dataBase, cmdDel, checkStatus, checkExpired } from "./src/database.js";
 import { GroupParticipantsUpdate, MessagesUpsert, Solving, updateLidMapping } from "./src/message.js";
 import { assertInstalled, customDispatcher, compressMessage, decompressMessage, rotateBackups } from "./lib/function.js";
-import { pasangGuardProses } from "./lib/process-guard.js";
 import { firstSetupStates, FIRST_SETUP_MARKER, sendFirstSetupIntro } from "./src/setup-wizard.js";
 
 rotateBackups("./backup", 5);
@@ -297,7 +296,7 @@ async function startRynnBot() {
 					}
 				},
 				5 * 60 * 1000,
-			);
+			).unref();
 		}
 
 		if (!global._reminderInterval) {
@@ -305,18 +304,24 @@ async function startRynnBot() {
 				async () => {
 					try {
 						const reminders = global.db?.reminders || {};
+						let dueSingkat = false;
 						for (const jid of Object.keys(reminders)) {
 							const list = reminders[jid];
 							if (!Array.isArray(list)) continue;
 							const due = list.filter((r) => r && r.due && r.due <= Date.now());
 							if (due.length === 0) continue;
+							dueSingkat = true;
 							for (const r of due) {
 								try {
 									await sock.sendMessage(jid, { text: `⏰ *Pengingat*\n\n${r.text}` });
 								} catch {}
 								if (r.repeat === "daily") {
 									let d = r.due;
-									while (d <= Date.now()) d += 24 * 60 * 60 * 1000;
+									let langkah = 0;
+									while (d <= Date.now() && langkah < 365) {
+										d += 24 * 60 * 60 * 1000;
+										langkah++;
+									}
 									r.due = d;
 								} else {
 									list.splice(list.indexOf(r), 1);
@@ -324,12 +329,13 @@ async function startRynnBot() {
 							}
 							if (list.length === 0) delete reminders[jid];
 						}
+						if (dueSingkat) await database.write(global.db, { debounce: true });
 					} catch (e) {
 						console.log("[REMINDER]", e?.message || e);
 					}
 				},
 				60 * 1000,
-			);
+			).unref();
 		}
 
 		if (!global._dbInterval) {
@@ -339,7 +345,7 @@ async function startRynnBot() {
 					if (global.store) await storeDB.write(global.store, { debounce: true, delay: 2000, maxWait: 10000 });
 				},
 				5 * 60 * 1000,
-			);
+			).unref();
 		}
 	} catch (e) {
 		console.log(e);
@@ -407,7 +413,6 @@ async function startRynnBot() {
 	});
 
 	global.sock = sock;
-	pasangGuardProses({ onShutdown: async () => { try { await database.write(global.db || {}); await storeDB.write(global.store || {}); } catch {} } });
 	await Solving(sock, global.store, sessionPath);
 
 	global.nodeMap = global.nodeMap || new Map();
@@ -565,15 +570,15 @@ async function startRynnBot() {
 					global.db.set[botNumber].join = true;
 				}
 			}
-			if (global?.db?.premium) checkExpired(global.db.premium);
-			if (global?.db?.sewa && sock?.user?.id) checkExpired(global.db.sewa, sock);
+			if (global?.db?.premium) checkExpired(global.db.premium, null, "premium");
+			if (global?.db?.sewa && sock?.user?.id) checkExpired(global.db.sewa, sock, "sewa");
 			if (global._dbPresence) clearInterval(global._dbPresence);
 			global._dbPresence = setInterval(
 				async () => {
 					if (sock?.user?.id) await sock.sendPresenceUpdate("available", sock.decodeJid(sock.user.id)).catch((e) => {});
 				},
 				60 * 60 * 1000,
-			);
+			).unref();
 		}
 		if (qr) {
 			if (!pairingCode) qrcode.generate(qr, { small: true });

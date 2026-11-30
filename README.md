@@ -66,6 +66,7 @@ Berbasis Hitori Bot karya [Nazedev](https://github.com/nazedev/hitori), yang dir
 | Menu & Umum | **Fitur baru v31** | Pengingat, generator, mini game, favorit, identitas, asuransi, lelang, dan keamanan |
 | Menu & Umum | **Integrasi v32** | Progres, skor, belajar, ekonomi, komunitas, media, sistem, asisten, dan laporan |
 | Menu & Umum | **Game Data Edukasi v33** | Arcade, teka-teki, kuis, flashcard, dan audit data |
+| Menu & Umum | **Native v37** | Impor 662 ms, heap 33 MB, audit native di CI |
 | Menu & Umum | **Menu rapi v36** | Satu keluarga per kategori, aksi pakai spasi, 901 entri menu |
 | Menu & Umum | **Kinerja v35** | Modul dimuat malas, startup 756 ms, heap 33 MB, lihat docs/PERFORMANCE.md |
 | Menu & Umum | **Optimalisasi v34** | Startup lebih ringan, metadata terpisah, penonton file hanya di mode pengembangan |

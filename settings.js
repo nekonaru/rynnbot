@@ -251,9 +251,11 @@ global.chatLength = 1000;
 {
 	const missingKeys = [];
 	if (!global.APIKeys["https://naze.dev/api/v1"]) missingKeys.push("NAZE_API_KEY");
-	if (!global.APIKeys["https://api.neosantara.xyz/v1"]) missingKeys.push("NEOSANTARA_API_KEY");
 	if (missingKeys.length > 0) {
-		console.log(chalk.yellowBright(`[WARNING] The following env vars are not set: ${missingKeys.join(", ")}. Features that depend on them (AI chat, tools, and so on) will fail until you fill them in .env.`));
+		console.log(chalk.yellowBright(`[WARNING] Env vars belum diisi: ${missingKeys.join(", ")}. Fitur yang bergantung padanya gagal sampai diisi di .env.`));
+	}
+	if (!global.APIKeys["https://api.neosantara.xyz/v1"]) {
+		console.log(chalk.yellowBright("[INFO] NEOSANTARA_API_KEY kosong. Penyedia ini opsional dan bisa dilewati saat setup."));
 	}
 }
 

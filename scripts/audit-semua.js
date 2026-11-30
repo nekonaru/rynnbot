@@ -12,6 +12,7 @@ const daftar = [
 	"audit:metadata",
 	"audit:performa",
 	"audit:menu-keluarga",
+	"audit:native",
 ];
 
 const hasil = [];

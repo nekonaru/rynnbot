@@ -3,7 +3,7 @@
 import fs from "fs";
 import { daftarCommandV2 } from "../lib/command-registry.js";
 import { keluargaDari } from "../lib/menu-builder.js";
-import { resolusiAksi, DASAR_AKSI } from "../lib/menu-aksi.js";
+import { resolusiAksi, daftarAksiDasar } from "../lib/menu-aksi.js";
 import { execFileSync } from "child_process";
 
 const meta = JSON.parse(execFileSync(process.execPath, ["scripts/gen-metadata.js", "--check"], { encoding: "utf8" }));
@@ -41,7 +41,7 @@ for (const nama of tanpaCaseMentah) masalah.push(`${nama}: baris menu mentah tan
 if (!menu.has("allmenu")) masalah.push("allmenu tidak ada di dalam daftar kategori");
 
 // Family petunjuk wajib punya case dasar dan router aksi spasi.
-for (const dasar of DASAR_AKSI) {
+for (const dasar of daftarAksiDasar()) {
 	if (!cases.has(dasar)) masalah.push(`${dasar}: case dasar tidak ada`);
 	const anggota = semua.filter((e) => e.command.startsWith(dasar) && e.command !== dasar);
 	if (!anggota.length) continue;
@@ -65,7 +65,7 @@ const hasil = {
 	menu: terlihat.length,
 	entriMentah: entriMentah.length,
 	keluarga: keluargaMenu.size,
-	dasarAksi: DASAR_AKSI.size,
+	dasarAksi: daftarAksiDasar().length,
 	tanpaCaseMentah,
 	masalah,
 };

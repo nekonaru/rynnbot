@@ -1,5 +1,45 @@
 # Changelog
 
+## v37.0.0
+
+Rynn v37.0.0 adalah audit mendalam dan optimalisasi lanjutan untuk fitur yang sudah ada. Tidak ada keluarga fitur baru.
+
+### Kinerja
+
+- Impor handler turun dari 1525 ms menjadi 662 ms. Heap awal turun dari 37 MB menjadi 33 MB. RSS turun dari 122 MB menjadi 100 MB.
+- Registry tidak lagi membaca ulang handler 875 KB saat runtime. Pencarian perintah memakai indeks O(1).
+- Router aksi dan kategori dibangun malas saat pemakaian pertama.
+- Canvas native dimuat malas hanya saat perintah nulis dipakai.
+- Formatter tanggal di-cache. `didyoumean` memotong perbandingan panjang sebelum Levenshtein.
+- Otomasi dilewati bila tidak ada aturan atau event. Riwayat dan log hanya dipangkas saat melebihi batas.
+
+### Stabilitas
+
+- Timer expired memakai peta bernama, di-clear saat reconnect, dan di-unref.
+- Guard shutdown ganda dihapus. Penulisan database saat mati kini satu jalur.
+- Sweeper mencakup state lama, state baru, dan ruang db v31 dan v33 yang memakai `dibuatAt`.
+- Interval DB, GC, reminder, dan presence di-unref. Pengingat tersimpan setelah diproses dan loop harian dibatasi.
+- Peringatan API key Neosantara diubah menjadi informasi karena penyedia itu opsional.
+
+### Menu
+
+- Blok `.allmenu` kini dipisah dengan baris kosong. Tidak ada lagi connector yang menggabungkan dua header dalam satu baris.
+- `.allmenu` dan kategori memakai cache teks yang sama.
+
+### Audit
+
+- `npm run audit:native` ditambahkan dan masuk `npm run audit` serta CI.
+- Anggaran performa CI diperketat menjadi 1500 ms impor dan 40 MB heap.
+- 6 tes unit baru di `test/v37.test.js`. Total **355 tes lolos**.
+- `npm run check` lolos (396 berkas).
+- Sepuluh audit gabungan: nol masalah.
+- Audit router: 1988 case, 901 perintah menu, nol duplikat.
+
+### Batas
+
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
+- Perilaku perintah lama tetap dipertahankan.
 ## v36.0.1
 
 Rynn v36.0.1 memperbaiki peringatan registry yang muncul pada checkout segar.
