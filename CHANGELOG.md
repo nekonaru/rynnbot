@@ -1,5 +1,13 @@
 # Changelog
 
+## v35.0.1
+
+Rynn v35.0.1 memperbaiki peringatan registry yang muncul setelah checkout segar.
+
+### Perbaikan bug
+
+- **Peringatan registry.** Pemeriksaan sinkronisasi metadata kini membandingkan ukuran `handler.js`, bukan waktu modifikasi. Checkout yang mengubah waktu modifikasi tidak lagi memicu peringatan palsu.
+- **Metadata.** `lib/metadata-case.json` kini menyimpan ukuran handler pada saat generator dijalankan.
 ## v35.0.0
 
 Rynn v35.0.0 melanjutkan optimalisasi dan integrasi sistem. Fokus rilis ini adalah startup yang lebih ringan, jalur pesan yang lebih cepat, dan audit yang menyatu. Tidak ada keluarga fitur baru dan perilaku perintah lama tetap dipertahankan.
