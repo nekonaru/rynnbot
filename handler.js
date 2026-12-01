@@ -118,7 +118,8 @@ import { dotVektor, crossVektor, panjangVektor, kompleksTambah, kompleksKurang, 
 import { formatUptime, laporanDiagnosa } from "./lib/diagnosa.js";
 import { dariBasis, konversiBasis } from "./lib/basis.js";
 import { slug } from "./lib/slug.js";
-import { daftarCommand, daftarKategoriCommand, cariCommand, infoCommand, jumlahCase } from "./lib/command-registry.js";
+import { daftarCommand, daftarCommandV2, daftarKategoriCommand, cariCommand, infoCommand, jumlahCase } from "./lib/command-registry.js";
+import { formatterTanggal } from "./lib/formatter-tanggal.js";
 import { cekAkses, aturAkses, matikanPerintah, hidupkanPerintah, aturCooldown } from "./lib/access.js";
 import { lihatQuest, tandaiQuest, klaimQuest } from "./lib/quest.js";
 import { bangunMenu, bangunIndeksMenu, bangunMenuRingkas, bangunAllMenuRingkas, petunjukAksi, keluargaDari, kategoriDariNama, ringkasanKategori } from "./lib/menu-builder.js";
@@ -161,9 +162,6 @@ async function ambilModul(versi) {
 	return cacheModulV35.get(versi);
 }
 
-
-// Pembersih state dipindah ke lib/handler/state-sweeper.js.
-pasangSweeperState();
 
 const require = createRequire(import.meta.url);
 const __filename = fileURLToPath(import.meta.url);
@@ -279,12 +277,25 @@ let canvasModule = null;
  * Dirombak total untuk proyek Rynn (https://github.com/nekonaru/rynnbot)
  */
 
-try {
-	canvasModule = await import("@napi-rs/canvas");
-	canvasModule.GlobalFonts.registerFromPath("./src/nulis/font/Indie-Flower.ttf", "Indie Flower");
-	logInfo("Fast Mode (Canvas) Active 🚀");
-} catch (error) {
-	logInfo("Canvas not found. Fallback PureImage Active 🐢");
+// Canvas dimuat malas saat perintah nulis dipakai. Startup tidak menunggu native module.
+let _canvasPromise = null;
+async function ambilCanvas() {
+	if (canvasModule !== null) return canvasModule;
+	if (!_canvasPromise) {
+		_canvasPromise = (async () => {
+			try {
+				const mod = await import("@napi-rs/canvas");
+				mod.GlobalFonts.registerFromPath("./src/nulis/font/Indie-Flower.ttf", "Indie Flower");
+				logInfo("Fast Mode (Canvas) Active 🚀");
+				canvasModule = mod;
+			} catch {
+				logInfo("Canvas not found. Fallback PureImage Active 🐢");
+				canvasModule = false;
+			}
+			return canvasModule;
+		})();
+	}
+	return _canvasPromise;
 }
 
 const readmore = String.fromCharCode(8206).repeat(999);
@@ -294,16 +305,11 @@ function getBadWordsLower() {
 	return (_badWordsCache ??= (global.badWords || []).map((v) => v.toLowerCase()));
 }
 
+
+
 let casesArray = null;
 function getCasesArray() {
-	if (!casesArray) {
-		if (global.db?.cases) {
-			casesArray = global.db.cases;
-		} else {
-			const fileContent = fs.readFileSync(__filename, "utf-8");
-			casesArray = [...fileContent.matchAll(/case\s+['"]([^'"]+)['"]/g)].map((match) => match[1]);
-		}
-	}
+	if (!casesArray) casesArray = daftarCommandV2().map((e) => e.command);
 	return casesArray;
 }
 
@@ -323,6 +329,7 @@ const datasetV16 = (nama) => ({
 }[String(nama || "").toLowerCase()] || []);
 
 const sock = async (sock, m, store) => {
+	pasangSweeperState({ globalObj: global, dbObj: global.db });
 	await siapkanData();
 	let ownerNumber = global.owner || [];
 	try {
@@ -455,11 +462,12 @@ const sock = async (sock, m, store) => {
 		}
 
 		const budy = typeof m.text == "string" ? m.text : "";
+		const senderPn = sock.findJidByLid(m.sender, store, true) || jidNormalizedUser(m.sender);
 		const isCreator = ownerNumber.some((owner) => {
 			const ownerJid = owner.includes("@") ? owner : owner + "@s.whatsapp.net";
 			const findJid = sock.findJidByLid(jidNormalizedUser(ownerJid), store, true);
 			if (!findJid) return false;
-			return findJid === m.sender || findJid === jidNormalizedUser(m.sender) || findJid === sock.findJidByLid(m.sender, store, true);
+			return findJid === m.sender || findJid === jidNormalizedUser(m.sender) || findJid === senderPn;
 		});
 		m.isCreator = isCreator;
 		// Wizard setup pertama (first pairing): owner diarahkan sebelum perintah lain diproses
@@ -505,11 +513,12 @@ const sock = async (sock, m, store) => {
 		if (isCmd && !isCreator && Array.isArray(global.db?.globalBlacklist) && global.db.globalBlacklist.includes(commandAwal)) return m.reply(`Perintah .${commandAwal} sedang dinonaktifkan owner.`);
 
 		const quoted = m.quoted ? m.quoted : m;
-		const text = (global.q = args.join(" "));
-		const otomasiHasil = [
+		const text = args.join(" ");
+		const adaOtomasi = Boolean(db?.eventOtomasi || db?.aturanOtomasi || db?.event || db?.aturan);
+		const otomasiHasil = adaOtomasi ? [
 			...jalankanEventNyata(db, isCmd ? "perintah" : "pesan", { sender: m.sender, chat: m.chat }),
 			...evaluasiAturanNyata(db, { peristiwa: isCmd ? "perintah" : "pesan", command: commandAwal, role: isCreator ? "owner" : "semua", teks: budy, pengirim: m.sender, grup: m.chat }),
-		];
+		] : [];
 		for (const a of otomasiHasil) if (a.tipe === "balas") m.reply(a.teks);
 		const mime = (quoted.msg || quoted).mimetype || "";
 		const qmsg = quoted.msg || quoted;
@@ -518,10 +527,10 @@ const sock = async (sock, m, store) => {
 		const botname = (set.botname = global.botname || "Rynn");
 		const badWordsLower = getBadWordsLower();
 		const now_dt = new Date();
-		const tz_opt = { timeZone: global.timezone };
-		const locale_day = now_dt.toLocaleDateString(global.locale, { ...tz_opt, weekday: "long" });
-		const date = now_dt.toLocaleDateString("en-GB", tz_opt);
-		const date_time = now_dt.toLocaleTimeString("en-GB", { ...tz_opt, hour12: false });
+		const timezone = global.timezone;
+		const locale_day = formatterTanggal("hari", global.locale, timezone, { weekday: "long" }).format(now_dt);
+		const date = formatterTanggal("tanggal", "en-GB", timezone, {}).format(now_dt);
+		const date_time = formatterTanggal("waktu", "en-GB", timezone, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now_dt);
 		const ucapanWaktu =
 			date_time < "05:00:00"
 				? "Selamat Pagi 🌉"
@@ -897,12 +906,12 @@ const sock = async (sock, m, store) => {
 				catatLog(db, { level: "info", perintah: command, pengirim: m.sender });
 				const riwayat = db.users[m.sender].riwayat || [];
 				riwayat.push(command);
-				db.users[m.sender].riwayat = riwayat.slice(-20);
+				if (riwayat.length > 20) db.users[m.sender].riwayat = riwayat.slice(-20);
 				const tanggal = new Date().toISOString().slice(0, 10);
 				const perTanggal = db.users[m.sender].riwayatTanggal || {};
 				(perTanggal[tanggal] ||= []).push(command);
-				perTanggal[tanggal] = perTanggal[tanggal].slice(-20);
-				db.users[m.sender].riwayatTanggal = Object.fromEntries(Object.entries(perTanggal).slice(-30));
+				if (perTanggal[tanggal].length > 20) perTanggal[tanggal] = perTanggal[tanggal].slice(-20);
+				if (Object.keys(perTanggal).length > 30) db.users[m.sender].riwayatTanggal = Object.fromEntries(Object.entries(perTanggal).slice(-30));
 				const kategori = infoCommand(command)?.kategori || "";
 				if (command === "daily") tandaiQuest(db, m.sender, "harian");
 				else if (kategori === "EDUKASI") tandaiQuest(db, m.sender, "edukasi");
@@ -916,10 +925,12 @@ const sock = async (sock, m, store) => {
 					let matches = [];
 					for (const c of daftarCase) {
 						let cmdTarget = c.kecil;
-						let sim = similarity(cmdInput, cmdTarget);
+						if (cmdInput === cmdTarget) continue;
 						let lengthDiff = Math.abs(cmdInput.length - cmdTarget.length);
 						let isStartsWith = cmdTarget.startsWith(cmdInput);
-						if (((sim >= almost && lengthDiff <= 3) || isStartsWith) && cmdInput !== cmdTarget) {
+						if (!isStartsWith && lengthDiff > 3) continue;
+						let sim = similarity(cmdInput, cmdTarget);
+						if ((sim >= almost && lengthDiff <= 3) || isStartsWith) {
 							matches.push({
 								name: c.asli,
 								score: isStartsWith ? parseInt(sim * 100) + 10 : parseInt(sim * 100),
@@ -1148,8 +1159,9 @@ const sock = async (sock, m, store) => {
 		};
 		for (let gameName in games) {
 			let game = games[gameName];
+			if (!((!isCmd || isCreator) && m.quoted)) continue;
 			let id = iGame(game, m.chat);
-			if ((!isCmd || isCreator) && m.quoted && id == m.quoted.id) {
+			if (id == m.quoted.id) {
 				if (game[m.chat + id]?.jawaban) {
 					if (gameName == "kuismath") {
 						let jawaban = game[m.chat + id].jawaban;
@@ -4195,6 +4207,7 @@ Select Bot Settings:
 					if (!isLimit) return m.reply(mess.limit);
 					if (!text) return m.reply(`Kirim perintah *${prefix + command}* Teksnya`);
 					m.react("⏳");
+					const canvasModule = await ambilCanvas();
 					if (canvasModule) {
 						const { createCanvas, loadImage } = canvasModule;
 						const isFolio = command.includes("folio");
@@ -6322,26 +6335,30 @@ Select Bot Settings:
 			case "allmenu":
 				{
 					const gambar = global.menuImage || global.fake?.thumbnailUrl || "";
-					const menunya = `
-╭──❍「 *INFO USER* 」❍
-├ *Nama* : ${m.pushName ? m.pushName : "Tanpa Nama"}
-├ *Id* : @${m.sender.split("@")[0]}
-├ *User* : ${isVip ? "VIP" : isPremium ? "PREMIUM" : "FREE"}
-├ *Limit* : ${isVip ? "VIP" : (db.users[m.sender]?.limit ?? 0)}
-├ *Money* : ${(db.users[m.sender]?.money ?? 0).toLocaleString("id-ID")}
-╰─┬────❍
-╭─┴─❍「 *INFO BOT* 」❍
-├ *Nama Bot* : ${botname || set?.botname || "Rynn"}
-├ *Owner* : @${ownerNumber[0].split("@")[0]}
-├ *Mode* : ${sock.public ? "Public" : "Self"}
-├ *Prefix* : ${set.multiprefix ? "「 MULTI-PREFIX 」" : "*" + prefix + "*"}
-╰─┬────❍
-╭─┴─❍「 *ABOUT* 」❍
-├ *Date* : ${date}
-├ *Day* : ${locale_day}
-├ *Time* : ${date_time}
-╰──────❍
-${bangunAllMenuRingkas(setv, prefix)}`;
+					const menunya = [
+						"╭──❍「 *INFO USER* 」❍",
+						`├ *Nama* : ${m.pushName ? m.pushName : "Tanpa Nama"}`,
+						`├ *Id* : @${m.sender.split("@")[0]}`,
+						`├ *User* : ${isVip ? "VIP" : isPremium ? "PREMIUM" : "FREE"}`,
+						`├ *Limit* : ${isVip ? "VIP" : (db.users[m.sender]?.limit ?? 0)}`,
+						`├ *Money* : ${(db.users[m.sender]?.money ?? 0).toLocaleString("id-ID")}`,
+						"╰──────❍",
+						"",
+						"╭──❍「 *INFO BOT* 」❍",
+						`├ *Nama Bot* : ${botname || set?.botname || "Rynn"}`,
+						`├ *Owner* : @${ownerNumber[0].split("@")[0]}`,
+						`├ *Mode* : ${sock.public ? "Public" : "Self"}`,
+						`├ *Prefix* : ${set.multiprefix ? "「 MULTI-PREFIX 」" : "*" + prefix + "*"}`,
+						"╰──────❍",
+						"",
+						"╭──❍「 *ABOUT* 」❍",
+						`├ *Date* : ${date}`,
+						`├ *Day* : ${locale_day}`,
+						`├ *Time* : ${date_time}`,
+						"╰──────❍",
+						"",
+						bangunAllMenuRingkas(setv, prefix),
+					].join("\n");
 					await sock.sendMessageV3(m.chat, {
 						text: menunya,
 						title: ucapanWaktu,

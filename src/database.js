@@ -526,12 +526,12 @@ const checkStatus = (id, _dir) => _dir.some((a) => a.id === id || a.url === id);
 
 const getAllExpired = (_dir) => _dir.map((a) => a.id);
 
-const _expiredTimers = new WeakMap();
+const _expiredTimers = new Map();
 
-const checkExpired = (_dir, conn) => {
+const checkExpired = (_dir, conn, nama = "umum") => {
 	if (!Array.isArray(_dir)) return;
-	if (_expiredTimers.has(_dir)) {
-		clearInterval(_expiredTimers.get(_dir));
+	if (_expiredTimers.has(nama)) {
+		clearInterval(_expiredTimers.get(nama));
 	}
 	const timer = setInterval(
 		() => {
@@ -548,7 +548,8 @@ const checkExpired = (_dir, conn) => {
 		},
 		5 * 60 * 1000,
 	);
-	_expiredTimers.set(_dir, timer);
+	_expiredTimers.set(nama, timer);
+	timer.unref?.();
 };
 
 export { dataBase, cmdAdd, cmdDel, cmdAddHit, addExpired, getPosition, getStatus, getExpired, checkStatus, getAllExpired, checkExpired };

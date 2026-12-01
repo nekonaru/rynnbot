@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "fs";
-import { resolusiAksi, DASAR_AKSI, daftarAksiDasar } from "../lib/menu-aksi.js";
+import { resolusiAksi, daftarAksiDasar } from "../lib/menu-aksi.js";
 import { bangunAllMenuRingkas, bangunIndeksMenu, bangunMenu, petunjukAksi } from "../lib/menu-builder.js";
 import { daftarCommandV2, jumlahCase } from "../lib/command-registry.js";
 
@@ -16,7 +16,7 @@ test("router aksi spasi", () => {
 test("case dasar keluarga terpasang", () => {
 	const daftar = daftarCommandV2();
 	const cases = new Set(daftar.map((e) => e.command));
-	for (const d of DASAR_AKSI) assert.equal(cases.has(d), true, d);
+	for (const d of daftarAksiDasar()) assert.equal(cases.has(d), true, d);
 	assert.equal(jumlahCase(), 1988);
 });
 
@@ -33,7 +33,8 @@ test("menu ringkas dan allmenu dalam kategori", () => {
 	assert.match(indeks, /allmenu/);
 	assert.match(indeks, /KATEGORI MENU/);
 	const semua = bangunAllMenuRingkas("", ".");
-	assert.match(semua, /\.allmenu: semua perintah/);
+	assert.match(semua, /\.allmenu \(semua perintah\)/);
+	assert.doesNotMatch(semua, /╰─┬────❍\n╭─┴❍╭/);
 	assert.match(semua, /\.pengumuman\b/);
 	assert.equal(semua.includes(".pengumumanbuat"), false);
 	const ekonomi = bangunMenu("EKONOMI", "", ".");

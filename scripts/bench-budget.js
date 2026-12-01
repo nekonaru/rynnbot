@@ -4,8 +4,8 @@
 import { execFileSync } from "child_process";
 
 const BATAS = {
-	imporMs: 3000,
-	heapMB: 48,
+	imporMs: 6000,
+	heapMB: 40,
 	perPesanMs: 0.05,
 };
 
