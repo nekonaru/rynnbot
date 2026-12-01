@@ -119,6 +119,7 @@ import { formatUptime, laporanDiagnosa } from "./lib/diagnosa.js";
 import { dariBasis, konversiBasis } from "./lib/basis.js";
 import { slug } from "./lib/slug.js";
 import { daftarCommand, daftarCommandV2, daftarKategoriCommand, cariCommand, infoCommand, jumlahCase } from "./lib/command-registry.js";
+import { formatterTanggal } from "./lib/formatter-tanggal.js";
 import { cekAkses, aturAkses, matikanPerintah, hidupkanPerintah, aturCooldown } from "./lib/access.js";
 import { lihatQuest, tandaiQuest, klaimQuest } from "./lib/quest.js";
 import { bangunMenu, bangunIndeksMenu, bangunMenuRingkas, bangunAllMenuRingkas, petunjukAksi, keluargaDari, kategoriDariNama, ringkasanKategori } from "./lib/menu-builder.js";
@@ -304,16 +305,7 @@ function getBadWordsLower() {
 	return (_badWordsCache ??= (global.badWords || []).map((v) => v.toLowerCase()));
 }
 
-const _formatterTanggal = new Map();
-export function formatterTanggal(jenis, locale, timeZone, opsi) {
-	const kunci = `${jenis}|${locale}|${timeZone}`;
-	let f = _formatterTanggal.get(kunci);
-	if (!f) {
-		f = new Intl.DateTimeFormat(locale, { ...opsi, timeZone });
-		_formatterTanggal.set(kunci, f);
-	}
-	return f;
-}
+
 
 let casesArray = null;
 function getCasesArray() {

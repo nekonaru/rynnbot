@@ -4,7 +4,7 @@ import fs from "fs";
 import { NAMA_STATE, pasangSweeperState } from "../lib/handler/state-sweeper.js";
 import { infoCommand, daftarKategoriCommand } from "../lib/command-registry.js";
 import { bangunAllMenuRingkas, bangunAllMenu } from "../lib/menu-builder.js";
-import { formatterTanggal } from "../handler.js";
+import { formatterTanggal, jumlahFormatter } from "../lib/formatter-tanggal.js";
 import { daftarAksiDasar } from "../lib/menu-aksi.js";
 
 test("sweeper mencakup state lama dan baru", () => {
@@ -39,6 +39,7 @@ test("registry mencari perintah dengan indeks", () => {
 
 test("formatter tanggal setara dengan toLocale", () => {
 	const d = new Date("2026-12-01T14:05:30Z");
+	const sebelum = jumlahFormatter();
 	for (const tz of ["Asia/Jakarta", "UTC", undefined]) {
 		const opsi = tz ? { timeZone: tz } : {};
 		assert.equal(
@@ -50,6 +51,7 @@ test("formatter tanggal setara dengan toLocale", () => {
 			d.toLocaleTimeString("en-GB", { ...opsi, hour12: false }),
 		);
 	}
+	assert.ok(jumlahFormatter() >= sebelum);
 });
 
 test("allmenu rapi tanpa connector gabung", () => {
