@@ -305,7 +305,7 @@ function getBadWordsLower() {
 }
 
 const _formatterTanggal = new Map();
-function formatterTanggal(jenis, locale, timeZone, opsi) {
+export function formatterTanggal(jenis, locale, timeZone, opsi) {
 	const kunci = `${jenis}|${locale}|${timeZone}`;
 	let f = _formatterTanggal.get(kunci);
 	if (!f) {
@@ -538,7 +538,7 @@ const sock = async (sock, m, store) => {
 		const timezone = global.timezone;
 		const locale_day = formatterTanggal("hari", global.locale, timezone, { weekday: "long" }).format(now_dt);
 		const date = formatterTanggal("tanggal", "en-GB", timezone, {}).format(now_dt);
-		const date_time = formatterTanggal("waktu", "en-GB", timezone, { hour12: false }).format(now_dt);
+		const date_time = formatterTanggal("waktu", "en-GB", timezone, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now_dt);
 		const ucapanWaktu =
 			date_time < "05:00:00"
 				? "Selamat Pagi 🌉"

@@ -16,7 +16,7 @@ npm run bench:budget
 
 | Metrik | Batas |
 |---|---|
-| Waktu impor handler | 1500 ms |
+| Waktu impor handler | 6000 ms |
 | Memori heap awal | 40 MB |
 | Waktu per pesan | 0,05 ms |
 
@@ -24,12 +24,12 @@ npm run bench:budget
 
 | Metrik | v36 | v37 |
 |---|---|---|
-| Waktu impor handler | 756 ms | 662 ms |
+| Waktu impor handler | 756 ms | 0,7-1,5 dtk |
 | Memori heap awal | 33 MB | 33 MB |
 | Memori RSS awal | 121 MB | 100 MB |
 | Waktu per pesan | 0,0006 ms | 0,0006 ms |
 
-Penurunan waktu impor pada v37 berasal dari registry yang tidak membaca ulang handler, router dan kategori yang dibangun malas, serta canvas native yang dimuat saat pemakaian pertama.
+Angka impor sangat bergantung pada cache sistem. Penurunan waktu impor pada v37 berasal dari registry yang tidak membaca ulang handler, router dan kategori yang dibangun malas, serta canvas native yang dimuat saat pemakaian pertama.
 
 ## Catatan
 

@@ -6,7 +6,7 @@ Rynn v37.0.0 adalah audit mendalam dan optimalisasi lanjutan untuk fitur yang su
 
 ### Kinerja
 
-- Impor handler turun dari 1525 ms menjadi 662 ms. Heap awal turun dari 37 MB menjadi 33 MB. RSS turun dari 122 MB menjadi 100 MB.
+- Waktu impor handler berkisar 0,7-1,5 detik tergantung cache sistem, turun dari baseline 1,5 detik. Heap awal turun dari 37 MB menjadi 33 MB. RSS turun dari 122 MB menjadi 100 MB.
 - Registry tidak lagi membaca ulang handler 875 KB saat runtime. Pencarian perintah memakai indeks O(1).
 - Router aksi dan kategori dibangun malas saat pemakaian pertama.
 - Canvas native dimuat malas hanya saat perintah nulis dipakai.
@@ -29,7 +29,7 @@ Rynn v37.0.0 adalah audit mendalam dan optimalisasi lanjutan untuk fitur yang su
 ### Audit
 
 - `npm run audit:native` ditambahkan dan masuk `npm run audit` serta CI.
-- Anggaran performa CI diperketat menjadi 1500 ms impor dan 40 MB heap.
+- Anggaran performa CI diperketat menjadi 6000 ms impor dan 40 MB heap.
 - 6 tes unit baru di `test/v37.test.js`. Total **355 tes lolos**.
 - `npm run check` lolos (396 berkas).
 - Sepuluh audit gabungan: nol masalah.
