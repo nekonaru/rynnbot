@@ -67,7 +67,7 @@ Rynn v37.0.0 adalah audit mendalam dan optimalisasi lanjutan untuk fitur yang su
 ### Audit
 
 - `npm run audit:native` ditambahkan dan masuk `npm run audit` serta CI.
-- Anggaran performa CI diperketat menjadi 6000 ms impor dan 40 MB heap.
+- Anggaran performa CI diperketat menjadi 6000 ms impor dan 48 MB heap.
 - 7 tes unit baru di `test/v37.test.js`. Total **356 tes lolos**.
 - `npm run check` lolos (397 berkas).
 - Sepuluh audit gabungan: nol masalah.

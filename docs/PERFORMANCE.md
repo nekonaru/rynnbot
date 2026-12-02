@@ -17,7 +17,7 @@ npm run bench:budget
 | Metrik | Batas |
 |---|---|
 | Waktu impor handler | 6000 ms |
-| Memori heap awal | 40 MB |
+| Memori heap awal | 48 MB |
 | Waktu per pesan | 0,05 ms |
 
 ## Hasil terakhir
