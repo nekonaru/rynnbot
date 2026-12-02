@@ -78,8 +78,8 @@ import { agendaMinggu, rekapAbsen, hasilPoll, ringkasRapat, tugasTambah, tugasSe
 import { kartuWarna, posterTeks, kartuUcapan, komikPendek, galeri, stikerAnimasiSpec } from "./lib/v12/media.js";
 import { promptGaya, bandingkan, kuotaAi } from "./lib/v12/ai.js";
 import { health, formatHealth, metrik, logRingkas, modeHemat, cacheInfo } from "./lib/v12/owner.js";
-import { bukaPanel, tutupPanel } from "./src/dashboard/panel.js";
-import { pasangSweeperState } from "./lib/handler/state-sweeper.js";
+
+import { pasangSweeperState, bersihkanStateSekarang } from "./lib/handler/state-sweeper.js";
 import { formatAchievement, formatLevel, formatLevelboard } from "./lib/handler/progres.js";
 import { parsePasanganGrafik, formatGrafik, formatPanjangTeks } from "./lib/handler/teks-lanjut.js";
 import { detailUmur, formatUmurDetail } from "./lib/handler/waktu.js";
@@ -96,13 +96,13 @@ import { fileURLToPath } from "url";
 import { createRequire } from "module";
 import { performance } from "perf_hooks";
 import { exec, execSync } from "child_process";
-import { parsePhoneNumber } from "awesome-phonenumber";
-import { generateWAMessageContent, jidNormalizedUser, getContentType, areJidsSameUser } from "baileys";
+
+import { jidNormalizedUser, getContentType, areJidsSameUser } from "baileys";
 
 import { UguuSe } from "./lib/uploader.js";
 import TicTacToe from "./lib/tictactoe.js";
-import { werewolf } from "./lib/werewolf.js";
-import templateMenu from "./lib/template_menu.js";
+
+
 import { angkaKeKata, toRoman, fromRoman, rot13, morseEncode, morseDecode, binaryEncode, binaryDecode, hexEncode, hexDecode, ZODIAC, zodiacFor, convertUnit, cap } from "./lib/util-lokal.js";
 import { parseBulat, fpb, kpk, faktorPrima, isPrima, pembagiTerkecil, isPalindrom, isAnagram, formatRupiah, hitungDiskon, cicilanAnuitas, hitungBmi, siklusTidur, uuidV4, akar, faktorial, formatBigInt, isoWeek, selisihHari, fibonacci, primaAntara, statistik, sederhanakanPecahan, progres } from "./lib/kalkulator.js";
 import { kataBilangan, ucapanWaktu, hurufKe, angkaKeHuruf } from "./lib/bilangan.js";
@@ -126,10 +126,10 @@ import { bangunMenu, bangunIndeksMenu, bangunMenuRingkas, bangunAllMenuRingkas, 
 import { formatDaftar } from "./lib/daftar.js";
 import { tulisAudit, bacaAudit } from "./lib/audit.js";
 import { FIRST_SETUP_MARKER, firstSetupStates, firstSetupStepText, sendFirstSetupIntro } from './src/setup-wizard.js';
-import { ytMp3, ytMp4Stream } from "./lib/scraper.js";
+
 import { GroupUpdate, LoadDataBase, extractNativeFlowResponseId } from "./src/message.js";
-import { CloneBot, StopCloneBot, ListCloneBot } from "./src/clonebot.js";
-import { toAudio, toPTT, toGif, toImage } from "./lib/converter.js";
+
+
 import { cmdAdd, cmdAddHit, addExpired, getPosition, getExpired, getStatus, checkStatus } from "./src/database.js";
 import { rdGame, iGame, gameSlot, gameCasinoSolo, gameSamgongSolo, gameMerampok, gameBegal, daily, buy, setLimit, addLimit, addMoney, transfer, Cangkulan, SnakeLadder, getChessAI } from "./lib/game.js";
 import {
@@ -156,6 +156,72 @@ import {
 	tarBackup,
 	rotateBackups,
 } from "./lib/function.js";
+const _imporCacheV38 = new Map();
+function ambilImporV38(kunci, muat) {
+	if (!_imporCacheV38.has(kunci)) _imporCacheV38.set(kunci, muat());
+	return _imporCacheV38.get(kunci);
+}
+async function parsePhoneNumber(...argumen) {
+	const m = await ambilImporV38("phonenumber", () => import("awesome-phonenumber"));
+	return m.parsePhoneNumber(...argumen);
+}
+async function generateWAMessageContent(...argumen) {
+	const m = await ambilImporV38("baileys-content", () => import("baileys"));
+	return m.generateWAMessageContent(...argumen);
+}
+async function werewolf(...argumen) {
+	const m = await ambilImporV38("werewolf", () => import("./lib/werewolf.js"));
+	return m.werewolf(...argumen);
+}
+async function templateMenu(...argumen) {
+	const m = await ambilImporV38("template-menu", () => import("./lib/template_menu.js"));
+	return (m.default || m)(...argumen);
+}
+async function ytMp3(...argumen) {
+	const m = await ambilImporV38("scraper", () => import("./lib/scraper.js"));
+	return m.ytMp3(...argumen);
+}
+async function ytMp4Stream(...argumen) {
+	const m = await ambilImporV38("scraper", () => import("./lib/scraper.js"));
+	return m.ytMp4Stream(...argumen);
+}
+async function CloneBot(...argumen) {
+	const m = await ambilImporV38("clonebot", () => import("./src/clonebot.js"));
+	return m.CloneBot(...argumen);
+}
+async function StopCloneBot(...argumen) {
+	const m = await ambilImporV38("clonebot", () => import("./src/clonebot.js"));
+	return m.StopCloneBot(...argumen);
+}
+async function ListCloneBot(...argumen) {
+	const m = await ambilImporV38("clonebot", () => import("./src/clonebot.js"));
+	return m.ListCloneBot(...argumen);
+}
+async function toAudio(...argumen) {
+	const m = await ambilImporV38("converter", () => import("./lib/converter.js"));
+	return m.toAudio(...argumen);
+}
+async function toPTT(...argumen) {
+	const m = await ambilImporV38("converter", () => import("./lib/converter.js"));
+	return m.toPTT(...argumen);
+}
+async function toGif(...argumen) {
+	const m = await ambilImporV38("converter", () => import("./lib/converter.js"));
+	return m.toGif(...argumen);
+}
+async function toImage(...argumen) {
+	const m = await ambilImporV38("converter", () => import("./lib/converter.js"));
+	return m.toImage(...argumen);
+}
+async function bukaPanel(...argumen) {
+	const m = await ambilImporV38("panel", () => import("./src/dashboard/panel.js"));
+	return m.bukaPanel(...argumen);
+}
+async function tutupPanel(...argumen) {
+	const m = await ambilImporV38("panel", () => import("./src/dashboard/panel.js"));
+	return m.tutupPanel(...argumen);
+}
+
 const cacheModulV35 = new Map();
 async function ambilModul(versi) {
 	if (!cacheModulV35.has(versi)) cacheModulV35.set(versi, import(`./lib/v${versi}/indeks.js`));
@@ -300,9 +366,18 @@ async function ambilCanvas() {
 
 const readmore = String.fromCharCode(8206).repeat(999);
 const almost = 0.66;
+const REGEX_SIMBOL_PREFIX = /^[°•π÷×¶∆£¢€¥®™+✓_=|~!?@()#,'"*+÷/\%^&.©^]/gi;
+const REGEX_EMOJI_PREFIX = /^[\uD800-\uDBFF][\uDC00-\uDFFF]/gi;
+const REGEX_PIN = /(?:^|\s)(?:pin|#)(\d{4,6})(?:\s|$)/i;
 let _badWordsCache = null;
+let _badWordsSumber = null;
 function getBadWordsLower() {
-	return (_badWordsCache ??= (global.badWords || []).map((v) => v.toLowerCase()));
+	const sumber = global.badWords;
+	if (sumber !== _badWordsSumber) {
+		_badWordsSumber = sumber;
+		_badWordsCache = (sumber || []).map((v) => v.toLowerCase());
+	}
+	return _badWordsCache;
 }
 
 
@@ -472,8 +547,8 @@ const sock = async (sock, m, store) => {
 		m.isCreator = isCreator;
 		// Wizard setup pertama (first pairing): owner diarahkan sebelum perintah lain diproses
 		if (await handleSetupWizard(sock, m)) return;
-		const symbolMatch = body.match(/^[°•π÷×¶∆£¢€¥®™+✓_=|~!?@()#,'"*+÷/\%^&.©^]/gi);
-		const emojiMatch = body.match(/^[\uD800-\uDBFF][\uDC00-\uDFFF]/gi);
+		const symbolMatch = body.match(REGEX_SIMBOL_PREFIX);
+		const emojiMatch = body.match(REGEX_EMOJI_PREFIX);
 		const listMatch = (global.listprefix || []).find((a) => body?.startsWith(a));
 		const detectedPrefix = symbolMatch ? symbolMatch[0] : emojiMatch ? emojiMatch[0] : listMatch;
 		let prefix = isCreator ? detectedPrefix || set.authorPrefix : set.multiprefix ? detectedPrefix || "¿" : listMatch || "¿";
@@ -891,7 +966,7 @@ const sock = async (sock, m, store) => {
 				return m.reply(`Fitur .${commandAwal} sedang tidak aktif.`);
 			}
 			if (isCmd && commandAwal && butuhPin(db.users[m.sender], commandAwal)) {
-				const pin = (budy || "").match(/(?:^|\s)(?:pin|#)(\d{4,6})(?:\s|$)/i)?.[1];
+				const pin = (budy || "").match(REGEX_PIN)?.[1];
 				if (!pin || !cocokPin(db.users[m.sender], commandAwal, pin)) {
 					logKeamanan(db, `pin gagal: ${commandAwal}`);
 					return m.reply(`Perintah .${commandAwal} dikunci. Tambahkan pin <PIN> di akhir perintah.`);
@@ -3567,7 +3642,7 @@ Select Bot Settings:
 			case "listclonebot":
 			case "listclone":
 				{
-					ListCloneBot(sock, m);
+					await ListCloneBot(sock, m);
 				}
 				break;
 
@@ -3601,7 +3676,7 @@ Select Bot Settings:
 					m.react("⏳");
 					try {
 						let mediaStream = await sock.downloadMediaMessageStream(qmsg);
-						let audioStream = toAudio(mediaStream);
+						let audioStream = await toAudio(mediaStream);
 						await m.reply({ audio: { stream: audioStream }, mimetype: "audio/mpeg" });
 					} catch (e) {
 						m.reply(global.mess.fail);
@@ -3614,7 +3689,7 @@ Select Bot Settings:
 					m.react("⏳");
 					try {
 						let mediaStream = await sock.downloadMediaMessageStream(qmsg);
-						let audioStream = toAudio(mediaStream);
+						let audioStream = await toAudio(mediaStream);
 						await m.reply({
 							document: { stream: audioStream },
 							mimetype: "audio/mpeg",
@@ -3633,7 +3708,7 @@ Select Bot Settings:
 					m.react("⏳");
 					try {
 						let mediaStream = await sock.downloadMediaMessageStream(qmsg);
-						let audioStream = toPTT(mediaStream);
+						let audioStream = await toPTT(mediaStream);
 						await m.reply({
 							audio: { stream: audioStream },
 							mimetype: "audio/ogg; codecs=opus",
@@ -3650,7 +3725,7 @@ Select Bot Settings:
 					m.react("⏳");
 					try {
 						let mediaStream = await sock.downloadMediaMessageStream(qmsg);
-						let gifStream = toGif(mediaStream);
+						let gifStream = await toGif(mediaStream);
 						await m.reply({
 							video: { stream: gifStream },
 							gifPlayback: true,
@@ -3669,7 +3744,7 @@ Select Bot Settings:
 					m.react("⏳");
 					try {
 						let mediaStream = await sock.downloadMediaMessageStream(qmsg);
-						let imageStream = toImage(mediaStream);
+						let imageStream = await toImage(mediaStream);
 						await m.reply({ image: { stream: imageStream }, caption: global.mess.done });
 					} catch (e) {
 						m.reply(global.mess.fail);
@@ -4742,7 +4817,7 @@ Select Bot Settings:
 						let bio = await sock.fetchStatus(num).catch((_) => {});
 						let name = await sock.getName(num);
 						let business = await sock.getBusinessProfile(num);
-						let parsed = parsePhoneNumber(`+${num.split("@")[0]}`);
+						let parsed = await parsePhoneNumber(`+${num.split("@")[0]}`);
 						let format = parsed.number ? parsed.number.international : num.split("@")[0];
 						let regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 						let country = parsed.regionCode ? regionNames.of(parsed.regionCode) : "Unknown";
@@ -9301,10 +9376,8 @@ Select Bot Settings:
 				{
 					if (!isCreator) return m.reply(global.mess.owner);
 					bersihkanCache();
-					for (const k of Object.keys(global)) {
-						if (k.toLowerCase().includes("state") && global[k] instanceof Map) global[k].clear();
-					}
-					return m.reply("Pemeliharaan selesai: cache dan state game dibersihkan.");
+					const dihapus = bersihkanStateSekarang({ globalObj: global, dbObj: global.db, batasMenit: 0 });
+					return m.reply(`Pemeliharaan selesai: cache dibersihkan dan ${dihapus} state usang dihapus.`);
 				}
 				break;
 			case "presensi":
@@ -10418,7 +10491,7 @@ Select Bot Settings:
 			case "dashboardbuka":
 				{
 					if (!isCreator) return m.reply(global.mess.owner);
-					const info = bukaPanel({ db });
+					const info = await bukaPanel({ db });
 					return kirimRespons(m, {
 						judul: "Panel lokal aktif",
 						isi: `Alamat: http://127.0.0.1:${info.port}\nToken: ${info.token}`,
@@ -10429,7 +10502,7 @@ Select Bot Settings:
 			case "dashboardtutup":
 				{
 					if (!isCreator) return m.reply(global.mess.owner);
-					return m.reply(tutupPanel() ? "Panel lokal ditutup." : "Panel tidak aktif.");
+					return m.reply((await tutupPanel()) ? "Panel lokal ditutup." : "Panel tidak aktif.");
 				}
 				break;
 

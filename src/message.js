@@ -551,6 +551,39 @@ async function GroupParticipantsUpdate(sock, update, store) {
 	}
 }
 
+const DEFAULT_SET = {
+	lang: "id",
+	limit: 0,
+	money: 0,
+	status: 0,
+	log: true,
+	join: false,
+	public: true,
+	anticall: false,
+	original: true,
+	readsw: false,
+	autobio: false,
+	autoread: false,
+	antispam: false,
+	autotyping: false,
+	grouponly: true,
+	multiprefix: false,
+	privateonly: true,
+	whitelistonly: false,
+	didyoumean: false,
+	authorPrefix: "",
+	autobackup: false,
+	template: "documentMessage",
+};
+
+const DEFAULT_USER = {
+	vip: false,
+	ban: false,
+	afkTime: -1,
+	afkReason: "",
+	register: false,
+};
+
 async function LoadDataBase(sock, m) {
 	try {
 		const botNumber = sock.user?.id ? await sock.decodeJid(sock.user.id) : "";
@@ -571,56 +604,36 @@ async function LoadDataBase(sock, m) {
 		if (botNumber) global.db.set[botNumber] = setBot;
 		if (m?.sender && !m.sender.endsWith("@g.us")) global.db.users[m.sender] = user;
 
-		const defaultSetBot = {
-			lang: "id",
-			limit: 0,
-			money: 0,
-			status: 0,
-			log: true,
-			join: false,
-			public: true,
-			anticall: false,
-			original: true,
-			readsw: false,
-			autobio: false,
-			autoread: false,
-			antispam: false,
-			autotyping: false,
-			grouponly: true,
-			multiprefix: false,
-			privateonly: true,
-			whitelistonly: false,
-			didyoumean: false,
+		for (const [key, nilai] of Object.entries(DEFAULT_SET)) {
+			if (!(key in setBot)) setBot[key] = nilai;
+		}
+		const dinamisSet = {
 			author: global.author || "Nekonaruu",
-			authorPrefix: "",
-			autobackup: false,
 			botname: global.botname || "Rynn",
 			packname: global.packname || "Bot WhatsApp",
-			template: "documentMessage",
 			owner: global.owner,
 			whitelist: [],
 		};
-		for (let key in defaultSetBot) {
-			if (!(key in setBot)) setBot[key] = defaultSetBot[key];
+		for (const [key, nilai] of Object.entries(dinamisSet)) {
+			if (!(key in setBot)) setBot[key] = nilai;
 		}
 
-		const limitUser = user.vip ? global.limit.vip : checkStatus(m.sender, premium) ? global.limit.premium : global.limit.free;
-		const moneyUser = user.vip ? global.money.vip : checkStatus(m.sender, premium) ? global.money.premium : global.money.free;
+		const premi = checkStatus(m.sender, premium);
+		const limitUser = user.vip ? global.limit.vip : premi ? global.limit.premium : global.limit.free;
+		const moneyUser = user.vip ? global.money.vip : premi ? global.money.premium : global.money.free;
 
-		const defaultUser = {
-			vip: false,
-			ban: false,
-			afkTime: -1,
-			afkReason: "",
-			register: false,
+		for (const [key, nilai] of Object.entries(DEFAULT_USER)) {
+			if (!(key in user)) user[key] = nilai;
+		}
+		const dinamisUser = {
 			limit: limitUser,
 			money: moneyUser,
 			lastclaim: Date.now(),
 			lastbegal: Date.now(),
 			lastrampok: Date.now(),
 		};
-		for (let key in defaultUser) {
-			if (!(key in user)) user[key] = defaultUser[key];
+		for (const [key, nilai] of Object.entries(dinamisUser)) {
+			if (!(key in user)) user[key] = nilai;
 		}
 
 		if (typeof user.money !== "number" || isNaN(user.money) || !isFinite(user.money)) {

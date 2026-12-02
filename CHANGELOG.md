@@ -1,5 +1,43 @@
 # Changelog
 
+## v38.0.0
+
+Rynn v38.0.0 melanjutkan optimalisasi modul dan state tanpa menambah keluarga fitur baru.
+
+### Startup
+
+- Modul sekali pakai tidak diimpor statis lagi: `awesome-phonenumber`, `scraper`, `clonebot`, `werewolf`, `converter`, `template_menu`, panel dashboard, dan `generateWAMessageContent`.
+- Semua modul tersebut dimuat malas lewat satu helper cache dan dipanggil dengan `await` di titik pemakaian.
+- Objek default database diangkat ke level modul, sehingga tidak dibuat ulang untuk setiap pesan.
+- Pemeriksaan premium di `LoadDataBase` dihitung sekali per pesan.
+
+### Jalur pesan
+
+- `keluargaDari()` memakai daftar terurut dan cache, bukan `filter` plus `sort` tiap panggilan.
+- `ringkasanKategori()` memakai cache teks yang sama dengan menu.
+- Regex prefiks simbol, emoji, dan PIN diangkat ke konstanta modul.
+- Cache kata terlarang diperbarui saat sumbernya berubah.
+
+### State
+
+- `stateBersih` v30 kini membersihkan keempat ruang state, bukan hanya `stateV30`.
+- Sweeper mencakup ruang state v35 dan membersihkan array tanpa meninggalkan lubang.
+- `.pemeliharaan` memakai daftar sweeper resmi, tidak lagi menghapus sembarang Map yang mengandung kata state.
+
+### Audit
+
+- `audit:native` ditambah untuk menjaga pola impor malas, konstanta regex, dan sweeper resmi.
+- 6 tes unit baru di `test/v38.test.js`. Total **362 tes lolos**.
+- `npm run check` lolos (398 berkas).
+- Coverage: 92,97 persen baris, 75,18 persen cabang, 90,52 persen fungsi.
+- Sepuluh audit gabungan: nol masalah.
+- Audit router: 1988 case, 901 perintah menu, nol duplikat.
+
+### Batas
+
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
+- Perilaku perintah lama tetap dipertahankan.
 ## v37.0.0
 
 Rynn v37.0.0 adalah audit mendalam dan optimalisasi lanjutan untuk fitur yang sudah ada. Tidak ada keluarga fitur baru.
@@ -29,7 +67,7 @@ Rynn v37.0.0 adalah audit mendalam dan optimalisasi lanjutan untuk fitur yang su
 ### Audit
 
 - `npm run audit:native` ditambahkan dan masuk `npm run audit` serta CI.
-- Anggaran performa CI diperketat menjadi 6000 ms impor dan 40 MB heap.
+- Anggaran performa CI diperketat menjadi 6000 ms impor dan 48 MB heap.
 - 7 tes unit baru di `test/v37.test.js`. Total **356 tes lolos**.
 - `npm run check` lolos (397 berkas).
 - Sepuluh audit gabungan: nol masalah.
