@@ -1,7 +1,8 @@
 import "../settings.js";
 import fs from "fs";
 import path from "path";
-import { compressMessage } from "../lib/function.js";
+import { compressMessageAsync } from "../lib/function.js";
+import { serialisasiJson } from "../lib/db-serializer.js";
 
 const isSslEnabled = (name, url) => {
 	const opt = global?.database?.options;
@@ -107,18 +108,7 @@ class MongoDB {
 		if ((!this.conn || this.conn.readyState !== 1) && !this.isConnecting) {
 			await this.connect();
 		}
-		const safeData = JSON.stringify(data, (key, value) => {
-			if (typeof value === "object" && value !== null && value._id) {
-				return undefined;
-			}
-			if (typeof value === "bigint") {
-				return value.toString();
-			}
-			if ((this.name === "store" || this.name === "bot_store") && key === "array" && Array.isArray(value)) {
-				return value.map((m) => (typeof m === "object" ? compressMessage(m) : m));
-			}
-			return value;
-		});
+		const safeData = await serialisasiJson(data, { isStore: this.name === "store" || this.name === "bot_store", kompres: compressMessageAsync, keluarkanId: true });
 		await this._model.findOneAndUpdate({}, { data: safeData }, { upsert: true, returnDocument: "after", setDefaultsOnInsert: true });
 	};
 }
@@ -222,14 +212,7 @@ class SqlDB {
 		if (!this.queryClient && !this.isConnecting) await this.connect();
 		if (!this.queryClient) return;
 
-		const safeData = JSON.stringify(data, (key, value) => {
-			if (typeof value === "object" && value !== null && value._id) return undefined;
-			if (typeof value === "bigint") return value.toString();
-			if ((this.name === "store" || this.name === "bot_store") && key === "array" && Array.isArray(value)) {
-				return value.map((m) => (typeof m === "object" ? compressMessage(m) : m));
-			}
-			return value;
-		});
+		const safeData = await serialisasiJson(data, { isStore: this.name === "store" || this.name === "bot_store", kompres: compressMessageAsync, keluarkanId: true });
 
 		try {
 			if (this.dialect === "mysql") {
@@ -381,15 +364,8 @@ class JsonDB {
 			}
 			if (Object.keys(this.data).length > 0) {
 				const isStore = this.name === "store" || this.name === "bot_store";
-				const safeData = JSON.stringify(this.data, (key, value) => {
-					if (typeof value === "bigint") {
-						return value.toString();
-					}
-					if (isStore && key === "array" && Array.isArray(value)) {
-						return value.map((m) => (typeof m === "object" ? compressMessage(m) : m));
-					}
-					return value;
-				});
+				const safeData = await serialisasiJson(this.data, { isStore, kompres: compressMessageAsync });
+				if (safeData === this._lastSafeData) return;
 				const tmpFile = `${this.file}.tmp.${Date.now()}.${Math.random().toString(36).slice(2, 7)}`;
 				await fs.promises.writeFile(tmpFile, safeData, "utf-8");
 				let renamed = false;
@@ -406,6 +382,7 @@ class JsonDB {
 					await fs.promises.copyFile(tmpFile, this.file);
 					await fs.promises.unlink(tmpFile).catch(() => {});
 				}
+				this._lastSafeData = safeData;
 			}
 		} catch (e) {
 			console.error("❌ Write Database failed: ", e);
