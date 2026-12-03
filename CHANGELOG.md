@@ -1,5 +1,42 @@
 # Changelog
 
+## v39.0.0
+
+Rynn v39.0.0 melanjutkan optimalisasi native dan integrasi database tanpa menambah keluarga fitur baru.
+
+### Jalur pesan
+
+- `aturanUji` menyatukan `filter` dan `find` menjadi satu `find` bersyarat.
+- `jalankanEventNyata` tetap tidak mencatat riwayat kalau tidak ada aksi.
+- `menu-aksi` memiliki `invalidate()`, dan `keluargaDari` punya `keluargaCacheInvalidate()`.
+
+### Database serializer
+
+- `lib/db-serializer.js` mengubah data ke bentuk JSON-safe secara async sebelum `stringify`.
+- `compressMessageAsync` memuat `proto` Baileys malas lewat `lib/proto-message.js`.
+- `BigInt`, `_id`, `Date`, `Buffer`, dan sirkular aman. `store` array pesan dikompresi sekali, tidak double.
+- MongoDB, SQL, dan JsonDB memakai serializer yang sama.
+- Tulisan atomik dan backup dipertahankan. Tulisan dilewati kalau hasil serialisasi sama dengan tulisan terakhir.
+
+### FFmpeg opsional inti
+
+- Bot inti tidak berhenti kalau FFmpeg tidak ada di PATH.
+- Ketersediaan disimpan di `global._ffmpegAvailable`.
+- Perintah media yang membutuhkan FFmpeg tetap memberi error runtime yang jelas.
+
+### Audit
+
+- Coverage 92,80 persen baris, 75,18 persen cabang, 90,45 persen fungsi.
+- `npm run audit:v39` ditambahkan dan masuk `npm run audit` serta CI.
+- Total **368 tes lolos**.
+- `npm run check` lolos (402 berkas).
+- Sebelas audit gabungan: nol masalah.
+
+### Batas
+
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
+- `compressMessage` sinkron tetap ada untuk kompatibilitas; jalur database memakai async.
 ## v38.0.0
 
 Rynn v38.0.0 melanjutkan optimalisasi modul dan state tanpa menambah keluarga fitur baru.

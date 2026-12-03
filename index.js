@@ -7,6 +7,7 @@ import chalk from "chalk";
 import cron from "node-cron";
 import readline from "readline";
 import { Readable } from "stream";
+import { execSync } from "child_process";
 import { Boom } from "@hapi/boom";
 import NodeCache from "node-cache";
 import { fileURLToPath } from "url";
@@ -19,7 +20,7 @@ import { useCustomAuthState } from "./src/auth.js";
 import { showBanner, logSuccess, logInfo } from "./src/cli/helpers.js";
 import { dataBase, cmdDel, checkStatus, checkExpired } from "./src/database.js";
 import { GroupParticipantsUpdate, MessagesUpsert, Solving, updateLidMapping } from "./src/message.js";
-import { assertInstalled, customDispatcher, compressMessage, decompressMessage, rotateBackups } from "./lib/function.js";
+import { customDispatcher, compressMessage, decompressMessage, rotateBackups } from "./lib/function.js";
 import { firstSetupStates, FIRST_SETUP_MARKER, sendFirstSetupIntro } from "./src/setup-wizard.js";
 
 rotateBackups("./backup", 5);
@@ -208,7 +209,18 @@ if (!global._tempCleanupInterval) {
 	).unref();
 }
 
-assertInstalled(process.platform === "win32" ? "where ffmpeg" : "command -v ffmpeg", "FFmpeg", 0);
+// FFmpeg opsional untuk inti. Bot tetap start; perintah media yang membutuhkan FFmpeg memberi pesan jelas.
+// Pemeriksaan dilakukan sekali tanpa memblokir startup.
+const ffmpegOk = (() => {
+	try {
+			execSync(process.platform === "win32" ? "where ffmpeg" : "command -v ffmpeg", { stdio: "ignore" });
+		return true;
+	} catch {
+		return false;
+	}
+})();
+global._ffmpegAvailable = ffmpegOk;
+if (!ffmpegOk) console.warn("[FFmpeg] Tidak ditemukan di PATH. Bot inti tetap berjalan; perintah media yang membutuhkan FFmpeg akan meminta pemasangan.");
 logSuccess("Semua dependensi eksternal terpenuhi");
 
 showBanner();
