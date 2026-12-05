@@ -1,5 +1,42 @@
 # Changelog
 
+## v40.0.0
+
+Rynn v40.0.0 menambah 126 perintah baru dalam 15 keluarga aksi. Semua masuk 14 kategori baku tanpa dependency baru.
+
+### Fitur baru
+
+- **EDUKASI.** Konversi satuan (suhu, panjang, berat, volume, luas, waktu, data, kecepatan), utilitas tanggal (pekan, hari kerja, umur, cuti, bulan), matematika (trig, log, peluang, kombinatori, statistik, korelasi, regresi), fisika, kimia, gizi, transformasi teks lanjutan, dan dua aksi sejarah dari dataset existing.
+- **Kuis dataset.** Keluarga `kuisdata` menebak planet, unsur, suku, wayang, fauna, flora, kuliner, wisata, provinsi, dan bahasa dari data yang sudah ada. Jawaban benar memberi poin lewat helper hadiah terpusat.
+- **EKONOMI.** Simulator keuangan (bunga majemuk, dana darurat, pensiun, zakat, KPR, tabungan) dan simulasi warung (buka, stok, beli, jual, laporan, upgrade, tutup).
+- **MEDIA.** Efek gambar lokal dengan Jimp: mirror, putar, potong, blur, tajam, kontras, saturasi, vignette, border, pixelate.
+- **KEAMANAN.** Alat sandi: buat, cek kekuatan, frasa, pola, token acak, dan tips.
+- **KOMUNITAS.** Klub: buat, gabung, keluar, papan, acara, catatan, anggota, bubarkan.
+- **GRUP.** Voting: buat, pilih, hasil, tutup, ulang, papan.
+- **UMUM.** Catatan pribadi: tambah, lihat, cari, tag, hapus, ekspor.
+- **STATISTIK.** Statistik pribadi: ringkas, perintah, game, waktu, banding, grafik.
+
+### Integrasi
+
+- `lib/v40/hadiah.js` menjadi satu pintu pemberian poin dan uang untuk semua fitur baru, dengan batas harian.
+- `lib/v40/kuis-data.js` membaca dataset lewat `lib/data-state.js`, bukan menyalin data.
+- 15 keluarga baru muncul satu entri di menu dan menerima aksi spasi lewat router v36.
+
+### Perbaikan
+- Router aksi kini memakai indeks O(1) dan semua aksi v40 terpetakan.
+- State kuis baru berbatas 20 ruang dan kedaluwarsa 15 menit, ikut sweeper.
+
+### Audit
+- 30 tes unit baru di `test/v40.test.js`. Total **398 tes lolos**.
+- `npm run check` lolos (423 berkas).
+- Coverage: 93,00 persen baris, 75,44 persen cabang, 90,60 persen fungsi.
+- Audit router: 2122 case, 907 perintah menu, nol duplikat.
+- Sebelas audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
+- Simulasi kesehatan, keuangan, dan zakat adalah estimasi, bukan nasihat profesional.
 ## v39.0.0
 
 Rynn v39.0.0 melanjutkan optimalisasi native dan integrasi database tanpa menambah keluarga fitur baru.

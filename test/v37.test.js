@@ -75,5 +75,5 @@ test("tidak ada pola lama pada jalur panas", () => {
 test("audit native tersedia", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:native"]);
-	assert.equal(daftarAksiDasar().length, 117);
+	assert.equal(daftarAksiDasar().length, 133);
 });

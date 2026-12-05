@@ -2,7 +2,7 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 901 perintah dalam 14 kategori.
+Total 907 perintah dalam 14 kategori.
 
 ## AI
 
@@ -58,14 +58,6 @@ Total 901 perintah dalam 14 kategori.
 | `.tanyakomunitas` | `.tanyakomunitas` | semua | 0 |
 | `.dialogpendek` | `.dialogpendek` | semua | 0 |
 | `.rangkumpelajaran` | `.rangkumpelajaran` | semua | 0 |
-| `.teksrapi` | `.teksrapi` | semua | 0 |
-| `.teksbalik` | `.teksbalik` | semua | 0 |
-| `.teksulang` | `.teksulang` | semua | 0 |
-| `.tekspotong` | `.tekspotong` | semua | 0 |
-| `.teksbersih` | `.teksbersih` | semua | 0 |
-| `.teksheksa` | `.teksheksa` | semua | 0 |
-| `.teksdariheksa` | `.teksdariheksa` | semua | 0 |
-| `.teksbanding` | `.teksbanding` | semua | 0 |
 | `.wallpaperteks` | `.wallpaperteks` | semua | 0 |
 | `.ownerringkas` | `.ownerringkas` | owner | 0 |
 | `.memoripeta` | `.memoripeta` | owner | 0 |
@@ -140,6 +132,13 @@ Total 901 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.kuisdata` | `.kuisdata` | semua | 0 |
+| `.satuan` | `.satuan` | semua | 0 |
+| `.tanggal` | `.tanggal` | semua | 0 |
+| `.matematika` | `.matematika` | semua | 0 |
+| `.fisika` | `.fisika` | semua | 0 |
+| `.kimia` | `.kimia` | semua | 0 |
+| `.gizi` | `.gizi` | semua | 0 |
 | `.hitung` | `.hitung` | semua | 0 |
 | `.matriks` | `.matriks` | semua | 0 |
 | `.vektor` | `.vektor` | semua | 0 |
@@ -260,6 +259,8 @@ Total 901 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.keuangan` | `.keuangan` | semua | 0 |
+| `.warung` | `.warung` | semua | 0 |
 | `.saldo` | `.saldo` | semua | 0 |
 | `.inventaris` | `.inventaris` | semua | 0 |
 | `.avatar` | `.avatar` | semua | 0 |
@@ -285,7 +286,6 @@ Total 901 perintah dalam 14 kategori.
 | `.investasi` | `.investasi` | semua | 0 |
 | `.deposito` | `.deposito` | semua | 0 |
 | `.asuransi` | `.asuransi` | semua | 0 |
-| `.keuangannilai` | `.keuangannilai` | semua | 0 |
 | `.transferterjadwal` | `.transferterjadwal` | semua | 0 |
 | `.bantuangrup` | `.bantuangrup` | semua | 0 |
 | `.pasarsimulasi` | `.pasarsimulasi` | semua | 0 |
@@ -451,6 +451,7 @@ Total 901 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.voting` | `.voting` | semua | 0 |
 | `.react` | `.react` | semua | 0 |
 | `.tagme` | `.tagme` | semua | 0 |
 | `.presensi` | `.presensi` | grup | 0 |
@@ -529,6 +530,7 @@ Total 901 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.sandi` | `.sandi` | semua | 0 |
 | `.aksesdaftar` | `.aksesdaftar` | semua | 0 |
 | `.aksescek` | `.aksescek` | semua | 0 |
 | `.aksesatur` | `.aksesatur` | owner | 0 |
@@ -594,6 +596,7 @@ Total 901 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.klub` | `.klub` | semua | 0 |
 | `.quest` | `.quest` | semua | 0 |
 | `.keputusan` | `.keputusan` | admin | 0 |
 | `.apresiasi` | `.apresiasi` | semua | 0 |
@@ -652,6 +655,7 @@ Total 901 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.efek` | `.efek` | semua | 0 |
 | `.ytinfo` | `.ytinfo` | semua | 0 |
 | `.ytdaftarformat` | `.ytdaftarformat` | semua | 0 |
 | `.uploadinfo` | `.uploadinfo` | semua | 0 |
@@ -845,6 +849,7 @@ Total 901 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.statistikku` | `.statistikku` | semua | 0 |
 | `.prestasi` | `.prestasi` | semua | 0 |
 | `.laporan` | `.laporan` | semua | 0 |
 | `.leaderboard` | `.leaderboard` | semua | 0 |
@@ -909,6 +914,7 @@ Total 901 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.catatan` | `.catatan` | semua | 0 |
 | `.allmenu` | `.allmenu` | semua | 0 |
 | `.negara` | `.negara` | semua | 0 |
 | `.ibukota` | `.ibukota` | semua | 0 |
