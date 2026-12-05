@@ -1,4 +1,5 @@
 ╭─┴❍「 *UMUM* 」❍
+│${setv} ${prefix}catatan|
 │${setv} ${prefix}allmenu|
 │${setv} ${prefix}negara|
 │${setv} ${prefix}ibukota|
@@ -106,6 +107,7 @@
 │${setv} ${prefix}bothentikan|
 │${setv} ${prefix}botjadwal|
 ╭─┴❍「 *GRUP* 」❍
+│${setv} ${prefix}voting|
 │${setv} ${prefix}react|
 │${setv} ${prefix}tagme|
 │${setv} ${prefix}presensi|
@@ -181,6 +183,8 @@
 │${setv} ${prefix}grupkartu|
 │${setv} ${prefix}gruppi|
 ╭─┴❍「 *EKONOMI* 」❍
+│${setv} ${prefix}keuangan|
+│${setv} ${prefix}warung|
 │${setv} ${prefix}saldo|
 │${setv} ${prefix}inventaris|
 │${setv} ${prefix}avatar|
@@ -206,7 +210,6 @@
 │${setv} ${prefix}investasi|
 │${setv} ${prefix}deposito|
 │${setv} ${prefix}asuransi|
-│${setv} ${prefix}keuangannilai|
 │${setv} ${prefix}transferterjadwal|
 │${setv} ${prefix}bantuangrup|
 │${setv} ${prefix}pasarsimulasi|
@@ -374,6 +377,13 @@
 │${setv} ${prefix}team|<game> <pemain>
 │${setv} ${prefix}pair|
 ╭─┴❍「 *EDUKASI* 」❍
+│${setv} ${prefix}kuisdata|
+│${setv} ${prefix}satuan|
+│${setv} ${prefix}tanggal|
+│${setv} ${prefix}matematika|
+│${setv} ${prefix}fisika|
+│${setv} ${prefix}kimia|
+│${setv} ${prefix}gizi|
 │${setv} ${prefix}hitung|
 │${setv} ${prefix}matriks|
 │${setv} ${prefix}vektor|
@@ -559,14 +569,6 @@
 │${setv} ${prefix}tanyakomunitas|
 │${setv} ${prefix}dialogpendek|
 │${setv} ${prefix}rangkumpelajaran|
-│${setv} ${prefix}teksrapi|
-│${setv} ${prefix}teksbalik|
-│${setv} ${prefix}teksulang|
-│${setv} ${prefix}tekspotong|
-│${setv} ${prefix}teksbersih|
-│${setv} ${prefix}teksheksa|
-│${setv} ${prefix}teksdariheksa|
-│${setv} ${prefix}teksbanding|
 │${setv} ${prefix}wallpaperteks|
 │${setv} ${prefix}ownerringkas|
 │${setv} ${prefix}memoripeta|
@@ -586,6 +588,7 @@
 │${setv} ${prefix}hitung|
 │${setv} ${prefix}urlcode|
 ╭─┴❍「 *MEDIA* 」❍
+│${setv} ${prefix}efek|
 │${setv} ${prefix}ytinfo|
 │${setv} ${prefix}ytdaftarformat|
 │${setv} ${prefix}uploadinfo|
@@ -686,6 +689,7 @@
 │${setv} ${prefix}searchmenu|
 │${setv} ${prefix}stalkermenu|
 ╭─┴❍「 *KOMUNITAS* 」❍
+│${setv} ${prefix}klub|
 │${setv} ${prefix}quest|
 │${setv} ${prefix}agenda|
 │${setv} ${prefix}tugas|
@@ -748,6 +752,7 @@
 │${setv} ${prefix}komunitas|
 │${setv} ${prefix}setbio|
 ╭─┴❍「 *STATISTIK* 」❍
+│${setv} ${prefix}statistikku|
 │${setv} ${prefix}data|
 │${setv} ${prefix}hitung|
 │${setv} ${prefix}matriks|
@@ -779,6 +784,7 @@
 │${setv} ${prefix}progres|
 │${setv} ${prefix}diagnosa|
 ╭─┴❍「 *KEAMANAN* 」❍
+│${setv} ${prefix}sandi|
 │${setv} ${prefix}aksesdaftar|
 │${setv} ${prefix}aksescek|
 │${setv} ${prefix}aksesatur|
@@ -930,14 +936,16 @@
 │${setv} ${prefix}restore|
 │${setv} ${prefix}maintenance|
 ╭─┴❍「 *UMUM* 」❍
+│${setv} ${prefix}catatan|
 │${setv} ${prefix}pengingat
 │${setv} ${prefix}favorit
 │${setv} ${prefix}identitas
 │${setv} ${prefix}gelar
 ╭─┴❍「 *GAME* 」❍
+│${setv} ${prefix}kuisdata|
+│${setv} ${prefix}tebak|
 │${setv} ${prefix}acak
 │${setv} ${prefix}tebakangka
-│${setv} ${prefix}tebak
 │${setv} ${prefix}tebakwarna
 │${setv} ${prefix}puzzleangkabuat
 │${setv} ${prefix}puzzlekatabuat
@@ -946,6 +954,8 @@
 │${setv} ${prefix}pet|
 │${setv} ${prefix}wordlespec
 ╭─┴❍「 *EKONOMI* 」❍
+│${setv} ${prefix}keuangan|
+│${setv} ${prefix}warung|
 │${setv} ${prefix}asuransi
 │${setv} ${prefix}pajak
 │${setv} ${prefix}lelang
@@ -953,6 +963,7 @@
 │${setv} ${prefix}tokoh|
 │${setv} ${prefix}koperasi
 ╭─┴❍「 *KEAMANAN* 」❍
+│${setv} ${prefix}sandi|
 │${setv} ${prefix}poli
 │${setv} ${prefix}kunciaplikasi
 │${setv} ${prefix}daftarkunci
@@ -960,6 +971,7 @@
 │${setv} ${prefix}kuncisementara
 │${setv} ${prefix}pemulihan
 ╭─┴❍「 *STATISTIK* 」❍
+│${setv} ${prefix}statistikku|
 │${setv} ${prefix}progres
 │${setv} ${prefix}belajar
 │${setv} ${prefix}bahasaharian32
@@ -967,7 +979,6 @@
 │${setv} ${prefix}lapormingguan32
 │${setv} ${prefix}laporbulanan32
 │${setv} ${prefix}laporekspor32
-│${setv} ${prefix}progres|
 │${setv} ${prefix}cari
 ╭─┴❍「 *TURNAMEN* 」❍
 │${setv} ${prefix}skor
@@ -976,27 +987,32 @@
 │${setv} ${prefix}ligatransfer
 │${setv} ${prefix}ligajuara
 ╭─┴❍「 *EKONOMI* 」❍
+│${setv} ${prefix}keuangan|
+│${setv} ${prefix}warung|
 │${setv} ${prefix}ekonomi
 │${setv} ${prefix}tokoh|
 ╭─┴❍「 *KOMUNITAS* 」❍
+│${setv} ${prefix}klub|
 │${setv} ${prefix}komunitas|
-│${setv} ${prefix}komunitas
 ╭─┴❍「 *MEDIA* 」❍
+│${setv} ${prefix}efek|
 │${setv} ${prefix}media
 ╭─┴❍「 *OWNER* 」❍
 │${setv} ${prefix}sistem
 ╭─┴❍「 *AI* 」❍
 │${setv} ${prefix}asisten
 ╭─┴❍「 *STATISTIK* 」❍
+│${setv} ${prefix}statistikku|
 │${setv} ${prefix}progres|
 │${setv} ${prefix}data
 ╭─┴❍「 *GAME* 」❍
+│${setv} ${prefix}kuisdata|
+│${setv} ${prefix}tebak|
 │${setv} ${prefix}arcadedaftar
 │${setv} ${prefix}ulartanggamulai
 │${setv} ${prefix}ulartanggalempar
 │${setv} ${prefix}memorymulai
 │${setv} ${prefix}memorypilih
-│${setv} ${prefix}tebak
 │${setv} ${prefix}arcadeskor
 │${setv} ${prefix}teki
 │${setv} ${prefix}pet|
@@ -1012,5 +1028,6 @@
 ╭─┴❍「 *OWNER* 」❍
 │${setv} ${prefix}sistem
 ╭─┴❍「 *STATISTIK* 」❍
+│${setv} ${prefix}statistikku|
 │${setv} ${prefix}statistik
 │${setv} ${prefix}progres|
