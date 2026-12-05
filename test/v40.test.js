@@ -18,7 +18,7 @@ test("v40 terdaftar", () => {
 	for (const base of ["satuan", "tanggal", "matematika", "fisika", "kimia", "gizi", "kuisdata", "keuangan", "warung", "efek", "sandi", "klub", "voting", "catatan", "statistikku"]) {
 		assert.ok(nama.includes(base), base);
 	}
-	assert.equal(jumlahCase(), 2122);
+	assert.equal(jumlahCase(), 2270);
 	assert.equal(statusV40().length, 17);
 });
 
@@ -36,7 +36,7 @@ test("konversi satuan", () => {
 	assert.match(satuan.jalankan("satuan", ""), /Aksi/);
 	assert.match(satuan.jalankan("satuanberat", "1 kg xyz"), /tidak dikenal/);
 	assert.match(satuan.jalankan("satuanberat", "abc kg g"), /angka/);
-	assert.equal(satuan.daftarSatuan().length, 8);
+	assert.equal(satuan.daftarSatuan().length, 11);
 });
 
 test("tanggal", () => {
@@ -184,7 +184,7 @@ test("efek gambar lokal", async () => {
 	assert.ok(Buffer.isBuffer(hasil3.buffer));
 	assert.match((await efek.jalankan("efekmirror", "", null)).teks, /gambar/);
 	assert.match(efek.petunjuk(), /Aksi/);
-	assert.equal(efek.daftarEfek().length, 10);
+	assert.equal(efek.daftarEfek().length, 18);
 });
 
 test("alat sandi", () => {
