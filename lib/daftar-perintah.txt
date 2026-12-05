@@ -1,4 +1,5 @@
 ╭─┴❍「 *UMUM* 」❍
+│${setv} ${prefix}kontak|
 │${setv} ${prefix}catatan|
 │${setv} ${prefix}allmenu|
 │${setv} ${prefix}negara|
@@ -107,6 +108,7 @@
 │${setv} ${prefix}bothentikan|
 │${setv} ${prefix}botjadwal|
 ╭─┴❍「 *GRUP* 」❍
+│${setv} ${prefix}kas|
 │${setv} ${prefix}voting|
 │${setv} ${prefix}react|
 │${setv} ${prefix}tagme|
@@ -183,6 +185,9 @@
 │${setv} ${prefix}grupkartu|
 │${setv} ${prefix}gruppi|
 ╭─┴❍「 *EKONOMI* 」❍
+│${setv} ${prefix}saham|
+│${setv} ${prefix}pasar|
+│${setv} ${prefix}kredit|
 │${setv} ${prefix}keuangan|
 │${setv} ${prefix}warung|
 │${setv} ${prefix}saldo|
@@ -212,12 +217,10 @@
 │${setv} ${prefix}asuransi|
 │${setv} ${prefix}transferterjadwal|
 │${setv} ${prefix}bantuangrup|
-│${setv} ${prefix}pasarsimulasi|
 │${setv} ${prefix}sisaanggaran|
 │${setv} ${prefix}topdompet|
 │${setv} ${prefix}rekening|
 │${setv} ${prefix}arisan|
-│${setv} ${prefix}kreditskor|
 │${setv} ${prefix}pajak|
 │${setv} ${prefix}grafikpengeluaran|
 │${setv} ${prefix}pendapatanharian|
@@ -227,7 +230,6 @@
 │${setv} ${prefix}dividen|
 │${setv} ${prefix}obligasi|
 │${setv} ${prefix}emassimulasi|
-│${setv} ${prefix}sahamsimulasi|
 │${setv} ${prefix}kurssimulasi|
 │${setv} ${prefix}inflasisimulasi|
 │${setv} ${prefix}warisansimulasi|
@@ -377,6 +379,12 @@
 │${setv} ${prefix}team|<game> <pemain>
 │${setv} ${prefix}pair|
 ╭─┴❍「 *EDUKASI* 」❍
+│${setv} ${prefix}kodewarna|
+│${setv} ${prefix}logika|
+│${setv} ${prefix}angkabasis|
+│${setv} ${prefix}distribusi|
+│${setv} ${prefix}algoritma|
+│${setv} ${prefix}kuiscepat|
 │${setv} ${prefix}kuisdata|
 │${setv} ${prefix}satuan|
 │${setv} ${prefix}tanggal|
@@ -508,6 +516,7 @@
 │${setv} ${prefix}slug|
 │${setv} ${prefix}base64|
 ╭─┴❍「 *AI* 」❍
+│${setv} ${prefix}prompt|
 │${setv} ${prefix}peribahasa|
 │${setv} ${prefix}pantun|
 │${setv} ${prefix}puisi|
@@ -588,6 +597,7 @@
 │${setv} ${prefix}hitung|
 │${setv} ${prefix}urlcode|
 ╭─┴❍「 *MEDIA* 」❍
+│${setv} ${prefix}palet|
 │${setv} ${prefix}efek|
 │${setv} ${prefix}ytinfo|
 │${setv} ${prefix}ytdaftarformat|
@@ -659,6 +669,7 @@
 │${setv} ${prefix}downloadmenu|
 │${setv} ${prefix}animemenu|
 ╭─┴❍「 *PENCARIAN* 」❍
+│${setv} ${prefix}carikata|
 │${setv} ${prefix}gunung|
 │${setv} ${prefix}danau|
 │${setv} ${prefix}pulau|
@@ -689,6 +700,8 @@
 │${setv} ${prefix}searchmenu|
 │${setv} ${prefix}stalkermenu|
 ╭─┴❍「 *KOMUNITAS* 」❍
+│${setv} ${prefix}forum|
+│${setv} ${prefix}tantangan|
 │${setv} ${prefix}klub|
 │${setv} ${prefix}quest|
 │${setv} ${prefix}agenda|
@@ -752,6 +765,7 @@
 │${setv} ${prefix}komunitas|
 │${setv} ${prefix}setbio|
 ╭─┴❍「 *STATISTIK* 」❍
+│${setv} ${prefix}bagan|
 │${setv} ${prefix}statistikku|
 │${setv} ${prefix}data|
 │${setv} ${prefix}hitung|
@@ -784,6 +798,9 @@
 │${setv} ${prefix}progres|
 │${setv} ${prefix}diagnosa|
 ╭─┴❍「 *KEAMANAN* 」❍
+│${setv} ${prefix}sidik|
+│${setv} ${prefix}totp|
+│${setv} ${prefix}enkripsi|
 │${setv} ${prefix}sandi|
 │${setv} ${prefix}aksesdaftar|
 │${setv} ${prefix}aksescek|

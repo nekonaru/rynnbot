@@ -1,5 +1,41 @@
 # Changelog
 
+## v41.0.0
+
+Rynn v41.0.0 menambah 148 case baru dalam 20 keluarga aksi. Semua masuk 14 kategori baku tanpa dependency baru.
+
+### Fitur baru
+
+- **EDUKASI.** `kodewarna`, `logika` (tabel kebenaran dengan parser), `angkabasis`, `distribusi`, `algoritma`, dan `kuiscepat`.
+- **PENCARIAN.** `carikata`, pencarian kata di grid 10x10 dengan skor.
+- **EKONOMI.** `saham`, `pasar`, dan `kredit` sebagai simulasi dengan harga deterministik harian.
+- **MEDIA.** `palet`, serta delapan efek gambar baru pada `.efek` (invert, sepia, grayscale, posterize, normalize, fisheye, opacity, fade).
+- **KEAMANAN.** `sidik` (md5 sampai hmac), `totp` (RFC 6238), dan `enkripsi` (AES-256-GCM dengan scrypt).
+- **KOMUNITAS.** `forum` dan `tantangan`.
+- **GRUP.** `kas` bersama.
+- **UMUM.** `kontak`.
+- **AI.** `prompt` pribadi dengan templat bawaan.
+- **STATISTIK.** `bagan` teks: batang, garis, lingkar, banding, sparkline.
+- **Keluarga lama.** Fisika (ohm, optik, lensa, momentum, usaha, gravitasi), satuan (sudut, energi, tekanan), matematika (pecahan campuran, pembulatan, rata-rata, modus dan median), kuisdata (negara, kota, lagu, bayi, mata uang).
+
+### Integrasi
+
+- `kuisdata` membaca dataset existing lewat `lib/data-state.js`.
+- Hadiah poin dan uang memakai helper terpusat dengan batas harian.
+- 20 keluarga baru satu entri di menu, aksi lewat spasi.
+- State baru berbatas dan memakai TTL yang sama.
+
+### Audit
+- 25 tes unit baru di `test/v41.test.js`. Total **423 tes lolos**.
+- `npm run check` lolos (445 berkas).
+- Coverage: 93,18 persen baris, 75,27 persen cabang, 90,57 persen fungsi.
+- Audit router: 2270 case, 924 perintah menu, nol duplikat.
+- Sebelas audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
+- Saham, pasar, kredit, gizi, dan keuangan adalah simulasi, bukan nasihat profesional.
 ## v40.0.0
 
 Rynn v40.0.0 menambah 126 perintah baru dalam 15 keluarga aksi. Semua masuk 14 kategori baku tanpa dependency baru.
