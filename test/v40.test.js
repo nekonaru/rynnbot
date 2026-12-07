@@ -18,7 +18,7 @@ test("v40 terdaftar", () => {
 	for (const base of ["satuan", "tanggal", "matematika", "fisika", "kimia", "gizi", "kuisdata", "keuangan", "warung", "efek", "sandi", "klub", "voting", "catatan", "statistikku"]) {
 		assert.ok(nama.includes(base), base);
 	}
-	assert.equal(jumlahCase(), 2280);
+	assert.equal(jumlahCase(), 2281);
 	assert.equal(statusV40().length, 17);
 });
 

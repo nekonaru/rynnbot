@@ -353,6 +353,8 @@ async function startRynnBot() {
 		if (!global._dbInterval) {
 			global._dbInterval = setInterval(
 				async () => {
+					// Bot diam tidak menulis apa pun. Pengingat dan dashboard menulis sendiri.
+					if (Date.now() - (global._aktivitasV43 || 0) > 5 * 60 * 1000) return;
 					if (global.db) await database.write(global.db, { debounce: true, delay: 2000, maxWait: 10000 });
 					if (global.store) await storeDB.write(global.store, { debounce: true, delay: 2000, maxWait: 10000 });
 				},

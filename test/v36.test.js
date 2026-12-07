@@ -17,7 +17,7 @@ test("case dasar keluarga terpasang", () => {
 	const daftar = daftarCommandV2();
 	const cases = new Set(daftar.map((e) => e.command));
 	for (const d of daftarAksiDasar()) assert.equal(cases.has(d), true, d);
-	assert.equal(jumlahCase(), 2280);
+	assert.equal(jumlahCase(), 2281);
 });
 
 test("petunjuk keluarga tanpa aksi", () => {

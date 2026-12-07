@@ -30,5 +30,5 @@ test("perintah v34 terdaftar", () => {
 	const nama = "ringanaktif ringanmati ringanstatus sistemmetadata sistemawal statistikperintah34 statistikukuran statistikmemori".split(/\s+/);
 	assert.equal(nama.length, 8);
 	assert.equal(nama.every((n) => daftar.some((e) => e.command === n)), true);
-	assert.equal(jumlahCase(), 2280);
+	assert.equal(jumlahCase(), 2281);
 });
