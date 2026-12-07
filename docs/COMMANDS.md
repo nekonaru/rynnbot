@@ -2,12 +2,13 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 907 perintah dalam 14 kategori.
+Total 924 perintah dalam 14 kategori.
 
 ## AI
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.prompt` | `.prompt` | semua | 0 |
 | `.terjemahcepat` | `.terjemahcepat` | semua | 0 |
 | `.ailaporandompet` | `.ailaporandompet` | semua | 0 |
 | `.aipet` | `.aipet` | semua | 0 |
@@ -132,6 +133,12 @@ Total 907 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.kodewarna` | `.kodewarna` | semua | 0 |
+| `.logika` | `.logika` | semua | 0 |
+| `.angkabasis` | `.angkabasis` | semua | 0 |
+| `.distribusi` | `.distribusi` | semua | 0 |
+| `.algoritma` | `.algoritma` | semua | 0 |
+| `.kuiscepat` | `.kuiscepat` | semua | 0 |
 | `.kuisdata` | `.kuisdata` | semua | 0 |
 | `.satuan` | `.satuan` | semua | 0 |
 | `.tanggal` | `.tanggal` | semua | 0 |
@@ -259,6 +266,9 @@ Total 907 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.saham` | `.saham` | semua | 0 |
+| `.pasar` | `.pasar` | semua | 0 |
+| `.kredit` | `.kredit` | semua | 0 |
 | `.keuangan` | `.keuangan` | semua | 0 |
 | `.warung` | `.warung` | semua | 0 |
 | `.saldo` | `.saldo` | semua | 0 |
@@ -288,12 +298,10 @@ Total 907 perintah dalam 14 kategori.
 | `.asuransi` | `.asuransi` | semua | 0 |
 | `.transferterjadwal` | `.transferterjadwal` | semua | 0 |
 | `.bantuangrup` | `.bantuangrup` | semua | 0 |
-| `.pasarsimulasi` | `.pasarsimulasi` | semua | 0 |
 | `.sisaanggaran` | `.sisaanggaran` | semua | 0 |
 | `.topdompet` | `.topdompet` | semua | 0 |
 | `.rekening` | `.rekening` | semua | 0 |
 | `.arisan` | `.arisan` | admin | 0 |
-| `.kreditskor` | `.kreditskor` | semua | 0 |
 | `.pajak` | `.pajak` | semua | 0 |
 | `.grafikpengeluaran` | `.grafikpengeluaran` | semua | 0 |
 | `.pendapatanharian` | `.pendapatanharian` | semua | 0 |
@@ -303,7 +311,6 @@ Total 907 perintah dalam 14 kategori.
 | `.dividen` | `.dividen` | semua | 0 |
 | `.obligasi` | `.obligasi` | semua | 0 |
 | `.emassimulasi` | `.emassimulasi` | semua | 0 |
-| `.sahamsimulasi` | `.sahamsimulasi` | semua | 0 |
 | `.kurssimulasi` | `.kurssimulasi` | semua | 0 |
 | `.inflasisimulasi` | `.inflasisimulasi` | semua | 0 |
 | `.warisansimulasi` | `.warisansimulasi` | semua | 0 |
@@ -451,6 +458,7 @@ Total 907 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.kas` | `.kas` | semua | 0 |
 | `.voting` | `.voting` | semua | 0 |
 | `.react` | `.react` | semua | 0 |
 | `.tagme` | `.tagme` | semua | 0 |
@@ -530,6 +538,9 @@ Total 907 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.sidik` | `.sidik` | semua | 0 |
+| `.totp` | `.totp` | semua | 0 |
+| `.enkripsi` | `.enkripsi` | semua | 0 |
 | `.sandi` | `.sandi` | semua | 0 |
 | `.aksesdaftar` | `.aksesdaftar` | semua | 0 |
 | `.aksescek` | `.aksescek` | semua | 0 |
@@ -596,6 +607,8 @@ Total 907 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.forum` | `.forum` | semua | 0 |
+| `.tantangan` | `.tantangan` | semua | 0 |
 | `.klub` | `.klub` | semua | 0 |
 | `.quest` | `.quest` | semua | 0 |
 | `.keputusan` | `.keputusan` | admin | 0 |
@@ -655,6 +668,7 @@ Total 907 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.palet` | `.palet` | semua | 0 |
 | `.efek` | `.efek` | semua | 0 |
 | `.ytinfo` | `.ytinfo` | semua | 0 |
 | `.ytdaftarformat` | `.ytdaftarformat` | semua | 0 |
@@ -819,6 +833,7 @@ Total 907 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.carikata` | `.carikata` | semua | 0 |
 | `.kota` | `.kota` | semua | 0 |
 | `.bahasadaerah` | `.bahasadaerah` | semua | 0 |
 | `.sains` | `.sains` | semua | 0 |
@@ -849,6 +864,7 @@ Total 907 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.bagan` | `.bagan` | semua | 0 |
 | `.statistikku` | `.statistikku` | semua | 0 |
 | `.prestasi` | `.prestasi` | semua | 0 |
 | `.laporan` | `.laporan` | semua | 0 |
@@ -914,6 +930,7 @@ Total 907 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.kontak` | `.kontak` | semua | 0 |
 | `.catatan` | `.catatan` | semua | 0 |
 | `.allmenu` | `.allmenu` | semua | 0 |
 | `.negara` | `.negara` | semua | 0 |
