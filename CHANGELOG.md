@@ -1,5 +1,33 @@
 # Changelog
 
+## v42.0.0
+
+Rynn v42.0.0 adalah putaran audit, optimalisasi, dan integrasi mendalam tanpa keluarga fitur baru.
+
+### Integrasi
+
+- `peringkat` menjadi papan peringkat terpadu: poin, uang, kuis, tebak, klub, saham, pasar, tantangan, warung.
+- Peringkat saham dan pasar memakai fungsi harga dari modul v41, bukan rumus salinan.
+- `statistikku` kini menampilkan klub, jenis saham, catatan, skor kuis cepat, dan skor cari kata.
+- `audit:integrasi` memastikan modul saling terhubung, tidak ada siklus impor, dan game memakai helper hadiah.
+
+### Optimalisasi
+
+- Cache registry dibuang otomatis saat menu, metadata, atau deskripsi berubah, jadi hot reload DEV dan `metadata:gen` langsung terlihat.
+- Kolom pencarian perintah dihitung sekali saat registry dibangun, bukan tiga `toLowerCase` per pencarian.
+- Aset `settings.js` (thumbnail dan fake.pdf) dibaca saat pertama dipakai. `fake.pdf` yang hilang tidak lagi menghentikan startup.
+
+### Audit
+- 7 tes unit baru di `test/v42.test.js`. Total **430 tes lolos**.
+- `npm run check` lolos (449 berkas).
+- Coverage: 93,18 persen baris, 75,22 persen cabang, 90,53 persen fungsi.
+- Audit router: 2280 case, 925 perintah menu, nol duplikat.
+- Dua belas audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
+- Peringkat hanya membaca data yang sudah ada, tidak menulis state.
 ## v41.0.0
 
 Rynn v41.0.0 menambah 148 case baru dalam 20 keluarga aksi. Semua masuk 14 kategori baku tanpa dependency baru.

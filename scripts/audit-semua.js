@@ -14,6 +14,7 @@ const daftar = [
 	"audit:menu-keluarga",
 	"audit:native",
 	"audit:v39",
+	"audit:integrasi",
 ];
 
 const hasil = [];

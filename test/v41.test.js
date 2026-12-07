@@ -22,7 +22,7 @@ test("v41 terdaftar", () => {
 	assert.equal(statusV41().length, 20);
 	const nama = new Set(daftarCommandV2().map((e) => e.command));
 	for (const n of statusV41()) assert.ok(nama.has(n), n);
-	assert.equal(jumlahCase(), 2270);
+	assert.equal(jumlahCase(), 2280);
 });
 
 test("router aksi spasi v41", () => {

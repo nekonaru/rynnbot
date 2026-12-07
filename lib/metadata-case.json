@@ -1,6 +1,6 @@
 {
 	"versi": 35,
-	"jumlah": 2270,
+	"jumlah": 2280,
 	"meta": {
 		"shutdown": {
 			"alias": [
@@ -16979,6 +16979,156 @@
 				"bagangaris",
 				"baganlingkar",
 				"baganbanding"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"peringkat": {
+			"alias": [
+				"peringkatpoin",
+				"peringkatuang",
+				"peringkatkuis",
+				"peringkattebak",
+				"peringkatklub",
+				"peringkatsaham",
+				"peringkatpasar",
+				"peringkattantangan",
+				"peringkatwarung"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"peringkatpoin": {
+			"alias": [
+				"peringkat",
+				"peringkatuang",
+				"peringkatkuis",
+				"peringkattebak",
+				"peringkatklub",
+				"peringkatsaham",
+				"peringkatpasar",
+				"peringkattantangan",
+				"peringkatwarung"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"peringkatuang": {
+			"alias": [
+				"peringkat",
+				"peringkatpoin",
+				"peringkatkuis",
+				"peringkattebak",
+				"peringkatklub",
+				"peringkatsaham",
+				"peringkatpasar",
+				"peringkattantangan",
+				"peringkatwarung"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"peringkatkuis": {
+			"alias": [
+				"peringkat",
+				"peringkatpoin",
+				"peringkatuang",
+				"peringkattebak",
+				"peringkatklub",
+				"peringkatsaham",
+				"peringkatpasar",
+				"peringkattantangan",
+				"peringkatwarung"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"peringkattebak": {
+			"alias": [
+				"peringkat",
+				"peringkatpoin",
+				"peringkatuang",
+				"peringkatkuis",
+				"peringkatklub",
+				"peringkatsaham",
+				"peringkatpasar",
+				"peringkattantangan",
+				"peringkatwarung"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"peringkatklub": {
+			"alias": [
+				"peringkat",
+				"peringkatpoin",
+				"peringkatuang",
+				"peringkatkuis",
+				"peringkattebak",
+				"peringkatsaham",
+				"peringkatpasar",
+				"peringkattantangan",
+				"peringkatwarung"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"peringkatsaham": {
+			"alias": [
+				"peringkat",
+				"peringkatpoin",
+				"peringkatuang",
+				"peringkatkuis",
+				"peringkattebak",
+				"peringkatklub",
+				"peringkatpasar",
+				"peringkattantangan",
+				"peringkatwarung"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"peringkatpasar": {
+			"alias": [
+				"peringkat",
+				"peringkatpoin",
+				"peringkatuang",
+				"peringkatkuis",
+				"peringkattebak",
+				"peringkatklub",
+				"peringkatsaham",
+				"peringkattantangan",
+				"peringkatwarung"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"peringkattantangan": {
+			"alias": [
+				"peringkat",
+				"peringkatpoin",
+				"peringkatuang",
+				"peringkatkuis",
+				"peringkattebak",
+				"peringkatklub",
+				"peringkatsaham",
+				"peringkatpasar",
+				"peringkatwarung"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"peringkatwarung": {
+			"alias": [
+				"peringkat",
+				"peringkatpoin",
+				"peringkatuang",
+				"peringkatkuis",
+				"peringkattebak",
+				"peringkatklub",
+				"peringkatsaham",
+				"peringkatpasar",
+				"peringkattantangan"
 			],
 			"role": "semua",
 			"biayaLimit": 0

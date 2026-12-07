@@ -232,5 +232,5 @@ test("perintah v26 terdaftar di kategori baku", () => {
 	const entri = nama.map((n) => daftar.find((e) => e.command === n));
 	assert.equal(entri.filter(Boolean).length, 66);
 	assert.equal(entri.every((e) => e && (baku.has(e.kategori) || e.hidden)), true);
-	assert.equal(jumlahCase(), 2270);
+	assert.equal(jumlahCase(), 2280);
 });
