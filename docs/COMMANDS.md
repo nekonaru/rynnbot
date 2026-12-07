@@ -2,7 +2,7 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 924 perintah dalam 14 kategori.
+Total 925 perintah dalam 14 kategori.
 
 ## AI
 
@@ -864,6 +864,7 @@ Total 924 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.peringkat` | `.peringkat` | semua | 0 |
 | `.bagan` | `.bagan` | semua | 0 |
 | `.statistikku` | `.statistikku` | semua | 0 |
 | `.prestasi` | `.prestasi` | semua | 0 |

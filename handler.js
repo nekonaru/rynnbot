@@ -20299,6 +20299,21 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				}
 				break;
 
+			case "peringkat":
+			case "peringkatpoin":
+			case "peringkatuang":
+			case "peringkatkuis":
+			case "peringkattebak":
+			case "peringkatklub":
+			case "peringkatsaham":
+			case "peringkatpasar":
+			case "peringkattantangan":
+			case "peringkatwarung":
+				{
+					return m.reply((await ambilModul(42)).peringkat.jalankan(command, text));
+				}
+				break;
+
 			case "bantuan":
 			case "commandinfo":
 				{

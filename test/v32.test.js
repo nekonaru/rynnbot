@@ -212,5 +212,5 @@ test("perintah v32 terdaftar", () => {
 	const nama = "progreslihat progresrincian progrestarget progreshadiah progresklaim progrespapan progresriwayat progresstatistik skorgabungan skorsumber skorpapantepadu skormusim32 ligaklasemen ligajadwal ligatransfer ligajuara belajarjalur32 belajarmateri32 belajarkuis32 belajarnilai32 belajarsertifikat32 kartustatistik32 kartulanju bahasaharian32 ekonomiringkas ekonomiarus ekonomiproyek ekonomiutang ekonomiasuransi ekonomipajak ekonomikoperasi ekonomirekap komunitaspapan komunitasanggota komunitasreputasi komunitasproyek komunitassurvei komunitasapresiasi komunitasaturan komunitasstatistik32 mediapapan mediaalbum mediastiker32 mediafavorit32 mediakartu32 mediaanimasi32 mediakonversi mediastatistik32 sistemgambaran sistemkesehatan sistemmodul sistemstate sistemantrean sistemotomasi sistembackup sistemlaporan asistenringkas asistensaran asistenrencana asistencatat asistenpengingat asistenpersona asistenkuota asistenriwayat laporharian32 lapormingguan32 laporbulanan32 laporekspor32 carisemua cariperintah32 caridata32 cariaksi".split(/\s+/);
 	assert.equal(nama.length, 72);
 	assert.equal(nama.every((n) => daftar.some((e) => e.command === n)), true);
-	assert.equal(jumlahCase(), 2270);
+	assert.equal(jumlahCase(), 2280);
 });

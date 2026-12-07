@@ -69,19 +69,27 @@ global.listv = ["•", "◦", "▸", "◆", "✦", "»", "›", "·", "+", "=", 
 // Thumbnail bersifat opsional: kalau src/media/rynn.png tidak ada, bot tetap jalan.
 // Path relatif terhadap direktori proyek (bukan cwd), agar bot tetap bisa
 // dijalankan lewat "node /path/rynnbot/index.js" dari folder mana pun.
-let thumbnail = null;
-const thumbnailPath = path.join(__dirname, "src", "media", "rynn.png");
-try {
-	thumbnail = fs.readFileSync(thumbnailPath);
-} catch {
-	console.warn("[WARNING] src/media/rynn.png not found. Quoted messages will be sent without a thumbnail image.");
-}
+// Aset dibaca saat pertama dipakai, bukan saat import, agar startup tidak menunggu I/O.
+let _thumbnail;
+let _docs;
+const bacaAset = (berkas, cadangan) => {
+	try {
+		return fs.readFileSync(path.join(__dirname, berkas));
+	} catch {
+		console.warn("[WARNING] " + berkas + " tidak ditemukan. Fitur terkait memakai nilai cadangan.");
+		return cadangan;
+	}
+};
 
 global.fake = {
 	anonim: "https://telegra.ph/file/95670d63378f7f4210f03.png",
 	thumbnailUrl: "https://raw.githubusercontent.com/nekonaru/rynnbot/main/src/media/rynn.png",
-	thumbnail,
-	docs: fs.readFileSync("./src/media/fake.pdf"),
+	get thumbnail() {
+		return (_thumbnail ??= bacaAset("src/media/rynn.png", null));
+	},
+	get docs() {
+		return (_docs ??= bacaAset("src/media/fake.pdf", Buffer.alloc(0)));
+	},
 	listfakedocs: ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.openxmlformats-officedocument.presentationml.presentation", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/pdf"],
 };
 

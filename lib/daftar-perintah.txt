@@ -765,6 +765,7 @@
 │${setv} ${prefix}komunitas|
 │${setv} ${prefix}setbio|
 ╭─┴❍「 *STATISTIK* 」❍
+│${setv} ${prefix}peringkat|
 │${setv} ${prefix}bagan|
 │${setv} ${prefix}statistikku|
 │${setv} ${prefix}data|
@@ -988,6 +989,7 @@
 │${setv} ${prefix}kuncisementara
 │${setv} ${prefix}pemulihan
 ╭─┴❍「 *STATISTIK* 」❍
+│${setv} ${prefix}peringkat|
 │${setv} ${prefix}statistikku|
 │${setv} ${prefix}progres
 │${setv} ${prefix}belajar
@@ -1019,6 +1021,7 @@
 ╭─┴❍「 *AI* 」❍
 │${setv} ${prefix}asisten
 ╭─┴❍「 *STATISTIK* 」❍
+│${setv} ${prefix}peringkat|
 │${setv} ${prefix}statistikku|
 │${setv} ${prefix}progres|
 │${setv} ${prefix}data
@@ -1045,6 +1048,7 @@
 ╭─┴❍「 *OWNER* 」❍
 │${setv} ${prefix}sistem
 ╭─┴❍「 *STATISTIK* 」❍
+│${setv} ${prefix}peringkat|
 │${setv} ${prefix}statistikku|
 │${setv} ${prefix}statistik
 │${setv} ${prefix}progres|
