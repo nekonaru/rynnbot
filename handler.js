@@ -404,6 +404,7 @@ const datasetV16 = (nama) => ({
 }[String(nama || "").toLowerCase()] || []);
 
 const sock = async (sock, m, store) => {
+	global._aktivitasV43 = Date.now();
 	pasangSweeperState({ globalObj: global, dbObj: global.db });
 	await siapkanData();
 	let ownerNumber = global.owner || [];
@@ -20308,6 +20309,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "peringkatsaham":
 			case "peringkatpasar":
 			case "peringkattantangan":
+			case "peringkathadiah":
 			case "peringkatwarung":
 				{
 					return m.reply((await ambilModul(42)).peringkat.jalankan(command, text));

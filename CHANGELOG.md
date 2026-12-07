@@ -1,5 +1,35 @@
 # Changelog
 
+## v43.0.0
+
+Rynn v43.0.0 adalah putaran audit anomali dan integrasi aktivitas tanpa keluarga fitur baru.
+
+### Integrasi
+
+- Helper hadiah mencatat `aktivitasV43` per pengguna, maksimal 20 entri.
+- `statistikku ringkas` menampilkan jumlah aktivitas hadiah.
+- `peringkat hadiah` merangking perolehan hadiah hari ini dari semua fitur yang memakai helper yang sama.
+
+### Optimalisasi
+
+- Cache keluarga perintah dibatasi 2000 entri, sehingga perintah acak dari pengguna tidak menumbuhkan memori tanpa henti.
+- `checkStatus` memakai cache Set per array premium, dengan invalidasi saat panjang array berubah.
+- Penulisan database berkala dilewati saat bot diam lima menit atau lebih. Pengingat dan dashboard tetap menulis sendiri.
+
+### Audit
+
+- `npm run audit:anomali` ditambahkan: cache berbatas, penanda aktivitas, interval unref, dan semua ruang state berbatas.
+- Fuzz test deterministik menjalankan 15 modul murni dengan input acak, memastikan tidak ada exception, `NaN`, `undefined`, atau `[object Object]`.
+- 6 tes unit baru di `test/v43.test.js`. Total **436 tes lolos**.
+- `npm run check` lolos (451 berkas).
+- Coverage: 92,04 persen baris, 75,95 persen cabang, 90,38 persen fungsi.
+- Audit router: 2281 case, 925 perintah menu, nol duplikat.
+- Tiga belas audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
+- Cache status mengandalkan perubahan panjang array, sama seperti pola tambah dan hapus yang dipakai.
 ## v42.0.0
 
 Rynn v42.0.0 adalah putaran audit, optimalisasi, dan integrasi mendalam tanpa keluarga fitur baru.

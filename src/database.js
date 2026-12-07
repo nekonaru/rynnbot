@@ -499,7 +499,23 @@ const getExpired = (id, _dir) => _dir.find((a) => a.id === id || a.url === id)?.
 
 const getStatus = (id, _dir) => _dir.find((a) => a.id === id || a.url === id);
 
-const checkStatus = (id, _dir) => _dir.some((a) => a.id === id || a.url === id);
+// Cache keanggotaan per array. Dibuang saat panjang array berubah, yaitu pola
+// tambah, hapus, dan kedaluwarsa yang dipakai di modul ini.
+const _statusCache = new WeakMap();
+const checkStatus = (id, _dir) => {
+	if (!Array.isArray(_dir)) return false;
+	let c = _statusCache.get(_dir);
+	if (!c || c.panjang !== _dir.length) {
+		const set = new Set();
+		for (const a of _dir) {
+			if (a?.id) set.add(a.id);
+			if (a?.url) set.add(a.url);
+		}
+		c = { panjang: _dir.length, set };
+		_statusCache.set(_dir, c);
+	}
+	return c.set.has(id);
+};
 
 const getAllExpired = (_dir) => _dir.map((a) => a.id);
 

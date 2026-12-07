@@ -1,6 +1,6 @@
 {
 	"versi": 35,
-	"jumlah": 2280,
+	"jumlah": 2281,
 	"meta": {
 		"shutdown": {
 			"alias": [
@@ -16993,6 +16993,7 @@
 				"peringkatsaham",
 				"peringkatpasar",
 				"peringkattantangan",
+				"peringkathadiah",
 				"peringkatwarung"
 			],
 			"role": "semua",
@@ -17008,6 +17009,7 @@
 				"peringkatsaham",
 				"peringkatpasar",
 				"peringkattantangan",
+				"peringkathadiah",
 				"peringkatwarung"
 			],
 			"role": "semua",
@@ -17023,6 +17025,7 @@
 				"peringkatsaham",
 				"peringkatpasar",
 				"peringkattantangan",
+				"peringkathadiah",
 				"peringkatwarung"
 			],
 			"role": "semua",
@@ -17038,6 +17041,7 @@
 				"peringkatsaham",
 				"peringkatpasar",
 				"peringkattantangan",
+				"peringkathadiah",
 				"peringkatwarung"
 			],
 			"role": "semua",
@@ -17053,6 +17057,7 @@
 				"peringkatsaham",
 				"peringkatpasar",
 				"peringkattantangan",
+				"peringkathadiah",
 				"peringkatwarung"
 			],
 			"role": "semua",
@@ -17068,6 +17073,7 @@
 				"peringkatsaham",
 				"peringkatpasar",
 				"peringkattantangan",
+				"peringkathadiah",
 				"peringkatwarung"
 			],
 			"role": "semua",
@@ -17083,6 +17089,7 @@
 				"peringkatklub",
 				"peringkatpasar",
 				"peringkattantangan",
+				"peringkathadiah",
 				"peringkatwarung"
 			],
 			"role": "semua",
@@ -17098,6 +17105,7 @@
 				"peringkatklub",
 				"peringkatsaham",
 				"peringkattantangan",
+				"peringkathadiah",
 				"peringkatwarung"
 			],
 			"role": "semua",
@@ -17113,6 +17121,23 @@
 				"peringkatklub",
 				"peringkatsaham",
 				"peringkatpasar",
+				"peringkathadiah",
+				"peringkatwarung"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"peringkathadiah": {
+			"alias": [
+				"peringkat",
+				"peringkatpoin",
+				"peringkatuang",
+				"peringkatkuis",
+				"peringkattebak",
+				"peringkatklub",
+				"peringkatsaham",
+				"peringkatpasar",
+				"peringkattantangan",
 				"peringkatwarung"
 			],
 			"role": "semua",
@@ -17128,7 +17153,8 @@
 				"peringkatklub",
 				"peringkatsaham",
 				"peringkatpasar",
-				"peringkattantangan"
+				"peringkattantangan",
+				"peringkathadiah"
 			],
 			"role": "semua",
 			"biayaLimit": 0
