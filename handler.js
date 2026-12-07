@@ -3542,6 +3542,9 @@ Select Bot Settings:
 							menfesTimeouts.delete(m.sender);
 							menfesTimeouts.delete(tujuan);
 						}, 600000);
+						// Timer lama harus dibatalkan, bukan hanya dihapus dari peta.
+						if (menfesTimeouts.has(m.sender)) clearTimeout(menfesTimeouts.get(m.sender));
+						if (menfesTimeouts.has(tujuan)) clearTimeout(menfesTimeouts.get(tujuan));
 						menfesTimeouts.set(m.sender, timeout);
 						menfesTimeouts.set(tujuan, timeout);
 						sock.sendMessage(tujuan, {
@@ -20310,6 +20313,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "peringkatpasar":
 			case "peringkattantangan":
 			case "peringkathadiah":
+			case "peringkataktivitas":
 			case "peringkatwarung":
 				{
 					return m.reply((await ambilModul(42)).peringkat.jalankan(command, text));

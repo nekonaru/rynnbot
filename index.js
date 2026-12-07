@@ -766,8 +766,8 @@ async function startRynnBot() {
 					}
 				}
 			}
-		}, 60000);
-	}, msUntilNext);
+		}, 60000).unref?.();
+	}, msUntilNext).unref?.();
 
 	if (!setupServer && database && sock && process.env.DASHBOARD_ENABLED === "true") {
 		setupServer = await setupDashboard(database, storeDB, sock);

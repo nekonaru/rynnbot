@@ -1,5 +1,31 @@
 # Changelog
 
+## v44.0.0
+
+Rynn v44.0.0 adalah putaran audit lingkungan dan integrasi aktivitas lanjutan tanpa keluarga fitur baru.
+
+### Integrasi
+
+- `peringkat aktivitas` merangking pengguna dari catatan aktivitas hadiah terpusat.
+- `statistikku ringkas` menampilkan sisa kredit simulasi.
+
+### Perbaikan
+
+- Timer sesi menfes lama dibatalkan dengan `clearTimeout` sebelum diganti. Sebelumnya timer lama masih menyala dan bisa menghapus sesi baru.
+- Timer jadwal sholat dan interval-nya kini di-unref.
+
+### Audit
+
+- `npm run audit:lingkungan` ditambahkan: semua interval unref, listener sinyal tunggal, store berbatas, timer menfes dibatalkan, cache berbatas, dan tidak ada watcher tanpa `RYNN_DEV`.
+- 5 tes unit baru di `test/v44.test.js`. Total **441 tes lolos**.
+- `npm run check` lolos (453 berkas).
+- Coverage: 91,95 persen baris, 75,91 persen cabang, 90,36 persen fungsi.
+- Audit router: 2282 case, 925 perintah menu, nol duplikat.
+- Empat belas audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
 ## v43.0.0
 
 Rynn v43.0.0 adalah putaran audit anomali dan integrasi aktivitas tanpa keluarga fitur baru.
