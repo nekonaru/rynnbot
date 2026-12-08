@@ -16,8 +16,9 @@ if (!/get thumbnail\(\)/.test(settings) || !/get docs\(\)/.test(settings)) masal
 if (/docs: fs\.readFileSync/.test(settings)) masalah.push("fake.pdf masih dibaca saat import");
 
 const peringkat = fs.readFileSync("lib/v42/peringkat.js", "utf8");
-if (!/import \{ hargaSaham \} from "\.\.\/v41\/saham\.js";/.test(peringkat)) masalah.push("peringkat saham tidak memakai modul v41");
-if (!/import \{ hargaBarang \} from "\.\.\/v41\/pasar\.js";/.test(peringkat)) masalah.push("peringkat pasar tidak memakai modul v41");
+if (!/from "\.\.\/kekayaan\.js"/.test(peringkat)) masalah.push("peringkat tidak memakai rumus kekayaan terpadu");
+const kekayaan = fs.readFileSync("lib/kekayaan.js", "utf8");
+if (!/hargaSaham/.test(kekayaan) || !/hargaBarang/.test(kekayaan)) masalah.push("kekayaan tidak memakai harga modul v41");
 if (/Math\.random\(\).*harga/.test(peringkat)) masalah.push("peringkat membuat harga sendiri");
 
 const stat = fs.readFileSync("lib/v40/statistikku.js", "utf8");
