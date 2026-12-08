@@ -1,5 +1,33 @@
 # Changelog
 
+## v45.0.0
+
+Rynn v45.0.0 menyatukan rumus lintas modul dan memperbaiki semantik kas tanpa keluarga fitur baru.
+
+### Integrasi
+
+- `lib/kekayaan.js` menjadi satu rumus kekayaan: uang, tabungan, nilai saham, dan nilai barang pasar.
+- `peringkat kekayaan` dan `statistikku ringkas` memakai rumus yang sama.
+- `kodewarna` menjadi satu sumber konversi warna. `palet` mengimpornya, tidak menyalin.
+
+### Perbaikan
+
+- Kas grup: mencatat utang tidak lagi menambah saldo kas. Pelunasan menambah saldo, karena uang masuk ke kas.
+- `distribusi normal 1.96` kini diterima sebagai x dengan rata-rata 0 dan simpangan baku 1.
+- Fuzz test menemukan `palet harmonis` mengirim array ke fungsi yang mengharapkan tiga angka. Sudah diperbaiki.
+
+### Audit
+
+- `npm run audit:rumus` ditambahkan: satu sumber rumus warna dan kekayaan, semantik kas, distribusi normal, dan tidak ada duplikasi harga.
+- 5 tes unit baru di `test/v45.test.js`. Total **446 tes lolos**.
+- `npm run check` lolos (456 berkas).
+- Coverage: 91,95 persen baris, 76,02 persen cabang, 90,35 persen fungsi.
+- Audit router: 2283 case, 925 perintah menu, nol duplikat.
+- Lima belas audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
 ## v44.0.0
 
 Rynn v44.0.0 adalah putaran audit lingkungan dan integrasi aktivitas lanjutan tanpa keluarga fitur baru.

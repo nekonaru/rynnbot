@@ -22,7 +22,7 @@ test("v41 terdaftar", () => {
 	assert.equal(statusV41().length, 20);
 	const nama = new Set(daftarCommandV2().map((e) => e.command));
 	for (const n of statusV41()) assert.ok(nama.has(n), n);
-	assert.equal(jumlahCase(), 2282);
+	assert.equal(jumlahCase(), 2283);
 });
 
 test("router aksi spasi v41", () => {
@@ -231,7 +231,7 @@ test("kas grup", () => {
 	const chat = "g";
 	assert.match(kas.jalankan("kasbuka", "", { db, chat, sender: A }), /dibuka/);
 	assert.match(kas.jalankan("kascatat", "masuk 50000 iuran", { db, chat, sender: A }), /Saldo: 50\.000/);
-	assert.match(kas.jalankan("kasutang", `${B} 20000`, { db, chat, sender: A }), /Saldo: 70\.000/);
+	assert.match(kas.jalankan("kasutang", `${B} 20000`, { db, chat, sender: A }), /Saldo kas tetap 50\.000/);
 	assert.match(kas.jalankan("kaslunas", `${B}`, { db, chat, sender: A }), /Lunas 20\.000/);
 	assert.match(kas.jalankan("kasrekap", "", { db, chat, sender: A }), /Rekap Kas/);
 	assert.match(kas.jalankan("kascatat", "keluar 999999 x", { db, chat, sender: A }), /tidak cukup/);

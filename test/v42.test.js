@@ -34,7 +34,7 @@ function fixture() {
 
 test("v42 terdaftar", () => {
 	assert.deepEqual(statusV42(), ["peringkat"]);
-	assert.equal(jumlahCase(), 2282);
+	assert.equal(jumlahCase(), 2283);
 });
 
 test("peringkat dasar dan semua aksi", () => {
