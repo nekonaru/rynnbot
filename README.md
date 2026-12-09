@@ -66,6 +66,7 @@ Berbasis Hitori Bot karya [Nazedev](https://github.com/nazedev/hitori), yang dir
 | Menu & Umum | **Fitur baru v31** | Pengingat, generator, mini game, favorit, identitas, asuransi, lelang, dan keamanan |
 | Menu & Umum | **Integrasi v32** | Progres, skor, belajar, ekonomi, komunitas, media, sistem, asisten, dan laporan |
 | Menu & Umum | **Game Data Edukasi v33** | Arcade, teka-teki, kuis, flashcard, dan audit data |
+| Menu & Umum | **Fitur besar v50** | 100 aksi baru: musik, astronomi, kalkulus, dev, subnet, SQL, XML, fokus, perjalanan, zip |
 | Menu & Umum | **Fuzz v49** | Fuzz v48, integrasi statistik properti, cache ensiklopedia |
 | Menu & Umum | **Fitur besar v48** | 123 aksi baru: himpunan, graf, petualangan, properti, PDF, gambar, ensiklopedia |
 | Menu & Umum | **Fitur besar v47** | 181 aksi baru: edukasi, puzzle, freelance, galang, mentor, piket, kebiasaan, jurnal, lokasi, kerangka, gaya |

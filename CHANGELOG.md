@@ -1,5 +1,45 @@
 # Changelog
 
+## v50.0.0
+
+Rynn v50.0.0 menambah 100 aksi baru dalam 15 keluarga baru dan memperluas keluarga lama. Semua masuk 14 kategori baku tanpa dependency baru.
+
+### Keluarga baru
+
+- **EDUKASI.** `musik`, `astronomi`, `kalkulus`, `ekspresi`.
+- **STATISTIK.** `analisis`.
+- **BOT.** `dev`, `subnet`, `http`, `mime`, `sql`, `xml`.
+- **UMUM.** `fokus` dan `perjalanan`.
+- **MEDIA.** `kompresi` (zlib) dan `zip` (unzipper).
+
+### Perluasan keluarga lama
+
+- **Gambar dan foto.** `gambar` grayscale dan flip, `foto` stiker dan kartun, `efek` emboss dan tepi, `ascii` gambar ke ASCII.
+- **Catur dan sudoku.** Analisis FEN, PGN, langkah legal, dan pemecah sudoku.
+- **Data.** `json` kunci, cari, ratakan. `csv` filter, sort, kolom. `markdown` tautan, gambar, tugas.
+- **Graf dan distribusi.** Derajat, komponen, siklus, MST. Geometri, eksponensial, seragam.
+- **Kartu.** Domino, capsa, qiuqiu.
+- **Lainnya.** `zodiak` shio, `kodewarna` ANSI, `pdf` daftar dan kode, `kuisdata` resep dan soal.
+
+### Integrasi
+
+- `kuisdata` resep dan soal memakai `lib/data-state.js` dan modul kuis yang sama.
+- Semua game memakai state berbatas dan hadiah terpusat bila memberi hadiah.
+- 15 keluarga baru satu entri menu dengan aksi spasi.
+
+### Audit
+
+- `npm run audit:v50` ditambahkan dan masuk `npm run audit` serta CI.
+- 18 tes unit baru di `test/v50.test.js`. Total **528 tes lolos**.
+- `npm run check` lolos (520 berkas).
+- Coverage: 92,32 persen baris, 75,04 persen cabang, 90,43 persen fungsi.
+- Audit router: 2734 case, 957 perintah menu, nol duplikat.
+- Sembilan belas audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
+- Tabel HTTP, MIME, dan teori musik hanya memuat nilai standar yang umum.
 ## v49.0.0
 
 Rynn v49.0.0 adalah putaran fuzz dan integrasi lintas modul tanpa keluarga fitur baru.

@@ -1,6 +1,6 @@
 {
 	"versi": 35,
-	"jumlah": 2619,
+	"jumlah": 2734,
 	"meta": {
 		"shutdown": {
 			"alias": [
@@ -20708,6 +20708,1106 @@
 				"diagnosamemori",
 				"diagnosacpu",
 				"diagnosadisk"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"musik": {
+			"alias": [
+				"musikakor",
+				"musiktangga",
+				"musiktranspose",
+				"musikfrekuensi",
+				"musikinterval",
+				"musikprogresi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"musikakor": {
+			"alias": [
+				"musik",
+				"musiktangga",
+				"musiktranspose",
+				"musikfrekuensi",
+				"musikinterval",
+				"musikprogresi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"musiktangga": {
+			"alias": [
+				"musik",
+				"musikakor",
+				"musiktranspose",
+				"musikfrekuensi",
+				"musikinterval",
+				"musikprogresi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"musiktranspose": {
+			"alias": [
+				"musik",
+				"musikakor",
+				"musiktangga",
+				"musikfrekuensi",
+				"musikinterval",
+				"musikprogresi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"musikfrekuensi": {
+			"alias": [
+				"musik",
+				"musikakor",
+				"musiktangga",
+				"musiktranspose",
+				"musikinterval",
+				"musikprogresi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"musikinterval": {
+			"alias": [
+				"musik",
+				"musikakor",
+				"musiktangga",
+				"musiktranspose",
+				"musikfrekuensi",
+				"musikprogresi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"musikprogresi": {
+			"alias": [
+				"musik",
+				"musikakor",
+				"musiktangga",
+				"musiktranspose",
+				"musikfrekuensi",
+				"musikinterval"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"astronomi": {
+			"alias": [
+				"astronomiplanet",
+				"astronomifasebulan",
+				"astronomijarak",
+				"astronomibanding",
+				"astronomiacak"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"astronomiplanet": {
+			"alias": [
+				"astronomi",
+				"astronomifasebulan",
+				"astronomijarak",
+				"astronomibanding",
+				"astronomiacak"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"astronomifasebulan": {
+			"alias": [
+				"astronomi",
+				"astronomiplanet",
+				"astronomijarak",
+				"astronomibanding",
+				"astronomiacak"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"astronomijarak": {
+			"alias": [
+				"astronomi",
+				"astronomiplanet",
+				"astronomifasebulan",
+				"astronomibanding",
+				"astronomiacak"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"astronomibanding": {
+			"alias": [
+				"astronomi",
+				"astronomiplanet",
+				"astronomifasebulan",
+				"astronomijarak",
+				"astronomiacak"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"astronomiacak": {
+			"alias": [
+				"astronomi",
+				"astronomiplanet",
+				"astronomifasebulan",
+				"astronomijarak",
+				"astronomibanding"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kalkulus": {
+			"alias": [
+				"kalkuluslimit",
+				"kalkulusturunan",
+				"kalkulusintegral",
+				"kalkulusderet",
+				"kalkulusmaksimum"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kalkuluslimit": {
+			"alias": [
+				"kalkulus",
+				"kalkulusturunan",
+				"kalkulusintegral",
+				"kalkulusderet",
+				"kalkulusmaksimum"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kalkulusturunan": {
+			"alias": [
+				"kalkulus",
+				"kalkuluslimit",
+				"kalkulusintegral",
+				"kalkulusderet",
+				"kalkulusmaksimum"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kalkulusintegral": {
+			"alias": [
+				"kalkulus",
+				"kalkuluslimit",
+				"kalkulusturunan",
+				"kalkulusderet",
+				"kalkulusmaksimum"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kalkulusderet": {
+			"alias": [
+				"kalkulus",
+				"kalkuluslimit",
+				"kalkulusturunan",
+				"kalkulusintegral",
+				"kalkulusmaksimum"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kalkulusmaksimum": {
+			"alias": [
+				"kalkulus",
+				"kalkuluslimit",
+				"kalkulusturunan",
+				"kalkulusintegral",
+				"kalkulusderet"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"ekspresi": {
+			"alias": [
+				"ekspresihitung",
+				"ekspresivalidasi",
+				"ekspresifungsi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"ekspresihitung": {
+			"alias": [
+				"ekspresi",
+				"ekspresivalidasi",
+				"ekspresifungsi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"ekspresivalidasi": {
+			"alias": [
+				"ekspresi",
+				"ekspresihitung",
+				"ekspresifungsi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"ekspresifungsi": {
+			"alias": [
+				"ekspresi",
+				"ekspresihitung",
+				"ekspresivalidasi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"analisis": {
+			"alias": [
+				"analisisringkas",
+				"analisisoutlier",
+				"analisistren",
+				"analisismodus",
+				"analisissebaran"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"analisisringkas": {
+			"alias": [
+				"analisis",
+				"analisisoutlier",
+				"analisistren",
+				"analisismodus",
+				"analisissebaran"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"analisisoutlier": {
+			"alias": [
+				"analisis",
+				"analisisringkas",
+				"analisistren",
+				"analisismodus",
+				"analisissebaran"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"analisistren": {
+			"alias": [
+				"analisis",
+				"analisisringkas",
+				"analisisoutlier",
+				"analisismodus",
+				"analisissebaran"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"analisismodus": {
+			"alias": [
+				"analisis",
+				"analisisringkas",
+				"analisisoutlier",
+				"analisistren",
+				"analisissebaran"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"analisissebaran": {
+			"alias": [
+				"analisis",
+				"analisisringkas",
+				"analisisoutlier",
+				"analisistren",
+				"analisismodus"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"dev": {
+			"alias": [
+				"devdiff",
+				"devregex",
+				"devcron",
+				"devtimestamp",
+				"devjwt",
+				"devhexdump"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"devdiff": {
+			"alias": [
+				"dev",
+				"devregex",
+				"devcron",
+				"devtimestamp",
+				"devjwt",
+				"devhexdump"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"devregex": {
+			"alias": [
+				"dev",
+				"devdiff",
+				"devcron",
+				"devtimestamp",
+				"devjwt",
+				"devhexdump"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"devcron": {
+			"alias": [
+				"dev",
+				"devdiff",
+				"devregex",
+				"devtimestamp",
+				"devjwt",
+				"devhexdump"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"devtimestamp": {
+			"alias": [
+				"dev",
+				"devdiff",
+				"devregex",
+				"devcron",
+				"devjwt",
+				"devhexdump"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"devjwt": {
+			"alias": [
+				"dev",
+				"devdiff",
+				"devregex",
+				"devcron",
+				"devtimestamp",
+				"devhexdump"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"devhexdump": {
+			"alias": [
+				"dev",
+				"devdiff",
+				"devregex",
+				"devcron",
+				"devtimestamp",
+				"devjwt"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"subnet": {
+			"alias": [
+				"subnetcidr",
+				"subnetbagi",
+				"subnethost",
+				"subnetmask",
+				"subnetkelas"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"subnetcidr": {
+			"alias": [
+				"subnet",
+				"subnetbagi",
+				"subnethost",
+				"subnetmask",
+				"subnetkelas"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"subnetbagi": {
+			"alias": [
+				"subnet",
+				"subnetcidr",
+				"subnethost",
+				"subnetmask",
+				"subnetkelas"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"subnethost": {
+			"alias": [
+				"subnet",
+				"subnetcidr",
+				"subnetbagi",
+				"subnetmask",
+				"subnetkelas"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"subnetmask": {
+			"alias": [
+				"subnet",
+				"subnetcidr",
+				"subnetbagi",
+				"subnethost",
+				"subnetkelas"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"subnetkelas": {
+			"alias": [
+				"subnet",
+				"subnetcidr",
+				"subnetbagi",
+				"subnethost",
+				"subnetmask"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"http": {
+			"alias": [
+				"httpkode",
+				"httpkategori",
+				"httpdaftar"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"httpkode": {
+			"alias": [
+				"http",
+				"httpkategori",
+				"httpdaftar"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"httpkategori": {
+			"alias": [
+				"http",
+				"httpkode",
+				"httpdaftar"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"httpdaftar": {
+			"alias": [
+				"http",
+				"httpkode",
+				"httpkategori"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"mime": {
+			"alias": [
+				"mimecari",
+				"mimedaftar",
+				"mimeekstensi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"mimecari": {
+			"alias": [
+				"mime",
+				"mimedaftar",
+				"mimeekstensi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"mimedaftar": {
+			"alias": [
+				"mime",
+				"mimecari",
+				"mimeekstensi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"mimeekstensi": {
+			"alias": [
+				"mime",
+				"mimecari",
+				"mimedaftar"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sql": {
+			"alias": [
+				"sqlformat",
+				"sqlminify",
+				"sqltabel",
+				"sqlkolom"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sqlformat": {
+			"alias": [
+				"sql",
+				"sqlminify",
+				"sqltabel",
+				"sqlkolom"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sqlminify": {
+			"alias": [
+				"sql",
+				"sqlformat",
+				"sqltabel",
+				"sqlkolom"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sqltabel": {
+			"alias": [
+				"sql",
+				"sqlformat",
+				"sqlminify",
+				"sqlkolom"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sqlkolom": {
+			"alias": [
+				"sql",
+				"sqlformat",
+				"sqlminify",
+				"sqltabel"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"xml": {
+			"alias": [
+				"xmlformat",
+				"xmlminify",
+				"xmltag"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"xmlformat": {
+			"alias": [
+				"xml",
+				"xmlminify",
+				"xmltag"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"xmlminify": {
+			"alias": [
+				"xml",
+				"xmlformat",
+				"xmltag"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"xmltag": {
+			"alias": [
+				"xml",
+				"xmlformat",
+				"xmlminify"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fokus": {
+			"alias": [
+				"fokusmulai",
+				"fokusjeda",
+				"fokuslanjut",
+				"fokusstatus",
+				"fokusselesai"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fokusmulai": {
+			"alias": [
+				"fokus",
+				"fokusjeda",
+				"fokuslanjut",
+				"fokusstatus",
+				"fokusselesai"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fokusjeda": {
+			"alias": [
+				"fokus",
+				"fokusmulai",
+				"fokuslanjut",
+				"fokusstatus",
+				"fokusselesai"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fokuslanjut": {
+			"alias": [
+				"fokus",
+				"fokusmulai",
+				"fokusjeda",
+				"fokusstatus",
+				"fokusselesai"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fokusstatus": {
+			"alias": [
+				"fokus",
+				"fokusmulai",
+				"fokusjeda",
+				"fokuslanjut",
+				"fokusselesai"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fokusselesai": {
+			"alias": [
+				"fokus",
+				"fokusmulai",
+				"fokusjeda",
+				"fokuslanjut",
+				"fokusstatus"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"perjalanan": {
+			"alias": [
+				"perjalananrencana",
+				"perjalanananggaran",
+				"perjalananpacking",
+				"perjalanansimpan",
+				"perjalananlihat"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"perjalananrencana": {
+			"alias": [
+				"perjalanan",
+				"perjalanananggaran",
+				"perjalananpacking",
+				"perjalanansimpan",
+				"perjalananlihat"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"perjalanananggaran": {
+			"alias": [
+				"perjalanan",
+				"perjalananrencana",
+				"perjalananpacking",
+				"perjalanansimpan",
+				"perjalananlihat"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"perjalananpacking": {
+			"alias": [
+				"perjalanan",
+				"perjalananrencana",
+				"perjalanananggaran",
+				"perjalanansimpan",
+				"perjalananlihat"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"perjalanansimpan": {
+			"alias": [
+				"perjalanan",
+				"perjalananrencana",
+				"perjalanananggaran",
+				"perjalananpacking",
+				"perjalananlihat"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"perjalananlihat": {
+			"alias": [
+				"perjalanan",
+				"perjalananrencana",
+				"perjalanananggaran",
+				"perjalananpacking",
+				"perjalanansimpan"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kompresi": {
+			"alias": [
+				"kompresigzip",
+				"kompresigunzip",
+				"kompresiinfo"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kompresigzip": {
+			"alias": [
+				"kompresi",
+				"kompresigunzip",
+				"kompresiinfo"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kompresigunzip": {
+			"alias": [
+				"kompresi",
+				"kompresigzip",
+				"kompresiinfo"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kompresiinfo": {
+			"alias": [
+				"kompresi",
+				"kompresigzip",
+				"kompresigunzip"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"zip": {
+			"alias": [
+				"zipinfo",
+				"zipdaftar",
+				"zipekstrak"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"zipinfo": {
+			"alias": [
+				"zip",
+				"zipdaftar",
+				"zipekstrak"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"zipdaftar": {
+			"alias": [
+				"zip",
+				"zipinfo",
+				"zipekstrak"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"zipekstrak": {
+			"alias": [
+				"zip",
+				"zipinfo",
+				"zipdaftar"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"asciigambar": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sudokusolve": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"caturfen": {
+			"alias": [
+				"caturpgn",
+				"caturlangkah"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"caturpgn": {
+			"alias": [
+				"caturfen",
+				"caturlangkah"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"caturlangkah": {
+			"alias": [
+				"caturfen",
+				"caturpgn"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"zodiakshio": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kodewarnaansi": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kuisdataresep": {
+			"alias": [
+				"kuisdatasoal"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kuisdatasoal": {
+			"alias": [
+				"kuisdataresep"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"efekemboss": {
+			"alias": [
+				"efektepi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"efektepi": {
+			"alias": [
+				"efekemboss"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"gambargrayscale": {
+			"alias": [
+				"gambarflip"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"gambarflip": {
+			"alias": [
+				"gambargrayscale"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fotostiker": {
+			"alias": [
+				"fotokartun"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fotokartun": {
+			"alias": [
+				"fotostiker"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"pdfdaftar": {
+			"alias": [
+				"pdfkode"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"pdfkode": {
+			"alias": [
+				"pdfdaftar"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"csvfilter": {
+			"alias": [
+				"csvsort",
+				"csvkolom"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"csvsort": {
+			"alias": [
+				"csvfilter",
+				"csvkolom"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"csvkolom": {
+			"alias": [
+				"csvfilter",
+				"csvsort"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"markdowntautan": {
+			"alias": [
+				"markdowngambar",
+				"markdowntugas"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"markdowngambar": {
+			"alias": [
+				"markdowntautan",
+				"markdowntugas"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"markdowntugas": {
+			"alias": [
+				"markdowntautan",
+				"markdowngambar"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"jsonkunci": {
+			"alias": [
+				"jsoncari",
+				"jsonratakan"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"jsoncari": {
+			"alias": [
+				"jsonkunci",
+				"jsonratakan"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"jsonratakan": {
+			"alias": [
+				"jsonkunci",
+				"jsoncari"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"teorigrafderajat": {
+			"alias": [
+				"teorigrafkomponen",
+				"teorigrafsiklus",
+				"teorigrafmst"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"teorigrafkomponen": {
+			"alias": [
+				"teorigrafderajat",
+				"teorigrafsiklus",
+				"teorigrafmst"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"teorigrafsiklus": {
+			"alias": [
+				"teorigrafderajat",
+				"teorigrafkomponen",
+				"teorigrafmst"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"teorigrafmst": {
+			"alias": [
+				"teorigrafderajat",
+				"teorigrafkomponen",
+				"teorigrafsiklus"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"distribusigeometri": {
+			"alias": [
+				"distribusieksponensial",
+				"distribusiseragam"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"distribusieksponensial": {
+			"alias": [
+				"distribusigeometri",
+				"distribusiseragam"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"distribusiseragam": {
+			"alias": [
+				"distribusigeometri",
+				"distribusieksponensial"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kartudomino": {
+			"alias": [
+				"kartucapsa",
+				"kartuqiuqiu"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kartucapsa": {
+			"alias": [
+				"kartudomino",
+				"kartuqiuqiu"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kartuqiuqiu": {
+			"alias": [
+				"kartudomino",
+				"kartucapsa"
 			],
 			"role": "semua",
 			"biayaLimit": 0

@@ -1,4 +1,6 @@
 ╭─┴❍「 *UMUM* 」❍
+│${setv} ${prefix}fokus|
+│${setv} ${prefix}perjalanan|
 │${setv} ${prefix}silsilah|
 │${setv} ${prefix}wishlist|
 │${setv} ${prefix}kebiasaan|
@@ -69,6 +71,12 @@
 │${setv} ${prefix}ownermenu|
 │${setv} ${prefix}authormenu|
 ╭─┴❍「 *BOT* 」❍
+│${setv} ${prefix}dev|
+│${setv} ${prefix}subnet|
+│${setv} ${prefix}http|
+│${setv} ${prefix}mime|
+│${setv} ${prefix}sql|
+│${setv} ${prefix}xml|
 │${setv} ${prefix}antrean|
 │${setv} ${prefix}proses|
 │${setv} ${prefix}jalurcek|
@@ -381,6 +389,10 @@
 │${setv} ${prefix}team|<game> <pemain>
 │${setv} ${prefix}pair|
 ╭─┴❍「 *EDUKASI* 」❍
+│${setv} ${prefix}musik|
+│${setv} ${prefix}astronomi|
+│${setv} ${prefix}kalkulus|
+│${setv} ${prefix}ekspresi|
 │${setv} ${prefix}himpunan|
 │${setv} ${prefix}relasi|
 │${setv} ${prefix}teorigraf|
@@ -609,6 +621,8 @@
 │${setv} ${prefix}hitung|
 │${setv} ${prefix}urlcode|
 ╭─┴❍「 *MEDIA* 」❍
+│${setv} ${prefix}kompresi|
+│${setv} ${prefix}zip|
 │${setv} ${prefix}pdf|
 │${setv} ${prefix}gambar|
 │${setv} ${prefix}foto|
@@ -783,6 +797,7 @@
 │${setv} ${prefix}komunitas|
 │${setv} ${prefix}setbio|
 ╭─┴❍「 *STATISTIK* 」❍
+│${setv} ${prefix}analisis|
 │${setv} ${prefix}peringkat|
 │${setv} ${prefix}bagan|
 │${setv} ${prefix}statistikku|
