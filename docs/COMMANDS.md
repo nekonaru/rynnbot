@@ -2,7 +2,7 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 942 perintah dalam 14 kategori.
+Total 957 perintah dalam 14 kategori.
 
 ## AI
 
@@ -85,6 +85,12 @@ Total 942 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.dev` | `.dev` | semua | 0 |
+| `.subnet` | `.subnet` | semua | 0 |
+| `.http` | `.http` | semua | 0 |
+| `.mime` | `.mime` | semua | 0 |
+| `.sql` | `.sql` | semua | 0 |
+| `.xml` | `.xml` | semua | 0 |
 | `.antrean` | `.antrean` | semua | 0 |
 | `.proses` | `.proses` | semua | 0 |
 | `.jalurcek` | `.jalurcek` | semua | 0 |
@@ -127,6 +133,10 @@ Total 942 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.musik` | `.musik` | semua | 0 |
+| `.astronomi` | `.astronomi` | semua | 0 |
+| `.kalkulus` | `.kalkulus` | semua | 0 |
+| `.ekspresi` | `.ekspresi` | semua | 0 |
 | `.himpunan` | `.himpunan` | semua | 0 |
 | `.relasi` | `.relasi` | semua | 0 |
 | `.teorigraf` | `.teorigraf` | semua | 0 |
@@ -675,6 +685,8 @@ Total 942 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.kompresi` | `.kompresi` | semua | 0 |
+| `.zip` | `.zip` | semua | 0 |
 | `.pdf` | `.pdf` | semua | 0 |
 | `.gambar` | `.gambar` | semua | 0 |
 | `.foto` | `.foto` | semua | 0 |
@@ -876,6 +888,7 @@ Total 942 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.analisis` | `.analisis` | semua | 0 |
 | `.peringkat` | `.peringkat` | semua | 0 |
 | `.bagan` | `.bagan` | semua | 0 |
 | `.statistikku` | `.statistikku` | semua | 0 |
@@ -943,6 +956,8 @@ Total 942 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.fokus` | `.fokus` | semua | 0 |
+| `.perjalanan` | `.perjalanan` | semua | 0 |
 | `.silsilah` | `.silsilah` | semua | 0 |
 | `.wishlist` | `.wishlist` | semua | 0 |
 | `.kebiasaan` | `.kebiasaan` | semua | 0 |

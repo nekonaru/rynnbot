@@ -22,7 +22,7 @@ test("v41 terdaftar", () => {
 	assert.equal(statusV41().length, 20);
 	const nama = new Set(daftarCommandV2().map((e) => e.command));
 	for (const n of statusV41()) assert.ok(nama.has(n), n);
-	assert.equal(jumlahCase(), 2619);
+	assert.equal(jumlahCase(), 2734);
 });
 
 test("router aksi spasi v41", () => {
@@ -295,7 +295,7 @@ test("tambahan keluarga lama", async () => {
 
 test("kuisdata mencakup semua jenis", async () => {
 	const { buatSoal, cocokJawaban } = await import("../lib/v40/kuis-data.js");
-	assert.equal(JENIS_KUIS.length, 15);
+	assert.equal(JENIS_KUIS.length, 17);
 	for (const jenis of JENIS_KUIS) {
 		const soal = await buatSoal(jenis);
 		assert.ok(soal && soal.jawaban.length, jenis);
