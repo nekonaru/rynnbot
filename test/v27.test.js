@@ -318,5 +318,5 @@ test("perintah v27 terdaftar dan kategori rapi", () => {
 	const daftarNama = "agendatambah agendalihat tugasbaru tugasselesaiv27 absencatat absenrekap rapatbuat rapatnotulen notulencariv27 keputusanbuat keputusansetuju keputusanarsip arsipcari arsiptanggal arsipringkas tiketbuat tiketbalas tikettutup tiketpapan cadanganbuat cadanganpulihkan cadanganlist kursusbaru kursusmulai kursuslanjut kursusselesai materitambah matericari materiringkas sertifikatlihat kursuspapan kursushapus inventarisbaru inventaristambah inventarispakai inventarisjual inventariscari avatarbaru avatarpakai paketbaru paketpilih paketbanding apresiasiberi apresiasipapanv27 salampersonal ceritalanjutv27 ceritabacav27 ceritaresetv27 siaranbuat siaranjadwal siaranhasil referralpapan privasilih privasiekspor privasihapus pinpasang pinlepas pinuji kunciperintah kuncilepas logkeamananv27 skorkeamanan teksrapikan teksbalikan teksulangi tekspotongan teksbersihkan tekskeheksa teksheksadari tekslug teksbandingkan teksstatistik".split(/\s+/);
 	assert.equal(daftarNama.length, 72);
 	assert.equal(daftarNama.every((n) => daftar.some((e) => e.command === n)), true);
-	assert.equal(jumlahCase(), 2284);
+	assert.equal(jumlahCase(), 2480);
 });

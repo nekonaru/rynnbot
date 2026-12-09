@@ -48,5 +48,5 @@ test("v44: audit lingkungan tersedia", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:lingkungan"]);
 	assert.ok(fs.existsSync("scripts/audit-lingkungan.js"));
-	assert.equal(jumlahCase(), 2284);
+	assert.equal(jumlahCase(), 2480);
 });

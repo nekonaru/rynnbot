@@ -1,5 +1,56 @@
 # Changelog
 
+## v47.0.0
+
+Rynn v47.0.0 menambah 181 aksi baru dalam 16 modul keluarga v47 dan 24 keluarga lama diperluas. Semua masuk 14 kategori baku tanpa dependency baru.
+
+### Keluarga baru
+
+- **EDUKASI.** `pecahan`, `persamaan`, `polinom`, `ujistat`, `akuntansi`.
+- **GAME.** `puzzle` (labirin, geser, urut, cari angka, silang).
+- **EKONOMI.** `freelance` dan `galang`.
+- **MEDIA.** `ascii` (teks, angka, bingkai).
+- **KOMUNITAS.** `mentor`.
+- **GRUP.** `piket`.
+- **UMUM.** `kebiasaan`, `jurnal`, `lokasi`.
+- **AI.** `kerangka` dan `gaya`.
+
+### Perluasan keluarga lama
+
+- **EDUKASI.** `geometri` bangun ruang.
+- **GAME.** `dadu` poker, yahtzee, papan. `tebak` soal, MBTI, hari bersejarah, surat.
+- **EKONOMI.** `pasar` kios, `saham` dividen dan analis, `kredit` tagihan dan jadwal.
+- **MEDIA.** `efek` delapan filter baru, `palet` empat varian baru.
+- **KEAMANAN.** `enkripsi` berkas dan URI, `totp` URI otentikator.
+- **KOMUNITAS.** `forum` pin, tag, edit, hapus, statistik. `tantangan` progres dan klaim. `klub` kas, tugas, poll, peringkat.
+- **GRUP.** `kas` anggota dan laporan, `absen` izin dan sakit, `tugas` sub, prioritas, deadline.
+- **UMUM.** `kontak` ubah, grup, favorit. `pengingat` ulang, selesai.
+- **AI.** `prompt` variabel, acak, kategori, favorit, impor.
+- **STATISTIK.** `statistikku` bulan, hari, kategori, hadiah. `bagan` histogram, kurva, area.
+- **PENCARIAN.** `cari` fuzzy, tag, kategori, contoh.
+- **TURNAMEN.** `turnamen` ulang, batal, statistik.
+- **BOT.** `bot` info, fitur, versi, waktu, zona, dependensi.
+
+### Integrasi
+
+- Semua kuis dan game baru memakai helper hadiah terpusat dengan batas harian.
+- Peringkat dan statistik memakai `lib/kekayaan.js` yang sama.
+- State baru berbatas ukuran dan memakai TTL yang sama.
+- 15 keluarga baru satu entri di menu dengan aksi spasi.
+
+### Audit
+
+- `npm run audit:v47` ditambahkan dan masuk `npm run audit` serta CI.
+- 27 tes unit baru di `test/v47.test.js`. Total **483 tes lolos**.
+- `npm run check` lolos (480 berkas).
+- Coverage: 92,15 persen baris, 75,87 persen cabang, 90,32 persen fungsi.
+- Audit router: 2480 case, 929 perintah menu, nol duplikat.
+- Enam belas audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
+- Kalkulator kesehatan, keuangan, zakat, dan statistik adalah estimasi, bukan nasihat profesional.
 ## v46.0.0
 
 Rynn v46.0.0 adalah putaran verifikasi state ber-state dan integrasi ekonomi tanpa keluarga fitur baru.
