@@ -18,6 +18,7 @@ const daftar = [
 	"audit:anomali",
 	"audit:lingkungan",
 	"audit:rumus",
+	"audit:v47",
 ];
 
 const hasil = [];

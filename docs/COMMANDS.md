@@ -2,12 +2,14 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 925 perintah dalam 14 kategori.
+Total 929 perintah dalam 14 kategori.
 
 ## AI
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.kerangka` | `.kerangka` | semua | 0 |
+| `.gaya` | `.gaya` | semua | 0 |
 | `.prompt` | `.prompt` | semua | 0 |
 | `.terjemahcepat` | `.terjemahcepat` | semua | 0 |
 | `.ailaporandompet` | `.ailaporandompet` | semua | 0 |
@@ -116,15 +118,6 @@ Total 925 perintah dalam 14 kategori.
 | `.surat` | `.surat` | semua | 0 |
 | `.cekkhodam` | `.cekkhodam` | semua | 0 |
 | `.bot` | `.bot[set]` | owner | 0 |
-| `.botmenu` | `.botmenu` | semua | 0 |
-| `.botdiagnosis` | `.botdiagnosis` | owner | 0 |
-| `.botmetrik` | `.botmetrik` | owner | 0 |
-| `.botpanas` | `.botpanas` | owner | 0 |
-| `.botbeban` | `.botbeban` | owner | 0 |
-| `.botcache` | `.botcache` | owner | 0 |
-| `.botuji` | `.botuji` | owner | 0 |
-| `.bothentikan` | `.bothentikan` | owner | 0 |
-| `.botjadwal` | `.botjadwal` | owner | 0 |
 | `.ringanaktif` | `.ringanaktif` | owner | 0 |
 | `.ringanmati` | `.ringanmati` | owner | 0 |
 | `.ringanstatus` | `.ringanstatus` | semua | 0 |
@@ -133,6 +126,10 @@ Total 925 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.persamaan` | `.persamaan` | semua | 0 |
+| `.polinom` | `.polinom` | semua | 0 |
+| `.ujistat` | `.ujistat` | semua | 0 |
+| `.akuntansi` | `.akuntansi` | semua | 0 |
 | `.kodewarna` | `.kodewarna` | semua | 0 |
 | `.logika` | `.logika` | semua | 0 |
 | `.angkabasis` | `.angkabasis` | semua | 0 |
@@ -266,6 +263,8 @@ Total 925 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.freelance` | `.freelance` | semua | 0 |
+| `.galang` | `.galang` | semua | 0 |
 | `.saham` | `.saham` | semua | 0 |
 | `.pasar` | `.pasar` | semua | 0 |
 | `.kredit` | `.kredit` | semua | 0 |
@@ -329,6 +328,7 @@ Total 925 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.puzzle` | `.puzzle` | semua | 0 |
 | `.gamekoordinator` | `.gamekoordinator` | semua | 0 |
 | `.werewolfmulai` | `.werewolfmulai` | semua | 0 |
 | `.werewolfpemain` | `.werewolfpemain` | semua | 0 |
@@ -441,8 +441,6 @@ Total 925 perintah dalam 14 kategori.
 | `.quotesmenu` | `.quotesmenu` | semua | 0 |
 | `.gamemenu` | `.gamemenu` | semua | 0 |
 | `.gametim` | `.gametim` | semua | 0 |
-| `.puzzleangkabuat` | `.puzzleangkabuat` | semua | 0 |
-| `.puzzlekatabuat` | `.puzzlekatabuat` | semua | 0 |
 | `.sudokuspec` | `.sudokuspec` | semua | 0 |
 | `.spec2048` | `.spec2048` | semua | 0 |
 | `.wordlespec` | `.wordlespec` | semua | 0 |
@@ -458,6 +456,7 @@ Total 925 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.piket` | `.piket` | semua | 0 |
 | `.kas` | `.kas` | semua | 0 |
 | `.voting` | `.voting` | semua | 0 |
 | `.react` | `.react` | semua | 0 |
@@ -607,6 +606,7 @@ Total 925 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.mentor` | `.mentor` | semua | 0 |
 | `.forum` | `.forum` | semua | 0 |
 | `.tantangan` | `.tantangan` | semua | 0 |
 | `.klub` | `.klub` | semua | 0 |
@@ -668,6 +668,7 @@ Total 925 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.ascii` | `.ascii` | semua | 0 |
 | `.palet` | `.palet` | semua | 0 |
 | `.efek` | `.efek` | semua | 0 |
 | `.ytinfo` | `.ytinfo` | semua | 0 |
@@ -931,6 +932,9 @@ Total 925 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.kebiasaan` | `.kebiasaan` | semua | 0 |
+| `.jurnal` | `.jurnal` | semua | 0 |
+| `.lokasi` | `.lokasi` | semua | 0 |
 | `.kontak` | `.kontak` | semua | 0 |
 | `.catatan` | `.catatan` | semua | 0 |
 | `.allmenu` | `.allmenu` | semua | 0 |

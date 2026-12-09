@@ -1,4 +1,7 @@
 ╭─┴❍「 *UMUM* 」❍
+│${setv} ${prefix}kebiasaan|
+│${setv} ${prefix}jurnal|
+│${setv} ${prefix}lokasi|
 │${setv} ${prefix}kontak|
 │${setv} ${prefix}catatan|
 │${setv} ${prefix}allmenu|
@@ -98,16 +101,8 @@
 │${setv} ${prefix}surat|
 │${setv} ${prefix}cekkhodam|
 │${setv} ${prefix}bot|[set]
-│${setv} ${prefix}botmenu|
-│${setv} ${prefix}botdiagnosis|
-│${setv} ${prefix}botmetrik|
-│${setv} ${prefix}botpanas|
-│${setv} ${prefix}botbeban|
-│${setv} ${prefix}botcache|
-│${setv} ${prefix}botuji|
-│${setv} ${prefix}bothentikan|
-│${setv} ${prefix}botjadwal|
 ╭─┴❍「 *GRUP* 」❍
+│${setv} ${prefix}piket|
 │${setv} ${prefix}kas|
 │${setv} ${prefix}voting|
 │${setv} ${prefix}react|
@@ -185,6 +180,8 @@
 │${setv} ${prefix}grupkartu|
 │${setv} ${prefix}gruppi|
 ╭─┴❍「 *EKONOMI* 」❍
+│${setv} ${prefix}freelance|
+│${setv} ${prefix}galang|
 │${setv} ${prefix}saham|
 │${setv} ${prefix}pasar|
 │${setv} ${prefix}kredit|
@@ -244,6 +241,7 @@
 │${setv} ${prefix}matauang|
 │${setv} ${prefix}adduang|
 ╭─┴❍「 *GAME* 」❍
+│${setv} ${prefix}puzzle|
 │${setv} ${prefix}gamekoordinator|
 │${setv} ${prefix}werewolfmulai|
 │${setv} ${prefix}werewolfpemain|
@@ -379,6 +377,10 @@
 │${setv} ${prefix}team|<game> <pemain>
 │${setv} ${prefix}pair|
 ╭─┴❍「 *EDUKASI* 」❍
+│${setv} ${prefix}persamaan|
+│${setv} ${prefix}polinom|
+│${setv} ${prefix}ujistat|
+│${setv} ${prefix}akuntansi|
 │${setv} ${prefix}kodewarna|
 │${setv} ${prefix}logika|
 │${setv} ${prefix}angkabasis|
@@ -516,6 +518,8 @@
 │${setv} ${prefix}slug|
 │${setv} ${prefix}base64|
 ╭─┴❍「 *AI* 」❍
+│${setv} ${prefix}kerangka|
+│${setv} ${prefix}gaya|
 │${setv} ${prefix}prompt|
 │${setv} ${prefix}peribahasa|
 │${setv} ${prefix}pantun|
@@ -597,6 +601,7 @@
 │${setv} ${prefix}hitung|
 │${setv} ${prefix}urlcode|
 ╭─┴❍「 *MEDIA* 」❍
+│${setv} ${prefix}ascii|
 │${setv} ${prefix}palet|
 │${setv} ${prefix}efek|
 │${setv} ${prefix}ytinfo|
@@ -700,6 +705,7 @@
 │${setv} ${prefix}searchmenu|
 │${setv} ${prefix}stalkermenu|
 ╭─┴❍「 *KOMUNITAS* 」❍
+│${setv} ${prefix}mentor|
 │${setv} ${prefix}forum|
 │${setv} ${prefix}tantangan|
 │${setv} ${prefix}klub|
@@ -965,8 +971,7 @@
 │${setv} ${prefix}acak
 │${setv} ${prefix}tebakangka
 │${setv} ${prefix}tebakwarna
-│${setv} ${prefix}puzzleangkabuat
-│${setv} ${prefix}puzzlekatabuat
+│${setv} ${prefix}puzzle
 │${setv} ${prefix}sudokuspec
 │${setv} ${prefix}spec2048
 │${setv} ${prefix}pet|
