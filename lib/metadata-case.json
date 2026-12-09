@@ -1,6 +1,6 @@
 {
 	"versi": 35,
-	"jumlah": 2480,
+	"jumlah": 2618,
 	"meta": {
 		"shutdown": {
 			"alias": [
@@ -19328,6 +19328,1354 @@
 				"botversi",
 				"botwaktu",
 				"botzona"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"himpunan": {
+			"alias": [
+				"himpunangabung",
+				"himpunaniris",
+				"himpunanselisih",
+				"himpunanbagian",
+				"himpunankomplemen",
+				"himpunankardinal"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"himpunangabung": {
+			"alias": [
+				"himpunan",
+				"himpunaniris",
+				"himpunanselisih",
+				"himpunanbagian",
+				"himpunankomplemen",
+				"himpunankardinal"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"himpunaniris": {
+			"alias": [
+				"himpunan",
+				"himpunangabung",
+				"himpunanselisih",
+				"himpunanbagian",
+				"himpunankomplemen",
+				"himpunankardinal"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"himpunanselisih": {
+			"alias": [
+				"himpunan",
+				"himpunangabung",
+				"himpunaniris",
+				"himpunanbagian",
+				"himpunankomplemen",
+				"himpunankardinal"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"himpunanbagian": {
+			"alias": [
+				"himpunan",
+				"himpunangabung",
+				"himpunaniris",
+				"himpunanselisih",
+				"himpunankomplemen",
+				"himpunankardinal"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"himpunankomplemen": {
+			"alias": [
+				"himpunan",
+				"himpunangabung",
+				"himpunaniris",
+				"himpunanselisih",
+				"himpunanbagian",
+				"himpunankardinal"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"himpunankardinal": {
+			"alias": [
+				"himpunan",
+				"himpunangabung",
+				"himpunaniris",
+				"himpunanselisih",
+				"himpunanbagian",
+				"himpunankomplemen"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"relasi": {
+			"alias": [
+				"relasidomain",
+				"relasirange",
+				"relasiinvers",
+				"relasikomposisi",
+				"relasisifat"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"relasidomain": {
+			"alias": [
+				"relasi",
+				"relasirange",
+				"relasiinvers",
+				"relasikomposisi",
+				"relasisifat"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"relasirange": {
+			"alias": [
+				"relasi",
+				"relasidomain",
+				"relasiinvers",
+				"relasikomposisi",
+				"relasisifat"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"relasiinvers": {
+			"alias": [
+				"relasi",
+				"relasidomain",
+				"relasirange",
+				"relasikomposisi",
+				"relasisifat"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"relasikomposisi": {
+			"alias": [
+				"relasi",
+				"relasidomain",
+				"relasirange",
+				"relasiinvers",
+				"relasisifat"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"relasisifat": {
+			"alias": [
+				"relasi",
+				"relasidomain",
+				"relasirange",
+				"relasiinvers",
+				"relasikomposisi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"teorigraf": {
+			"alias": [
+				"teorigrafbfs",
+				"teorigrafdfs",
+				"teorigrafdijkstra",
+				"teorigrafjalur",
+				"teorigraftopologi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"teorigrafbfs": {
+			"alias": [
+				"teorigraf",
+				"teorigrafdfs",
+				"teorigrafdijkstra",
+				"teorigrafjalur",
+				"teorigraftopologi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"teorigrafdfs": {
+			"alias": [
+				"teorigraf",
+				"teorigrafbfs",
+				"teorigrafdijkstra",
+				"teorigrafjalur",
+				"teorigraftopologi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"teorigrafdijkstra": {
+			"alias": [
+				"teorigraf",
+				"teorigrafbfs",
+				"teorigrafdfs",
+				"teorigrafjalur",
+				"teorigraftopologi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"teorigrafjalur": {
+			"alias": [
+				"teorigraf",
+				"teorigrafbfs",
+				"teorigrafdfs",
+				"teorigrafdijkstra",
+				"teorigraftopologi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"teorigraftopologi": {
+			"alias": [
+				"teorigraf",
+				"teorigrafbfs",
+				"teorigrafdfs",
+				"teorigrafdijkstra",
+				"teorigrafjalur"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"petualangan": {
+			"alias": [
+				"petualanganmulai",
+				"petualanganpilih",
+				"petualanganstatus",
+				"petualanganpeta",
+				"petualanganakhir"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"petualanganmulai": {
+			"alias": [
+				"petualangan",
+				"petualanganpilih",
+				"petualanganstatus",
+				"petualanganpeta",
+				"petualanganakhir"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"petualanganpilih": {
+			"alias": [
+				"petualangan",
+				"petualanganmulai",
+				"petualanganstatus",
+				"petualanganpeta",
+				"petualanganakhir"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"petualanganstatus": {
+			"alias": [
+				"petualangan",
+				"petualanganmulai",
+				"petualanganpilih",
+				"petualanganpeta",
+				"petualanganakhir"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"petualanganpeta": {
+			"alias": [
+				"petualangan",
+				"petualanganmulai",
+				"petualanganpilih",
+				"petualanganstatus",
+				"petualanganakhir"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"petualanganakhir": {
+			"alias": [
+				"petualangan",
+				"petualanganmulai",
+				"petualanganpilih",
+				"petualanganstatus",
+				"petualanganpeta"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"properti": {
+			"alias": [
+				"propertibeli",
+				"propertisewa",
+				"propertijual",
+				"propertinilai",
+				"propertilaporan",
+				"propertiupgrade"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"propertibeli": {
+			"alias": [
+				"properti",
+				"propertisewa",
+				"propertijual",
+				"propertinilai",
+				"propertilaporan",
+				"propertiupgrade"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"propertisewa": {
+			"alias": [
+				"properti",
+				"propertibeli",
+				"propertijual",
+				"propertinilai",
+				"propertilaporan",
+				"propertiupgrade"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"propertijual": {
+			"alias": [
+				"properti",
+				"propertibeli",
+				"propertisewa",
+				"propertinilai",
+				"propertilaporan",
+				"propertiupgrade"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"propertinilai": {
+			"alias": [
+				"properti",
+				"propertibeli",
+				"propertisewa",
+				"propertijual",
+				"propertilaporan",
+				"propertiupgrade"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"propertilaporan": {
+			"alias": [
+				"properti",
+				"propertibeli",
+				"propertisewa",
+				"propertijual",
+				"propertinilai",
+				"propertiupgrade"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"propertiupgrade": {
+			"alias": [
+				"properti",
+				"propertibeli",
+				"propertisewa",
+				"propertijual",
+				"propertinilai",
+				"propertilaporan"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"pdf": {
+			"alias": [
+				"pdfteks",
+				"pdftabel",
+				"pdfkartu"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"pdfteks": {
+			"alias": [
+				"pdf",
+				"pdftabel",
+				"pdfkartu"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"pdftabel": {
+			"alias": [
+				"pdf",
+				"pdfteks",
+				"pdfkartu"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"pdfkartu": {
+			"alias": [
+				"pdf",
+				"pdfteks",
+				"pdftabel"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"gambar": {
+			"alias": [
+				"gambarresize",
+				"gambarkompres",
+				"gambarthumb",
+				"gambarcrop",
+				"gambarwatermark"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"gambarresize": {
+			"alias": [
+				"gambar",
+				"gambarkompres",
+				"gambarthumb",
+				"gambarcrop",
+				"gambarwatermark"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"gambarkompres": {
+			"alias": [
+				"gambar",
+				"gambarresize",
+				"gambarthumb",
+				"gambarcrop",
+				"gambarwatermark"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"gambarthumb": {
+			"alias": [
+				"gambar",
+				"gambarresize",
+				"gambarkompres",
+				"gambarcrop",
+				"gambarwatermark"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"gambarcrop": {
+			"alias": [
+				"gambar",
+				"gambarresize",
+				"gambarkompres",
+				"gambarthumb",
+				"gambarwatermark"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"gambarwatermark": {
+			"alias": [
+				"gambar",
+				"gambarresize",
+				"gambarkompres",
+				"gambarthumb",
+				"gambarcrop"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"foto": {
+			"alias": [
+				"fotoframe",
+				"fototeks",
+				"fotokolase",
+				"fotofilter"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fotoframe": {
+			"alias": [
+				"foto",
+				"fototeks",
+				"fotokolase",
+				"fotofilter"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fototeks": {
+			"alias": [
+				"foto",
+				"fotoframe",
+				"fotokolase",
+				"fotofilter"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fotokolase": {
+			"alias": [
+				"foto",
+				"fotoframe",
+				"fototeks",
+				"fotofilter"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fotofilter": {
+			"alias": [
+				"foto",
+				"fotoframe",
+				"fototeks",
+				"fotokolase"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"csv": {
+			"alias": [
+				"csvtabel",
+				"csvformat",
+				"csvinfo"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"csvtabel": {
+			"alias": [
+				"csv",
+				"csvformat",
+				"csvinfo"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"csvformat": {
+			"alias": [
+				"csv",
+				"csvtabel",
+				"csvinfo"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"csvinfo": {
+			"alias": [
+				"csv",
+				"csvtabel",
+				"csvformat"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"html": {
+			"alias": [
+				"htmlescape",
+				"htmlstrip",
+				"htmltabel"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"htmlescape": {
+			"alias": [
+				"html",
+				"htmlstrip",
+				"htmltabel"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"htmlstrip": {
+			"alias": [
+				"html",
+				"htmlescape",
+				"htmltabel"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"htmltabel": {
+			"alias": [
+				"html",
+				"htmlescape",
+				"htmlstrip"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"silsilah": {
+			"alias": [
+				"silsilahtambah",
+				"silsilahlihat",
+				"silsilahcari",
+				"silsilahhapus",
+				"silsilahekspor"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"silsilahtambah": {
+			"alias": [
+				"silsilah",
+				"silsilahlihat",
+				"silsilahcari",
+				"silsilahhapus",
+				"silsilahekspor"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"silsilahlihat": {
+			"alias": [
+				"silsilah",
+				"silsilahtambah",
+				"silsilahcari",
+				"silsilahhapus",
+				"silsilahekspor"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"silsilahcari": {
+			"alias": [
+				"silsilah",
+				"silsilahtambah",
+				"silsilahlihat",
+				"silsilahhapus",
+				"silsilahekspor"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"silsilahhapus": {
+			"alias": [
+				"silsilah",
+				"silsilahtambah",
+				"silsilahlihat",
+				"silsilahcari",
+				"silsilahekspor"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"silsilahekspor": {
+			"alias": [
+				"silsilah",
+				"silsilahtambah",
+				"silsilahlihat",
+				"silsilahcari",
+				"silsilahhapus"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"wishlist": {
+			"alias": [
+				"wishlisttambah",
+				"wishlistlihat",
+				"wishlisthapus",
+				"wishlistacak"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"wishlisttambah": {
+			"alias": [
+				"wishlist",
+				"wishlistlihat",
+				"wishlisthapus",
+				"wishlistacak"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"wishlistlihat": {
+			"alias": [
+				"wishlist",
+				"wishlisttambah",
+				"wishlisthapus",
+				"wishlistacak"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"wishlisthapus": {
+			"alias": [
+				"wishlist",
+				"wishlisttambah",
+				"wishlistlihat",
+				"wishlistacak"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"wishlistacak": {
+			"alias": [
+				"wishlist",
+				"wishlisttambah",
+				"wishlistlihat",
+				"wishlisthapus"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"deteksi": {
+			"alias": [
+				"deteksibahasa",
+				"deteksiemosi",
+				"deteksispam",
+				"deteksiformalitas",
+				"deteksikata"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"deteksibahasa": {
+			"alias": [
+				"deteksi",
+				"deteksiemosi",
+				"deteksispam",
+				"deteksiformalitas",
+				"deteksikata"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"deteksiemosi": {
+			"alias": [
+				"deteksi",
+				"deteksibahasa",
+				"deteksispam",
+				"deteksiformalitas",
+				"deteksikata"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"deteksispam": {
+			"alias": [
+				"deteksi",
+				"deteksibahasa",
+				"deteksiemosi",
+				"deteksiformalitas",
+				"deteksikata"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"deteksiformalitas": {
+			"alias": [
+				"deteksi",
+				"deteksibahasa",
+				"deteksiemosi",
+				"deteksispam",
+				"deteksikata"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"deteksikata": {
+			"alias": [
+				"deteksi",
+				"deteksibahasa",
+				"deteksiemosi",
+				"deteksispam",
+				"deteksiformalitas"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"ensiklopedia": {
+			"alias": [
+				"ensiklopediacari",
+				"ensiklopediaacak",
+				"ensiklopediadaftar",
+				"ensiklopediadetail",
+				"ensiklopediakategori"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"ensiklopediacari": {
+			"alias": [
+				"ensiklopedia",
+				"ensiklopediaacak",
+				"ensiklopediadaftar",
+				"ensiklopediadetail",
+				"ensiklopediakategori"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"ensiklopediaacak": {
+			"alias": [
+				"ensiklopedia",
+				"ensiklopediacari",
+				"ensiklopediadaftar",
+				"ensiklopediadetail",
+				"ensiklopediakategori"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"ensiklopediadaftar": {
+			"alias": [
+				"ensiklopedia",
+				"ensiklopediacari",
+				"ensiklopediaacak",
+				"ensiklopediadetail",
+				"ensiklopediakategori"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"ensiklopediadetail": {
+			"alias": [
+				"ensiklopedia",
+				"ensiklopediacari",
+				"ensiklopediaacak",
+				"ensiklopediadaftar",
+				"ensiklopediakategori"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"ensiklopediakategori": {
+			"alias": [
+				"ensiklopedia",
+				"ensiklopediacari",
+				"ensiklopediaacak",
+				"ensiklopediadaftar",
+				"ensiklopediadetail"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sandiklasik": {
+			"alias": [
+				"sandiklasikcaesar",
+				"sandiklasikvigenere",
+				"sandiklasikatbash",
+				"sandiklasikrailfence",
+				"sandiklasiksubstitusi",
+				"sandiklasikdaftar"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sandiklasikcaesar": {
+			"alias": [
+				"sandiklasik",
+				"sandiklasikvigenere",
+				"sandiklasikatbash",
+				"sandiklasikrailfence",
+				"sandiklasiksubstitusi",
+				"sandiklasikdaftar"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sandiklasikvigenere": {
+			"alias": [
+				"sandiklasik",
+				"sandiklasikcaesar",
+				"sandiklasikatbash",
+				"sandiklasikrailfence",
+				"sandiklasiksubstitusi",
+				"sandiklasikdaftar"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sandiklasikatbash": {
+			"alias": [
+				"sandiklasik",
+				"sandiklasikcaesar",
+				"sandiklasikvigenere",
+				"sandiklasikrailfence",
+				"sandiklasiksubstitusi",
+				"sandiklasikdaftar"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sandiklasikrailfence": {
+			"alias": [
+				"sandiklasik",
+				"sandiklasikcaesar",
+				"sandiklasikvigenere",
+				"sandiklasikatbash",
+				"sandiklasiksubstitusi",
+				"sandiklasikdaftar"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sandiklasiksubstitusi": {
+			"alias": [
+				"sandiklasik",
+				"sandiklasikcaesar",
+				"sandiklasikvigenere",
+				"sandiklasikatbash",
+				"sandiklasikrailfence",
+				"sandiklasikdaftar"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sandiklasikdaftar": {
+			"alias": [
+				"sandiklasik",
+				"sandiklasikcaesar",
+				"sandiklasikvigenere",
+				"sandiklasikatbash",
+				"sandiklasikrailfence",
+				"sandiklasiksubstitusi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fisikapotensial": {
+			"alias": [
+				"fisikainduksi",
+				"fisikatermodinamika",
+				"fisikarelativitas"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fisikainduksi": {
+			"alias": [
+				"fisikapotensial",
+				"fisikatermodinamika",
+				"fisikarelativitas"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fisikatermodinamika": {
+			"alias": [
+				"fisikapotensial",
+				"fisikainduksi",
+				"fisikarelativitas"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"fisikarelativitas": {
+			"alias": [
+				"fisikapotensial",
+				"fisikainduksi",
+				"fisikatermodinamika"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"matematikamodul": {
+			"alias": [
+				"matematikainversmod",
+				"matematikaphimod",
+				"matematikakongruen"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"matematikainversmod": {
+			"alias": [
+				"matematikamodul",
+				"matematikaphimod",
+				"matematikakongruen"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"matematikaphimod": {
+			"alias": [
+				"matematikamodul",
+				"matematikainversmod",
+				"matematikakongruen"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"matematikakongruen": {
+			"alias": [
+				"matematikamodul",
+				"matematikainversmod",
+				"matematikaphimod"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kartublackjack": {
+			"alias": [
+				"kartubaccarat",
+				"kartupoker",
+				"karturemi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kartubaccarat": {
+			"alias": [
+				"kartublackjack",
+				"kartupoker",
+				"karturemi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kartupoker": {
+			"alias": [
+				"kartublackjack",
+				"kartubaccarat",
+				"karturemi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"karturemi": {
+			"alias": [
+				"kartublackjack",
+				"kartubaccarat",
+				"kartupoker"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"warungrekrut": {
+			"alias": [
+				"warungiklan",
+				"warungproduk"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"warungiklan": {
+			"alias": [
+				"warungrekrut",
+				"warungproduk"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"warungproduk": {
+			"alias": [
+				"warungrekrut",
+				"warungiklan"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sahamorder": {
+			"alias": [
+				"sahamrekap"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"sahamrekap": {
+			"alias": [
+				"sahamorder"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kreditdenda": {
+			"alias": [
+				"kreditpercepat"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kreditpercepat": {
+			"alias": [
+				"kreditdenda"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"markdownkode": {
+			"alias": [
+				"markdowntabel",
+				"markdownkutipan"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"markdowntabel": {
+			"alias": [
+				"markdownkode",
+				"markdownkutipan"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"markdownkutipan": {
+			"alias": [
+				"markdownkode",
+				"markdowntabel"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"jsonformat": {
+			"alias": [
+				"jsonminify",
+				"jsonvalidasi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"jsonminify": {
+			"alias": [
+				"jsonformat",
+				"jsonvalidasi"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"jsonvalidasi": {
+			"alias": [
+				"jsonformat",
+				"jsonminify"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"forumlapor": {
+			"alias": [
+				"forummoderasi",
+				"forumarsip"
+			],
+			"role": "owner",
+			"biayaLimit": 0
+		},
+		"forummoderasi": {
+			"alias": [
+				"forumlapor",
+				"forumarsip"
+			],
+			"role": "owner",
+			"biayaLimit": 0
+		},
+		"forumarsip": {
+			"alias": [
+				"forumlapor",
+				"forummoderasi"
+			],
+			"role": "owner",
+			"biayaLimit": 0
+		},
+		"tantanganhadiah": {
+			"alias": [
+				"tantanganreset"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"tantanganreset": {
+			"alias": [
+				"tantanganhadiah"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kastutupbuku": {
+			"alias": [
+				"kasimpor"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"kasimpor": {
+			"alias": [
+				"kastutupbuku"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"agendahapus": {
+			"alias": [
+				"agendaubah"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"agendaubah": {
+			"alias": [
+				"agendahapus"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"catatanpin": {
+			"alias": [
+				"catatanarsip"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"catatanarsip": {
+			"alias": [
+				"catatanpin"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"prompttemplate": {
+			"alias": [
+				"promptgabung"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"promptgabung": {
+			"alias": [
+				"prompttemplate"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"baganheat": {
+			"alias": [
+				"bagantabel"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"bagantabel": {
+			"alias": [
+				"baganheat"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"statistikkuklub": {
+			"alias": [
+				"statistikkukredit"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"statistikkukredit": {
+			"alias": [
+				"statistikkuklub"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"turnamenbagan": {
+			"alias": [
+				"turnamenseed",
+				"turnamengrup"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"turnamenseed": {
+			"alias": [
+				"turnamenbagan",
+				"turnamengrup"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"turnamengrup": {
+			"alias": [
+				"turnamenbagan",
+				"turnamenseed"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"botmemori": {
+			"alias": [
+				"botdatabase",
+				"botmodul",
+				"botlingkungan"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"botdatabase": {
+			"alias": [
+				"botmemori",
+				"botmodul",
+				"botlingkungan"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"botmodul": {
+			"alias": [
+				"botmemori",
+				"botdatabase",
+				"botlingkungan"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"botlingkungan": {
+			"alias": [
+				"botmemori",
+				"botdatabase",
+				"botmodul"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"diagnosamemori": {
+			"alias": [
+				"diagnosacpu",
+				"diagnosadisk",
+				"diagnosajaringan"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"diagnosacpu": {
+			"alias": [
+				"diagnosamemori",
+				"diagnosadisk",
+				"diagnosajaringan"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"diagnosadisk": {
+			"alias": [
+				"diagnosamemori",
+				"diagnosacpu",
+				"diagnosajaringan"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"diagnosajaringan": {
+			"alias": [
+				"diagnosamemori",
+				"diagnosacpu",
+				"diagnosadisk"
 			],
 			"role": "semua",
 			"biayaLimit": 0

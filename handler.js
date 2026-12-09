@@ -20689,6 +20689,291 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				}
 				break;
 
+			case "himpunan":
+			case "himpunangabung":
+			case "himpunaniris":
+			case "himpunanselisih":
+			case "himpunanbagian":
+			case "himpunankomplemen":
+			case "himpunankardinal":
+				{
+					return m.reply((await ambilModul(48)).himpunan.jalankan(command, text));
+				}
+				break;
+			case "relasi":
+			case "relasidomain":
+			case "relasirange":
+			case "relasiinvers":
+			case "relasikomposisi":
+			case "relasisifat":
+				{
+					return m.reply((await ambilModul(48)).relasi.jalankan(command, text));
+				}
+				break;
+			case "teorigraf":
+			case "teorigrafbfs":
+			case "teorigrafdfs":
+			case "teorigrafdijkstra":
+			case "teorigrafjalur":
+			case "teorigraftopologi":
+				{
+					return m.reply((await ambilModul(48)).teorigraf.jalankan(command, text));
+				}
+				break;
+			case "petualangan":
+			case "petualanganmulai":
+			case "petualanganpilih":
+			case "petualanganstatus":
+			case "petualanganpeta":
+			case "petualanganakhir":
+				{
+					return m.reply((await ambilModul(48)).petualangan.jalankan(command, text, { db, chat: m.chat, sender: m.sender }));
+				}
+				break;
+			case "properti":
+			case "propertibeli":
+			case "propertisewa":
+			case "propertijual":
+			case "propertinilai":
+			case "propertilaporan":
+			case "propertiupgrade":
+				{
+					return m.reply((await ambilModul(48)).properti.jalankan(command, text, { db, chat: m.chat, sender: m.sender }));
+				}
+				break;
+			case "pdf":
+			case "pdfteks":
+			case "pdftabel":
+			case "pdfkartu":
+				{
+					const hasil = (await ambilModul(48)).pdf.jalankan(command, text);
+					if (hasil.buffer) return m.reply({ document: hasil.buffer, fileName: hasil.nama || "rynn.pdf", mimetype: "application/pdf", caption: hasil.teks });
+					return m.reply(hasil.teks);
+				}
+				break;
+			case "gambar":
+			case "gambarresize":
+			case "gambarkompres":
+			case "gambarthumb":
+			case "gambarcrop":
+			case "gambarwatermark":
+				{
+					if (!/image/.test(mime)) return m.reply("Kirim atau reply gambar.");
+					const mediaBuffer = await sock.downloadMediaMessage(qmsg);
+					const hasil = await (await ambilModul(48)).gambar.jalankan(command, text, mediaBuffer);
+					if (hasil.buffer) return m.reply({ image: hasil.buffer, caption: hasil.teks });
+					return m.reply(hasil.teks);
+				}
+				break;
+			case "foto":
+			case "fotoframe":
+			case "fototeks":
+			case "fotokolase":
+			case "fotofilter":
+				{
+					if (!/image/.test(mime)) return m.reply("Kirim atau reply gambar.");
+					const mediaBuffer = await sock.downloadMediaMessage(qmsg);
+					const hasil = await (await ambilModul(48)).foto.jalankan(command, text, mediaBuffer);
+					if (hasil.buffer) return m.reply({ image: hasil.buffer, caption: hasil.teks });
+					return m.reply(hasil.teks);
+				}
+				break;
+			case "csv":
+			case "csvtabel":
+			case "csvformat":
+			case "csvinfo":
+				{
+					return m.reply((await ambilModul(48)).csv.jalankan(command, text));
+				}
+				break;
+			case "html":
+			case "htmlescape":
+			case "htmlstrip":
+			case "htmltabel":
+				{
+					return m.reply((await ambilModul(48)).html.jalankan(command, text));
+				}
+				break;
+			case "silsilah":
+			case "silsilahtambah":
+			case "silsilahlihat":
+			case "silsilahcari":
+			case "silsilahhapus":
+			case "silsilahekspor":
+				{
+					return m.reply((await ambilModul(48)).silsilah.jalankan(command, text, { db, chat: m.chat, sender: m.sender }));
+				}
+				break;
+			case "wishlist":
+			case "wishlisttambah":
+			case "wishlistlihat":
+			case "wishlisthapus":
+			case "wishlistacak":
+				{
+					return m.reply((await ambilModul(48)).wishlist.jalankan(command, text, { db, chat: m.chat, sender: m.sender }));
+				}
+				break;
+			case "deteksi":
+			case "deteksibahasa":
+			case "deteksiemosi":
+			case "deteksispam":
+			case "deteksiformalitas":
+			case "deteksikata":
+				{
+					return m.reply((await ambilModul(48)).deteksi.jalankan(command, text));
+				}
+				break;
+			case "ensiklopedia":
+			case "ensiklopediacari":
+			case "ensiklopediaacak":
+			case "ensiklopediadaftar":
+			case "ensiklopediadetail":
+			case "ensiklopediakategori":
+				{
+					return m.reply(await (await ambilModul(48)).ensiklopedia.jalankan(command, text));
+				}
+				break;
+			case "sandiklasik":
+			case "sandiklasikcaesar":
+			case "sandiklasikvigenere":
+			case "sandiklasikatbash":
+			case "sandiklasikrailfence":
+			case "sandiklasiksubstitusi":
+			case "sandiklasikdaftar":
+				{
+					return m.reply((await ambilModul(48)).sandiklasik.jalankan(command, text));
+				}
+				break;
+			case "fisikapotensial":
+			case "fisikainduksi":
+			case "fisikatermodinamika":
+			case "fisikarelativitas":
+				{
+					return m.reply((await ambilModul(48)).perluasan.fisika(command, text));
+				}
+				break;
+			case "matematikamodul":
+			case "matematikainversmod":
+			case "matematikaphimod":
+			case "matematikakongruen":
+				{
+					return m.reply((await ambilModul(48)).perluasan.matematika(command, text));
+				}
+				break;
+			case "kartublackjack":
+			case "kartubaccarat":
+			case "kartupoker":
+			case "karturemi":
+				{
+					return m.reply((await ambilModul(48)).perluasan.kartu(command, text));
+				}
+				break;
+			case "warungrekrut":
+			case "warungiklan":
+			case "warungproduk":
+				{
+					return m.reply((await ambilModul(48)).perluasan.warung(command, text, { db, chat: m.chat, sender: m.sender }));
+				}
+				break;
+			case "sahamorder":
+			case "sahamrekap":
+				{
+					return m.reply((await ambilModul(48)).perluasan.saham(command, text, { db, chat: m.chat, sender: m.sender }));
+				}
+				break;
+			case "kreditdenda":
+			case "kreditpercepat":
+				{
+					return m.reply((await ambilModul(48)).perluasan.kredit(command, text, { db, chat: m.chat, sender: m.sender }));
+				}
+				break;
+			case "markdownkode":
+			case "markdowntabel":
+			case "markdownkutipan":
+				{
+					return m.reply((await ambilModul(48)).perluasan.markdown(command, text));
+				}
+				break;
+			case "jsonformat":
+			case "jsonminify":
+			case "jsonvalidasi":
+				{
+					return m.reply((await ambilModul(48)).perluasan.json(command, text));
+				}
+				break;
+			case "forumlapor":
+			case "forummoderasi":
+			case "forumarsip":
+				{
+					return m.reply((await ambilModul(48)).perluasan.forum(command, text, { db, sender: m.sender, isCreator }));
+				}
+				break;
+			case "tantanganhadiah":
+			case "tantanganreset":
+				{
+					return m.reply((await ambilModul(48)).perluasan.tantangan(command, text, { db, chat: m.chat, sender: m.sender }));
+				}
+				break;
+			case "kastutupbuku":
+			case "kasimpor":
+				{
+					return m.reply((await ambilModul(48)).perluasan.kas(command, text, { db, chat: m.chat, sender: m.sender }));
+				}
+				break;
+			case "agendahapus":
+			case "agendaubah":
+				{
+					return m.reply((await ambilModul(48)).perluasan.agenda(command, text));
+				}
+				break;
+			case "catatanpin":
+			case "catatanarsip":
+				{
+					return m.reply((await ambilModul(48)).perluasan.catatan(command, text, { db, chat: m.chat, sender: m.sender }));
+				}
+				break;
+			case "prompttemplate":
+			case "promptgabung":
+				{
+					return m.reply((await ambilModul(48)).perluasan.prompt(command, text, { db, chat: m.chat, sender: m.sender }));
+				}
+				break;
+			case "baganheat":
+			case "bagantabel":
+				{
+					return m.reply((await ambilModul(48)).perluasan.bagan(command, text));
+				}
+				break;
+			case "statistikkuklub":
+			case "statistikkukredit":
+				{
+					return m.reply((await ambilModul(48)).perluasan.statistikku(command, text, { db, chat: m.chat, sender: m.sender }));
+				}
+				break;
+			case "turnamenbagan":
+			case "turnamenseed":
+			case "turnamengrup":
+				{
+					return m.reply((await ambilModul(48)).perluasan.turnamen(command, text, { db, chat: m.chat, sender: m.sender }));
+				}
+				break;
+			case "botmemori":
+			case "botdatabase":
+			case "botmodul":
+			case "botlingkungan":
+				{
+					return m.reply((await ambilModul(48)).perluasan.bot(command, text));
+				}
+				break;
+			case "diagnosamemori":
+			case "diagnosacpu":
+			case "diagnosadisk":
+			case "diagnosajaringan":
+				{
+					return m.reply((await ambilModul(48)).diagnosa.jalankan(command, text));
+				}
+				break;
+
 			case "bantuan":
 			case "commandinfo":
 				{

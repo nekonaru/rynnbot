@@ -1,4 +1,6 @@
 ╭─┴❍「 *UMUM* 」❍
+│${setv} ${prefix}silsilah|
+│${setv} ${prefix}wishlist|
 │${setv} ${prefix}kebiasaan|
 │${setv} ${prefix}jurnal|
 │${setv} ${prefix}lokasi|
@@ -180,6 +182,7 @@
 │${setv} ${prefix}grupkartu|
 │${setv} ${prefix}gruppi|
 ╭─┴❍「 *EKONOMI* 」❍
+│${setv} ${prefix}properti|
 │${setv} ${prefix}freelance|
 │${setv} ${prefix}galang|
 │${setv} ${prefix}saham|
@@ -241,6 +244,7 @@
 │${setv} ${prefix}matauang|
 │${setv} ${prefix}adduang|
 ╭─┴❍「 *GAME* 」❍
+│${setv} ${prefix}petualangan|
 │${setv} ${prefix}puzzle|
 │${setv} ${prefix}gamekoordinator|
 │${setv} ${prefix}werewolfmulai|
@@ -377,6 +381,9 @@
 │${setv} ${prefix}team|<game> <pemain>
 │${setv} ${prefix}pair|
 ╭─┴❍「 *EDUKASI* 」❍
+│${setv} ${prefix}himpunan|
+│${setv} ${prefix}relasi|
+│${setv} ${prefix}teorigraf|
 │${setv} ${prefix}persamaan|
 │${setv} ${prefix}polinom|
 │${setv} ${prefix}ujistat|
@@ -518,6 +525,7 @@
 │${setv} ${prefix}slug|
 │${setv} ${prefix}base64|
 ╭─┴❍「 *AI* 」❍
+│${setv} ${prefix}deteksi|
 │${setv} ${prefix}kerangka|
 │${setv} ${prefix}gaya|
 │${setv} ${prefix}prompt|
@@ -601,6 +609,11 @@
 │${setv} ${prefix}hitung|
 │${setv} ${prefix}urlcode|
 ╭─┴❍「 *MEDIA* 」❍
+│${setv} ${prefix}pdf|
+│${setv} ${prefix}gambar|
+│${setv} ${prefix}foto|
+│${setv} ${prefix}csv|
+│${setv} ${prefix}html|
 │${setv} ${prefix}ascii|
 │${setv} ${prefix}palet|
 │${setv} ${prefix}efek|
@@ -610,7 +623,6 @@
 │${setv} ${prefix}uploadriwayat|
 │${setv} ${prefix}konversidaftar|
 │${setv} ${prefix}konversiinfo|
-│${setv} ${prefix}gambarinfo|
 │${setv} ${prefix}stikerpaketv29|
 │${setv} ${prefix}stikertambah|
 │${setv} ${prefix}wallpaperteksv29|
@@ -620,7 +632,6 @@
 │${setv} ${prefix}komikpendek|
 │${setv} ${prefix}galeri|
 │${setv} ${prefix}stikeranimasi|
-│${setv} ${prefix}fotoprofil|
 │${setv} ${prefix}posterucapan|
 │${setv} ${prefix}faq|
 │${setv} ${prefix}namamerek|
@@ -674,6 +685,7 @@
 │${setv} ${prefix}downloadmenu|
 │${setv} ${prefix}animemenu|
 ╭─┴❍「 *PENCARIAN* 」❍
+│${setv} ${prefix}ensiklopedia|
 │${setv} ${prefix}carikata|
 │${setv} ${prefix}gunung|
 │${setv} ${prefix}danau|
@@ -805,6 +817,7 @@
 │${setv} ${prefix}progres|
 │${setv} ${prefix}diagnosa|
 ╭─┴❍「 *KEAMANAN* 」❍
+│${setv} ${prefix}sandiklasik|
 │${setv} ${prefix}sidik|
 │${setv} ${prefix}totp|
 │${setv} ${prefix}enkripsi|

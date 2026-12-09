@@ -1,5 +1,54 @@
 # Changelog
 
+## v48.0.0
+
+Rynn v48.0.0 menambah 123 aksi baru dalam 15 keluarga baru dan memperluas 18 keluarga lama. Semua masuk 14 kategori baku tanpa dependency baru.
+
+### Keluarga baru
+
+- **EDUKASI.** `himpunan`, `relasi`, `teorigraf`.
+- **GAME.** `petualangan` teks dengan peta dan nyawa.
+- **EKONOMI.** `properti` dengan sewa per jam dan upgrade.
+- **MEDIA.** `pdf` tanpa library, `gambar`, `foto`, `csv`, `html`.
+- **KEAMANAN.** `sandiklasik`: caesar, vigenere, atbash, railfence, substitusi.
+- **UMUM.** `silsilah` dan `wishlist`.
+- **AI.** `deteksi` heuristik bahasa, emosi, spam, formalitas, dan kata.
+- **PENCARIAN.** `ensiklopedia`, satu pintu pencarian seluruh dataset lokal.
+
+### Perluasan keluarga lama
+
+- **EDUKASI.** Fisika (potensial, induksi, termodinamika, relativitas), matematika (modul, invers modulo, phi, kongruen).
+- **GAME.** Kartu blackjack, baccarat, poker, remi.
+- **EKONOMI.** Warung (rekrut, iklan, produk), saham (order, rekap), kredit (denda, percepat).
+- **TEKS dan DATA.** Markdown (kode, tabel, kutipan), JSON (format, minify, validasi).
+- **KOMUNITAS.** Forum (lapor, moderasi, arsip), tantangan (hadiah, reset).
+- **GRUP.** Kas (tutup buku, impor).
+- **UMUM.** Catatan (pin, arsip).
+- **AI.** Prompt (template, gabung).
+- **STATISTIK.** Bagan (heat, tabel), statistikku (klub, kredit).
+- **TURNAMEN.** Bagan, seed, grup.
+- **BOT dan OWNER.** Bot (memori, database, modul, lingkungan), diagnosa (memori, CPU, disk, jaringan).
+
+### Integrasi
+
+- `ensiklopedia` membaca dataset existing lewat `lib/data-state.js`.
+- Semua game dan kuis memakai helper hadiah terpusat dengan batas harian.
+- State baru berbatas ukuran, TTL, dan masuk sweeper.
+- 15 keluarga baru satu entri di menu dengan aksi spasi.
+
+### Audit
+
+- `npm run audit:v48` ditambahkan dan masuk `npm run audit` serta CI.
+- 20 tes unit baru di `test/v48.test.js`. Total **503 tes lolos**.
+- `npm run check` lolos (500 berkas).
+- Coverage: 92,23 persen baris, 75,11 persen cabang, 90,45 persen fungsi.
+- Audit router: 2618 case, 942 perintah menu, nol duplikat.
+- Tujuh belas audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
+- Deteksi bersifat heuristik. PDF dan gambar diproses lokal.
 ## v47.0.0
 
 Rynn v47.0.0 menambah 181 aksi baru dalam 16 modul keluarga v47 dan 24 keluarga lama diperluas. Semua masuk 14 kategori baku tanpa dependency baru.

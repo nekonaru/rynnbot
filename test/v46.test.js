@@ -175,5 +175,5 @@ test("v46: statistikku ekonomi merinci kekayaan", async () => {
 });
 
 test("v46: audit jumlah case", () => {
-	assert.equal(jumlahCase(), 2480);
+	assert.equal(jumlahCase(), 2618);
 });

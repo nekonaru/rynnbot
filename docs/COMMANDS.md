@@ -2,12 +2,13 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 929 perintah dalam 14 kategori.
+Total 942 perintah dalam 14 kategori.
 
 ## AI
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.deteksi` | `.deteksi` | semua | 0 |
 | `.kerangka` | `.kerangka` | semua | 0 |
 | `.gaya` | `.gaya` | semua | 0 |
 | `.prompt` | `.prompt` | semua | 0 |
@@ -126,6 +127,9 @@ Total 929 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.himpunan` | `.himpunan` | semua | 0 |
+| `.relasi` | `.relasi` | semua | 0 |
+| `.teorigraf` | `.teorigraf` | semua | 0 |
 | `.persamaan` | `.persamaan` | semua | 0 |
 | `.polinom` | `.polinom` | semua | 0 |
 | `.ujistat` | `.ujistat` | semua | 0 |
@@ -263,6 +267,7 @@ Total 929 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.properti` | `.properti` | semua | 0 |
 | `.freelance` | `.freelance` | semua | 0 |
 | `.galang` | `.galang` | semua | 0 |
 | `.saham` | `.saham` | semua | 0 |
@@ -328,6 +333,7 @@ Total 929 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.petualangan` | `.petualangan` | semua | 0 |
 | `.puzzle` | `.puzzle` | semua | 0 |
 | `.gamekoordinator` | `.gamekoordinator` | semua | 0 |
 | `.werewolfmulai` | `.werewolfmulai` | semua | 0 |
@@ -537,6 +543,7 @@ Total 929 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.sandiklasik` | `.sandiklasik` | semua | 0 |
 | `.sidik` | `.sidik` | semua | 0 |
 | `.totp` | `.totp` | semua | 0 |
 | `.enkripsi` | `.enkripsi` | semua | 0 |
@@ -668,6 +675,11 @@ Total 929 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.pdf` | `.pdf` | semua | 0 |
+| `.gambar` | `.gambar` | semua | 0 |
+| `.foto` | `.foto` | semua | 0 |
+| `.csv` | `.csv` | semua | 0 |
+| `.html` | `.html` | semua | 0 |
 | `.ascii` | `.ascii` | semua | 0 |
 | `.palet` | `.palet` | semua | 0 |
 | `.efek` | `.efek` | semua | 0 |
@@ -677,7 +689,6 @@ Total 929 perintah dalam 14 kategori.
 | `.uploadriwayat` | `.uploadriwayat` | semua | 0 |
 | `.konversidaftar` | `.konversidaftar` | semua | 0 |
 | `.konversiinfo` | `.konversiinfo` | semua | 0 |
-| `.gambarinfo` | `.gambarinfo` | semua | 0 |
 | `.stikerpaketv29` | `.stikerpaketv29` | semua | 0 |
 | `.stikertambah` | `.stikertambah` | semua | 0 |
 | `.wallpaperteksv29` | `.wallpaperteksv29` | semua | 0 |
@@ -687,7 +698,6 @@ Total 929 perintah dalam 14 kategori.
 | `.komikpendek` | `.komikpendek` | semua | 0 |
 | `.galeri` | `.galeri` | semua | 0 |
 | `.stikeranimasi` | `.stikeranimasi` | semua | 0 |
-| `.fotoprofil` | `.fotoprofil` | semua | 0 |
 | `.posterucapan` | `.posterucapan` | semua | 0 |
 | `.faq` | `.faq` | owner | 0 |
 | `.namamerek` | `.namamerek` | semua | 0 |
@@ -834,6 +844,7 @@ Total 929 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.ensiklopedia` | `.ensiklopedia` | semua | 0 |
 | `.carikata` | `.carikata` | semua | 0 |
 | `.kota` | `.kota` | semua | 0 |
 | `.bahasadaerah` | `.bahasadaerah` | semua | 0 |
@@ -932,6 +943,8 @@ Total 929 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
+| `.silsilah` | `.silsilah` | semua | 0 |
+| `.wishlist` | `.wishlist` | semua | 0 |
 | `.kebiasaan` | `.kebiasaan` | semua | 0 |
 | `.jurnal` | `.jurnal` | semua | 0 |
 | `.lokasi` | `.lokasi` | semua | 0 |
