@@ -1,6 +1,6 @@
 {
 	"versi": 35,
-	"jumlah": 2283,
+	"jumlah": 2284,
 	"meta": {
 		"shutdown": {
 			"alias": [
@@ -15544,6 +15544,7 @@
 				"statistikkugame",
 				"statistikkuwaktu",
 				"statistikkubanding",
+				"statistikkuekonomi",
 				"statistikkugrafik"
 			],
 			"role": "semua",
@@ -15556,6 +15557,7 @@
 				"statistikkugame",
 				"statistikkuwaktu",
 				"statistikkubanding",
+				"statistikkuekonomi",
 				"statistikkugrafik"
 			],
 			"role": "semua",
@@ -15568,6 +15570,7 @@
 				"statistikkugame",
 				"statistikkuwaktu",
 				"statistikkubanding",
+				"statistikkuekonomi",
 				"statistikkugrafik"
 			],
 			"role": "semua",
@@ -15580,6 +15583,7 @@
 				"statistikkuperintah",
 				"statistikkuwaktu",
 				"statistikkubanding",
+				"statistikkuekonomi",
 				"statistikkugrafik"
 			],
 			"role": "semua",
@@ -15592,6 +15596,7 @@
 				"statistikkuperintah",
 				"statistikkugame",
 				"statistikkubanding",
+				"statistikkuekonomi",
 				"statistikkugrafik"
 			],
 			"role": "semua",
@@ -15604,6 +15609,20 @@
 				"statistikkuperintah",
 				"statistikkugame",
 				"statistikkuwaktu",
+				"statistikkuekonomi",
+				"statistikkugrafik"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"statistikkuekonomi": {
+			"alias": [
+				"statistikku",
+				"statistikkuringkas",
+				"statistikkuperintah",
+				"statistikkugame",
+				"statistikkuwaktu",
+				"statistikkubanding",
 				"statistikkugrafik"
 			],
 			"role": "semua",
@@ -15616,7 +15635,8 @@
 				"statistikkuperintah",
 				"statistikkugame",
 				"statistikkuwaktu",
-				"statistikkubanding"
+				"statistikkubanding",
+				"statistikkuekonomi"
 			],
 			"role": "semua",
 			"biayaLimit": 0

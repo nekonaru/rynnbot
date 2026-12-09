@@ -217,6 +217,6 @@ test("perintah v28 terdaftar di kategori baku", () => {
 	const nama = "hitungstatistik hitungvarians hitungmedian hitungmodus hitungpeluang hitungkombinasi hitungpermutasi hitungfaktorial hitungfpb hitungkpk hitungprima hitungfaktor matriksdeterminan matriksinvers matrikstranspose matrikskali vektordot vektorcross vektorpanjang vektorkompleks geometriluas geometrivolume geometrisudut basiskonversi deretaritmetika deretgeometri sainsunsur sainsplanet sainsfauna sainsflora sainsbanding sainskuis sainsacak sainspapan sainsdetail sainscari sainsrekomendasi sainsstatistik mediaaudiospesifikasi mediapttspesifikasi mediagifspesifikasi mediagambarspesifikasi mediametadata mediaexif mediaunggahspesifikasi mediaunduhspesifikasi mediaanimasilanjut mediapalet mediaujikonversi mediarywayat gamekoordinator werewolfmulai werewolfpemain werewolfgiliran werewolfsuara werewolfhasil tictactoebuat tictactoelangkah tictactoepapan tictactoehasil tebakjawabanv28 tebakskor mbtiuji mbtihasil mbtipapan prestasidaftar prestasicek prestasiberi prestasipapan prestasiringkas levellihat levelnaik levelpapan levelhadiah levelsyarat".split(/\s+/);
 	assert.equal(nama.length, 75);
 	assert.equal(nama.every((n) => daftar.some((e) => e.command === n)), true);
-	assert.equal(jumlahCase(), 2283);
+	assert.equal(jumlahCase(), 2284);
 	assert.equal(fs.readFileSync("handler.js", "utf8").includes("gameV28.werewolfPemain(null)"), false);
 });
