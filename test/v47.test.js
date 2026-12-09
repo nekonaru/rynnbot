@@ -23,7 +23,7 @@ test("v47 terdaftar", () => {
 	for (const n of ["persamaan", "polinom", "ujistat", "akuntansi", "puzzle", "freelance", "galang", "ascii", "mentor", "piket", "kebiasaan", "jurnal", "lokasi", "kerangka", "gaya"]) {
 		assert.ok(nama.has(n), n);
 	}
-	assert.equal(jumlahCase(), 2480);
+	assert.equal(jumlahCase(), 2618);
 });
 
 test("v47 router aksi spasi", () => {
