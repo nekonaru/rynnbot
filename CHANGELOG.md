@@ -1,5 +1,29 @@
 # Changelog
 
+## v46.0.0
+
+Rynn v46.0.0 adalah putaran verifikasi state ber-state dan integrasi ekonomi tanpa keluarga fitur baru.
+
+### Integrasi
+
+- `statistikku ekonomi` merinci uang, tabungan, nilai saham, barang pasar, sisa kredit, dan total kekayaan.
+- Rincian itu memakai `lib/kekayaan.js`, rumus yang sama dengan `peringkat kekayaan`.
+
+### Audit
+
+- Stress test deterministik untuk 14 modul ber-state: warung, kas, kredit, voting, catatan, klub, forum, tantangan, kontak, prompt, saham, pasar, carikata, dan kuiscepat.
+- Ribuan operasi acak divalidasi: tidak ada exception, `NaN`, saldo negatif, stok negatif, atau ruang state yang melebihi batas.
+- Hadiah diuji 300 kali berturut-turut: poin harian tetap di bawah 50, uang di bawah 10.000, aktivitas di bawah 20.
+- 10 tes unit baru di `test/v46.test.js`. Total **456 tes lolos**.
+- `npm run check` lolos (457 berkas).
+- Coverage: 91,97 persen baris, 76,93 persen cabang, 90,33 persen fungsi.
+- Audit router: 2284 case, 925 perintah menu, nol duplikat.
+- Lima belas audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
+- Stress test memakai PRNG deterministik, bukan data produksi.
 ## v45.0.0
 
 Rynn v45.0.0 menyatukan rumus lintas modul dan memperbaiki semantik kas tanpa keluarga fitur baru.

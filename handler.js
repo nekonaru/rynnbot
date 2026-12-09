@@ -20094,6 +20094,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "statistikkugame":
 			case "statistikkuwaktu":
 			case "statistikkubanding":
+			case "statistikkuekonomi":
 			case "statistikkugrafik":
 				{
 					return m.reply((await ambilModul(40)).statistikku.jalankan(command, text, { db, chat: m.chat, sender: m.sender }));
