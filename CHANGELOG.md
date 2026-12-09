@@ -1,5 +1,33 @@
 # Changelog
 
+## v49.0.0
+
+Rynn v49.0.0 adalah putaran fuzz dan integrasi lintas modul tanpa keluarga fitur baru.
+
+### Integrasi
+
+- `statistikku ringkas` kini menampilkan nilai properti, jumlah silsilah, wishlist, dan posisi petualangan.
+- `peringkat properti` merangking pengguna memakai `nilaiAset` dari modul properti v48, bukan rumus salinan.
+- `tantanganklaim` memakai hadiah yang disetel pembuat tantangan, bukan angka 5 tetap.
+
+### Optimalisasi
+
+- `ensiklopedia` membangun indeks pencarian sekali, lalu memakai ulang. Pencarian tidak lagi menyalin dan menormalisasi seluruh dataset setiap panggilan.
+
+### Audit
+
+- Fuzz test deterministik diperluas ke modul v48 murni dan ber-state: himpunan, relasi, teori graf, deteksi, sandi klasik, CSV, HTML, bagan, JSON, petualangan, properti, silsilah, wishlist, kas, dan forum.
+- `npm run audit:v49` ditambahkan: integrasi tantangan, statistikku, peringkat properti, dan cache ensiklopedia.
+- 7 tes unit baru di `test/v49.test.js`. Total **510 tes lolos**.
+- `npm run check` lolos (500 berkas).
+- Coverage: 92,22 persen baris, 75,49 persen cabang, 90,48 persen fungsi.
+- Audit router: 2619 case, 942 perintah menu, nol duplikat.
+- Delapan belas audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
+- Fuzz memakai PRNG deterministik, bukan data produksi.
 ## v48.0.0
 
 Rynn v48.0.0 menambah 123 aksi baru dalam 15 keluarga baru dan memperluas 18 keluarga lama. Semua masuk 14 kategori baku tanpa dependency baru.

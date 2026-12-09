@@ -1,6 +1,6 @@
 {
 	"versi": 35,
-	"jumlah": 2618,
+	"jumlah": 2619,
 	"meta": {
 		"shutdown": {
 			"alias": [
@@ -17014,6 +17014,7 @@
 				"peringkatpasar",
 				"peringkattantangan",
 				"peringkathadiah",
+				"peringkatproperti",
 				"peringkatkekayaan",
 				"peringkataktivitas",
 				"peringkatwarung"
@@ -17032,6 +17033,7 @@
 				"peringkatpasar",
 				"peringkattantangan",
 				"peringkathadiah",
+				"peringkatproperti",
 				"peringkatkekayaan",
 				"peringkataktivitas",
 				"peringkatwarung"
@@ -17050,6 +17052,7 @@
 				"peringkatpasar",
 				"peringkattantangan",
 				"peringkathadiah",
+				"peringkatproperti",
 				"peringkatkekayaan",
 				"peringkataktivitas",
 				"peringkatwarung"
@@ -17068,6 +17071,7 @@
 				"peringkatpasar",
 				"peringkattantangan",
 				"peringkathadiah",
+				"peringkatproperti",
 				"peringkatkekayaan",
 				"peringkataktivitas",
 				"peringkatwarung"
@@ -17086,6 +17090,7 @@
 				"peringkatpasar",
 				"peringkattantangan",
 				"peringkathadiah",
+				"peringkatproperti",
 				"peringkatkekayaan",
 				"peringkataktivitas",
 				"peringkatwarung"
@@ -17104,6 +17109,7 @@
 				"peringkatpasar",
 				"peringkattantangan",
 				"peringkathadiah",
+				"peringkatproperti",
 				"peringkatkekayaan",
 				"peringkataktivitas",
 				"peringkatwarung"
@@ -17122,6 +17128,7 @@
 				"peringkatpasar",
 				"peringkattantangan",
 				"peringkathadiah",
+				"peringkatproperti",
 				"peringkatkekayaan",
 				"peringkataktivitas",
 				"peringkatwarung"
@@ -17140,6 +17147,7 @@
 				"peringkatsaham",
 				"peringkattantangan",
 				"peringkathadiah",
+				"peringkatproperti",
 				"peringkatkekayaan",
 				"peringkataktivitas",
 				"peringkatwarung"
@@ -17158,6 +17166,7 @@
 				"peringkatsaham",
 				"peringkatpasar",
 				"peringkathadiah",
+				"peringkatproperti",
 				"peringkatkekayaan",
 				"peringkataktivitas",
 				"peringkatwarung"
@@ -17176,6 +17185,26 @@
 				"peringkatsaham",
 				"peringkatpasar",
 				"peringkattantangan",
+				"peringkatproperti",
+				"peringkatkekayaan",
+				"peringkataktivitas",
+				"peringkatwarung"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"peringkatproperti": {
+			"alias": [
+				"peringkat",
+				"peringkatpoin",
+				"peringkatuang",
+				"peringkatkuis",
+				"peringkattebak",
+				"peringkatklub",
+				"peringkatsaham",
+				"peringkatpasar",
+				"peringkattantangan",
+				"peringkathadiah",
 				"peringkatkekayaan",
 				"peringkataktivitas",
 				"peringkatwarung"
@@ -17195,6 +17224,7 @@
 				"peringkatpasar",
 				"peringkattantangan",
 				"peringkathadiah",
+				"peringkatproperti",
 				"peringkataktivitas",
 				"peringkatwarung"
 			],
@@ -17213,6 +17243,7 @@
 				"peringkatpasar",
 				"peringkattantangan",
 				"peringkathadiah",
+				"peringkatproperti",
 				"peringkatkekayaan",
 				"peringkatwarung"
 			],
@@ -17231,6 +17262,7 @@
 				"peringkatpasar",
 				"peringkattantangan",
 				"peringkathadiah",
+				"peringkatproperti",
 				"peringkatkekayaan",
 				"peringkataktivitas"
 			],

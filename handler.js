@@ -20314,6 +20314,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "peringkatpasar":
 			case "peringkattantangan":
 			case "peringkathadiah":
+			case "peringkatproperti":
 			case "peringkatkekayaan":
 			case "peringkataktivitas":
 			case "peringkatwarung":
