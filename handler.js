@@ -2303,12 +2303,15 @@ const sock = async (sock, m, store) => {
 				{
 					if (!isCreator) return m.reply(global.mess.owner);
 					if (!text) return m.reply("Masukkan Nama Casenya!");
+					const namaCase = text.toLowerCase().trim();
+					if (!/^[a-z0-9_]+$/.test(namaCase)) return m.reply("Nama case hanya huruf kecil, angka, dan garis bawah.");
 					fs.readFile(__filename, "utf8", (err, data) => {
 						if (err) {
 							console.error("Terjadi kesalahan saat membaca file:", err);
 							return;
 						}
-						const regex = new RegExp(`case\\s+'${text.toLowerCase()}':[\\s\\S]*?break`, "g");
+						const regex = new RegExp(`case\\s+'${namaCase}':[\\s\\S]*?break`, "g");
+						if ((data.match(regex) || []).length !== 1) return m.reply("Case tidak ditemukan atau lebih dari satu. Dibatalkan.");
 						const modifiedData = data.replace(regex, "");
 						fs.writeFile(__filename, modifiedData, "utf8", (err) => {
 							if (err) {
@@ -8615,6 +8618,7 @@ Select Bot Settings:
 				{
 					const q = (text || "").trim().toLowerCase().replace(/^\./, "");
 					if (!q) return m.reply("Contoh: .alias rumus\nKetik .cmdlist untuk daftar perintah.");
+					if (!/^[a-z0-9_]+$/.test(q)) return m.reply("Nama perintah hanya huruf kecil, angka, dan garis bawah.");
 					const sumber = fs.readFileSync("handler.js", "utf8");
 					const blok = sumber.split(/(?=^\t\t\tcase ["'])/gm).find((b) => new RegExp(`^\\t\\t\\tcase ["']${q}["']`).test(b));
 					if (!blok) return m.reply("Perintah tidak ditemukan.");
