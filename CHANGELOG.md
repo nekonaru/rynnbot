@@ -1,5 +1,36 @@
 # Changelog
 
+## v55.0.0
+
+Rynn v55.0.0 adalah putaran integrasi mendalam: tulis store yang efisien, ketahanan perintah, lazy fase 3, dan ekstraksi catur. Tanpa keluarga fitur baru dan tanpa dependency baru.
+
+### Performa
+
+- **Cache kompresi store per chat.** `lib/db-serializer.js` kini menyimpan hasil kompresi tiap chat dengan versi panjang array dan id pesan pertama serta terakhir. Chat yang tidak berubah tidak dikompresi ulang. Benchmark `npm run bench:store` pada store sintetis 200 chat x 200 pesan: satu chat berubah 8 ms, tanpa perubahan 7 ms, dari baseline serialisasi penuh 1.890 ms pada pengukuran awal v55.
+- **Lazy fase 3.** Impor statis v12 sampai v24 dan data-v23 di `handler.js` diganti `siapkanModulLama()` dengan cache. Modul lama dimuat saat pesan pertama ditangani, bukan saat impor handler. Heap awal terukur 29 MB, dalam anggaran 48 MB.
+
+### Ketahanan
+
+- **Pembungkus perintah.** Blok `switch (command)` utama dibungkus try/catch. Perintah yang melempar membalas pesan singkat, mencatat log terstruktur tanpa isi pesan, dan tidak menghentikan pemrosesan pesan berikutnya.
+- **Metrik perintah nyata.** `lib/metrik-perintah.js` mencatat sukses, gagal, dan durasi per perintah. Ringkasannya tampil di `.sistemawal` sebagai `perintah`.
+
+### Struktur
+
+- **Catur dipindah ke `lib/catur.js`.** Pemulihan sesi, normalisasi promosi, coba langkah, status permainan, dan alamat papan kini satu modul yang dipakai tiga titik di handler. Tidak ada perubahan perilaku perintah catur.
+- **Kode mati diaudit.** `npm run audit:v55` mencatat kandidat ekspor tak terpakai dan menjaga invarian v55. Ekspor `daftar*` adalah konvensi registry, jadi tidak dihapus. `lib/process-guard.js` hanya dipakai tes dan dipertahankan.
+
+### Audit
+
+- 14 tes unit baru di `test/v55.test.js`. Total **589 tes lolos**.
+- `npm run check` lolos (532 berkas).
+- Coverage: 92,42 persen baris, 76,07 persen cabang, 90,56 persen fungsi.
+- Audit router: 2734 case, 957 perintah menu, nol duplikat.
+- Dua puluh tiga audit gabungan: nol masalah.
+
+### Batas
+- Versi cache chat memakai panjang array dan id pertama serta terakhir. Edit isi pesan di tengah array dengan id sama tidak terdeteksi sampai cache dibersihkan saat startup atau restore.
+- Tidak menambah perintah atau kategori baru.
+- Tidak menambah dependency baru.
 ## v54.0.0
 
 Rynn v54.0.0 adalah putaran audit keamanan dan ketahanan input tanpa keluarga fitur baru.

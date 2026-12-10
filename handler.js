@@ -11,73 +11,71 @@ import { resolusiAksi } from "./lib/menu-aksi.js";
 
 
 
-import { ringkasan as otomasiRingkasan, validasi as otomasiValidasi, kering as otomasiKering, batas as otomasiBatas, izin as otomasiIzin, catatAudit as otomasiCatat, audit as otomasiAudit, hentikanSemua as otomasiHentikan, penjadwal, event as eventOtomasi, aturan as aturanOtomasi, workflow as workflowOtomasi, templat as templatOtomasi, orkestrasi, jalankanEventNyata, evaluasiAturanNyata } from "./lib/v24/indeks.js";
-import { datasetV23, ambilDataset, cariDataset, totalV23 } from "./lib/data-v23/indeks.js";
-import { daftarJenis, daftarMakanan, daftarObat, adopsi, gantiNama, beriMakan, minum, main, latih, istirahat, mandi, obat, beliBarang, evolusi, statusPet, papanPet, lepasPet } from "./lib/v22/pet.js";
-import { daftarBenih, daftarHasil, buatKebun, beliBenih, tanam, rawat, cekHama, panen, jualHasil, olah, perluas, ternak, panenTernak, statusKebun, papanKebun, bongkar } from "./lib/v22/kebun.js";
-import { daftarBidang, daftarKeahlian, pilihBidang, ambilTugas, kerjakan, lembur, ambilGaji, belajar, sertifikat as sertifikatKarir, promosi, pindahBidang, statusKarir, papanKarir, cuti, pensiun } from "./lib/v22/karir.js";
-import { buat as buatPengumuman, ambil as ambilPengumuman, isi as isiPengumuman, aturJenis, aturTarget, terbitkan, daftarAktif, sematkan, tutup, inbox, bacaInbox, hapusInbox, bersihInbox, belumDibaca, simpanTemplat, ambilTemplat, ringkasPengumuman } from "./lib/v22/pengumuman.js";
-import { normJid, catatJuara, papanJuara, beriPoinJuara, klasemenLigaDariMesin, skorGameTerpadu, aktivitasTerpadu, formatJadwal, ringkasanJuara } from "./lib/v20/integrasi.js";
+// Nama modul lama v12-v24 dimuat malas oleh siapkanModulLama (v55).
+let otomasiRingkasan, otomasiValidasi, otomasiKering, otomasiBatas, otomasiIzin, otomasiCatat, otomasiAudit, otomasiHentikan,
+		penjadwal, eventOtomasi, aturanOtomasi, workflowOtomasi, templatOtomasi, orkestrasi, jalankanEventNyata, evaluasiAturanNyata,
+		datasetV23, ambilDataset, cariDataset, totalV23, daftarJenis, daftarMakanan, daftarObat, adopsi,
+		gantiNama, beriMakan, minum, main, latih, istirahat, mandi, obat,
+		beliBarang, evolusi, statusPet, papanPet, lepasPet, daftarBenih, daftarHasil, buatKebun,
+		beliBenih, tanam, rawat, cekHama, panen, jualHasil, olah, perluas,
+		ternak, panenTernak, statusKebun, papanKebun, bongkar, daftarBidang, daftarKeahlian, pilihBidang,
+		ambilTugas, kerjakan, lembur, ambilGaji, belajar, sertifikatKarir, promosi, pindahBidang,
+		statusKarir, papanKarir, cuti, pensiun, buatPengumuman, ambilPengumuman, isiPengumuman, aturJenis,
+		aturTarget, terbitkan, daftarAktif, sematkan, tutup, inbox, bacaInbox, hapusInbox,
+		bersihInbox, belumDibaca, simpanTemplat, ambilTemplat, ringkasPengumuman, normJid, catatJuara, papanJuara,
+		beriPoinJuara, klasemenLigaDariMesin, skorGameTerpadu, aktivitasTerpadu, formatJadwal, ringkasanJuara, daftarPaket, pilihPaket,
+		paketAktif, bandingPaket, batasPaket, undangBuat, undangPakai, undangMilik, referralPapan, hadiahReferral,
+		artikelBuat, artikelAmbil, artikelIsi, artikelHapus, artikelCari, seriLanjut, surveiBuat, surveiAmbil,
+		surveiOpsi, surveiJawab, surveiHasil, surveiTutup, koperasiBuat, koperasiGabung, koperasiSetor, koperasiPinjam,
+		koperasiRekap, koperasiTutup, inventarisBuat, inventarisTambah, inventarisPakai, inventarisJual, inventarisCari, avatarBuat,
+		avatarPakai, papanUmum, papanPoinV2, papanKuis, papanGame, papanGrup, papanKontribusi, formatPapanV2,
+		eksporPaket, simpanPaket, ambilPaket, imporPaket, bandingPaketData, hapusPaket, cekDataset, duplikatDataset,
+		kosongDataset, ukuranDataset, laporanSehat, perbaikiDuplikat, daftarMode, pakaiMode, modeSekarang, flagFitur,
+		aturFitur, aktifFitur, konstitusiBuat, konstitusiPasal, konstitusiSetuju, tandaTangan, cekTandaTangan, aksesMatriks,
+		aturLimit, bersihkanState, memoriPeta, eventLog, catatEvent, jadwalKerja, aturanBuat, aturanAmbil,
+		aturanHapus, aturanMatikan, aturanUji, filterTambah, filterHapus, tambahPoin, papanPoin, hadiahTambah,
+		hadiahTukar, transferPoin, tokoBuka, tokoTambah, tokoBeli, lelangBuat, lelangTawar, lelangTutup,
+		reputasiBeri, papanReputasi, tepercayaTambah, tepercayaHapus, kursusBuat, kursusMulai, kursusLanjut, kursusSelesai,
+		sertifikat, materiTambah, materiCari, keputusanBuat, keputusanAmbil, keputusanUbah, keputusanArsip, notulenBanding,
+		simpanNotulenVersi, proyekGrupBuat, proyekTugas, proyekAmbil, proyekSelesai, proyekPapan, proyekArsip, cariLintas,
+		arsipTanggal, arsipRingkas, cadanganBuat, cadanganList, cadanganPulihkan, teksRapi, teksBalik, teksUlang,
+		teksPotong, teksBersih, keHeksa, dariHeksa, teksBanding, kunciPerintah, lepasKunci, butuhPin,
+		cocokPin, logKeamanan, paketBuat, paketTambah, paketHapus, wallpaperTeks, kartuPos, penggunaAktif,
+		grupAktif, daftarCooldown, daftarAkses, rollbackInfo, alasanBlacklist, ringkasanData, eksporData, formatEkspor,
+		hapusDataPribadi, aturOpsi, batasData, tiketBuat, tiketAmbil, tiketBalas, tiketTutup, tiketMilik,
+		faqTambah, faqCari, asetSimpan, asetAmbil, asetHapus, asetTag, asetCari, kontenSimpan,
+		kontenAmbil, siaranJadwalkan, siaranAmbil, siaranTandaiKirim, siaranHapus, siaranList, siaranRiwayat, laporanBulanan,
+		trenPerintah, statistikAnggota, statistikJam, ringkasanBot, formatRingkasan, apresiasiTambah, apresiasiPapan, salamPersonal,
+		ceritaLanjut, ceritaBaca, ceritaReset, rekomendasiPerintah, namaMerek, namaGrup, caption, hashtag,
+		tagline, judulAlternatif, dialogPendek, suratPendek, glosarium, artiPeribahasa, latihanHitung, teoriSingkat,
+		petaRumus, hafalanCek, rangkumPelajaran, portofolio, dividen, obligasi, emasSimulasi, sahamSimulasi,
+		kursSimulasi, infoMataUang, inflasi, warisanSimulasi, timBuat, timGabung, skorTim, tebakUrutan,
+		cocokanUrutan, kartuTaruhan, papanSkorHarian, bootInfo, stateInfo, formatBoot, backupInkremental, dbEkspor,
+		dbImprInfo, logLevel, ketersediaan, xpDari, progresLevel, kartuProfil, beriBadge, hapusBadge,
+		rekeningBuat, rekeningPindah, arisanBuat, arisanBayar, arisanRekap, skorKredit, klaimAsuransi, pajakSimulasi,
+		grafikKategori, guildBuat, guildGabung, guildKeluar, guildPapan, rekomendasiTeman, kartuPerkenalan, statistikKomunitas,
+		sudokuBuat, sudokuIsi, formatSudoku, game2048Baru, gerak2048, kartuIngatan, tebakTokoh, riddleAi,
+		hadiahGamePass, kosakataHarian, cariKosakata, panduanEjaan, panduanTatabahasa, pantunBuatan, puisiBuatan, cariResep,
+		tantanganRumus, targetBuat, targetTambah, formatTarget, proyekBuat, proyekTambah, proyekStatus, formatPapan,
+		cariCatatan, beriTagCatatan, daftarAdmin, tambahAdmin, aturPeraturan, formatPeraturan, tambahDomainAman, statistikSpam,
+		kartuGrup, aktivitasGrup, spesifikasiStikerTeks, spesifikasiFotoProfil, kartuUndangan, posterUcapan, diagramLingkaran, tabelDua,
+		aturMemori, hapusMemori, tambahMemori, aturPersona, personaPrompt, promptDebat, promptRangkum, promptReviewKode,
+		promptRencana, batasAi, relayStatus, deployStatus, verifikasiBackup, restoreDiff, sesiList, migrasiInfo,
+		databaseInfoPenuh, logEkspor, aturRateLimit, blokirDomain, alasanMaintenance, auditEkspor, buatTurnamen, turnamenAktif,
+		tambahPeserta, catatHasil, tetapkanJuara, arsipTurnamen, ingatPertandingan, ligaBuat, ligaAmbil, ligaTransfer,
+		ligaJadwal, formatTurnamen, formatKlasemen, bagiAcak, timSeimbang, beriNama, rotasiTim, formatGrup,
+		investasiHarian, grafikTabungan, jadwalUtang, riwayatDompet, pasarSimulasi, formatPasar, sisaAnggaran, kartuHarian,
+		kuisAdaptif, petaMateri, formatPeta, rangkumCatatan, agendaMinggu, rekapAbsen, hasilPoll, ringkasRapat,
+		tugasTambah, tugasSelesai, formatTugas, skorModerasi, kartuWarna, posterTeks, kartuUcapan, komikPendek,
+		galeri, stikerAnimasiSpec, promptGaya, bandingkan, kuotaAi, health, formatHealth, metrik,
+		logRingkas, modeHemat, cacheInfo;
 import { buatKejuaraan, catatHasil as catatHasilMesin, klasemen as klasemenMesin, jadwalkan as jadwalkanMesin, formatRingkas as formatRingkasMesin, formatKlasemen as formatKlasemenMesin, pertandinganTersedia } from "./lib/turnamen-mesin.js";
 import { catatLog } from "./lib/log-terstruktur.js";
 import { aman as pathAman, daftarAman } from "./lib/path-aman.js";
 import { cocokJawaban } from "./lib/game-jawaban.js";
 import { ubahSaldo, pindahSaldo, riwayatTransaksi, rekonsiliasi } from "./lib/transaksi.js";
-import { daftarPaket, pilihPaket, paketAktif, bandingPaket, batasPaket } from "./lib/v16/paket.js";
-import { undangBuat, undangPakai, undangMilik, referralPapan, hadiahReferral } from "./lib/v16/undang.js";
-import { artikelBuat, artikelAmbil, artikelIsi, artikelHapus, artikelCari, seriLanjut } from "./lib/v16/artikel.js";
-import { surveiBuat, surveiAmbil, surveiOpsi, surveiJawab, surveiHasil, surveiTutup } from "./lib/v16/survei.js";
-import { koperasiBuat, koperasiGabung, koperasiSetor, koperasiPinjam, koperasiRekap, koperasiTutup } from "./lib/v16/koperasi.js";
-import { inventarisBuat, inventarisTambah, inventarisPakai, inventarisJual, inventarisCari, avatarBuat, avatarPakai } from "./lib/v16/inventaris.js";
-import { papanUmum, papanPoin as papanPoinV2, papanKuis, papanGame, papanGrup, papanKontribusi, formatPapan as formatPapanV2 } from "./lib/v16/papan.js";
-import { eksporPaket, simpanPaket, ambilPaket, imporPaket, bandingPaket as bandingPaketData, hapusPaket } from "./lib/v16/pindah.js";
-import { cekDataset, duplikatDataset, kosongDataset, ukuranDataset, laporanSehat, perbaikiDuplikat } from "./lib/v16/sehat.js";
-import { daftarMode, pakaiMode, modeSekarang, flagFitur, aturFitur, aktifFitur } from "./lib/v16/mode.js";
-import { konstitusiBuat, konstitusiPasal, konstitusiSetuju, tandaTangan, cekTandaTangan } from "./lib/v16/konstitusi.js";
-import { aksesMatriks, aturLimit, bersihkanState, memoriPeta, eventLog, catatEvent, jadwalKerja } from "./lib/v16/owner.js";
-import { aturanBuat, aturanAmbil, aturanHapus, aturanMatikan, aturanUji, filterTambah, filterHapus } from "./lib/v15/aturan.js";
-import { tambahPoin, papanPoin, hadiahTambah, hadiahTukar, transferPoin } from "./lib/v15/poin.js";
-import { tokoBuka, tokoTambah, tokoBeli, lelangBuat, lelangTawar, lelangTutup } from "./lib/v15/toko.js";
-import { reputasiBeri, papanReputasi, tepercayaTambah, tepercayaHapus } from "./lib/v15/reputasi.js";
-import { kursusBuat, kursusMulai, kursusLanjut, kursusSelesai, sertifikat, materiTambah, materiCari } from "./lib/v15/kursus.js";
-import { keputusanBuat, keputusanAmbil, keputusanUbah, keputusanArsip, notulenBanding, simpanNotulenVersi } from "./lib/v15/keputusan.js";
-import { proyekBuat as proyekGrupBuat, proyekTugas, proyekAmbil, proyekSelesai, proyekPapan, proyekArsip } from "./lib/v15/proyekgrup.js";
-import { cariLintas, arsipTanggal, arsipRingkas, cadanganBuat, cadanganList, cadanganPulihkan } from "./lib/v15/arsip.js";
-import { teksRapi, teksBalik, teksUlang, teksPotong, teksBersih, keHeksa, dariHeksa, teksBanding } from "./lib/v15/teks.js";
-import { kunciPerintah, lepasKunci, butuhPin, cocokPin, logKeamanan } from "./lib/v15/keamanan.js";
-import { paketBuat, paketTambah, paketHapus, wallpaperTeks, kartuPos } from "./lib/v15/media.js";
-import { penggunaAktif, grupAktif, daftarCooldown, daftarAkses, rollbackInfo, alasanBlacklist } from "./lib/v15/owner.js";
-import { ringkasanData, eksporData, formatEkspor, hapusDataPribadi, aturOpsi, batasData } from "./lib/v14/privasi.js";
-import { tiketBuat, tiketAmbil, tiketBalas, tiketTutup, tiketMilik, faqTambah, faqCari } from "./lib/v14/tiket.js";
-import { asetSimpan, asetAmbil, asetHapus, asetTag, asetCari, kontenSimpan, kontenAmbil } from "./lib/v14/aset.js";
-import { siaranJadwalkan, siaranAmbil, siaranTandaiKirim, siaranHapus, siaranList, siaranRiwayat } from "./lib/v14/siaran.js";
-import { laporanBulanan, trenPerintah, statistikAnggota, statistikJam, ringkasanBot, formatRingkasan } from "./lib/v14/analitik.js";
-import { apresiasiTambah, apresiasiPapan, salamPersonal, ceritaLanjut, ceritaBaca, ceritaReset, rekomendasiPerintah } from "./lib/v14/sosial.js";
-import { namaMerek, namaGrup, caption, hashtag, tagline, judulAlternatif, dialogPendek, suratPendek } from "./lib/v14/kreatif.js";
-import { glosarium, artiPeribahasa, latihanHitung, teoriSingkat, petaRumus, hafalanCek, rangkumPelajaran } from "./lib/v14/edukasi.js";
-import { portofolio, dividen, obligasi, emasSimulasi, sahamSimulasi, kursSimulasi, infoMataUang, inflasi, warisanSimulasi } from "./lib/v14/ekonomi.js";
-import { timBuat, timGabung, skorTim, tebakUrutan, cocokanUrutan, kartuTaruhan, papanSkorHarian } from "./lib/v14/game.js";
-import { bootInfo, stateInfo, formatBoot, backupInkremental, dbEkspor, dbImprInfo, logLevel, ketersediaan } from "./lib/v14/owner.js";
-import { xpDari, progresLevel, kartuProfil, beriBadge, hapusBadge } from "./lib/v13/akun.js";
-import { rekeningBuat, rekeningPindah, arisanBuat, arisanBayar, arisanRekap, skorKredit, klaimAsuransi, pajakSimulasi, grafikKategori } from "./lib/v13/ekonomi.js";
-import { guildBuat, guildGabung, guildKeluar, guildPapan, rekomendasiTeman, kartuPerkenalan, statistikKomunitas } from "./lib/v13/komunitas.js";
-import { sudokuBuat, sudokuIsi, formatSudoku, game2048Baru, gerak2048, kartuIngatan, tebakTokoh, riddleAi, hadiahGamePass } from "./lib/v13/game.js";
-import { kosakataHarian, cariKosakata, panduanEjaan, panduanTatabahasa, pantunBuatan, puisiBuatan, cariResep, tantanganRumus } from "./lib/v13/edukasi.js";
-import { targetBuat, targetTambah, formatTarget, proyekBuat, proyekTambah, proyekStatus, formatPapan, cariCatatan, beriTagCatatan } from "./lib/v13/produktivitas.js";
-import { daftarAdmin, tambahAdmin, aturPeraturan, formatPeraturan, tambahDomainAman, statistikSpam, kartuGrup, aktivitasGrup } from "./lib/v13/grup.js";
-import { spesifikasiStikerTeks, spesifikasiFotoProfil, kartuUndangan, posterUcapan, diagramLingkaran, tabelDua } from "./lib/v13/media.js";
-import { aturMemori, hapusMemori, tambahMemori, aturPersona, personaPrompt, promptDebat, promptRangkum, promptReviewKode, promptRencana, batasAi } from "./lib/v13/ai.js";
-import { relayStatus, deployStatus, verifikasiBackup, restoreDiff, sesiList, migrasiInfo, databaseInfoPenuh, logEkspor, aturRateLimit, blokirDomain, alasanMaintenance, auditEkspor } from "./lib/v13/owner.js";
 import { kirimRespons, formatKosong } from "./lib/respons.js";
 import { ketikDulu, tahapProgres, teksStikerAnimasi } from "./lib/animasi.js";
-import { buatTurnamen, turnamenAktif, tambahPeserta, catatHasil, tetapkanJuara, arsipTurnamen, ingatPertandingan, ligaBuat, ligaAmbil, ligaTransfer, ligaJadwal, formatTurnamen, formatKlasemen } from "./lib/v12/kompetisi.js";
-import { bagiAcak, timSeimbang, beriNama, rotasiTim, formatGrup } from "./lib/v12/kelompok.js";
-import { investasiHarian, grafikTabungan, jadwalUtang, riwayatDompet, pasarSimulasi, formatPasar, sisaAnggaran } from "./lib/v12/ekonomi.js";
-import { kartuHarian, kuisAdaptif, petaMateri, formatPeta, rangkumCatatan } from "./lib/v12/belajar.js";
-import { agendaMinggu, rekapAbsen, hasilPoll, ringkasRapat, tugasTambah, tugasSelesai, formatTugas, skorModerasi } from "./lib/v12/produktivitas.js";
-import { kartuWarna, posterTeks, kartuUcapan, komikPendek, galeri, stikerAnimasiSpec } from "./lib/v12/media.js";
-import { promptGaya, bandingkan, kuotaAi } from "./lib/v12/ai.js";
-import { health, formatHealth, metrik, logRingkas, modeHemat, cacheInfo } from "./lib/v12/owner.js";
 
 import { pasangSweeperState, bersihkanStateSekarang } from "./lib/handler/state-sweeper.js";
 import { formatAchievement, formatLevel, formatLevelboard } from "./lib/handler/progres.js";
@@ -91,7 +89,8 @@ import util from "util";
 import path from "path";
 import chalk from "chalk";
 import webp from "node-webpmux";
-import { Chess } from "chess.js";
+import { pulihkanSesi, perluPulihkan, urlPapan, buatPermainan, normalisasiPromosi, cobaLangkah, statusPermainan } from "./lib/catur.js";
+import { catatHasilPerintah, ringkasMetrikPerintah, pesanGagalPerintah, namaPerintahBersih } from "./lib/metrik-perintah.js";
 import { fileURLToPath } from "url";
 import { createRequire } from "module";
 import { performance } from "perf_hooks";
@@ -226,6 +225,74 @@ const cacheModulV35 = new Map();
 async function ambilModul(versi) {
 	if (!cacheModulV35.has(versi)) cacheModulV35.set(versi, import(`./lib/v${versi}/indeks.js`));
 	return cacheModulV35.get(versi);
+}
+let _siapModulLama = null;
+function siapkanModulLama() {
+	if (!_siapModulLama) {
+		_siapModulLama = (async () => {
+			({ ringkasan: otomasiRingkasan, validasi: otomasiValidasi, kering: otomasiKering, batas: otomasiBatas, izin: otomasiIzin, catatAudit: otomasiCatat, audit: otomasiAudit, hentikanSemua: otomasiHentikan, penjadwal, event: eventOtomasi, aturan: aturanOtomasi, workflow: workflowOtomasi, templat: templatOtomasi, orkestrasi, jalankanEventNyata, evaluasiAturanNyata } = await import("./lib/v24/indeks.js"));
+			({ datasetV23, ambilDataset, cariDataset, totalV23 } = await import("./lib/data-v23/indeks.js"));
+			({ daftarJenis, daftarMakanan, daftarObat, adopsi, gantiNama, beriMakan, minum, main, latih, istirahat, mandi, obat, beliBarang, evolusi, statusPet, papanPet, lepasPet } = await import("./lib/v22/pet.js"));
+			({ daftarBenih, daftarHasil, buatKebun, beliBenih, tanam, rawat, cekHama, panen, jualHasil, olah, perluas, ternak, panenTernak, statusKebun, papanKebun, bongkar } = await import("./lib/v22/kebun.js"));
+			({ daftarBidang, daftarKeahlian, pilihBidang, ambilTugas, kerjakan, lembur, ambilGaji, belajar, sertifikat: sertifikatKarir, promosi, pindahBidang, statusKarir, papanKarir, cuti, pensiun } = await import("./lib/v22/karir.js"));
+			({ buat: buatPengumuman, ambil: ambilPengumuman, isi: isiPengumuman, aturJenis, aturTarget, terbitkan, daftarAktif, sematkan, tutup, inbox, bacaInbox, hapusInbox, bersihInbox, belumDibaca, simpanTemplat, ambilTemplat, ringkasPengumuman } = await import("./lib/v22/pengumuman.js"));
+			({ normJid, catatJuara, papanJuara, beriPoinJuara, klasemenLigaDariMesin, skorGameTerpadu, aktivitasTerpadu, formatJadwal, ringkasanJuara } = await import("./lib/v20/integrasi.js"));
+			({ daftarPaket, pilihPaket, paketAktif, bandingPaket, batasPaket } = await import("./lib/v16/paket.js"));
+			({ undangBuat, undangPakai, undangMilik, referralPapan, hadiahReferral } = await import("./lib/v16/undang.js"));
+			({ artikelBuat, artikelAmbil, artikelIsi, artikelHapus, artikelCari, seriLanjut } = await import("./lib/v16/artikel.js"));
+			({ surveiBuat, surveiAmbil, surveiOpsi, surveiJawab, surveiHasil, surveiTutup } = await import("./lib/v16/survei.js"));
+			({ koperasiBuat, koperasiGabung, koperasiSetor, koperasiPinjam, koperasiRekap, koperasiTutup } = await import("./lib/v16/koperasi.js"));
+			({ inventarisBuat, inventarisTambah, inventarisPakai, inventarisJual, inventarisCari, avatarBuat, avatarPakai } = await import("./lib/v16/inventaris.js"));
+			({ papanUmum, papanPoin: papanPoinV2, papanKuis, papanGame, papanGrup, papanKontribusi, formatPapan: formatPapanV2 } = await import("./lib/v16/papan.js"));
+			({ eksporPaket, simpanPaket, ambilPaket, imporPaket, bandingPaket: bandingPaketData, hapusPaket } = await import("./lib/v16/pindah.js"));
+			({ cekDataset, duplikatDataset, kosongDataset, ukuranDataset, laporanSehat, perbaikiDuplikat } = await import("./lib/v16/sehat.js"));
+			({ daftarMode, pakaiMode, modeSekarang, flagFitur, aturFitur, aktifFitur } = await import("./lib/v16/mode.js"));
+			({ konstitusiBuat, konstitusiPasal, konstitusiSetuju, tandaTangan, cekTandaTangan } = await import("./lib/v16/konstitusi.js"));
+			({ aksesMatriks, aturLimit, bersihkanState, memoriPeta, eventLog, catatEvent, jadwalKerja } = await import("./lib/v16/owner.js"));
+			({ aturanBuat, aturanAmbil, aturanHapus, aturanMatikan, aturanUji, filterTambah, filterHapus } = await import("./lib/v15/aturan.js"));
+			({ tambahPoin, papanPoin, hadiahTambah, hadiahTukar, transferPoin } = await import("./lib/v15/poin.js"));
+			({ tokoBuka, tokoTambah, tokoBeli, lelangBuat, lelangTawar, lelangTutup } = await import("./lib/v15/toko.js"));
+			({ reputasiBeri, papanReputasi, tepercayaTambah, tepercayaHapus } = await import("./lib/v15/reputasi.js"));
+			({ kursusBuat, kursusMulai, kursusLanjut, kursusSelesai, sertifikat, materiTambah, materiCari } = await import("./lib/v15/kursus.js"));
+			({ keputusanBuat, keputusanAmbil, keputusanUbah, keputusanArsip, notulenBanding, simpanNotulenVersi } = await import("./lib/v15/keputusan.js"));
+			({ proyekBuat: proyekGrupBuat, proyekTugas, proyekAmbil, proyekSelesai, proyekPapan, proyekArsip } = await import("./lib/v15/proyekgrup.js"));
+			({ cariLintas, arsipTanggal, arsipRingkas, cadanganBuat, cadanganList, cadanganPulihkan } = await import("./lib/v15/arsip.js"));
+			({ teksRapi, teksBalik, teksUlang, teksPotong, teksBersih, keHeksa, dariHeksa, teksBanding } = await import("./lib/v15/teks.js"));
+			({ kunciPerintah, lepasKunci, butuhPin, cocokPin, logKeamanan } = await import("./lib/v15/keamanan.js"));
+			({ paketBuat, paketTambah, paketHapus, wallpaperTeks, kartuPos } = await import("./lib/v15/media.js"));
+			({ penggunaAktif, grupAktif, daftarCooldown, daftarAkses, rollbackInfo, alasanBlacklist } = await import("./lib/v15/owner.js"));
+			({ ringkasanData, eksporData, formatEkspor, hapusDataPribadi, aturOpsi, batasData } = await import("./lib/v14/privasi.js"));
+			({ tiketBuat, tiketAmbil, tiketBalas, tiketTutup, tiketMilik, faqTambah, faqCari } = await import("./lib/v14/tiket.js"));
+			({ asetSimpan, asetAmbil, asetHapus, asetTag, asetCari, kontenSimpan, kontenAmbil } = await import("./lib/v14/aset.js"));
+			({ siaranJadwalkan, siaranAmbil, siaranTandaiKirim, siaranHapus, siaranList, siaranRiwayat } = await import("./lib/v14/siaran.js"));
+			({ laporanBulanan, trenPerintah, statistikAnggota, statistikJam, ringkasanBot, formatRingkasan } = await import("./lib/v14/analitik.js"));
+			({ apresiasiTambah, apresiasiPapan, salamPersonal, ceritaLanjut, ceritaBaca, ceritaReset, rekomendasiPerintah } = await import("./lib/v14/sosial.js"));
+			({ namaMerek, namaGrup, caption, hashtag, tagline, judulAlternatif, dialogPendek, suratPendek } = await import("./lib/v14/kreatif.js"));
+			({ glosarium, artiPeribahasa, latihanHitung, teoriSingkat, petaRumus, hafalanCek, rangkumPelajaran } = await import("./lib/v14/edukasi.js"));
+			({ portofolio, dividen, obligasi, emasSimulasi, sahamSimulasi, kursSimulasi, infoMataUang, inflasi, warisanSimulasi } = await import("./lib/v14/ekonomi.js"));
+			({ timBuat, timGabung, skorTim, tebakUrutan, cocokanUrutan, kartuTaruhan, papanSkorHarian } = await import("./lib/v14/game.js"));
+			({ bootInfo, stateInfo, formatBoot, backupInkremental, dbEkspor, dbImprInfo, logLevel, ketersediaan } = await import("./lib/v14/owner.js"));
+			({ xpDari, progresLevel, kartuProfil, beriBadge, hapusBadge } = await import("./lib/v13/akun.js"));
+			({ rekeningBuat, rekeningPindah, arisanBuat, arisanBayar, arisanRekap, skorKredit, klaimAsuransi, pajakSimulasi, grafikKategori } = await import("./lib/v13/ekonomi.js"));
+			({ guildBuat, guildGabung, guildKeluar, guildPapan, rekomendasiTeman, kartuPerkenalan, statistikKomunitas } = await import("./lib/v13/komunitas.js"));
+			({ sudokuBuat, sudokuIsi, formatSudoku, game2048Baru, gerak2048, kartuIngatan, tebakTokoh, riddleAi, hadiahGamePass } = await import("./lib/v13/game.js"));
+			({ kosakataHarian, cariKosakata, panduanEjaan, panduanTatabahasa, pantunBuatan, puisiBuatan, cariResep, tantanganRumus } = await import("./lib/v13/edukasi.js"));
+			({ targetBuat, targetTambah, formatTarget, proyekBuat, proyekTambah, proyekStatus, formatPapan, cariCatatan, beriTagCatatan } = await import("./lib/v13/produktivitas.js"));
+			({ daftarAdmin, tambahAdmin, aturPeraturan, formatPeraturan, tambahDomainAman, statistikSpam, kartuGrup, aktivitasGrup } = await import("./lib/v13/grup.js"));
+			({ spesifikasiStikerTeks, spesifikasiFotoProfil, kartuUndangan, posterUcapan, diagramLingkaran, tabelDua } = await import("./lib/v13/media.js"));
+			({ aturMemori, hapusMemori, tambahMemori, aturPersona, personaPrompt, promptDebat, promptRangkum, promptReviewKode, promptRencana, batasAi } = await import("./lib/v13/ai.js"));
+			({ relayStatus, deployStatus, verifikasiBackup, restoreDiff, sesiList, migrasiInfo, databaseInfoPenuh, logEkspor, aturRateLimit, blokirDomain, alasanMaintenance, auditEkspor } = await import("./lib/v13/owner.js"));
+			({ buatTurnamen, turnamenAktif, tambahPeserta, catatHasil, tetapkanJuara, arsipTurnamen, ingatPertandingan, ligaBuat, ligaAmbil, ligaTransfer, ligaJadwal, formatTurnamen, formatKlasemen } = await import("./lib/v12/kompetisi.js"));
+			({ bagiAcak, timSeimbang, beriNama, rotasiTim, formatGrup } = await import("./lib/v12/kelompok.js"));
+			({ investasiHarian, grafikTabungan, jadwalUtang, riwayatDompet, pasarSimulasi, formatPasar, sisaAnggaran } = await import("./lib/v12/ekonomi.js"));
+			({ kartuHarian, kuisAdaptif, petaMateri, formatPeta, rangkumCatatan } = await import("./lib/v12/belajar.js"));
+			({ agendaMinggu, rekapAbsen, hasilPoll, ringkasRapat, tugasTambah, tugasSelesai, formatTugas, skorModerasi } = await import("./lib/v12/produktivitas.js"));
+			({ kartuWarna, posterTeks, kartuUcapan, komikPendek, galeri, stikerAnimasiSpec } = await import("./lib/v12/media.js"));
+			({ promptGaya, bandingkan, kuotaAi } = await import("./lib/v12/ai.js"));
+			({ health, formatHealth, metrik, logRingkas, modeHemat, cacheInfo } = await import("./lib/v12/owner.js"));
+		})();
+	}
+	return _siapModulLama;
 }
 
 
@@ -407,6 +474,7 @@ const sock = async (sock, m, store) => {
 	global._aktivitasV43 = Date.now();
 	pasangSweeperState({ globalObj: global, dbObj: global.db });
 	await siapkanData();
+	await siapkanModulLama();
 	let ownerNumber = global.owner || [];
 	try {
 		if (!global.db) global.db = {};
@@ -1299,45 +1367,22 @@ const sock = async (sock, m, store) => {
 		}
 
 		// Chess
-		const validPromotions = {
-			q: "q",
-			queen: "q",
-			menteri: "q",
-			r: "r",
-			rook: "r",
-			benteng: "r",
-			b: "b",
-			bishop: "b",
-			gajah: "b",
-			mentri: "b",
-			n: "n",
-			knight: "n",
-			kuda: "n",
-		};
 		if ((!isCmd || isCreator) && m.sender in chess) {
 			if (m.quoted && chess[m.sender].id == m.quoted.id && chess[m.sender].turn == m.sender && chess[m.sender].botMode) {
-				if (!(chess[m.sender] instanceof Chess) || (chess[m.sender]._board && chess[m.sender]._board.some((v) => v === null))) {
-					const savedData = chess[m.sender];
-					chess[m.sender] = new Chess(savedData._fen || undefined);
-					Object.assign(chess[m.sender], {
-						id: savedData.id,
-						turn: savedData.turn,
-						botMode: savedData.botMode,
-						time: savedData.time,
-						_fen: savedData._fen,
-					});
+				if (perluPulihkan(chess[m.sender])) {
+					chess[m.sender] = pulihkanSesi(chess[m.sender], ["id", "turn", "botMode", "time", "_fen"]);
 				}
-				if (chess[m.sender].isCheckmate() || chess[m.sender].isDraw() || chess[m.sender].isGameOver()) {
-					const status = chess[m.sender].isCheckmate() ? "Checkmate" : chess[m.sender].isDraw() ? "Draw" : "Game Over";
+				const statusSesi = statusPermainan(chess[m.sender]);
+				if (statusSesi) {
+					const status = statusSesi;
 					delete chess[m.sender];
 					return m.reply(`♟Game ${status}\nPermainan dihentikan`);
 				}
 				const [from, to, promotion] = budy.toLowerCase().split(" ");
 				if (!from || !to || from.length !== 2 || to.length !== 2) return m.reply("Format salah! Gunakan: e2 e4\nAtau: c7 c8 q (untuk promosi)");
-				const promo = validPromotions[promotion] || "q";
-				try {
-					chess[m.sender].move({ from, to, promotion: promo });
-				} catch (e) {
+				const promo = normalisasiPromosi(promotion);
+				const hasilLangkah = cobaLangkah(chess[m.sender], from, to, promo);
+				if (!hasilLangkah.ok) {
 					if (chess[m.sender].isCheck()) {
 						return m.reply(`⚠️ Langkah Tidak Valid @${m.sender.split("@")[0]}!\n\nRaja tim kamu sedang di-SKAK! Fokus selamatkan raja dulu.`);
 					}
@@ -1368,14 +1413,7 @@ const sock = async (sock, m, store) => {
 					return m.reply(`♟Permainan Selesai\nPemenang: BOT`);
 				}
 				const evalCaption = aiResult ? `\n📊 Evaluasi: ${aiResult.scoreText}\n💡 Info AI: ${aiResult.evalText}\n` : "";
-				const encodedFen = encodeURI(chess[m.sender]._fen);
-				const boardUrls = [
-					`https://www.chess.com/dynboard?fen=${encodedFen}&size=3&coordinates=inside`,
-					`https://www.chess.com/dynboard?fen=${encodedFen}&board=graffiti&piece=graffiti&size=3&coordinates=inside`,
-					`https://chessboardimage.com/${encodedFen}.png`,
-					`https://backscattering.de/web-boardimage/board.png?fen=${encodedFen}&coordinates=true&size=765`,
-					`https://fen2image.chessvision.ai/${encodedFen}/`,
-				];
+				const boardUrls = urlPapan(chess[m.sender]._fen, { gaya: "solo" });
 				for (let url of boardUrls) {
 					try {
 						const { data } = { data: await fetchBoardBuffer(url) };
@@ -1395,32 +1433,21 @@ const sock = async (sock, m, store) => {
 		}
 		if (m.isGroup && (!isCmd || isCreator) && m.chat in chess) {
 			if (m.quoted && chess[m.chat].id == m.quoted.id && [chess[m.chat].player1, chess[m.chat].player2].includes(m.sender)) {
-				if (!(chess[m.chat] instanceof Chess) || (chess[m.chat]._board && chess[m.chat]._board.some((v) => v === null))) {
-					const savedData = chess[m.chat];
-					chess[m.chat] = new Chess(savedData._fen || undefined);
-					Object.assign(chess[m.chat], {
-						id: savedData.id,
-						turn: savedData.turn,
-						player1: savedData.player1,
-						player2: savedData.player2,
-						start: savedData.start,
-						acc: savedData.acc,
-						time: savedData.time,
-						_fen: savedData._fen,
-					});
+				if (perluPulihkan(chess[m.chat])) {
+					chess[m.chat] = pulihkanSesi(chess[m.chat], ["id", "turn", "player1", "player2", "start", "acc", "time", "_fen"]);
 				}
-				if (chess[m.chat].isCheckmate() || chess[m.chat].isDraw() || chess[m.chat].isGameOver()) {
-					const status = chess[m.chat].isCheckmate() ? "Checkmate" : chess[m.chat].isDraw() ? "Draw" : "Game Over";
+				const statusSesi = statusPermainan(chess[m.chat]);
+				if (statusSesi) {
+					const status = statusSesi;
 					delete chess[m.chat];
 					return m.reply(`♟Game ${status}\nPermainan dihentikan`);
 				}
 				const [from, to, promotion] = budy.toLowerCase().split(" ");
 				if (!from || !to || from.length !== 2 || to.length !== 2) return m.reply("Format salah! Gunakan: e2 e4\nAtau: c7 c8 q (untuk promosi)");
 				if ([chess[m.chat].player1, chess[m.chat].player2].includes(m.sender) && chess[m.chat].turn === m.sender) {
-					const promo = validPromotions[promotion] || "q";
-					try {
-						chess[m.chat].move({ from, to, promotion: promo });
-					} catch (e) {
+					const promo = normalisasiPromosi(promotion);
+					const hasilLangkah = cobaLangkah(chess[m.chat], from, to, promo);
+					if (!hasilLangkah.ok) {
 						if (chess[m.chat].isCheck()) {
 							return m.reply(`⚠️ Langkah Tidak Valid @${m.sender.split("@")[0]}!\n\nRaja tim kamu sedang di-SKAK! Fokus selamatkan raja dulu.`);
 						}
@@ -1430,14 +1457,7 @@ const sock = async (sock, m, store) => {
 					chess[m.chat]._fen = chess[m.chat].fen();
 					const isPlayer2 = chess[m.chat].player2 === m.sender;
 					const nextPlayer = isPlayer2 ? chess[m.chat].player1 : chess[m.chat].player2;
-					const encodedFen = encodeURI(chess[m.chat]._fen);
-					const boardUrls = [
-						`https://www.chess.com/dynboard?fen=${encodedFen}&size=3&coordinates=inside${!isPlayer2 ? "&flip=true" : ""}`,
-						`https://www.chess.com/dynboard?fen=${encodedFen}&board=graffiti&piece=graffiti&size=3&coordinates=inside${!isPlayer2 ? "&flip=true" : ""}`,
-						`https://chessboardimage.com/${encodedFen}${!isPlayer2 ? "-flip" : ""}.png`,
-						`https://backscattering.de/web-boardimage/board.png?fen=${encodedFen}&coordinates=true&size=765${!isPlayer2 ? "&orientation=black" : ""}`,
-						`https://fen2image.chessvision.ai/${encodedFen}/${!isPlayer2 ? "?pov=black" : ""}`,
-					];
+					const boardUrls = urlPapan(chess[m.chat]._fen, { gaya: "grup", dariSisiHitam: isPlayer2 });
 					for (let url of boardUrls) {
 						try {
 							const { data } = { data: await fetchBoardBuffer(url) };
@@ -1597,6 +1617,10 @@ const sock = async (sock, m, store) => {
 			user.afkReason = "";
 		}
 
+		const _namaPerintah = namaPerintahBersih(fileSha256 || command);
+		const _mulaiPerintah = Date.now();
+		let _galatPerintah = null;
+		try {
 		switch (fileSha256 || command) {
 			// Tempat Add Case
 			case "shutdown":
@@ -5884,20 +5908,8 @@ Select Bot Settings:
 			case "ct":
 				{
 					if (!m.isGroup) return m.reply(global.mess.group);
-					if (chess[m.chat] && (!(chess[m.chat] instanceof Chess) || (chess[m.chat]._board && chess[m.chat]._board.some((v) => v === null)))) {
-						const savedData = chess[m.chat];
-						chess[m.chat] = new Chess(savedData._fen || undefined);
-						Object.assign(chess[m.chat], {
-							id: savedData.id,
-							turn: savedData.turn,
-							player1: savedData.player1,
-							player2: savedData.player2,
-							start: savedData.start,
-							acc: savedData.acc,
-							botMode: savedData.botMode,
-							time: savedData.time,
-							_fen: savedData._fen,
-						});
+					if (chess[m.chat] && perluPulihkan(chess[m.chat])) {
+						chess[m.chat] = pulihkanSesi(chess[m.chat], ["id", "turn", "player1", "player2", "start", "acc", "botMode", "time", "_fen"]);
 					}
 					switch (args[0]) {
 						case "start":
@@ -5905,14 +5917,7 @@ Select Bot Settings:
 							if (!chess[m.chat].acc) return m.reply("Pemain Tidak Lengkap!");
 							if (chess[m.chat].player1 !== m.sender) return m.reply("Hanya Pemain Utama Yang bisa Memulai!");
 							if (chess[m.chat].turn !== m.sender && !chess[m.chat].start) {
-								const encodedFen = encodeURI(chess[m.chat]._fen);
-								let boardUrls = [
-									`https://www.chess.com/dynboard?fen=${encodedFen}&size=3&coordinates=inside`,
-									`https://www.chess.com/dynboard?fen=${encodedFen}&board=graffiti&piece=graffiti&size=3&coordinates=inside`,
-									`https://chessboardimage.com/${encodedFen}.png`,
-									`https://backscattering.de/web-boardimage/board.png?fen=${encodedFen}`,
-									`https://fen2image.chessvision.ai/${encodedFen}`,
-								];
+								const boardUrls = urlPapan(chess[m.chat]._fen, { gaya: "mulai" });
 								for (let url of boardUrls) {
 									try {
 										const { data } = { data: await fetchBoardBuffer(url) };
@@ -5933,14 +5938,7 @@ Select Bot Settings:
 							} else if ([chess[m.chat].player1, chess[m.chat].player2].includes(m.sender)) {
 								const isPlayer2 = chess[m.chat].player2 === m.sender;
 								const nextPlayer = isPlayer2 ? chess[m.chat].player1 : chess[m.chat].player2;
-								const encodedFen = encodeURI(chess[m.chat]._fen);
-								const boardUrls = [
-									`https://www.chess.com/dynboard?fen=${encodedFen}&size=3&coordinates=inside${!isPlayer2 ? "&flip=true" : ""}`,
-									`https://www.chess.com/dynboard?fen=${encodedFen}&board=graffiti&piece=graffiti&size=3&coordinates=inside${!isPlayer2 ? "&flip=true" : ""}`,
-									`https://chessboardimage.com/${encodedFen}${!isPlayer2 ? "-flip" : ""}.png`,
-									`https://backscattering.de/web-boardimage/board.png?fen=${encodedFen}&coordinates=true&size=765${!isPlayer2 ? "&orientation=black" : ""}`,
-									`https://fen2image.chessvision.ai/${encodedFen}/${!isPlayer2 ? "?pov=black" : ""}`,
-								];
+								const boardUrls = urlPapan(chess[m.chat]._fen, { gaya: "grup", dariSisiHitam: isPlayer2 });
 								for (let url of boardUrls) {
 									try {
 										chess[m.chat].turn = chess[m.chat].turn === m.sender ? m.sender : nextPlayer;
@@ -6013,19 +6011,12 @@ Select Bot Settings:
 								delete chess[m.sender];
 								return m.reply("Sukses Menghapus Sesi vs BOT");
 							} else {
-								chess[m.sender] = new Chess();
+								chess[m.sender] = buatPermainan();
 								chess[m.sender]._fen = chess[m.sender].fen();
 								chess[m.sender].turn = m.sender;
 								chess[m.sender].botMode = true;
 								chess[m.sender].time = Date.now();
-								const encodedFen = encodeURI(chess[m.sender]._fen);
-								const boardUrls = [
-									`https://www.chess.com/dynboard?fen=${encodedFen}&size=3&coordinates=inside`,
-									`https://www.chess.com/dynboard?fen=${encodedFen}&board=graffiti&piece=graffiti&size=3&coordinates=inside`,
-									`https://chessboardimage.com/${encodedFen}.png`,
-									`https://backscattering.de/web-boardimage/board.png?fen=${encodedFen}&coordinates=true&size=765`,
-									`https://fen2image.chessvision.ai/${encodedFen}/`,
-								];
+								const boardUrls = urlPapan(chess[m.sender]._fen, { gaya: "solo" });
 								for (let url of boardUrls) {
 									try {
 										const { data } = { data: await fetchBoardBuffer(url) };
@@ -6044,7 +6035,7 @@ Select Bot Settings:
 							if (/^@?\d+$/.test(args[0])) {
 								if (chess[m.chat]) return m.reply("Masih Ada Sesi Yang Belum Diselesaikan!");
 								if (!m.mentionedJid || m.mentionedJid.length < 1) return m.reply("Tag Orang yang Mau diajak Bermain!");
-								chess[m.chat] = new Chess();
+								chess[m.chat] = buatPermainan();
 								chess[m.chat]._fen = chess[m.chat].fen();
 								chess[m.chat].player1 = m.sender;
 								chess[m.chat].player2 = m.mentionedJid ? m.mentionedJid[0] : null;
@@ -19578,7 +19569,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "sistemawal":
 				{
 					if (!isCreator) return m.reply(mess.owner);
-					const hasil = { ...sistemAwal(), metrik: ringkasMetrik() };
+					const hasil = { ...sistemAwal(), metrik: ringkasMetrik(), perintah: ringkasMetrikPerintah() };
 					return kirimRespons(m, { judul: "Sistem", isi: (await ambilModul(33)).ringkasV33(hasil) || formatKosong() });
 				}
 				break;
@@ -21713,6 +21704,19 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					if (!(budy.toLowerCase() in db.database)) return;
 					await sock.relayMessage(m.chat, db.database[budy.toLowerCase()], {});
 				}
+		}
+		} catch (_errPerintah) {
+			_galatPerintah = _errPerintah;
+			try {
+				catatLog(db, { level: "error", perintah: _namaPerintah || "", pesan: String(_errPerintah?.message || _errPerintah).slice(0, 200) });
+			} catch {}
+			console.error("[ERRPERINTAH]", _namaPerintah || "-", String(_errPerintah?.message || _errPerintah).slice(0, 200));
+			try {
+				await m.reply(pesanGagalPerintah(_namaPerintah || command));
+			} catch {}
+			return;
+		} finally {
+			if (_namaPerintah) catatHasilPerintah(_namaPerintah, { ok: !_galatPerintah, durasiMs: Date.now() - _mulaiPerintah, galat: _galatPerintah ? String(_galatPerintah?.message || _galatPerintah) : "" });
 		}
 	} catch (e) {
 		const redact = (s) => String(s).replace(/([?&]apikey=)[^\s&]+/gi, "$1********").replace(/nz-[A-Za-z0-9]{4,}/g, "nz-********").replace(/nsk_[A-Za-z0-9]{4,}/g, "nsk_********");
