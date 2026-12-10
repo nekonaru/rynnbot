@@ -18,6 +18,7 @@ const daftar = [
 	"audit:anomali",
 	"audit:lingkungan",
 	"audit:rumus",
+	"audit:keamanan",
 	"audit:v47",
 	"audit:v48",
 	"audit:v49",

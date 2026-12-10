@@ -1,5 +1,31 @@
 # Changelog
 
+## v54.0.0
+
+Rynn v54.0.0 adalah putaran audit keamanan dan ketahanan input tanpa keluarga fitur baru.
+
+### Keamanan
+
+- **Regex pengguna dibatasi.** `.dev regex` menolak pola di atas 200 karakter, teks di atas 2000 karakter, dan pola dengan kuantifier bersarang yang berpotensi backtracking berat.
+- **Kunci aman.** `lib/kunci-aman.js` menolak `__proto__`, `constructor`, dan `prototype`. Dipakai warung, voting, klub, prompt, lokasi, dan galang.
+- **Ratakan JSON** menyaring kunci berbahaya dari keluaran.
+- **Kedalaman parser dibatasi.** Evaluator ekspresi maksimal 200 tingkat, parser logika maksimal 100. Input bersarang panjang tidak lagi menghabiskan stack.
+- **Nama case divalidasi.** Perintah owner yang menghapus case kini hanya menerima huruf kecil, angka, dan garis bawah, serta membatalkan bila jumlah case cocok bukan tepat satu.
+- **Alias divalidasi** sebelum dipakai dalam pencarian.
+
+### Audit
+
+- `npm run audit:keamanan` ditambahkan: eval hanya di jalur owner, path pengguna lewat `pathAman`, regex dan kedalaman dibatasi, kunci aman dipakai, dan tidak ada `process.env` mentah yang dicetak.
+- 9 tes unit baru di `test/v54.test.js`. Total **575 tes lolos**.
+- `npm run check` lolos (527 berkas).
+- Coverage: 92,40 persen baris, 76,10 persen cabang, 90,54 persen fungsi.
+- Audit router: 2734 case, 957 perintah menu, nol duplikat.
+- Dua puluh dua audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar kategorinya yang ada.
+- Tidak menambah dependency baru.
+- `eval` tetap tersedia untuk owner sebagai fitur sadar risiko, sekarang tercatat di audit.
 ## v53.0.0
 
 Rynn v53.0.0 menjadikan MUSIK kategori penuh dan mengembangkan hub musik menjadi 81 aksi, dari 46 aksi di v52.
