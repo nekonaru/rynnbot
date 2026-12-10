@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { daftarCommandV2, daftarKategoriCommand } from "../lib/command-registry.js";
 import { kategoriDariNama, bangunMenu, ringkasanKategori } from "../lib/menu-builder.js";
 
-const BAKU = ["UMUM", "BOT", "GRUP", "EKONOMI", "GAME", "TURNAMEN", "EDUKASI", "AI", "MEDIA", "PENCARIAN", "KOMUNITAS", "STATISTIK", "KEAMANAN", "OWNER"];
+const BAKU = ["UMUM", "BOT", "GRUP", "EKONOMI", "GAME", "TURNAMEN", "EDUKASI", "AI", "MEDIA", "PENCARIAN", "KOMUNITAS", "STATISTIK", "KEAMANAN", "OWNER", "MUSIK"];
 
 test("semua kategori mengikuti taksonomi baku", () => {
 	const kategori = daftarKategoriCommand().map((k) => k.kategori);

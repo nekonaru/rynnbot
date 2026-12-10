@@ -389,7 +389,6 @@
 │${setv} ${prefix}team|<game> <pemain>
 │${setv} ${prefix}pair|
 ╭─┴❍「 *EDUKASI* 」❍
-│${setv} ${prefix}musik|
 │${setv} ${prefix}astronomi|
 │${setv} ${prefix}kalkulus|
 │${setv} ${prefix}ekspresi|
@@ -1085,3 +1084,7 @@
 │${setv} ${prefix}statistikku|
 │${setv} ${prefix}statistik
 │${setv} ${prefix}progres|
+
+╭─┴❍「 *MUSIK* 」❍
+│${setv} ${prefix}musik|
+╰──────❍

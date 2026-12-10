@@ -4,7 +4,7 @@ import { daftarCommandV2, daftarKategoriCommand } from "../lib/command-registry.
 
 const BAKU = new Set([
 	"UMUM", "BOT", "GRUP", "EKONOMI", "GAME", "TURNAMEN", "EDUKASI", "AI",
-	"MEDIA", "PENCARIAN", "KOMUNITAS", "STATISTIK", "KEAMANAN", "OWNER",
+	"MEDIA", "PENCARIAN", "KOMUNITAS", "STATISTIK", "KEAMANAN", "OWNER", "MUSIK",
 ]);
 
 const daftar = daftarCommandV2().filter((e) => !e.hidden);
