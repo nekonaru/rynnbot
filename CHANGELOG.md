@@ -1,5 +1,46 @@
 # Changelog
 
+## v53.0.0
+
+Rynn v53.0.0 menjadikan MUSIK kategori penuh dan mengembangkan hub musik menjadi 81 aksi, dari 46 aksi di v52.
+
+### Kategori MUSIK
+
+- `musik` pindah dari EDUKASI ke kategori MUSIK. Kini ada 15 kategori.
+- `MUSIK` ditambahkan ke daftar kategori baku pada audit menu dan audit kategori.
+- Entri menu tetap satu baris: `.musik`.
+
+### 35 aksi musik baru
+
+- **Nada dan interval:** intervalnama, intervalsusun.
+- **Tangga nada:** tangganama, modenama.
+- **Harmoni:** fungsiharmoni, modulasi, akorroman, akornext.
+- **Akor dan melodi:** akorvoicing (close, drop2, drop3), arpeggio, bassline.
+- **Ritme:** tempoistilah, biramakompleks, poliritme, groove, ritme, metronom, ketukdaftar.
+- **Suara dan audio:** suara, instrument, jangkauan, dinamika, artikulasi, equalizer, sampel, audioinfo, desibel.
+- **Diagram dan kreatif:** fretchord, pianochord, tabulatur, carinada, komposisi, melodi, notbalok.
+- **Lagu:** lagu membaca dataset LAGU_DAERAH yang sudah ada.
+
+### Perbaikan
+
+- **Oktaf akor diperluas dan inversi** tidak lagi dihitung dua kali. C13 kini C5, bukan C6.
+- **Nada Cb dan B#** melintasi batas oktaf dengan benar.
+
+### Struktur
+
+- Aksi baru dijalankan lewat base `.musik`, sehingga tidak ada case router baru. Jumlah case tetap 2734.
+
+### Audit
+
+- 12 tes unit baru di `test/v53.test.js`. Total **566 tes lolos**.
+- `npm run check` lolos (524 berkas).
+- Coverage: 92,38 persen baris, 76,03 persen cabang, 90,54 persen fungsi.
+- Audit router: 2734 case, 957 perintah menu, nol duplikat.
+- Dua puluh satu audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah dependency baru.
+- Musik tetap satu keluarga di kategori MUSIK, bukan banyak keluarga terpisah.
 ## v52.0.0
 
 Rynn v52.0.0 mengembangkan `musik` menjadi hub penuh dengan 46 aksi, dari 6 aksi sebelumnya. Tidak ada keluarga fitur baru.

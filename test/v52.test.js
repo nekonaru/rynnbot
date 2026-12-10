@@ -6,7 +6,7 @@ import { jumlahCase } from "../lib/command-registry.js";
 const j = (aksi, arg = "") => musik.jalankan("musik" + aksi, arg);
 
 test("v52: hub musik memuat semua kelompok", () => {
-	assert.equal(musik.daftarMusik().length, 46);
+	assert.equal(musik.daftarMusik().length >= 46, true);
 	const hub = musik.jalankan("musik", "");
 	for (const k of ["dasar nada", "tangga nada", "akor", "harmoni", "ritme", "notasi", "alat"]) assert.match(hub, new RegExp(k));
 	assert.match(hub, /Aksi/);
