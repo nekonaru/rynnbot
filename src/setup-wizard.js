@@ -6,7 +6,29 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // ─── Wizard setup pertama (first pairing) ─────────────────────
 export const FIRST_SETUP_MARKER = path.join(__dirname, "..", ".rynn_first_setup_done");
-export const firstSetupStates = new Map(); // senderJid -> step
+export const firstSetupStates = new Map(); // senderJid -> { langkah, at }
+
+const TTL_SETUP = 15 * 60 * 1000;
+
+// Nilai lama berupa string tetap dibaca. Nilai baru punya waktu agar bisa disapu.
+export function setupState(jid) {
+	const s = firstSetupStates.get(jid);
+	if (!s) return null;
+	if (typeof s === "string") return s;
+	if (!Number.isFinite(s.at) || s.at < Date.now() - TTL_SETUP) {
+		firstSetupStates.delete(jid);
+		return null;
+	}
+	return s.langkah;
+}
+
+export function setSetupState(jid, langkah) {
+	firstSetupStates.set(jid, { langkah, at: Date.now() });
+}
+
+export function hapusSetupState(jid) {
+	firstSetupStates.delete(jid);
+}
 
 export function firstSetupStepText(step) {
 	switch (step) {

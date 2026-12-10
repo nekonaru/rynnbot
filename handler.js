@@ -125,7 +125,7 @@ import { lihatQuest, tandaiQuest, klaimQuest } from "./lib/quest.js";
 import { bangunMenu, bangunIndeksMenu, bangunMenuRingkas, bangunAllMenuRingkas, petunjukAksi, keluargaDari, kategoriDariNama, ringkasanKategori } from "./lib/menu-builder.js";
 import { formatDaftar } from "./lib/daftar.js";
 import { tulisAudit, bacaAudit } from "./lib/audit.js";
-import { FIRST_SETUP_MARKER, firstSetupStates, firstSetupStepText, sendFirstSetupIntro } from './src/setup-wizard.js';
+import { FIRST_SETUP_MARKER, firstSetupStates, setupState, setSetupState, hapusSetupState, firstSetupStepText, sendFirstSetupIntro } from './src/setup-wizard.js';
 
 import { GroupUpdate, LoadDataBase, extractNativeFlowResponseId } from "./src/message.js";
 
@@ -238,12 +238,12 @@ const timez = Intl.supportedValuesOf("timeZone");
 async function handleSetupWizard(sock, m) {
 	if (m.isGroup || !m.isCreator) return false;
 	const sender = m.sender;
-	const state = firstSetupStates.get(sender);
+	const state = setupState(sender);
 
 	// Perintah batal / setup ulang selalu diterima
 	const text = typeof m.text === "string" ? m.text.trim() : "";
 	if (/^\.?setupbot$/i.test(text)) {
-		firstSetupStates.set(sender, "nama");
+		setSetupState(sender, "nama");
 		await sendFirstSetupIntro(sock, sender);
 		return true;
 	}
@@ -254,7 +254,7 @@ async function handleSetupWizard(sock, m) {
 		return true;
 	}
 	if (/^batal$/i.test(text)) {
-		firstSetupStates.delete(sender);
+		hapusSetupState(sender);
 		await m.reply(`Setup dihentikan. Fitur download & AI belum bisa dipakai karena Naze API key belum diisi.\n\nKetik *.setupbot* kapan pun untuk melanjutkan.`);
 		return true;
 	}
@@ -264,21 +264,21 @@ async function handleSetupWizard(sock, m) {
 
 	if (state === "nama") {
 		if (!isSkip) await updateSettings({ filePath: settingsPath, author: t });
-		firstSetupStates.set(sender, "botname");
+		setSetupState(sender, "botname");
 		await m.reply(isSkip ? "⚙️ Bawaan *nama author* dipakai." : `✅ Author diubah menjadi *${t}*`);
 		await m.reply(firstSetupStepText("botname", null));
 		return true;
 	}
 	if (state === "botname") {
 		if (!isSkip) await updateSettings({ filePath: settingsPath, botname: t });
-		firstSetupStates.set(sender, "packname");
+		setSetupState(sender, "packname");
 		await m.reply(isSkip ? "⚙️ Bawaan *nama bot* dipakai." : `✅ Nama bot diubah menjadi *${t}*`);
 		await m.reply(firstSetupStepText("packname", null));
 		return true;
 	}
 	if (state === "packname") {
 		if (!isSkip) await updateSettings({ filePath: settingsPath, packname: t });
-		firstSetupStates.set(sender, "owner");
+		setSetupState(sender, "owner");
 		await m.reply(isSkip ? "⚙️ Bawaan *nama paket stiker* dipakai." : `✅ Paket stiker diubah menjadi *${t}*`);
 		await m.reply(firstSetupStepText("owner", null));
 		return true;
@@ -295,7 +295,7 @@ async function handleSetupWizard(sock, m) {
 		} else {
 			await m.reply("⚙️ Owner bawaan dipakai.");
 		}
-		firstSetupStates.set(sender, "apikey");
+		setSetupState(sender, "apikey");
 		await m.reply(firstSetupStepText("apikey", null));
 		return true;
 	}
@@ -305,7 +305,7 @@ async function handleSetupWizard(sock, m) {
 			return true;
 		}
 		await updateSettings({ filePath: settingsPath, apikey: t });
-		firstSetupStates.set(sender, "neosantara");
+		setSetupState(sender, "neosantara");
 		await m.reply("✅ Naze API key tersimpan di *.env* (tidak pernah ter-commit).");
 		await m.reply(firstSetupStepText("neosantara", null));
 		return true;
@@ -322,7 +322,7 @@ async function handleSetupWizard(sock, m) {
 			await m.reply("✅ Neosantara API key tersimpan.");
 		}
 		// Selesai
-		firstSetupStates.delete(sender);
+		hapusSetupState(sender);
 		try { fs.writeFileSync(FIRST_SETUP_MARKER, "1"); } catch {}
 		await m.reply(
 			`*✅ Setup selesai!*\n\n` +

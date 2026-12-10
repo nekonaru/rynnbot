@@ -1,5 +1,48 @@
 # Changelog
 
+## v51.0.0
+
+Rynn v51.0.0 menutup 19 temuan audit pada rilis v50 tanpa keluarga fitur baru.
+
+### Perbaikan bug
+
+- **`dev diff` dibatasi 400 baris per sisi.** Sebelumnya matriks kuadratik bisa menghabiskan ratusan MB.
+- **`zip ekstrak` menolak entri di atas 1 MB** sebelum membaca seluruh isi.
+- **`kompresi gunzip` memakai `maxOutputLength` 1 MB**, sehingga tidak bisa dipakai sebagai bom dekompresi.
+- **`warung iklan` benar-benar menaikkan harga jual 10 persen.** Sebelumnya klaim itu tidak dijalankan.
+- **Order saham dieksekusi otomatis** saat harga menyentuh limit dan uang cukup.
+- **Kuis resep menerima judul tampilan**, bukan hanya kunci dataset.
+- **Kuis mata uang tidak lagi menyertakan contoh negara** yang membocorkan jawaban.
+- **Kuis negara melewati ibu kota yang memuat nama negaranya.**
+- **Impor kas memangkas catatan ke 200 entri.**
+- **Opsi poll klub dibatasi 10.**
+- **`musik` menangani Cb, B#, E#, dan Fb** dengan oktaf yang benar.
+- **Nilai properti dan harga jual memakai satu rumus level.**
+- **State wizard setup punya waktu kedaluwarsa** dan bisa disapu.
+- **`kalkulus` mendukung pemisah `|`** untuk ekspresi yang diakhiri angka.
+- **PDF menyaring karakter non-Latin1** agar tidak menjadi mojibake.
+- **`astronomi banding` memahami juta dan ribu** saat membandingkan jarak.
+- **`perjalanan anggaran` menolak teks kosong.**
+- **`gambar crop` memberi pesan jelas** bila posisi di luar gambar.
+- **Peringatan metadata yang selalu benar dihapus** dari registry.
+
+### Optimalisasi
+
+- **Pemeriksaan versi registry dan cache menu di-throttle.** Di produksi dicek sekali, di DEV maksimal per detik. `infoCommand` turun dari sekitar 50 mikrodetik menjadi di bawah 1 mikrodetik setelah pemeriksaan pertama.
+
+### Audit
+
+- `npm run audit:v51` ditambahkan: 19 perbaikan dijaga di tingkat sumber.
+- 17 tes regresi baru di `test/v51.test.js`. Total **545 tes lolos**.
+- `npm run check` lolos (521 berkas).
+- Coverage: 92,22 persen baris, 75,29 persen cabang, 90,36 persen fungsi.
+- Audit router: 2734 case, 957 perintah menu, nol duplikat.
+- Dua puluh audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar 14 kategori baku.
+- Tidak menambah dependency baru.
+- Cache status premium mengandalkan perubahan panjang array, sesuai pola tambah dan hapus yang dipakai.
 ## v50.0.0
 
 Rynn v50.0.0 menambah 100 aksi baru dalam 15 keluarga baru dan memperluas keluarga lama. Semua masuk 14 kategori baku tanpa dependency baru.
