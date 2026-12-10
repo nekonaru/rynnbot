@@ -5,6 +5,7 @@ Dokumen ini mencatat hasil benchmark Rynn dan cara menjalankannya. Angka di bawa
 ## Cara menjalankan
 
 ```bash
+npm run bench:store
 npm run bench:startup
 npm run bench:message
 npm run bench:budget
@@ -30,6 +31,19 @@ npm run bench:budget
 | Waktu per pesan | 0,0006 ms | 0,0006 ms |
 
 Angka impor sangat bergantung pada cache sistem. Penurunan waktu impor pada v37 berasal dari registry yang tidak membaca ulang handler, router dan kategori yang dibangun malas, serta canvas native yang dimuat saat pemakaian pertama.
+
+## Hasil v55
+
+| Metrik | Hasil |
+|---|---|
+| Serialisasi store penuh (200 chat x 200 pesan) | 480 ms, termasuk pemuatan proto pertama |
+| Satu chat berubah | 8 ms |
+| Tanpa perubahan | 7 ms |
+| Ukuran hasil store | 2,85 MB |
+| Waktu impor handler | 1683 ms |
+| Memori heap awal | 29 MB |
+
+Cache store memakai versi panjang array ditambah id pesan pertama dan terakhir per chat. Chat yang versinya sama memakai hasil kompresi sebelumnya. Baseline sebelum optimasi pada store sintetis yang sama adalah 1.890 ms untuk serialisasi penuh lewat jalur lama.
 
 ## Catatan
 

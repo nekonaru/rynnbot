@@ -66,6 +66,7 @@ Berbasis Hitori Bot karya [Nazedev](https://github.com/nazedev/hitori), yang dir
 | Menu & Umum | **Fitur baru v31** | Pengingat, generator, mini game, favorit, identitas, asuransi, lelang, dan keamanan |
 | Menu & Umum | **Integrasi v32** | Progres, skor, belajar, ekonomi, komunitas, media, sistem, asisten, dan laporan |
 | Menu & Umum | **Game Data Edukasi v33** | Arcade, teka-teki, kuis, flashcard, dan audit data |
+| Menu & Umum | **Integrasi v55** | Cache store, metrik perintah, lazy v12-v24, catur terpisah |
 | Menu & Umum | **Keamanan v54** | Regex dibatasi, kunci aman, parser berkedalaman |
 | Menu & Umum | **Musik v53** | Kategori MUSIK penuh, 81 aksi musik |
 | Menu & Umum | **Musik v52** | Hub musik 46 aksi: akor, mode, ritme, notasi, alat |
