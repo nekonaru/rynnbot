@@ -1,5 +1,41 @@
 # Changelog
 
+## v52.0.0
+
+Rynn v52.0.0 mengembangkan `musik` menjadi hub penuh dengan 46 aksi, dari 6 aksi sebelumnya. Tidak ada keluarga fitur baru.
+
+### Musik
+
+- **Hub:** `.musik` menampilkan semua aksi yang dikelompokkan: dasar nada, tangga nada, akor, harmoni, ritme, notasi, dan alat.
+- **Dasar nada:** nada, midi, oktaf, enharmonik, balik, periode.
+- **Tangga nada dan mode:** mode, kromatik, pentatonik, blues, minor harmonik, minor melodik, whole tone, diminished, derajat.
+- **Akor:** akorbalik, akorkomponen, akoranalisis, akorseventh, akorsus, akorextended, power.
+- **Ritme:** birama, tempo, ketuk, triplet, pola, drum.
+- **Harmoni:** kunci, harmonisasi, kadens, lingkar kuint, relatif.
+- **Notasi:** notasi solmisasi, solfege, not angka.
+- **Alat:** tuning gitar, bass, ukulele, biola, capo, fretboard, piano.
+
+### Perbaikan
+
+- **Oktaf nada di atas satu oktaf** pada akor diperluas dan inversi tidak lagi dihitung dua kali. Contoh: C13 kini C5, bukan C6.
+- **Nada Cb dan B#** melintasi batas oktaf dengan benar, dilanjutkan dari v51.
+
+### Struktur
+
+- Aksi baru dijalankan lewat base `.musik`, sehingga tidak ada case router, entri menu, atau metadata baru. Jumlah case tetap 2734.
+
+### Audit
+
+- `npm run audit:v52` ditambahkan: 46 aksi unik, semua tercantum di hub, hub di bawah 4 KB.
+- 9 tes unit baru di `test/v52.test.js`. Total **554 tes lolos**.
+- `npm run check` lolos (522 berkas).
+- Coverage: 92,32 persen baris, 75,67 persen cabang, 90,44 persen fungsi.
+- Audit router: 2734 case, 957 perintah menu, nol duplikat.
+- Dua puluh satu audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah kategori di luar 14 kategori baku. Musik tetap keluarga di EDUKASI dengan hub penuh.
+- Tidak menambah dependency baru.
 ## v51.0.0
 
 Rynn v51.0.0 menutup 19 temuan audit pada rilis v50 tanpa keluarga fitur baru.
