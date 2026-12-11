@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "fs";
 import { kategoriDariNama, bangunIndeksMenu, bangunAllMenuRingkas, ringkasanKategori } from "../lib/menu-builder.js";
-import { menuMusik, daftarMusik, ALIAS_MUSIK } from "../lib/v50/musik.js";
+import { menuMusik, ringkasanMusik, daftarMusik, ALIAS_MUSIK, jalankan } from "../lib/v50/musik.js";
 import { jumlahCase, statistikRegistry } from "../lib/command-registry.js";
 
 test("fix: kategori musik terpetakan", () => {
@@ -32,15 +32,37 @@ test("rapi: indeks dan ringkasan melabeli musik sebagai 81 aksi", () => {
 	assert.match(ringkasanKategori(), /\*MUSIK\*: 81 aksi/);
 });
 
-test("rapi: blok MUSIK di allmenu bukan satu baris perintah", () => {
-	const blok = menuMusik("", ".");
+test("sempurna: .musik tanpa aksi memakai format menu yang sama", () => {
+	const hub = jalankan("musik", "");
+	assert.match(hub, /^╭──❍「 \*MUSIK\* 」❍/);
+	assert.ok(hub.includes("│ .musik nada\n"));
+	assert.equal(hub.includes("nada, midi"), false);
+	assert.equal(hub, menuMusik("", "."));
+});
+
+test("sempurna: ringkasan musik untuk allmenu pendek dan sejajar blok lain", () => {
+	const ringkas = ringkasanMusik("", ".");
+	const baris = ringkas.split("\n");
+	assert.ok(baris.length <= 19, `ringkasan terlalu panjang: ${baris.length} baris`);
+	for (const b of baris) assert.ok(b.length <= 40, `baris kepanjangan wrap: ${b}`);
+	assert.match(ringkas, /81 aksi/);
+	assert.match(ringkas, /│ \.menu musik \(semua aksi\)/);
+	for (const label of ["Dasar nada", "Tangga nada", "Akor", "Harmoni", "Ritme", "Notasi", "Alat", "Lagu dan audio"]) assert.ok(ringkas.includes(`├ *${label}* (`), `kelompok hilang: ${label}`);
+	for (const alias of ALIAS_MUSIK) assert.ok(ringkas.includes(`│ .${alias}\n`) || ringkas.endsWith(`│ .${alias}`), `alias hilang: ${alias}`);
+	assert.equal(baris.filter((l) => l.startsWith("╭")).length, 1);
+	assert.equal(baris.filter((l) => l.startsWith("╰")).length, 1);
+});
+
+test("rapi: blok MUSIK di allmenu memakai ringkasan, bukan menu penuh", () => {
+	const blok = ringkasanMusik("", ".");
 	const semua = bangunAllMenuRingkas("", ".", blok);
 	const mulai = semua.indexOf("「 *MUSIK* 」");
-	const sesudah = semua.indexOf("「 *AKOR* 」", mulai);
+	const sesudah = semua.indexOf("「 *OWNER* 」", mulai);
 	const bagianMusik = semua.slice(mulai, sesudah > mulai ? sesudah : mulai + 2000);
 	assert.match(bagianMusik, /81 aksi/);
-	assert.match(bagianMusik, /├ \*Dasar nada\*/);
-	for (const aksi of daftarMusik()) assert.ok(bagianMusik.includes(`│ .musik ${aksi}`), `aksi hilang di allmenu: ${aksi}`);
+	assert.match(bagianMusik, /├ \*Dasar nada\* \(10\)/);
+	assert.match(bagianMusik, /│ \.menu musik \(semua aksi\)/);
+	assert.equal(bagianMusik.includes("│ .musik nada"), false);
 	assert.equal(bagianMusik.split("\n").filter((l) => l.startsWith("╭")).length, 1);
 	// Tanpa blok musik, perilaku lama tetap tersedia untuk pemanggil lain.
 	const polos = bangunAllMenuRingkas(">", ".");
@@ -51,7 +73,7 @@ test("rapi: blok MUSIK di allmenu bukan satu baris perintah", () => {
 test("fix: handler .menu musik dan allmenu memakai menuMusik lazy", () => {
 	const handler = fs.readFileSync("handler.js", "utf8");
 	assert.match(handler, /submenu === "MUSIK" \? \(await ambilModul\(50\)\)\.musik\.menuMusik\(setv, prefix\)/);
-	assert.match(handler, /const blokMusik = \(await ambilModul\(50\)\)\.musik\.menuMusik\(setv, prefix\);/);
+	assert.match(handler, /const blokMusik = \(await ambilModul\(50\)\)\.musik\.ringkasanMusik\(setv, prefix\);/);
 	assert.match(handler, /bangunAllMenuRingkas\(setv, prefix, blokMusik\)/);
 });
 

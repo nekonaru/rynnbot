@@ -18,7 +18,7 @@ test("v53: musik menjadi kategori MUSIK", () => {
 test("v53: hub musik memuat 81 aksi", () => {
 	assert.equal(musik.daftarMusik().length, 81);
 	const hub = musik.jalankan("musik", "");
-	for (const k of ["dasar nada", "tangga nada", "akor", "harmoni", "ritme", "notasi", "alat", "lagu dan audio"]) assert.match(hub, new RegExp(k));
+	for (const k of ["dasar nada", "tangga nada", "akor", "harmoni", "ritme", "notasi", "alat", "lagu dan audio"]) assert.match(hub, new RegExp(k, "i"));
 	assert.match(hub, /intervalnama/);
 	assert.match(hub, /notbalok/);
 });

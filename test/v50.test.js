@@ -38,7 +38,7 @@ test("v50 musik", () => {
 	assert.match(musik.jalankan("musikprogresi", "C mayor"), /I-V-vi-IV/);
 	assert.match(musik.jalankan("musikakor", "Z mayor"), /Format/);
 	assert.match(musik.jalankan("musikakor", "C xyz"), /Jenis akor/);
-	assert.match(musik.jalankan("musik", ""), /Aksi/);
+	assert.match(musik.jalankan("musik", ""), /81 aksi/);
 });
 
 test("v50 astronomi", async () => {

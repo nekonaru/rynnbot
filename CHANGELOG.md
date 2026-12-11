@@ -1,5 +1,25 @@
 # Changelog
 
+## v55.0.4
+
+Rynn v55.0.4 menyempurnakan menu musik: allmenu memakai ringkasan pendek, dan `.musik` tanpa aksi memakai format menu yang sama.
+
+### Perbaikan
+
+- **Allmenu sejajar blok ringkas lain.** Blok MUSIK di allmenu kini memakai `ringkasanMusik`: kepala, ringkasan 81 aksi, penunjuk `.menu musik (semua aksi)`, 8 label kelompok beserta jumlahnya, dan 6 alias. Total 19 baris, bukan 100 baris menu penuh. Menu penuh tetap di `.menu musik`, sama seperti kategori lain membedakan menu ringkas dan menu penuh.
+- **`.musik` tanpa aksi sudah rapi.** Balasan hub lama yang berupa daftar berkoma diganti `menuMusik` yang sama dengan `.menu musik`, sehingga tidak ada lagi dua gaya tampilan untuk hal yang sama.
+- **Audit v52 diselaraskan** ke petunjuk pemakaian baru (`.musik <aksi> (81 aksi)`).
+
+### Audit
+
+- 2 tes baru di `test/menu-musik.test.js` dan penyesuaian asersi hub di tes v50, v52, dan v53 ke format baru. Total **597 tes lolos**.
+- `npm run check` lolos (533 berkas).
+- Coverage: 92,45 persen baris, 76,13 persen cabang, 90,59 persen fungsi.
+- Audit router: 2734 case, 957 perintah menu, nol duplikat. Dua puluh tiga audit gabungan: nol masalah.
+
+### Batas
+- Isi musik tidak berubah: tetap 81 aksi, 6 alias, dan 15 kategori.
+- Tidak menambah perintah atau dependency baru.
 ## v55.0.3
 
 Rynn v55.0.3 merapikan tampilan blok MUSIK agar sama gaya dengan kategori lain.

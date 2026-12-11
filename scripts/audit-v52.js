@@ -11,7 +11,7 @@ for (const a of aksi) {
 	if (!hub.includes(a)) masalah.push(`aksi ${a} tidak ada di hub`);
 }
 if (hub.length > 4096) masalah.push("hub terlalu panjang untuk satu pesan");
-if (!/ketik \.musik <aksi>/i.test(hub)) masalah.push("hub tidak memberi petunjuk pemakaian");
+if (!/\.musik <aksi> \(81 aksi\)/i.test(hub)) masalah.push("hub tidak memberi petunjuk pemakaian");
 
 console.log(JSON.stringify({ aksi: aksi.length, panjangHub: hub.length, masalah }, null, 2));
 if (masalah.length) process.exit(1);
