@@ -1,5 +1,26 @@
 # Changelog
 
+## v55.0.3
+
+Rynn v55.0.3 merapikan tampilan blok MUSIK agar sama gaya dengan kategori lain.
+
+### Perbaikan
+
+- **Satu kotak datar, satu aksi per baris.** Menu musik kini memakai bentuk yang sama dengan blok kategori lain di allmenu: kepala `MUSIK`, baris `│ .musik <aksi>`, label kelompok polos `├ *Dasar nada*`, lalu alias sebagai baris perintah biasa di dalam kotak. Sub-kotak bersarang dan daftar berkoma yang wrap di tengah dihapus.
+- **Alias masuk kotak.** Keenam alias (`musikakor` sampai `musikprogresi`) kini tercantum sebagai baris perintah di kelompok Alias, bukan teks lepas di luar kotak.
+- **Contoh satu baris pendek** di bawah kotak, tidak lagi wrap.
+
+### Audit
+
+- Tes menu musik diperbarui: semua aksi sebagai baris `│ .musik <aksi>`, tepat satu sub-kotak pembuka dan penutup, dan tidak ada baris melebihi 40 karakter.
+- Total **595 tes lolos**.
+- `npm run check` lolos (533 berkas).
+- Coverage: 92,40 persen baris, 76,12 persen cabang, 90,57 persen fungsi.
+- Audit router: 2734 case, 957 perintah menu, nol duplikat. Dua puluh tiga audit gabungan: nol masalah.
+
+### Batas
+- Isi menu tidak berubah: tetap 81 aksi dan 6 alias.
+- Tidak menambah perintah, aksi, kategori, atau dependency baru.
 ## v55.0.2
 
 Rynn v55.0.2 merapikan menu musik dan blok MUSIK di allmenu.
