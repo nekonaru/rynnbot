@@ -6386,7 +6386,7 @@ Select Bot Settings:
 					} else if (args[0]) {
 						const k = args[0].toLowerCase();
 						const submenu = kategoriDariNama(k);
-						const teks = submenu ? bangunMenu(submenu, setv, prefix) : null;
+						const teks = submenu === "MUSIK" ? (await ambilModul(50)).musik.menuMusik(setv, prefix) : submenu ? bangunMenu(submenu, setv, prefix) : null;
 						const pilihan = daftarKategoriCommand().map((x) => x.kategori.toLowerCase()).join(", ");
 						return teks ? m.reply(teks) : m.reply(`Kategori tidak ditemukan. Pilihan: ${pilihan}`);
 					} else {

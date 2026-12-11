@@ -1,5 +1,24 @@
 # Changelog
 
+## v55.0.1
+
+Rynn v55.0.1 memperbaiki menu musik yang kosong.
+
+### Perbaikan
+
+- **`.menu musik` kini keluar.** `lib/menu-builder.js` memetakan nama `musik` ke kategori MUSIK, dan handler memakai `menuMusik` dari `lib/v50/musik.js` secara lazy. Menu berisi **81 aksi** yang dikelompokkan (dasar nada, tangga nada, akor, harmoni, ritme, notasi, alat, lagu dan audio), 6 alias, dan contoh pemakaian, dalam satu pesan.
+- **Konsisten di jalur lain.** `.explore musik`, `.jelajah musik`, dan `.cmdlist musik` kini mengenali kategori MUSIK lewat peta yang sama.
+
+### Audit
+
+- 4 tes unit baru di `test/menu-musik.test.js`. Total **593 tes lolos**.
+- `npm run check` lolos (533 berkas).
+- Coverage: 92,39 persen baris, 76,10 persen cabang, 90,57 persen fungsi.
+- Audit router: 2734 case, 957 perintah menu, nol duplikat. Dua puluh tiga audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah perintah, aksi, atau kategori baru.
+- Tidak menambah dependency baru.
 ## v55.0.0
 
 Rynn v55.0.0 adalah putaran integrasi mendalam: tulis store yang efisien, ketahanan perintah, lazy fase 3, dan ekstraksi catur. Tanpa keluarga fitur baru dan tanpa dependency baru.
