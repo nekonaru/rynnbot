@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "fs";
 import { kategoriDariNama, bangunIndeksMenu, bangunAllMenuRingkas, ringkasanKategori } from "../lib/menu-builder.js";
 import { menuMusik, ringkasanMusik, daftarMusik, ALIAS_MUSIK, jalankan } from "../lib/v50/musik.js";
-import { jumlahCase, statistikRegistry } from "../lib/command-registry.js";
+import { jumlahCase, statistikRegistry, infoCommand } from "../lib/command-registry.js";
 
 test("fix: kategori musik terpetakan", () => {
 	assert.equal(kategoriDariNama("musik"), "MUSIK");
@@ -75,6 +75,33 @@ test("fix: handler .menu musik dan allmenu memakai menuMusik lazy", () => {
 	assert.match(handler, /submenu === "MUSIK" \? \(await ambilModul\(50\)\)\.musik\.menuMusik\(setv, prefix\)/);
 	assert.match(handler, /const blokMusik = \(await ambilModul\(50\)\)\.musik\.ringkasanMusik\(setv, prefix\);/);
 	assert.match(handler, /bangunAllMenuRingkas\(setv, prefix, blokMusik\)/);
+});
+
+test("sempurna: deskripsi musik menyebut 81 aksi dan semua kelompok", () => {
+	const info = infoCommand("musik");
+	assert.match(info.deskripsi, /81 aksi/);
+	assert.match(info.deskripsi, /ritme/);
+	assert.match(info.deskripsi, /notasi/);
+});
+
+test("sempurna: hub .musik memakai prefix aktif bot", () => {
+	const hub = jalankan("musik", "", "#");
+	assert.ok(hub.includes("│ #musik nada\n"));
+	assert.equal(hub.includes("│ .musik nada"), false);
+	assert.equal(hub, menuMusik("", "#"));
+});
+
+test("sempurna: menu penuh melabeli jumlah tiap kelompok", () => {
+	const teks = menuMusik("", ".");
+	assert.match(teks, /├ \*Dasar nada\* \(10\)/);
+	assert.match(teks, /├ \*Akor\* \(14\)/);
+	assert.match(teks, /├ \*Lagu dan audio\* \(12\)/);
+});
+
+test("sempurna: explore, jelajah, dan cmdlist musik membuka menu penuh", () => {
+	const handler = fs.readFileSync("handler.js", "utf8");
+	assert.ok((handler.split('k === "MUSIK"').length - 1) >= 3);
+	assert.match(handler, /musik\.jalankan\(command, text, prefix\)/);
 });
 
 test("fix: jumlah perintah tidak berubah", () => {

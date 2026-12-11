@@ -1,5 +1,26 @@
 # Changelog
 
+## v55.0.5
+
+Rynn v55.0.5 menyempurnakan jalur masuk menu musik yang tersisa agar konsisten di semua titik.
+
+### Perbaikan
+
+- **`.explore musik`, `.jelajah musik`, dan `.cmdlist musik` kini membuka menu penuh.** Sebelumnya ketiga jalur itu hanya menampilkan satu baris `.musik` dari registry, padahal jalur lain menampilkan 81 aksi.
+- **Deskripsi bantuan musik diperbarui.** Teks lama hanya menyebut lima topik. Sekarang menyebut 81 aksi dan delapan kelompoknya, sehingga `.bantuan musik` dan daftar jelajah tidak menyesatkan.
+- **Label kelompok di menu penuh kini bercantumkan jumlah.** Misalnya `Dasar nada (10)` dan `Akor (14)`, sama seperti ringkasan di allmenu.
+- **Hub `.musik` memakai prefix aktif bot.** Sebelumnya contoh di hub selalu memakai titik. Sekarang `jalankan` menerima prefix dari handler, jadi menu mengikuti prefix yang sedang dipakai (misalnya `#`).
+
+### Audit
+
+- 4 tes baru di `test/menu-musik.test.js`. Total **601 tes lolos**.
+- `npm run check` lolos (533 berkas).
+- Coverage: 92,42 persen baris, 76,13 persen cabang, 90,57 persen fungsi.
+- Audit router: 2734 case, 957 perintah menu, nol duplikat. Dua puluh tiga audit gabungan: nol masalah.
+
+### Batas
+- Isi musik tidak berubah: tetap 81 aksi, 6 alias, dan 15 kategori.
+- Tidak menambah perintah atau dependency baru.
 ## v55.0.4
 
 Rynn v55.0.4 menyempurnakan menu musik: allmenu memakai ringkasan pendek, dan `.musik` tanpa aksi memakai format menu yang sama.
