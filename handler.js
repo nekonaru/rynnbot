@@ -6407,7 +6407,7 @@ Select Bot Settings:
 				break;
 			case "allmenu":
 				{
-					const blokMusik = (await ambilModul(50)).musik.menuMusik(setv, prefix);
+					const blokMusik = (await ambilModul(50)).musik.ringkasanMusik(setv, prefix);
 					const gambar = global.menuImage || global.fake?.thumbnailUrl || "";
 					const menunya = [
 						"╭──❍「 *INFO USER* 」❍",
