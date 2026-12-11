@@ -56,7 +56,7 @@ const handler = fs.readFileSync("handler.js", "utf8");
 const iUser = handler.indexOf("「 *INFO USER* 」");
 const iBot = handler.indexOf("「 *INFO BOT* 」");
 const iAbout = handler.indexOf("「 *ABOUT* 」");
-const iMenu = handler.indexOf("bangunAllMenuRingkas(setv, prefix)");
+const iMenu = handler.indexOf("bangunAllMenuRingkas(setv, prefix, blokMusik)");
 if (!(iUser >= 0 && iBot > iUser && iAbout > iBot && iMenu > iAbout)) {
 	masalah.push("urutan allmenu bukan info user, info bot, about, lalu kategori");
 }

@@ -1,5 +1,25 @@
 # Changelog
 
+## v55.0.2
+
+Rynn v55.0.2 merapikan menu musik dan blok MUSIK di allmenu.
+
+### Perbaikan
+
+- **Menu musik ringkas berkelompok.** `.menu musik` kini satu pesan 22 baris: 8 kelompok aksi dengan jumlahnya (dasar nada 10, tangga nada 12, akor 14, harmoni 8, ritme 13, notasi 4, alat 8, lagu dan audio 12), ditambah 6 alias dan contoh pemakaian.
+- **Blok MUSIK di allmenu tidak lagi satu baris.** Handler menyisipkan blok menu musik yang sama ke `bangunAllMenuRingkas`, sehingga pembaca allmenu melihat 81 aksi, bukan hanya `.musik`.
+- **Label jumlah jujur.** Indeks kategori, ringkasan kategori, dan indeks allmenu melabeli MUSIK sebagai `81 aksi`. Registry memang hanya mendaftarkan 1 perintah `.musik`, dan label lama `(1 perintah)` menyesatkan.
+
+### Audit
+
+- 2 tes baru dan 2 tes diperluas di `test/menu-musik.test.js`. Total **595 tes lolos**.
+- `npm run check` lolos (533 berkas).
+- Coverage: 92,45 persen baris, 76,12 persen cabang, 90,59 persen fungsi.
+- Audit router: 2734 case, 957 perintah menu, nol duplikat. Dua puluh tiga audit gabungan: nol masalah.
+
+### Batas
+- Tidak menambah perintah, aksi, atau kategori baru. Jumlah terdaftar tetap 957.
+- Tidak menambah dependency baru.
 ## v55.0.1
 
 Rynn v55.0.1 memperbaiki menu musik yang kosong.

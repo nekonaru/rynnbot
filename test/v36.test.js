@@ -48,7 +48,7 @@ test("urutan allmenu dimulai dari info", () => {
 		h.indexOf("「 *INFO USER* 」"),
 		h.indexOf("「 *INFO BOT* 」"),
 		h.indexOf("「 *ABOUT* 」"),
-		h.indexOf("bangunAllMenuRingkas(setv, prefix)"),
+		h.indexOf("bangunAllMenuRingkas(setv, prefix, blokMusik)"),
 	];
 	assert.equal(i.every((x) => x >= 0), true);
 	assert.equal(i[1] > i[0] && i[2] > i[1] && i[3] > i[2], true);
