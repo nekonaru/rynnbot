@@ -8131,6 +8131,7 @@ Select Bot Settings:
 					const kat = daftarKategoriCommand();
 					if (!q) return m.reply(`*Jelajahi Perintah*\n\n${kat.map((k) => `- .explore ${k.kategori.toLowerCase()} (${k.jumlah})`).join("\n")}`);
 					const k = kategoriDariNama(q) || q.toUpperCase();
+					if (k === "MUSIK") return m.reply((await ambilModul(50)).musik.menuMusik(setv, prefix));
 					const entri = daftarCommand().filter((e) => e.kategori === k);
 					return entri.length ? m.reply(formatDaftar({ judul: `Perintah ${k}`, data: entri, format: (e) => `.${e.command}${e.deskripsi ? ": " + e.deskripsi : ""}`, contoh: ["Ketik .bantuan <perintah>"] })) : m.reply("Kategori tidak ditemukan.");
 				}
@@ -8376,6 +8377,7 @@ Select Bot Settings:
 					const pilihan = (text || "").trim().toLowerCase();
 					if (!pilihan) return m.reply(`*Jelajah Perintah*\n\n${kat.map((k) => `- .jelajah ${k.kategori.toLowerCase()}`).join("\n")}\n\nKetik .cmdbaru untuk perintah terbaru.`);
 					const k = kategoriDariNama(pilihan) || pilihan.toUpperCase();
+					if (k === "MUSIK") return m.reply((await ambilModul(50)).musik.menuMusik(setv, prefix));
 					const entri = daftarCommand().filter((e) => e.kategori === k);
 					return entri.length ? m.reply(`*Kategori ${k} (${entri.length})*\n\n${entri.map((e) => `- .${e.command}${e.deskripsi ? ": " + e.deskripsi : ""}`).join("\n")}`) : m.reply("Kategori tidak ditemukan.");
 				}
@@ -8623,6 +8625,7 @@ Select Bot Settings:
 					const kategori = (text || "").trim().toLowerCase();
 					if (kategori) {
 						const k = kategoriDariNama(kategori) || kategori.toUpperCase();
+						if (k === "MUSIK") return m.reply((await ambilModul(50)).musik.menuMusik(setv, prefix));
 						const entri = daftarCommand().filter((e) => e.kategori === k);
 						return entri.length ? m.reply(`*Perintah ${k} (${entri.length})*\n\n${entri.map((e) => "- ." + e.command).join("\n")}`) : m.reply("Kategori tidak ditemukan.");
 					}
@@ -20979,7 +20982,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "musikinterval":
 			case "musikprogresi":
 				{
-					return m.reply((await ambilModul(50)).musik.jalankan(command, text));
+					return m.reply((await ambilModul(50)).musik.jalankan(command, text, prefix));
 				}
 				break;
 			case "astronomi":
