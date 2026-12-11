@@ -10,16 +10,19 @@ test("fix: kategori musik terpetakan", () => {
 	assert.equal(kategoriDariNama("MUSIK"), "MUSIK");
 });
 
-test("rapi: menu musik memuat 81 aksi dan 6 alias dalam satu pesan ringkas", () => {
+test("rapi: menu musik satu aksi per baris seperti kategori lain", () => {
 	const daftar = daftarMusik();
 	assert.equal(daftar.length, 81);
 	const teks = menuMusik("", ".");
-	for (const aksi of daftar) assert.ok(new RegExp(`(^|[^a-z])${aksi}([^a-z]|$)`).test(teks), `aksi hilang: ${aksi}`);
-	for (const alias of ALIAS_MUSIK) assert.ok(teks.includes(`.${alias}`), `alias hilang: ${alias}`);
+	for (const aksi of daftar) assert.ok(teks.includes(`│ .musik ${aksi}\n`) || teks.endsWith(`│ .musik ${aksi}`), `aksi hilang: ${aksi}`);
+	for (const alias of ALIAS_MUSIK) assert.ok(teks.includes(`│ .${alias}\n`), `alias hilang: ${alias}`);
 	assert.equal(ALIAS_MUSIK.length, 6);
 	assert.match(teks, /81 aksi/);
-	assert.match(teks, /DASAR NADA/);
-	assert.ok(teks.split("\n").length <= 30, `menu musik terlalu panjang: ${teks.split("\n").length} baris`);
+	assert.match(teks, /├ \*Dasar nada\*/);
+	assert.match(teks, /├ \*Alias\*/);
+	assert.equal(teks.split("\n").filter((l) => l.startsWith("╭")).length, 1, "tidak boleh ada sub-kotak bersarang");
+	assert.equal(teks.split("\n").filter((l) => l.startsWith("╰")).length, 1);
+	for (const baris of teks.split("\n")) assert.equal(baris.length <= 40, true, `baris kepanjangan wrap: ${baris}`);
 });
 
 test("rapi: indeks dan ringkasan melabeli musik sebagai 81 aksi", () => {
@@ -36,9 +39,9 @@ test("rapi: blok MUSIK di allmenu bukan satu baris perintah", () => {
 	const sesudah = semua.indexOf("「 *AKOR* 」", mulai);
 	const bagianMusik = semua.slice(mulai, sesudah > mulai ? sesudah : mulai + 2000);
 	assert.match(bagianMusik, /81 aksi/);
-	assert.match(bagianMusik, /DASAR NADA/);
-	assert.equal(bagianMusik.includes("│ .musik\n"), false);
-	for (const aksi of daftarMusik()) assert.ok(new RegExp(`(^|[^a-z])${aksi}([^a-z]|$)`).test(bagianMusik), `aksi hilang di allmenu: ${aksi}`);
+	assert.match(bagianMusik, /├ \*Dasar nada\*/);
+	for (const aksi of daftarMusik()) assert.ok(bagianMusik.includes(`│ .musik ${aksi}`), `aksi hilang di allmenu: ${aksi}`);
+	assert.equal(bagianMusik.split("\n").filter((l) => l.startsWith("╭")).length, 1);
 	// Tanpa blok musik, perilaku lama tetap tersedia untuk pemanggil lain.
 	const polos = bangunAllMenuRingkas(">", ".");
 	assert.equal(typeof polos, "string");
