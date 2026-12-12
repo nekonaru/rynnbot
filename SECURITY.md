@@ -6,8 +6,8 @@ Hanya rilis terbaru yang menerima perbaikan keamanan.
 
 | Versi | Didukung |
 |-------|----------|
-| 3.x   | ya       |
-| < 3.0 | tidak    |
+| 55.x  | ya       |
+| < 55.0 | tidak   |
 
 ## Melaporkan kerentanan
 

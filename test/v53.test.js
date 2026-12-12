@@ -12,7 +12,7 @@ test("v53: musik menjadi kategori MUSIK", () => {
 	const kategori = daftarKategoriCommand().map((k) => k.kategori);
 	assert.ok(kategori.includes("MUSIK"));
 	assert.equal(kategori.length, 15);
-	assert.equal(jumlahCase(), 2734);
+	assert.equal(jumlahCase(), 2735);
 });
 
 test("v53: hub musik memuat 81 aksi", () => {
