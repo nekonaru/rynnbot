@@ -1,6 +1,6 @@
 {
 	"versi": 35,
-	"jumlah": 2734,
+	"jumlah": 2735,
 	"meta": {
 		"shutdown": {
 			"alias": [
@@ -3627,8 +3627,17 @@
 			"role": "semua",
 			"biayaLimit": 0
 		},
+		"grupmenu": {
+			"alias": [
+				"groupmenu"
+			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
 		"groupmenu": {
-			"alias": [],
+			"alias": [
+				"grupmenu"
+			],
 			"role": "semua",
 			"biayaLimit": 0
 		},

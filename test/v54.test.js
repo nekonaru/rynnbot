@@ -87,5 +87,5 @@ test("v54: audit keamanan tersedia dan jumlah case tetap", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:keamanan"]);
 	assert.ok(fs.existsSync("scripts/audit-keamanan.js"));
-	assert.equal(jumlahCase(), 2734);
+	assert.equal(jumlahCase(), 2735);
 });

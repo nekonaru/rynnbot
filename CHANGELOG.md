@@ -1,5 +1,33 @@
 # Changelog
 
+## v55.0.6
+
+Rynn v55.0.6 adalah audit dokumentasi: semua dokumen diselaraskan dengan kondisi project versi sekarang.
+
+### Perbaikan dokumentasi
+
+- **`docs/COMMANDS.md` diregenerasi.** Dokumen lama masih tertulis 14 kategori dan belum mempunyai bagian MUSIK. Sekarang 957 perintah dalam 15 kategori termasuk MUSIK.
+- **`SECURITY.md` diperbarui.** Tabel versi yang didukung masih menyebut 3.x. Sekarang 55.x didukung dan versi di bawah 55.0 tidak.
+- **README bagian Pengujian dilengkapi.** Kini mencantumkan `npm run test:coverage`, `npm run audit`, `npm run bench:budget`, dan `npm run bench:store` beserta syaratnya, bukan hanya check dan test.
+- **README bagian CI disesuaikan dengan workflow nyata:** check, test, coverage, audit penuh, bench budget, dan npm audit advisory.
+- **Baris kategori baku v21 diperjelas** menjadi 15 kategori sejak MUSIK di v53, dan daftar scripts di struktur proyek kini menyebut audit dan benchmark.
+- **Berkas sisa `cek-v47.mjs` dihapus.** Itu skrip rencana lama yang mengimpor berkas yang sudah tidak ada.
+
+### Perbaikan perilaku dari temuan audit
+
+- **`.grupmenu` kini berfungsi.** Menu dan README menjanjikan `.grupmenu` sebagai alias `.groupmenu`, tetapi handler tidak mempunyai case-nya. Case `grupmenu` ditambahkan bersebelahan dengan `groupmenu`, metadata diregenerasi (2735 case), dan teks deskripsi sampah di `lib/daftar-perintah.txt` diganti `Alias .grupmenu`.
+
+### Audit
+
+- 1 tes baru untuk alias grupmenu. Total **602 tes lolos**.
+- `npm run check` lolos (532 berkas).
+- Coverage: 92,39 persen baris, 76,12 persen cabang, 90,57 persen fungsi.
+- Audit router: 2735 case, 957 perintah menu, nol duplikat. Dua puluh tiga audit gabungan: nol masalah.
+- Pemeriksaan silang: 625 perintah disebut di README, semuanya dikenal registry atau case handler, kecuali `.env`, `.github`, `.js`, dan `.prettierrc` yang memang bukan perintah.
+
+### Batas
+- Perintah terdaftar tetap 957 dalam 15 kategori. Satu case alias baru menambah jumlah case menjadi 2735.
+- Tidak menambah dependency baru.
 ## v55.0.5
 
 Rynn v55.0.5 menyempurnakan jalur masuk menu musik yang tersisa agar konsisten di semua titik.
@@ -158,6 +186,7 @@ Rynn v54.0.0 adalah putaran audit keamanan dan ketahanan input tanpa keluarga fi
 - Tidak menambah kategori di luar kategorinya yang ada.
 - Tidak menambah dependency baru.
 - `eval` tetap tersedia untuk owner sebagai fitur sadar risiko, sekarang tercatat di audit.
+
 ## v53.0.0
 
 Rynn v53.0.0 menjadikan MUSIK kategori penuh dan mengembangkan hub musik menjadi 81 aksi, dari 46 aksi di v52.

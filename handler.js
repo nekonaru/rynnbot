@@ -6449,6 +6449,7 @@ Select Bot Settings:
 				}
 			break;
 
+			case "grupmenu":
 			case "groupmenu":
 				{
 					m.reply(bangunMenu("GROUP", setv, prefix));

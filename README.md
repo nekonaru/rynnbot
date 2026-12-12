@@ -163,7 +163,7 @@ Berbasis Hitori Bot karya [Nazedev](https://github.com/nazedev/hitori), yang dir
 | Menu & Umum | **Dokumentasi otomatis v18** | `docs/COMMANDS.md` dihasilkan dari registry lewat `npm run docs:gen` |
 | Menu & Umum | **Mesin turnamen v19** | `.turnamen2 mesin buat\|lanjut\|hasil\|klasemen\|jadwal\|lihat` dengan single, double, dan round robin |
 | Menu & Umum | **Penyatuan v20** | Liga, kuis, dan wordle memakai mesin turnamen yang sama; juara dan poin tercatat otomatis |
-| Menu & Umum | **Kategori baku v21** | 14 kategori: UMUM, BOT, GRUP, EKONOMI, GAME, TURNAMEN, EDUKASI, AI, MEDIA, PENCARIAN, KOMUNITAS, STATISTIK, KEAMANAN, OWNER |
+| Menu & Umum | **Kategori baku v21** | 15 kategori sejak MUSIK di v53: UMUM, BOT, GRUP, EKONOMI, GAME, TURNAMEN, EDUKASI, AI, MEDIA, PENCARIAN, KOMUNITAS, STATISTIK, KEAMANAN, OWNER, MUSIK |
 | Menu & Umum | **Empat pilar v22** | Hewan peliharaan, pertanian, karier, dan pengumuman dengan kotak masuk |
 | Menu & Umum | **Dataset v23** | 20 dataset baru dengan kelas dan sumber, indeks kategori pada `.menu` dan `.allmenu` |
 | Menu & Umum | **Audit dan optimalisasi v11.2** | Antrean per user, state game tanpa kebocoran, konfirmasi transfer batch, akses alias, import berat ditunda, Levenshtein dua baris, cache statistik rumus, dan ffmpeg non-blokir |
@@ -974,7 +974,9 @@ rynnbot/
 │   ├── media/                # Aset statis
 │   └── nulis/                # Aset generator gambar tulisan tangan
 ├── scripts/
-│   └── check.js              # `npm run check`: cek sintaks + pemindai key bocor
+│   ├── check.js              # `npm run check`: cek sintaks + pemindai key bocor
+│   ├── audit-*.js            # Audit terarah (`npm run audit`, `npm run audit:<nama>`)
+│   └── bench-*.js            # Benchmark (`npm run bench:budget`, `npm run bench:store`, dll.)
 ├── .github/workflows/ci.yml  # CI
 ├── database/                 # Data runtime (gitignored)
 ├── Dockerfile
@@ -1016,8 +1018,12 @@ Jangan restrukturisasi blok `switch` utama. Tambah perintah sebagai entri `case`
 ## Pengujian
 
 ```bash
-npm run check   # node --check semua file .js + scan pola key bocor
-npm test        # unit test (node --test) untuk lib/function.js
+npm run check          # node --check semua file .js + scan pola key bocor
+npm test               # unit test (node --test) di folder test/
+npm run test:coverage  # tes + laporan coverage dengan ambang baris 80, cabang 75, fungsi 75
+npm run audit          # 23 audit gabungan (router, menu, kategori, native, v39-v55, keamanan, dll.)
+npm run bench:budget   # anggaran performa: impor handler, heap awal, waktu per pesan
+npm run bench:store    # benchmark cache store (200 chat x 200 pesan)
 ```
 
 | Cek | Kebutuhan |
@@ -1025,6 +1031,9 @@ npm test        # unit test (node --test) untuk lib/function.js
 | `node --check` di setiap file `.js` | Harus lolos |
 | Scan secret (`gsk_`, `nz-` diikuti 10+ hex, `nsk_` diikuti 16+ hex) di file ter-track | Harus kosong |
 | `npm test` (unit test) | Harus hijau |
+| `npm run test:coverage` | Harus hijau dengan ambang coverage di atas |
+| `npm run audit` | Harus nol masalah |
+| `npm run bench:budget` | Harus di dalam anggaran (impor <= 6000 ms, heap <= 48 MB, pesan <= 0,05 ms) |
 | `npm audit --omit=dev --audit-level=high` | Advisory di CI (tidak menggagalkan build) |
 
 Linting diserahkan ke editor kamu; proyek membawa konfigurasi Prettier (`.prettierrc.json`) tapi tanpa gate lint wajib.
@@ -1035,7 +1044,7 @@ Linting diserahkan ke editor kamu; proyek membawa konfigurasi Prettier (`.pretti
 
 | Workflow | Tujuan |
 |----------|--------|
-| `.github/workflows/ci.yml` | Setiap push ke `main`, tag `v*`, dan PR: install dengan `npm ci`, jalankan `npm run check` dan `npm test`, lalu `npm audit` sebagai advisory |
+| `.github/workflows/ci.yml` | Setiap push ke `main`, tag `v*`, dan PR: install dengan `npm ci`, lalu `npm run check`, `npm test`, `npm run test:coverage`, `npm run audit`, `npm run bench:budget`, dan `npm audit` sebagai advisory |
 
 ---
 

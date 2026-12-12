@@ -2,7 +2,7 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 957 perintah dalam 14 kategori.
+Total 957 perintah dalam 15 kategori.
 
 ## AI
 
@@ -133,7 +133,6 @@ Total 957 perintah dalam 14 kategori.
 
 | Perintah | Contoh | Role | Biaya limit |
 |---|---|---|---|
-| `.musik` | `.musik` | semua | 0 |
 | `.astronomi` | `.astronomi` | semua | 0 |
 | `.kalkulus` | `.kalkulus` | semua | 0 |
 | `.ekspresi` | `.ekspresi` | semua | 0 |
@@ -760,6 +759,12 @@ Total 957 perintah dalam 14 kategori.
 | `.getexif` | `.getexif` | semua | 0 |
 | `.downloadmenu` | `.downloadmenu` | semua | 0 |
 | `.animemenu` | `.animemenu` | semua | 0 |
+
+## MUSIK
+
+| Perintah | Contoh | Role | Biaya limit |
+|---|---|---|---|
+| `.musik` | `.musik` | semua | 0 |
 
 ## OWNER
 

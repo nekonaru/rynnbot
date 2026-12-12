@@ -10,7 +10,7 @@ test("v52: hub musik memuat semua kelompok", () => {
 	const hub = musik.jalankan("musik", "");
 	for (const k of ["dasar nada", "tangga nada", "akor", "harmoni", "ritme", "notasi", "alat"]) assert.match(hub, new RegExp(k, "i"));
 	assert.match(hub, /81 aksi/);
-	assert.equal(jumlahCase(), 2734);
+	assert.equal(jumlahCase(), 2735);
 });
 
 test("v52: dasar nada", () => {

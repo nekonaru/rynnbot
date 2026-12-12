@@ -123,5 +123,5 @@ test("v49: audit tersedia", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:v49"]);
 	assert.ok(fs.existsSync("scripts/audit-v49.js"));
-	assert.equal(jumlahCase(), 2734);
+	assert.equal(jumlahCase(), 2735);
 });

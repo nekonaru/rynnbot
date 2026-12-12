@@ -162,6 +162,6 @@ test("v55: bench dan audit tersedia, jumlah perintah tetap", () => {
 	assert.ok(p.scripts["audit:v55"]);
 	assert.ok(fs.existsSync("scripts/bench-store.js"));
 	assert.ok(fs.existsSync("scripts/audit-v55.js"));
-	assert.equal(jumlahCase(), 2734);
+	assert.equal(jumlahCase(), 2735);
 	assert.equal(statistikRegistry().terdaftar, 957);
 });

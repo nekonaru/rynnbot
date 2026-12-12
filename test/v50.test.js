@@ -19,7 +19,7 @@ test("v50 terdaftar", () => {
 	assert.equal(statusV50().length, 16);
 	const nama = new Set(daftarCommandV2().map((e) => e.command));
 	for (const n of ["musik", "astronomi", "kalkulus", "ekspresi", "analisis", "dev", "subnet", "http", "mime", "sql", "xml", "fokus", "perjalanan", "kompresi", "zip"]) assert.ok(nama.has(n), n);
-	assert.equal(jumlahCase(), 2734);
+	assert.equal(jumlahCase(), 2735);
 });
 
 test("v50 router aksi spasi", () => {

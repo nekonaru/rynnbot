@@ -62,7 +62,7 @@
 │${setv} ${prefix}menfes|
 │${setv} ${prefix}confes|
 │${setv} ${prefix}robot|
-│${setv} ${prefix}groupmenu|/ ${prefix}grupmenu
+│${setv} ${prefix}groupmenu|Alias .grupmenu
 │${setv} ${prefix}toolsmenu|
 │${setv} ${prefix}aimenu|
 │${setv} ${prefix}randommenu|
