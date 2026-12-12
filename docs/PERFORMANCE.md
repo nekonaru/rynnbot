@@ -36,12 +36,12 @@ Angka impor sangat bergantung pada cache sistem. Penurunan waktu impor pada v37 
 
 | Metrik | Hasil |
 |---|---|
-| Serialisasi store penuh (200 chat x 200 pesan) | 480 ms, termasuk pemuatan proto pertama |
+| Serialisasi store penuh (200 chat x 200 pesan) | 421 ms, termasuk pemuatan proto pertama |
 | Satu chat berubah | 8 ms |
-| Tanpa perubahan | 7 ms |
+| Tanpa perubahan | 6 ms |
 | Ukuran hasil store | 2,85 MB |
-| Waktu impor handler | 1683 ms |
-| Memori heap awal | 29 MB |
+| Waktu impor handler | 542-3201 ms tergantung cache sistem (hangat: 542-782 ms) |
+| Memori heap awal | 29-31 MB |
 
 Cache store memakai versi panjang array ditambah id pesan pertama dan terakhir per chat. Chat yang versinya sama memakai hasil kompresi sebelumnya. Baseline sebelum optimasi pada store sintetis yang sama adalah 1.890 ms untuk serialisasi penuh lewat jalur lama.
 
