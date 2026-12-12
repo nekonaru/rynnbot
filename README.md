@@ -6,6 +6,7 @@
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-%E2%89%A520-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js" /></a>
   <a href="https://github.com/nekonaru/rynnbot/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License" /></a>
   <a href="https://github.com/nekonaru/rynnbot"><img src="https://img.shields.io/badge/platform-Linux%20%C2%B7%20macOS%20%C2%B7%20Windows%20%C2%B7%20Termux-informational?style=flat-square" alt="Platform" /></a>
+  <a href="https://github.com/nekonaru/rynnbot/releases"><img src="https://img.shields.io/github/v/release/nekonaru/rynnbot?style=flat-square" alt="Rilis terbaru" /></a>
 </div>
 
 <br />
@@ -960,7 +961,20 @@ rynnbot/
 │   ├── tictactoe.js          # Engine tic-tac-toe
 │   ├── uploader.js           # Upload file
 │   ├── werewolf.js           # Engine game Werewolf
-│   └── interactive.js        # Helper interactive message
+│   ├── interactive.js        # Helper interactive message
+│   ├── catur.js              # Subsistem catur (pemulihan sesi, promosi, langkah, papan)
+│   ├── db-serializer.js      # Serialisasi database async + cache store per chat
+│   ├── kunci-aman.js         # Penolakan kunci prototipe dari input pengguna
+│   ├── metrik-perintah.js    # Metrik perintah (sukses, gagal, durasi) untuk .sistemawal
+│   ├── command-registry.js   # Registry perintah dari daftar + metadata + deskripsi
+│   ├── menu-builder.js       # Generator menu (.menu, .allmenu, indeks kategori)
+│   ├── menu-aksi.js          # Router aksi spasi keluarga perintah
+│   ├── daftar-perintah.txt   # Sumber daftar perintah menu
+│   ├── deskripsi-perintah.js # Deskripsi perintah untuk bantuan
+│   ├── metadata-case.json    # Metadata case handler (regenerasi: npm run metadata:gen)
+│   ├── data-state.js         # Dataset dimuat malas (fakta, soal, rumus, dll.)
+│   ├── handler/              # Helper handler (state sweeper, progres, teks, waktu)
+│   └── v12-v50/              # Modul per versi dan keluarga fitur
 ├── src/
 │   ├── auth.js               # Adapter auth custom (lokal/MongoDB/SQL)
 │   ├── database.js           # Adapter database (JSON / MongoDB / MySQL / PostgreSQL)
@@ -969,6 +983,8 @@ rynnbot/
 │   ├── server.js             # Klien relay dashboard (nonaktif default)
 │   ├── env.js                # Helper read/write .env
 │   ├── cli/                  # Modul CLI (setup, settings, status, report)
+│   ├── dashboard/            # Panel web lokal (token sesi, bind 127.0.0.1)
+│   ├── setup-wizard.js       # Wizard setup pertama lewat chat
 │   ├── helper/               # Builder interactive message
 │   ├── lib/interactive.js    # Re-export interactive message
 │   ├── media/                # Aset statis

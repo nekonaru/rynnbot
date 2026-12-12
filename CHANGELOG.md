@@ -1,5 +1,28 @@
 # Changelog
 
+## v55.0.7
+
+Rynn v55.0.7 menyempurnakan sisa celah dokumentasi: variabel lingkungan, angka benchmark terkini, dan struktur proyek.
+
+### Perbaikan dokumentasi
+
+- **`.env.example` dilengkapi.** Dua variabel yang dibaca kode belum tercantum: `BOT_NUMBER` (alternatif nomor pairing di `index.js`) dan `RYNN_DEV` (mode pengembangan hot-reload). Variabel sistem `PREFIX`, `SHELL`, `COMSPEC`, dan `USER` sengaja tidak dicantumkan karena bukan konfigurasi pengguna.
+- **`docs/PERFORMANCE.md` diperbarui dari pengukuran terbaru.** Serialisasi penuh 421 ms, satu chat berubah 8 ms, tanpa perubahan 6 ms. Waktu impor handler sangat bergantung cache sistem (terukur 542-3201 ms, hangat 542-782 ms) dan heap awal 29-31 MB.
+- **Badge rilis terbaru di README.** Lencana dinamis GitHub selalu menunjukkan rilis terkini, jadi README tidak pernah basi soal versi.
+- **Struktur proyek di README dilengkapi** dengan berkas kunci yang belum tercantum: `catur.js`, `db-serializer.js`, `kunci-aman.js`, `metrik-perintah.js`, `command-registry.js`, `menu-builder.js`, `menu-aksi.js`, `daftar-perintah.txt`, `deskripsi-perintah.js`, `metadata-case.json`, `data-state.js`, folder `lib/handler/`, `lib/v12-v50/`, `src/dashboard/`, dan `src/setup-wizard.js`.
+- **`SECURITY.md` kini menyebut audit lokal** (`npm run audit:keamanan` dan `npm run audit`) untuk pengelola repo.
+
+### Audit
+
+- 5 tes dokumentasi baru di `test/dokumen.test.js` menjaga .env.example, badge dan struktur README, COMMANDS.md 15 kategori, PERFORMANCE.md, dan SECURITY.md tetap selaras. Total **607 tes lolos**.
+- `npm run check` lolos (533 berkas).
+- Coverage: 92,46 persen baris, 76,13 persen cabang, 90,59 persen fungsi.
+- Audit router: 2735 case, 957 perintah menu, nol duplikat. Dua puluh tiga audit gabungan: nol masalah.
+- Semua 22 tautan jangkar Daftar Isi README terhubung ke judul yang benar.
+
+### Batas
+- Tidak ada perubahan perilaku bot selain isi .env.example dan dokumen.
+- Tidak menambah perintah atau dependency baru.
 ## v55.0.6
 
 Rynn v55.0.6 adalah audit dokumentasi: semua dokumen diselaraskan dengan kondisi project versi sekarang.
