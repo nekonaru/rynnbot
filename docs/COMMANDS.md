@@ -2,7 +2,7 @@
 
 Dokumen ini dihasilkan otomatis dari registry perintah. Jangan disunting manual.
 
-Total 957 perintah dalam 15 kategori.
+Total 965 perintah dalam 15 kategori.
 
 ## AI
 
@@ -41,6 +41,7 @@ Total 957 perintah dalam 15 kategori.
 | `.rapat` | `.rapat` | owner | 0 |
 | `.posterteks` | `.posterteks` | semua | 0 |
 | `.aigaya` | `.aigaya` | semua | 0 |
+| `.aifoto` | `.aifoto` | semua | 0 |
 | `.aitopik` | `.aitopik` | semua | 0 |
 | `.aibatalkan` | `.aibatalkan` | semua | 0 |
 | `.aikuota` | `.aikuota` | semua | 0 |
@@ -474,6 +475,10 @@ Total 957 perintah dalam 15 kategori.
 | `.piket` | `.piket` | semua | 0 |
 | `.kas` | `.kas` | semua | 0 |
 | `.voting` | `.voting` | semua | 0 |
+| `.primbon` | `.primbon` | semua | 0 |
+| `.giveaway` | `.giveaway` | owner | 0 |
+| `.ultah` | `.ultah` | semua | 0 |
+| `.rpg` | `.rpg` | semua | 0 |
 | `.react` | `.react` | semua | 0 |
 | `.tagme` | `.tagme` | semua | 0 |
 | `.presensi` | `.presensi` | grup | 0 |
@@ -657,6 +662,7 @@ Total 957 perintah dalam 15 kategori.
 | `.xp` | `.xp` | semua | 0 |
 | `.badge` | `.badge` | admin | 0 |
 | `.guild` | `.guild` | semua | 0 |
+| `.anon` | `.anon` | semua | 0 |
 | `.perkenalan` | `.perkenalan` | semua | 0 |
 | `.target` | `.target` | semua | 0 |
 | `.peraturansemua` | `.peraturansemua` | grup | 0 |
@@ -742,6 +748,8 @@ Total 957 perintah dalam 15 kategori.
 | `.toqr` | `.toqr` | semua | 1 |
 | `.brat` | `.brat` | semua | 1 |
 | `.bratvid` | `.bratvid` | semua | 1 |
+| `.attp` | `.attp` | semua | 0 |
+| `.terabox` | `.terabox` | semua | 0 |
 | `.ssweb` | `.ssweb` | semua | 1 |
 | `.colong` | `.colong` | semua | 0 |
 | `.smeme` | `.smeme` | semua | 1 |

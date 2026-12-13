@@ -1,0 +1,144 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "fs";
+import { artiMimpi, artiNama, cocokNama, arahRezeki, jalankan as primbonJalankan } from "../lib/v56/primbon.js";
+import { mulai, rekan, berhenti, berikutnya, statusAntre } from "../lib/v56/anon.js";
+import { buat, ikut, undi, batal, pilihPemenang } from "../lib/v56/giveaway.js";
+import { simpan, hapus, info, daftarHariIni, parseTanggal } from "../lib/v56/ultah.js";
+import { entri, dungeon, latih, sembuh, status as rpgStatus } from "../lib/v56/rpg.js";
+import { validasiTerabox, ekstrakLinkUnduh } from "../lib/v56/unduh.js";
+import { prosesPiksel, MODE_AIFOTO } from "../lib/v56/aifoto.js";
+import { jumlahCase, statistikRegistry, daftarKategoriCommand } from "../lib/command-registry.js";
+
+const A = "628111@s.whatsapp.net";
+const B = "628222@s.whatsapp.net";
+const C = "628333@s.whatsapp.net";
+const T0 = new Date("2026-12-13T10:00:00Z").getTime();
+
+test("v56: tidak ada konten sholat di kode dan dokumentasi", () => {
+	const berkas = ["handler.js", "index.js", "settings.js", "src/message.js", "README.md", "lib/daftar-perintah.txt", "lib/template_menu.js"];
+	const pola = /sholat|shalat|waktusholat|jadwalSholat|intervalSholat/i;
+	for (const f of berkas) assert.equal(pola.test(fs.readFileSync(f, "utf8")), false, `masih ada konten sholat di ${f}`);
+	assert.equal(fs.readFileSync("handler.js", "utf8").includes('case "waktusholat"'), false);
+});
+
+test("v56: primbon arti mimpi, nama, cocok, dan rezeki deterministik", () => {
+	assert.match(artiMimpi("gigi"), /percaya diri/);
+	assert.match(artiMimpi("terbang tinggi"), /bebas/);
+	assert.ok(artiMimpi("sesuatu yang aneh"));
+	assert.match(artiNama("Rina"), /Huruf awal R/);
+	const cocok = cocokNama("Rina", "Rini");
+	assert.ok(cocok.skor >= 60 && cocok.skor <= 98);
+	assert.deepEqual(cocokNama("Rina", "Budi"), cocokNama("Rina", "Budi"));
+	const rez = arahRezeki("Rina");
+	assert.ok(rez.arah && rez.warna && rez.angka >= 1 && rez.angka <= 9);
+	assert.match(primbonJalankan("primbon", ""), /Primbon/);
+	assert.match(primbonJalankan("primbon", "mimpi gigi"), /Arti Mimpi/);
+});
+
+test("v56: anon memasangkan, meneruskan, dan berhenti", () => {
+	const db = {};
+	assert.equal(mulai(db, A, "chatA", T0).status, "menunggu");
+	assert.equal(statusAntre(db, A, T0), "menunggu");
+	const pas = mulai(db, B, "chatB", T0);
+	assert.equal(pas.status, "pasangan");
+	assert.equal(pas.partner, A);
+	assert.equal(rekan(db, A, T0).chat, "chatB");
+	assert.equal(rekan(db, B, T0).chat, "chatA");
+	const ganti = berikutnya(db, A, "chatA", T0 + 1000);
+	assert.equal(ganti.status, "menunggu");
+	assert.equal(rekan(db, B, T0 + 1000), null);
+	assert.ok(berhenti(db, B, T0 + 2000) === null);
+	assert.equal(statusAntre(db, A, T0 + 2000), "menunggu");
+	berhenti(db, A, T0 + 3000);
+	assert.equal(statusAntre(db, A, T0 + 3000), "kosong");
+});
+
+test("v56: giveaway buat, ikut unik, undi oleh pembuat", () => {
+	const db = {};
+	assert.match(buat(db, "g", A, "Pulsa", 60, T0).teks, /Giveaway dibuka/);
+	assert.match(ikut(db, "g", B), /ikut giveaway/);
+	assert.match(ikut(db, "g", B), /sudah ikut/);
+	ikut(db, "g", C);
+	assert.match(undi(db, "g", B, {}, T0), /Hanya pembuat/);
+	const hasil = undi(db, "g", A, {}, T0, () => 0.99);
+	assert.match(hasil, /Pemenang: @628333/);
+	assert.equal(pilihPemenang([], () => 0.5), null);
+	assert.match(batal(db, "g", A), /Belum ada giveaway/);
+});
+
+test("v56: ultah simpan, cek hari ini, dan hapus", () => {
+	const db = { users: { [A]: { name: "Ani" }, [B]: { name: "Budi" } } };
+	assert.deepEqual(parseTanggal("2000-05-17"), { md: "05-17", tahun: 2000 });
+	assert.deepEqual(parseTanggal("17-05"), { md: "05-17", tahun: null });
+	assert.equal(parseTanggal("31-99"), null);
+	assert.match(simpan(db, A, "17-05"), /disimpan/);
+	simpan(db, B, "2001-12-13");
+	const hariIni = daftarHariIni(db, new Date("2026-12-13T00:00:00"));
+	assert.equal(hariIni.length, 1);
+	assert.equal(hariIni[0].jid, B);
+	assert.match(info(db, A), /05-17|17-05/);
+	assert.match(hapus(db, A), /dihapus/);
+	assert.match(info(db, A), /belum menyimpan/i);
+});
+
+test("v56: rpg dungeon deterministik dan sembuh", () => {
+	const db = {};
+	const e = entri(db, A, T0);
+	const hasil1 = dungeon(db, A, T0);
+	assert.match(hasil1, /Dungeon/);
+	const snap = { ...entri(db, A, T0) };
+	assert.ok(snap.menang + snap.kalah >= 1);
+	assert.match(latih({ users: {} }, "x", T0), /pengguna|Latihan/);
+	assert.match(sembuh(db, A), /Nyawa pulih|penuh|tidak cukup/);
+	assert.match(rpgStatus(db, A, T0), /Level/);
+});
+
+test("v56: terabox validasi host dan ekstrak tautan", () => {
+	assert.ok(validasiTerabox("cek https://www.terabox.com/s/abc123 sekarang"));
+	assert.equal(validasiTerabox("https://evil.example.com/file"), null);
+	assert.equal(validasiTerabox("bukan tautan"), null);
+	const html = `<a href="https://dl.terabox.com/dlink?x=1">unduh</a>`;
+	assert.equal(ekstrakLinkUnduh(html), "https://dl.terabox.com/dlink?x=1");
+	assert.equal(ekstrakLinkUnduh("<p>tidak ada</p>"), null);
+});
+
+test("v56: aifoto proses piksel poster, bw, dan sketsa", () => {
+	assert.deepEqual([...MODE_AIFOTO], ["poster", "bw", "sketsa"]);
+	const data = new Uint8ClampedArray([255, 128, 0, 255, 10, 20, 30, 255]);
+	const poster = prosesPiksel(data, "poster");
+	assert.ok(poster[0] === 255 && poster[1] === 170);
+	const bw = prosesPiksel(data, "bw");
+	assert.ok(bw[0] === bw[1] && bw[1] === bw[2]);
+	const sketsa = prosesPiksel(data, "sketsa");
+	assert.ok(sketsa[0] === 255 - bw[0]);
+	assert.throws(() => prosesPiksel(data, "aneh"));
+	assert.equal(data[0], 255);
+});
+
+test("v56: menu tombol dinamis dari registry dan navigasi submenu", () => {
+	const tpl = fs.readFileSync("lib/template_menu.js", "utf8");
+	assert.match(tpl, /daftarKategoriCommand\(\)\.map/);
+	assert.match(tpl, /menu \$\{k\.kategori\.toLowerCase\(\)\}/);
+	assert.equal(tpl.includes("Menu Pencarian"), false);
+	const handler = fs.readFileSync("handler.js", "utf8");
+	assert.match(handler, /sendButtonMsg/);
+	assert.match(handler, /displayText: "Kembali"/);
+	assert.match(handler, /displayText: "Semua Menu"/);
+});
+
+test("v56: handler memasang semua keluarga baru dan jumlah perintah", () => {
+	const handler = fs.readFileSync("handler.js", "utf8");
+	for (const c of ["primbon", "anon", "attp", "qc", "giveaway", "ultah", "rpg", "terabox", "aifoto"]) {
+		assert.match(handler, new RegExp(`case "${c}"`), `case ${c} hilang`);
+	}
+	assert.equal(jumlahCase(), 2743);
+	assert.equal(statistikRegistry().terdaftar, 965);
+	assert.equal(daftarKategoriCommand().length, 15);
+});
+
+test("v56: audit v56 tersedia dan terdaftar", () => {
+	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
+	assert.ok(p.scripts["audit:v56"]);
+	assert.ok(fs.existsSync("scripts/audit-v56.js"));
+});

@@ -1,5 +1,44 @@
 # Changelog
 
+## v56.0.0
+
+Rynn v56.0.0 menambah menu tombol, sembilan perintah baru dari Fase A dan B, dan menghapus sistem pengingat terjadwal berbasis agama agar project tetap general.
+
+### Breaking change
+
+- **Sistem pengingat terjadwal berbasis agama dihapus** dari kode dan dokumentasi: blok jadwal di `settings.js`, timer broadcast di `index.js`, setelan grup terkait, toggle `setgroupgw`, contoh reminder, baris README, dan tes lamanya. Grup yang sebelumnya menyalakan pengingat itu tidak lagi menerima pesan terjadwal tersebut.
+
+### Menu tombol
+
+- **Daftar kategori dinamis.** Template listo menu dibangun langsung dari registry: 15 kategori beserta jumlahnya, barisnya mengirim `.menu <kategori>`. Daftar statis 13 kategori lama yang belum mengenal MUSIK dihapus.
+- **Tombol navigasi di submenu.** `.menu <kategori>` kini membalas teks menu kategori dengan tombol Kembali (`.menu`) dan Semua Menu (`.allmenu`). Bila klien tidak mendukung tombol, balasan jatuh ke teks biasa.
+- **Tombol Kategori di template tombol** mengirim `.menu list` (indeks teks). `.allmenu` tetap satu pesan teks sesuai aturan project.
+
+### Fitur baru Fase A
+
+- **Primbon non-religius** (`.primbon`): arti mimpi, arti nama, kecocokan dua nama, dan arah rezeki. Murni deterministik dari tabel lokal tanpa API luar.
+- **Anonymous chat** (`.anon`): antrean pencocokan, relay pesan tanpa identitas, ganti rekan, berhenti, dan pembersihan sesi kedaluwarsa.
+- **Stiker ATTP** (`.attp`): teks warna-warni dirender lokal lewat canvas lalu dikirim sebagai stiker. `.qc` lama tetap memakai jalur API existing.
+- **Giveaway grup** (`.giveaway`): buat dengan durasi, ikut unik, info, undi oleh pembuat atau admin, dan batal.
+- **Pengingat ulang tahun** (`.ultah`): simpan, hapus, info, dan daftar ulang tahun hari ini.
+
+### Fitur baru Fase B
+
+- **RPG-lite** (`.rpg`): dungeon harian deterministik, boss harian, arena PvE, latih, sembuh, dan status. Menumpang state level, exp, emas, dan nyawa sendiri.
+- **Terabox** (`.terabox`): validasi tautan share dan ekstraksi tautan unduhan dari halaman. Best effort dengan pesan gagal yang jelas bila struktur halaman berubah.
+- **Gaya foto lokal** (`.aifoto`): posterisasi, hitam-putih, dan sketsa dari piksel gambar yang direply. Diproses lokal lewat canvas, tanpa API luar dan tanpa kunci.
+
+### Audit
+
+- 11 tes baru di `test/v56.test.js` plus `npm run audit:v56` yang menjaga nol konten pengingat berbasis agama, menu tombol dinamis, dan kelengkapan sembilan keluarga baru. Audit gabungan kini 24.
+- `npm run check` lolos (544 berkas).
+- Coverage: 92,15 persen baris, 76,07 persen cabang, 90,45 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, 15 kategori, nol duplikat.
+
+### Batas
+- Panel Pterodactyl, JPM massal, dan konten dewasa dari script lain sengaja tidak diadopsi.
+- Tidak ada kode script luar yang disalin. Semua fitur ditulis ulang sebagai modul native `lib/v56/`.
+- Tidak menambah dependency baru.
 ## v55.0.7
 
 Rynn v55.0.7 menyempurnakan sisa celah dokumentasi: variabel lingkungan, angka benchmark terkini, dan struktur proyek.
@@ -562,7 +601,7 @@ Rynn v44.0.0 adalah putaran audit lingkungan dan integrasi aktivitas lanjutan ta
 ### Perbaikan
 
 - Timer sesi menfes lama dibatalkan dengan `clearTimeout` sebelum diganti. Sebelumnya timer lama masih menyala dan bisa menghapus sesi baru.
-- Timer jadwal sholat dan interval-nya kini di-unref.
+- Timer jadwal dan interval-nya kini di-unref.
 
 ### Audit
 

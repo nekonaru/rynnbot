@@ -670,7 +670,6 @@ async function LoadDataBase(sock, m) {
 				antitagsw: false,
 				antidelete: false,
 				antihidetag: false,
-				waktusholat: false,
 			};
 			for (let key in defaultGroup) {
 				if (!(key in group)) group[key] = defaultGroup[key];

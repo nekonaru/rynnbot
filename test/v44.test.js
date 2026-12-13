@@ -38,15 +38,9 @@ test("v44: timer menfes dibatalkan sebelum diganti", () => {
 	assert.match(h, /clearTimeout\(menfesTimeouts\.get\(tujuan\)\)/);
 });
 
-test("v44: timer sholat di-unref", () => {
-	const s = fs.readFileSync("index.js", "utf8");
-	assert.match(s, /\}, 60000\)\.unref\?\.\(\);/);
-	assert.match(s, /\}, msUntilNext\)\.unref\?\.\(\);/);
-});
-
 test("v44: audit lingkungan tersedia", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:lingkungan"]);
 	assert.ok(fs.existsSync("scripts/audit-lingkungan.js"));
-	assert.equal(jumlahCase(), 2735);
+	assert.equal(jumlahCase(), 2743);
 });

@@ -2951,7 +2951,6 @@ const sock = async (sock, m, store) => {
 						case "antidelete":
 						case "welcome":
 						case "antitoxic":
-						case "waktusholat":
 						case "nsfw":
 						case "antihidetag":
 						case "setinfo":
@@ -2983,7 +2982,7 @@ const sock = async (sock, m, store) => {
 							break;
 						default:
 							m.reply(
-								`Settings Group ${m.metadata.subject}\n- open\n- close\n- join acc/reject\n- disappearing 90/7/1/off\n- antilink on/off ${set.antilink ? "🟢" : "🔴"}\n- antivirtex on/off ${set.antivirtex ? "🟢" : "🔴"}\n- antidelete on/off ${set.antidelete ? "🟢" : "🔴"}\n- welcome on/off ${set.welcome ? "🟢" : "🔴"}\n- leave on/off ${set.leave ? "🟢" : "🔴"}\n- promote on/off ${set.promote ? "🟢" : "🔴"}\n- demote on/off ${set.demote ? "🟢" : "🔴"}\n- setinfo on/off ${set.setinfo ? "🟢" : "🔴"}\n- nsfw on/off ${set.nsfw ? "🟢" : "🔴"}\n- waktusholat on/off ${set.waktusholat ? "🟢" : "🔴"}\n- antihidetag on/off ${set.antihidetag ? "🟢" : "🔴"}\n- antitoxic on/off ${set.antitoxic ? "🟢" : "🔴"}\n- antitagsw on/off ${set.antitagsw ? "🟢" : "🔴"}\n\n- setwelcome _textnya_\n- setleave _textnya_\n- setpromote _textnya_\n- setdemote _textnya_\n\nExample:\n${prefix + command} antilink off`,
+								`Settings Group ${m.metadata.subject}\n- open\n- close\n- join acc/reject\n- disappearing 90/7/1/off\n- antilink on/off ${set.antilink ? "🟢" : "🔴"}\n- antivirtex on/off ${set.antivirtex ? "🟢" : "🔴"}\n- antidelete on/off ${set.antidelete ? "🟢" : "🔴"}\n- welcome on/off ${set.welcome ? "🟢" : "🔴"}\n- leave on/off ${set.leave ? "🟢" : "🔴"}\n- promote on/off ${set.promote ? "🟢" : "🔴"}\n- demote on/off ${set.demote ? "🟢" : "🔴"}\n- setinfo on/off ${set.setinfo ? "🟢" : "🔴"}\n- nsfw on/off ${set.nsfw ? "🟢" : "🔴"}\n- antihidetag on/off ${set.antihidetag ? "🟢" : "🔴"}\n- antitoxic on/off ${set.antitoxic ? "🟢" : "🔴"}\n- antitagsw on/off ${set.antitagsw ? "🟢" : "🔴"}\n\n- setwelcome _textnya_\n- setleave _textnya_\n- setpromote _textnya_\n- setdemote _textnya_\n\nExample:\n${prefix + command} antilink off`,
 							);
 					}
 				}
@@ -6388,7 +6387,21 @@ Select Bot Settings:
 						const submenu = kategoriDariNama(k);
 						const teks = submenu === "MUSIK" ? (await ambilModul(50)).musik.menuMusik(setv, prefix) : submenu ? bangunMenu(submenu, setv, prefix) : null;
 						const pilihan = daftarKategoriCommand().map((x) => x.kategori.toLowerCase()).join(", ");
-						return teks ? m.reply(teks) : m.reply(`Kategori tidak ditemukan. Pilihan: ${pilihan}`);
+						if (!teks) return m.reply(`Kategori tidak ditemukan. Pilihan: ${pilihan}`);
+						try {
+							await sock.sendButtonMsg(m.chat, {
+								text: teks,
+								footer: "Pindah kategori lewat tombol atau ketik .menu",
+								mentions: [m.sender],
+								buttons: [
+									{ buttonId: `${prefix}menu`, buttonText: { displayText: "Kembali" }, type: 1 },
+									{ buttonId: `${prefix}allmenu`, buttonText: { displayText: "Semua Menu" }, type: 1 },
+								],
+							}, { quoted: m });
+						} catch {
+							await m.reply(teks);
+						}
+						return;
 					} else {
 						await templateMenu(sock, set.template, m, prefix, setv, db, {
 							indeks: bangunIndeksMenu(setv, prefix),
@@ -6543,7 +6556,7 @@ Select Bot Settings:
 					const parseJam = (s) => { const r = s.match(/^(\d{1,2}):(\d{2})$/); if (!r) return null; const h = +r[1], mi = +r[2]; if (h > 23 || mi > 59) return null; return h * 3600000 + mi * 60000; };
 					if (!parts.length) {
 						const list = (global.db.reminders && global.db.reminders[sender]) || [];
-						if (list.length === 0) return m.reply("*Reminder*\n\nBelum ada reminder.\n\nContoh:\n- .remind 30m Ingatkan minum air\n- .remind 2jam Istirahat\n- .remind 07:30 Bangun pagi\n- .remind besok 07:00 Pindah rumah\n- .remind 2026-12-01 07:00 Deadline\n- .remind setiap 07:00 Sholat Subuh\n- .reminddel <nomor> untuk menghapus");
+						if (list.length === 0) return m.reply("*Reminder*\n\nBelum ada reminder.\n\nContoh:\n- .remind 30m Ingatkan minum air\n- .remind 2jam Istirahat\n- .remind 07:30 Bangun pagi\n- .remind besok 07:00 Pindah rumah\n- .remind 2026-12-01 07:00 Deadline\n- .remind setiap 07:00 Minum obat\n- .reminddel <nomor> untuk menghapus");
 						let teks = "*Reminder milikmu*\n";
 						list.forEach((r, i) => { teks += `*${i + 1}.* ${fmtTgl(r.due)}${r.repeat === "daily" ? " (setiap hari)" : ""}\n    ${r.text}\n`; });
 						return m.reply(teks);
@@ -6571,7 +6584,7 @@ Select Bot Settings:
 						due = d.getTime(); payload = parts.slice(1).join(" ");
 					} else {
 						const mHit = p0.match(/^(\d+)(menit|jam|hari|minggu|m|j|h|d|w)$/);
-						if (!mHit) return m.reply("Format waktu tidak dikenali. Contoh:\n.remind 30m Pesanan masuk\n.remind 2jam Istirahat\n.remind 07:30 Bangun\n.remind 2026-12-01 07:00 Deadline\n.remind setiap 07:00 Sholat Subuh");
+						if (!mHit) return m.reply("Format waktu tidak dikenali. Contoh:\n.remind 30m Pesanan masuk\n.remind 2jam Istirahat\n.remind 07:30 Bangun\n.remind 2026-12-01 07:00 Deadline\n.remind setiap 07:00 Minum obat");
 						const units = { menit: 60000, m: 60000, jam: 3600000, j: 3600000, h: 3600000, hari: 86400000, d: 86400000, minggu: 604800000, w: 604800000 };
 						due = Date.now() + parseInt(mHit[1], 10) * units[mHit[2].toLowerCase()]; payload = parts.slice(1).join(" ");
 					}
@@ -20972,6 +20985,86 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "diagnosajaringan":
 				{
 					return m.reply((await ambilModul(48)).diagnosa.jalankan(command, text));
+				}
+				break;
+
+			case "primbon":
+				{
+					return m.reply((await ambilModul(56)).primbon.jalankan(command, text));
+				}
+				break;
+
+			case "anon":
+				{
+					const anon56 = (await ambilModul(56)).anon;
+					const aksiAnon = (args[0] || "").toLowerCase();
+					if (aksiAnon === "stop" || aksiAnon === "berhenti") {
+						const bekas = anon56.berhenti(db, m.sender);
+						if (bekas) await sock.sendMessage(bekas.chat, { text: "Rekan anon kamu berhenti. Ketik .anon untuk mencari lagi." }).catch(() => {});
+						return m.reply(bekas ? "Kamu berhenti dari anonymous chat." : "Kamu tidak sedang terhubung.");
+					}
+					if (aksiAnon === "next" || aksiAnon === "lanjut" || aksiAnon === "start" || aksiAnon === "mulai" || !args.length) {
+						const hasil = aksiAnon === "next" || aksiAnon === "lanjut" ? anon56.berikutnya(db, m.sender, m.chat) : anon56.mulai(db, m.sender, m.chat);
+						if (hasil.status === "pasangan") {
+							await sock.sendMessage(hasil.chat, { text: "Rekan anon ditemukan. Ketik .anon <pesan> untuk mulai mengobrol." }).catch(() => {});
+							return m.reply("Rekan anon ditemukan. Ketik .anon <pesan> untuk mengobrol, .anon next untuk ganti, .anon stop untuk berhenti.");
+						}
+						return m.reply(hasil.status === "aktif" ? "Kamu sudah terhubung. Ketik .anon <pesan> untuk mengobrol." : "Mencari rekan anon. Tunggu di sini, lalu ketik .anon untuk cek.");
+					}
+					const tujuan = anon56.rekan(db, m.sender);
+					if (!tujuan) return m.reply("Kamu belum terhubung. Ketik .anon untuk mencari rekan.");
+					await sock.sendMessage(tujuan.chat, { text: text });
+				}
+				break;
+
+			case "attp":
+				{
+					if (!text) return m.reply(`Contoh: ${prefix + command} halo dunia`);
+					try {
+						const buffer = await (await ambilModul(56)).stikerLanjut.buatAttp(text);
+						await sock.sendAsSticker(m.chat, buffer, m);
+					} catch (e) {
+						return m.reply(`Gagal membuat stiker: ${e.message}`);
+					}
+				}
+				break;
+
+			case "giveaway":
+				{
+					return m.reply((await ambilModul(56)).giveaway.jalankan(command, text, { db, sender: m.sender, chat: m.chat, isAdmin: !!m.isAdmin, isCreator }));
+				}
+				break;
+
+			case "ultah":
+				{
+					return m.reply((await ambilModul(56)).ultah.jalankan(command, text, { db, sender: m.sender }));
+				}
+				break;
+
+			case "rpg":
+				{
+					return m.reply((await ambilModul(56)).rpg.jalankan(command, text, { db, sender: m.sender }));
+				}
+				break;
+
+			case "terabox":
+				{
+					return m.reply(await (await ambilModul(56)).unduh.jalankan(command, text));
+				}
+				break;
+
+			case "aifoto":
+				{
+					const modeFoto = (args[0] || "poster").toLowerCase();
+					const sumber = m.quoted && (m.quoted.mimetype || "").startsWith("image/") ? m.quoted : (m.mimetype || "").startsWith("image/") ? m : null;
+					if (!sumber) return m.reply(`Reply atau kirim gambar dengan caption.\nContoh: ${prefix + command} poster\nMode: poster, bw, sketsa`);
+					try {
+						const bufferMentah = await sumber.download();
+						const hasilFoto = await (await ambilModul(56)).aifoto.prosesGambar(bufferMentah, modeFoto);
+						return m.reply({ image: hasilFoto, caption: `Gaya ${modeFoto} selesai.` });
+					} catch (e) {
+						return m.reply(`Gagal memproses foto: ${e.message}`);
+					}
 				}
 				break;
 

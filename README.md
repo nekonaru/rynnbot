@@ -67,6 +67,8 @@ Berbasis Hitori Bot karya [Nazedev](https://github.com/nazedev/hitori), yang dir
 | Menu & Umum | **Fitur baru v31** | Pengingat, generator, mini game, favorit, identitas, asuransi, lelang, dan keamanan |
 | Menu & Umum | **Integrasi v32** | Progres, skor, belajar, ekonomi, komunitas, media, sistem, asisten, dan laporan |
 | Menu & Umum | **Game Data Edukasi v33** | Arcade, teka-teki, kuis, flashcard, dan audit data |
+| Menu & Umum | **Menu tombol v56** | Daftar 15 kategori dinamis dari registry, tombol Kembali dan Semua Menu di submenu kategori |
+| Menu & Umum | **Fitur v56** | Primbon non-religius, anonymous chat, attp, giveaway, ultah, RPG-lite, terabox, gaya foto lokal |
 | Menu & Umum | **Integrasi v55** | Cache store, metrik perintah, lazy v12-v24, catur terpisah |
 | Menu & Umum | **Keamanan v54** | Regex dibatasi, kunci aman, parser berkedalaman |
 | Menu & Umum | **Musik v53** | Kategori MUSIK penuh, 81 aksi musik |
@@ -223,7 +225,6 @@ Berbasis Hitori Bot karya [Nazedev](https://github.com/nazedev/hitori), yang dir
 | Owner | **Perintah owner** | `eval`, `broadcast`, `sewa`, manajemen premium/VIP, `ban`/`unban`, `backup` |
 | Owner | **Self-update** | `update` menarik rilis terbaru lewat jaringan |
 | Sub-bot | **JadiBot / CloneBot** | Izinkan nomor orang lain berjalan sebagai sub-bot di bawah botmu |
-| Pengingat | **Pengingat shalat** | Pesan waktu shalat terjadwal per grup (jadwal di `settings.js`) |
 
 ---
 
@@ -356,7 +357,7 @@ Secret hanya hidup di `.env`, yang di-gitignore dan tidak pernah di-commit. Copy
 
 ### 2. `settings.js` (hot-reloaded)
 
-Semua pengaturan non-secret ada di `settings.js`: owner, nama bot, author, prefix, timezone, locale, limit, money, jadwal sholat, bad words, path database. Edit langsung (hot-reload) atau pakai `rynn settings`.
+Semua pengaturan non-secret ada di `settings.js`: owner, nama bot, author, prefix, timezone, locale, limit, money, bad words, path database. Edit langsung (hot-reload) atau pakai `rynn settings`.
 
 ### 3. Wizard setup
 

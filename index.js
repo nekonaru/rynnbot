@@ -734,41 +734,6 @@ async function startRynnBot() {
 		);
 	}
 
-	if (!global.intervalSholat) global.intervalSholat = null;
-	if (!global.waktusholat) global.waktusholat = {};
-	if (global.intervalSholat) clearInterval(global.intervalSholat);
-	if (global._sholatTimeout) clearTimeout(global._sholatTimeout);
-	const now = new Date();
-	const msUntilNext = 60000 - (now.getSeconds() * 1000 + now.getMilliseconds());
-	global._sholatTimeout = setTimeout(() => {
-		global.intervalSholat = setInterval(async () => {
-			const sekarang = new Date();
-			const jamSholat = sekarang.toLocaleTimeString("en-GB", { timeZone: global.timezone, hour: "2-digit", minute: "2-digit" });
-			const hariIni = sekarang.toLocaleDateString("en-CA", { timeZone: global.timezone });
-			const currentSock = global.sock || sock;
-			for (const [sholat, waktu] of Object.entries(global.jadwalSholat)) {
-				if (jamSholat === waktu && global.waktusholat[sholat] !== hariIni) {
-					global.waktusholat[sholat] = hariIni;
-					for (const [idnya, settings] of Object.entries(global.db.groups)) {
-						if (settings.waktusholat) {
-							await currentSock
-								.sendMessage(
-									idnya,
-									{
-										text: `Waktu *${sholat}* telah tiba, ambilah air wudhu dan segeralah shalat🙂.\n\n*${waktu.slice(0, 5)}*\n_untuk wilayah ${global.timezone} dan sekitarnya._`,
-									},
-									{
-										ephemeralExpiration: store?.messages[idnya]?.array?.slice(-1)[0]?.metadata?.ephemeralDuration || 0,
-									},
-								)
-								.catch((e) => {});
-						}
-					}
-				}
-			}
-		}, 60000).unref?.();
-	}, msUntilNext).unref?.();
-
 	if (!setupServer && database && sock && process.env.DASHBOARD_ENABLED === "true") {
 		setupServer = await setupDashboard(database, storeDB, sock);
 	}

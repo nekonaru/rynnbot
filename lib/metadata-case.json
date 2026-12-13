@@ -1,6 +1,6 @@
 {
 	"versi": 35,
-	"jumlah": 2735,
+	"jumlah": 2743,
 	"meta": {
 		"shutdown": {
 			"alias": [
@@ -20718,6 +20718,46 @@
 				"diagnosacpu",
 				"diagnosadisk"
 			],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"primbon": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"anon": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"attp": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"giveaway": {
+			"alias": [],
+			"role": "owner",
+			"biayaLimit": 0
+		},
+		"ultah": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"rpg": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"terabox": {
+			"alias": [],
+			"role": "semua",
+			"biayaLimit": 0
+		},
+		"aifoto": {
+			"alias": [],
 			"role": "semua",
 			"biayaLimit": 0
 		},
