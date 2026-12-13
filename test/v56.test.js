@@ -305,6 +305,23 @@ test("v56.0.6: info giveaway menandai pembuat dan tanggal ultah divalidasi per b
 	assert.deepEqual(ult.parseTanggal("2000-02-29"), { md: "02-29", tahun: 2000 });
 });
 
+test("v56.0.7: sembuh darurat mencegah jalan buntu dan latih dibatasi nyawa rendah", async () => {
+	const rpg = await import("../lib/v56/rpg.js");
+	const db = {};
+	const e = rpg.entri(db, A, T0);
+	e.nyawa = 0;
+	e.emas = 0;
+	assert.match(rpg.sembuh(db, A), /darurat/);
+	assert.equal(rpg.entri(db, A, T0).nyawa, 50);
+	assert.match(rpg.dungeon(db, A, T0), /Dungeon/);
+	const db2 = {};
+	const e2 = rpg.entri(db2, B, T0);
+	e2.nyawa = 5;
+	assert.match(rpg.latih(db2, B, T0), /terlalu rendah/);
+	e2.nyawa = 50;
+	assert.match(rpg.latih(db2, B, T0), /Latihan selesai/);
+});
+
 test("v56: audit v56 tersedia dan terdaftar", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:v56"]);

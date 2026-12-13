@@ -1,5 +1,20 @@
 # Changelog
 
+## v56.0.7
+
+Rynn v56.0.7 memperbaiki jalan buntu ekonomi RPG-lite.
+
+### Perbaikan
+
+- **Sembuh darurat anti jalan buntu.** Sebelumnya pemain dengan nyawa nol dan emas di bawah 50 terkunci selamanya: dungeon, boss, arena, dan latih semuanya menolak saat nyawa habis, dan sembuh penuh menuntut 50 emas yang tidak bisa dicari. Kini bila emas kurang dari 50, `.rpg sembuh` memulihkan ke setengah nyawa secara gratis dengan pesan yang jelas. Sembuh penuh berbayar 50 emas tetap berlaku bila mampu.
+- **Latih dibatasi saat nyawa rendah.** Latihan dengan nyawa 5 atau kurang kini ditolak dengan arahan sembuh dulu, bukan mengurangi nyawa sampai mentok di 1 berulang kali.
+
+### Audit
+
+- 1 tes baru di `test/v56.test.js`. Total **632 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,26 persen baris, 76,02 persen cabang, 90,57 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.6
 
 Rynn v56.0.6 menyempurnakan kedaluwarsa giveaway dan validasi tanggal ulang tahun.
