@@ -347,6 +347,15 @@ test("v56.0.8: keluarga fitur baru dikenal menu builder", async () => {
 	}
 });
 
+test("v56.0.9: relay anon dibatasi dan terabox berbatas waktu serta ukuran", () => {
+	const handler = fs.readFileSync("handler.js", "utf8");
+	assert.match(handler, /sock\.sendMessage\(tujuan\.chat, \{ text: String\(text\)\.slice\(0, 2000\) \}\)/);
+	const unduh = fs.readFileSync("lib/v56/unduh.js", "utf8");
+	assert.match(unduh, /AbortSignal\.timeout\(20000\)/);
+	assert.match(unduh, /terlalu lama merespons \(timeout 20 detik\)/);
+	assert.match(unduh, /slice\(0, 2000000\)/);
+});
+
 test("v56: audit v56 tersedia dan terdaftar", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:v56"]);

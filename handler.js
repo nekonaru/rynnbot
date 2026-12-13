@@ -21048,7 +21048,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					}
 					const tujuan = anon56.rekan(db, m.sender);
 					if (!tujuan) return m.reply("Kamu belum terhubung. Ketik .anon untuk mencari rekan.");
-					await sock.sendMessage(tujuan.chat, { text: text });
+					await sock.sendMessage(tujuan.chat, { text: String(text).slice(0, 2000) });
 				}
 				break;
 
