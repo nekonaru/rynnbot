@@ -1,5 +1,21 @@
 # Changelog
 
+## v56.0.3
+
+Rynn v56.0.3 melengkapi rantai navigasi tombol dan menguji render canvas secara nyata.
+
+### Perbaikan
+
+- **`.menu list` kini memakai daftar tombol.** Cabang list/indeks pada case menu sebelumnya hanya membalas indeks teks. Sekarang ia mengirim pesan daftar `single_select` dinamis dari registry (15 kategori plus Semua Menu) dengan tombol Semua Menu, dan jatuh ke indeks teks bila pengiriman tombol gagal. Rantai navigasi kini utuh: template tombol atau daftar, pilih kategori, lalu tombol Kembali di submenu.
+- **Dungeon RPG berganti seed tiap percobaan.** Sebelumnya seed hanya dari pengirim, tanggal, dan level, sehingga percobaan berulang di hari yang sama selalu menghasilkan gulungan yang sama. Kini seed memakai waktu percobaan. Boss tetap per hari sesuai cooldown-nya.
+- **Render ATTP dan gaya foto teruji nyata.** Tes baru benar-benar menjalankan canvas lokal: `buatAttp` dan ketiga mode `prosesGambar` menghasilkan PNG valid, atau gagal dengan pesan canvas yang jelas bila paket tidak tersedia.
+
+### Audit
+
+- 3 tes baru di `test/v56.test.js`. Total **624 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,21 persen baris, 76,01 persen cabang, 90,48 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.2
 
 Rynn v56.0.2 meratakan navigasi tombol ke semua perintah menu kategori.
