@@ -356,6 +356,24 @@ test("v56.0.9: relay anon dibatasi dan terabox berbatas waktu serta ukuran", () 
 	assert.match(unduh, /slice\(0, 2000000\)/);
 });
 
+test("v56.0.10: dungeon dan arena punya jeda anti-spam", async () => {
+	const rpg = await import("../lib/v56/rpg.js");
+	const db = {};
+	assert.match(rpg.dungeon(db, A, T0), /Dungeon/);
+	assert.match(rpg.dungeon(db, A, T0), /sebentar/);
+	rpg.sembuh(db, A);
+	assert.match(rpg.dungeon(db, A, T0 + 31000), /Dungeon/);
+	assert.match(rpg.arena(db, A, T0 + 31000), /Arena/);
+	assert.match(rpg.arena(db, A, T0 + 31000), /sebentar/);
+});
+
+test("v56.0.10: validasi terabox membersihkan tanda baca ekor tautan", async () => {
+	const { validasiTerabox } = await import("../lib/v56/unduh.js");
+	const hasil = validasiTerabox("cek https://www.terabox.com/s/abc123.");
+	assert.equal(hasil, "https://www.terabox.com/s/abc123");
+	assert.equal(validasiTerabox("(https://www.terabox.com/s/xyz)"), "https://www.terabox.com/s/xyz");
+});
+
 test("v56: audit v56 tersedia dan terdaftar", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:v56"]);

@@ -1,5 +1,20 @@
 # Changelog
 
+## v56.0.10
+
+Rynn v56.0.10 memberi jeda anti-spam pada dungeon dan arena RPG, dan membersihkan tautan Terabox dari tanda baca ekor.
+
+### Perbaikan
+
+- **Dungeon berjeda 30 detik dan arena 60 detik.** Sebelumnya kedua aksi bisa diulang tanpa henti untuk mengfarm emas dan EXP sampai nyawa habis. Kini percobaan beruntun ditolak dengan pesan tunggu sebentar. Pencatatan waktu memakai field baru yang kompatibel dengan data lama (field hilang dianggap nol).
+- **Validasi Terabox membersihkan tanda baca ekor.** Tautan yang ditempel dari kalimat seperti `(https://www.terabox.com/s/abc).` kini dibersihkan sebelum divalidasi, sehingga tidak lagi berujung halaman error hanya karena tanda kurung atau titik.
+
+### Audit
+
+- 2 tes baru di `test/v56.test.js`. Total **637 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,33 persen baris, 76,02 persen cabang, 90,60 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.9
 
 Rynn v56.0.9 membatasi relay anon dan unduhan Terabox agar tidak membebani memori maupun menunggu tanpa akhir.
