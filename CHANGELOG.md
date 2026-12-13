@@ -1,5 +1,21 @@
 # Changelog
 
+## v56.0.5
+
+Rynn v56.0.5 membetulkan penyebutan orang pada giveaway dan ulang tahun, serta melabeli tombol template dengan jelas.
+
+### Perbaikan
+
+- **Pemenang giveaway kini benar-benar ditandai.** Hasil undian sebelumnya hanya teks `@nomor` biasa yang tidak memicu notifikasi. `undi` kini mengembalikan pemenang sebagai JID dan `jalankan` membalas dengan mentions asli, sama seperti pola pengumuman lain di bot.
+- **Daftar ulang tahun hari ini kini menandai orangnya.** `.ultah cek` mengembalikan teks beserta mentions JID semua yang berulang tahun hari ini, bukan sekadar teks.
+- **Label tombol template diperjelas.** Tombol `SC` diganti `Source` (tetap mengirim `.sc`) dan tombol daftar kecil diganti `Pilih Kategori` di kedua template tombol dan daftar.
+
+### Audit
+
+- 1 tes baru di `test/v56.test.js` (total menjadi **629 tes lolos** di putaran ini).
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,27 persen baris, 75,98 persen cabang, 90,53 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.4
 
 Rynn v56.0.4 menyempurnakan keamanan anon, batas render gambar, dan menyatukan sumber baris kategori menu tombol.
