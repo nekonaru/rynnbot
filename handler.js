@@ -21033,6 +21033,9 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const anon56 = (await ambilModul(56)).anon;
 					const aksiAnon = args.length === 1 ? (args[0] || "").toLowerCase() : "";
 					if (m.isGroup && aksiAnon !== "stop" && aksiAnon !== "berhenti") return m.reply("Anonymous chat khusus chat pribadi. Ketik .anon di chat pribadi bot ini.");
+					if (aksiAnon === "bantuan" || aksiAnon === "help" || aksiAnon === "?") {
+						return m.reply(`*Anonymous Chat*\n\n- .anon (cari rekan)\n- .anon <pesan> (teruskan ke rekan)\n- .anon next (ganti rekan)\n- .anon stop (berhenti)\n\nKhusus chat pribadi. Pesan diteruskan apa adanya, identitas tidak ditampilkan.`);
+					}
 					if (aksiAnon === "stop" || aksiAnon === "berhenti") {
 						const bekas = anon56.berhenti(db, m.sender);
 						if (bekas) await sock.sendMessage(bekas.chat, { text: "Rekan anon kamu berhenti. Ketik .anon untuk mencari lagi." }).catch(() => {});

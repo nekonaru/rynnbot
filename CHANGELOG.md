@@ -1,5 +1,19 @@
 # Changelog
 
+## v56.0.13
+
+Rynn v56.0.13 menambahkan bantuan `.anon` yang bisa dipanggil kapan saja.
+
+### Perbaikan
+
+- **`.anon bantuan` kini menampilkan panduan pemakaian.** Sebelumnya mengetik bantuan sebagai satu-satunya kata jatuh ke jalur relay: bila belum terhubung balasan hanya menyuruh mulai, dan bila sudah terhubung kata bantuan ikut terkirim ke rekan. Kini bantuan, help, dan ? sebagai token tunggal membalas daftar perintah anon beserta aturan chat pribadinya. Deskripsi `anon` di registri juga diperbarui menyebut bantuan.
+
+### Audit
+
+- 1 tes baru di `test/v56.test.js`. Total **641 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,31 persen baris, 76,06 persen cabang, 90,60 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.12
 
 Rynn v56.0.12 memperhalus relay anonymous chat dan menampilkan sisa jeda pada status RPG.
