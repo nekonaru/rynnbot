@@ -60,9 +60,10 @@ test("v56: giveaway buat, ikut unik, undi oleh pembuat", () => {
 	assert.match(ikut(db, "g", B), /ikut giveaway/);
 	assert.match(ikut(db, "g", B), /sudah ikut/);
 	ikut(db, "g", C);
-	assert.match(undi(db, "g", B, {}, T0), /Hanya pembuat/);
+	assert.match(undi(db, "g", B, {}, T0).teks, /Hanya pembuat/);
 	const hasil = undi(db, "g", A, {}, T0, () => 0.99);
-	assert.match(hasil, /Pemenang: @628333/);
+	assert.match(hasil.teks, /Pemenang: @628333/);
+	assert.equal(hasil.pemenang, C);
 	assert.equal(pilihPemenang([], () => 0.5), null);
 	assert.match(batal(db, "g", A), /Belum ada giveaway/);
 });
@@ -249,6 +250,30 @@ test("v56.0.4: aifoto membatasi dimensi dan attp memotong kata panjang", async (
 test("v56.0.4: ekstrak terabox menolak tautan unduh umum generik", () => {
 	assert.equal(ekstrakLinkUnduh('<a href="https://example.com/download-app">app</a>'), null);
 	assert.equal(ekstrakLinkUnduh('<a href="https://cdn.example.com/dl/file.zip">dl</a>'), "https://cdn.example.com/dl/file.zip");
+});
+
+test("v56.0.5: undi giveaway dan cek ultah mengembalikan mentions asli", async () => {
+	const gw = await import("../lib/v56/giveaway.js");
+	const db1 = {};
+	gw.buat(db1, "g", A, "Pulsa", 60, T0);
+	gw.ikut(db1, "g", B);
+	const kirim = gw.jalankan("giveaway", "undi", { db: db1, chat: "g", sender: A, isAdmin: false, isCreator: false });
+	assert.equal(typeof kirim, "object");
+	assert.deepEqual(kirim.mentions, [B]);
+	assert.match(kirim.text, /Pemenang/);
+	const ult = await import("../lib/v56/ultah.js");
+	const sekarang = new Date();
+	const mdHariIni = `${String(sekarang.getMonth() + 1).padStart(2, "0")}-${String(sekarang.getDate()).padStart(2, "0")}`;
+	const db2 = { users: { [B]: { name: "Budi", ultahV56: { md: mdHariIni, tahun: null } } } };
+	const cek = ult.jalankan("ultah", "cek", { db: db2, sender: A });
+	assert.equal(typeof cek, "object");
+	assert.deepEqual(cek.mentions, [B]);
+	assert.match(cek.text, /Ulang Tahun Hari Ini/);
+	const tpl = fs.readFileSync("lib/template_menu.js", "utf8");
+	assert.match(tpl, /displayText: "Source"/);
+	assert.match(tpl, /displayText: "Pilih Kategori"/);
+	assert.equal(tpl.includes('displayText: "SC"'), false);
+	assert.equal(tpl.includes('displayText: "list"'), false);
 });
 
 test("v56: audit v56 tersedia dan terdaftar", () => {
