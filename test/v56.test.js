@@ -381,6 +381,21 @@ test("v56.0.11: arti mimpi memakai batas kata, bukan subkata", () => {
 	assert.equal(artiMimpi("kemasan rapi").includes("uang"), false);
 });
 
+test("v56.0.12: aksi anon hanya dikenali sebagai token tunggal", () => {
+	const handler = fs.readFileSync("handler.js", "utf8");
+	assert.match(handler, /args\.length === 1 \? \(args\[0\] \|\| ""\)\.toLowerCase\(\) : ""/);
+});
+
+test("v56.0.12: status rpg menampilkan sisa jeda tiap aksi", async () => {
+	const rpg = await import("../lib/v56/rpg.js");
+	const db = {};
+	assert.match(rpg.status(db, A, T0), /Dungeon: siap/);
+	rpg.dungeon(db, A, T0);
+	const sesudah = rpg.status(db, A, T0);
+	assert.match(sesudah, /Dungeon: tunggu 30 dtk/);
+	assert.match(sesudah, /Boss: siap/);
+});
+
 test("v56: audit v56 tersedia dan terdaftar", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:v56"]);
