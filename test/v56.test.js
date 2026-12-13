@@ -374,6 +374,13 @@ test("v56.0.10: validasi terabox membersihkan tanda baca ekor tautan", async () 
 	assert.equal(validasiTerabox("(https://www.terabox.com/s/xyz)"), "https://www.terabox.com/s/xyz");
 });
 
+test("v56.0.11: arti mimpi memakai batas kata, bukan subkata", () => {
+	assert.match(artiMimpi("api besar"), /Api melambangkan/);
+	assert.match(artiMimpi("air laut tenang"), /Air melambangkan/);
+	assert.equal(artiMimpi("rapi sekali kamarnya").includes("Api melambangkan"), false);
+	assert.equal(artiMimpi("kemasan rapi").includes("uang"), false);
+});
+
 test("v56: audit v56 tersedia dan terdaftar", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:v56"]);
