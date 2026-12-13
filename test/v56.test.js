@@ -152,6 +152,22 @@ test("v56.0.1: stiker lanjut hanya mengekspor ATTP aktif", async () => {
 	assert.equal(mod.buatQC, undefined);
 });
 
+test("v56.0.2: semua perintah xxxmenu memakai kirimMenu bertombol", () => {
+	const handler = fs.readFileSync("handler.js", "utf8");
+	assert.match(handler, /const kirimMenu = async \(teks\) =>/);
+	assert.match(handler, /await kirimMenu\(teks\)/);
+	const jumlah = handler.split("await kirimMenu(bangunMenu(").length - 1;
+	assert.ok(jumlah >= 15, `xxxmenu bertombol hanya ${jumlah}`);
+	assert.equal(handler.includes('m.reply(bangunMenu("'), false);
+});
+
+test("v56.0.2: tombol template lokasi memakai prefix aktif", () => {
+	const tpl = fs.readFileSync("lib/template_menu.js", "utf8");
+	assert.match(tpl, /buttonId: `\$\{prefix\}allmenu`/);
+	assert.match(tpl, /buttonId: `\$\{prefix\}donasi`/);
+	assert.equal(tpl.includes('buttonId: ".allmenu"'), false);
+});
+
 test("v56: audit v56 tersedia dan terdaftar", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:v56"]);

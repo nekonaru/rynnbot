@@ -693,6 +693,23 @@ const sock = async (sock, m, store) => {
 		const time_now = new Date();
 		const setv = pickRandom(global.listv);
 
+		// Kirim teks menu kategori dengan tombol navigasi, jatuh ke teks biasa bila tombol gagal.
+		const kirimMenu = async (teks) => {
+			try {
+				await sock.sendButtonMsg(m.chat, {
+					text: teks,
+					footer: "Pindah kategori lewat tombol atau ketik .menu",
+					mentions: [m.sender],
+					buttons: [
+						{ buttonId: `${prefix}menu`, buttonText: { displayText: "Kembali" }, type: 1 },
+						{ buttonId: `${prefix}allmenu`, buttonText: { displayText: "Semua Menu" }, type: 1 },
+					],
+				}, { quoted: m });
+			} catch {
+				await m.reply(teks);
+			}
+		};
+
 		const isVip = isCreator || (db.users[m.sender] ? db.users[m.sender].vip : false);
 		const isBan = isCreator || (db.users[m.sender] ? db.users[m.sender].ban : false);
 		const isLimit = isCreator || (db.users[m.sender] ? db.users[m.sender].limit > 0 : false);
@@ -6388,19 +6405,7 @@ Select Bot Settings:
 						const teks = submenu === "MUSIK" ? (await ambilModul(50)).musik.menuMusik(setv, prefix) : submenu ? bangunMenu(submenu, setv, prefix) : null;
 						const pilihan = daftarKategoriCommand().map((x) => x.kategori.toLowerCase()).join(", ");
 						if (!teks) return m.reply(`Kategori tidak ditemukan. Pilihan: ${pilihan}`);
-						try {
-							await sock.sendButtonMsg(m.chat, {
-								text: teks,
-								footer: "Pindah kategori lewat tombol atau ketik .menu",
-								mentions: [m.sender],
-								buttons: [
-									{ buttonId: `${prefix}menu`, buttonText: { displayText: "Kembali" }, type: 1 },
-									{ buttonId: `${prefix}allmenu`, buttonText: { displayText: "Semua Menu" }, type: 1 },
-								],
-							}, { quoted: m });
-						} catch {
-							await m.reply(teks);
-						}
+						await kirimMenu(teks);
 						return;
 					} else {
 						await templateMenu(sock, set.template, m, prefix, setv, db, {
@@ -6458,91 +6463,91 @@ Select Bot Settings:
 				break;
 			case "botmenu":
 				{
-					m.reply(bangunMenu("BOT", setv, prefix));
+					await kirimMenu(bangunMenu("BOT", setv, prefix));
 				}
 			break;
 
 			case "grupmenu":
 			case "groupmenu":
 				{
-					m.reply(bangunMenu("GROUP", setv, prefix));
+					await kirimMenu(bangunMenu("GROUP", setv, prefix));
 				}
 			break;
 
 			case "searchmenu":
 				{
-					m.reply(bangunMenu("SEARCH", setv, prefix));
+					await kirimMenu(bangunMenu("SEARCH", setv, prefix));
 				}
 			break;
 
 			case "downloadmenu":
 				{
-					m.reply(bangunMenu("DOWNLOAD", setv, prefix));
+					await kirimMenu(bangunMenu("DOWNLOAD", setv, prefix));
 				}
 			break;
 
 			case "quotesmenu":
 				{
-					m.reply(bangunMenu("QUOTES", setv, prefix));
+					await kirimMenu(bangunMenu("QUOTES", setv, prefix));
 				}
 			break;
 
 			case "toolsmenu":
 				{
-					m.reply(bangunMenu("TOOLS", setv, prefix));
+					await kirimMenu(bangunMenu("TOOLS", setv, prefix));
 				}
 			break;
 
 			case "aimenu":
 				{
-					m.reply(bangunMenu("AI", setv, prefix));
+					await kirimMenu(bangunMenu("AI", setv, prefix));
 				}
 			break;
 
 			case "randommenu":
 				{
-					m.reply(bangunMenu("RANDOM", setv, prefix));
+					await kirimMenu(bangunMenu("RANDOM", setv, prefix));
 				}
 			break;
 
 			case "stalkermenu":
 				{
-					m.reply(bangunMenu("STALKER", setv, prefix));
+					await kirimMenu(bangunMenu("STALKER", setv, prefix));
 				}
 			break;
 
 			case "animemenu":
 				{
-					m.reply(bangunMenu("ANIME", setv, prefix));
+					await kirimMenu(bangunMenu("ANIME", setv, prefix));
 				}
 			break;
 
 			case "gamemenu":
 				{
-					m.reply(bangunMenu("GAME", setv, prefix));
+					await kirimMenu(bangunMenu("GAME", setv, prefix));
 				}
 			break;
 
 			case "funmenu":
 				{
-					m.reply(bangunMenu("FUN", setv, prefix));
+					await kirimMenu(bangunMenu("FUN", setv, prefix));
 				}
 			break;
 
 			case "edukasimenu":
 				{
-					m.reply(bangunMenu("EDUKASI", setv, prefix));
+					await kirimMenu(bangunMenu("EDUKASI", setv, prefix));
 				}
 			break;
 			case "ownermenu":
 				{
-					m.reply(bangunMenu("OWNER", setv, prefix));
+					await kirimMenu(bangunMenu("OWNER", setv, prefix));
 				}
 			break;
 
 			case "authormenu":
 				{
-					m.reply(bangunMenu("AUTHOR", setv, prefix));
+					await kirimMenu(bangunMenu("AUTHOR", setv, prefix));
 				}
 			break;
 

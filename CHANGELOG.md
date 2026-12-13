@@ -1,5 +1,21 @@
 # Changelog
 
+## v56.0.2
+
+Rynn v56.0.2 meratakan navigasi tombol ke semua perintah menu kategori.
+
+### Perbaikan
+
+- **Semua perintah xxxmenu kini bertombol.** `.botmenu`, `.groupmenu` dan `.grupmenu`, `.searchmenu`, `.downloadmenu`, `.quotesmenu`, `.toolsmenu`, `.aimenu`, `.randommenu`, `.stalkermenu`, `.animemenu`, `.gamemenu`, `.funmenu`, `.edukasimenu`, `.ownermenu`, dan `.authormenu` sebelumnya membalas teks polos, sedangkan `.menu <kategori>` sudah bertombol. Kini semuanya lewat helper `kirimMenu` yang sama: teks menu kategori plus tombol Kembali dan Semua Menu, dengan fallback teks bila pengiriman tombol gagal.
+- **Blok submenu `.menu <kategori>` disederhanakan** memakai helper yang sama, menghapus duplikasi blok kirim tombol.
+- **Tombol template lokasi memakai prefix aktif.** Template 4 sebelumnya menuliskan id `.allmenu` dan `.donasi` secara harfiah bertitik, kini memakai prefix bot yang sedang dipakai seperti template lain.
+
+### Audit
+
+- 2 tes baru di `test/v56.test.js`. Total **621 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,10 persen baris, 76,04 persen cabang, 90,41 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.1
 
 Rynn v56.0.1 menyempurnakan dua titik implementasi v56.0.0.
