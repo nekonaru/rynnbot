@@ -322,6 +322,31 @@ test("v56.0.7: sembuh darurat mencegah jalan buntu dan latih dibatasi nyawa rend
 	assert.match(rpg.latih(db2, B, T0), /Latihan selesai/);
 });
 
+test("v56.0.8: sembuh di atas setengah tidak mengklaim darurat dan tahun ultah masuk akal", async () => {
+	const rpg = await import("../lib/v56/rpg.js");
+	const db = {};
+	const e = rpg.entri(db, A, T0);
+	e.nyawa = 80;
+	e.emas = 10;
+	assert.match(rpg.sembuh(db, A), /cari emas dulu/);
+	assert.equal(rpg.entri(db, A, T0).nyawa, 80);
+	assert.equal(rpg.entri(db, A, T0).emas, 10);
+	e.nyawa = 20;
+	assert.match(rpg.sembuh(db, A), /darurat/);
+	assert.equal(rpg.entri(db, A, T0).nyawa, 50);
+	const ult = await import("../lib/v56/ultah.js");
+	assert.equal(ult.parseTanggal("1800-01-01"), null);
+	assert.equal(ult.parseTanggal("2200-01-01"), null);
+	assert.deepEqual(ult.parseTanggal("1995-06-15"), { md: "06-15", tahun: 1995 });
+});
+
+test("v56.0.8: keluarga fitur baru dikenal menu builder", async () => {
+	const mb = await import("../lib/menu-builder.js");
+	for (const fam of ["primbon", "anon", "giveaway", "ultah", "rpg", "terabox", "aifoto", "attp"]) {
+		assert.equal(mb.keluargaDari(fam), fam, fam);
+	}
+});
+
 test("v56: audit v56 tersedia dan terdaftar", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:v56"]);

@@ -1,5 +1,21 @@
 # Changelog
 
+## v56.0.8
+
+Rynn v56.0.8 memperhalus aturan sembuh RPG, validasi tahun ultah, dan pendaftaran keluarga fitur baru di menu builder.
+
+### Perbaikan
+
+- **Sembuh darurat tidak lagi mengklaim palsu.** Bila emas kurang dari 50 tetapi nyawa masih di atas setengah, `.rpg sembuh` kini menjawab agar mencari emas dulu lewat dungeon tanpa mengubah nyawa atau emas. Sembuh darurat gratis hanya berlaku saat nyawa benar-benar di bawah setengah.
+- **Tahun ulang tahun harus masuk akal.** `parseTanggal` kini menolak tahun di bawah 1900 dan di atas 2100 selain validasi hari per bulan dari v56.0.6.
+- **Keluarga v56 terdaftar di menu builder.** Nama `primbon`, `anon`, `giveaway`, `ultah`, `rpg`, `terabox`, `aifoto`, dan `attp` ditambahkan ke daftar KELUARGA agar dikenali konsisten oleh petunjuk aksi dan peringkasan menu keluarga.
+
+### Audit
+
+- 2 tes baru di `test/v56.test.js`. Total **634 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,32 persen baris, 76,02 persen cabang, 90,57 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.7
 
 Rynn v56.0.7 memperbaiki jalan buntu ekonomi RPG-lite.
