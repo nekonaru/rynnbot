@@ -403,6 +403,17 @@ test("v56.0.13: .anon bantuan menampilkan panduan pemakaian", () => {
 	assert.match(fs.readFileSync("lib/deskripsi-perintah.js", "utf8"), /"anon": "Anonymous chat: start, next, stop, bantuan/);
 });
 
+test("v56.0.14: ultah menerima DD-MM-YYYY dan menampilkan urutan benar", async () => {
+	const ult = await import("../lib/v56/ultah.js");
+	assert.deepEqual(ult.parseTanggal("17-05-2000"), { md: "05-17", tahun: 2000 });
+	assert.equal(ult.parseTanggal("31-02-2000"), null);
+	assert.equal(ult.parseTanggal("17-05-1800"), null);
+	const db = { users: { [A]: { name: "Ani" } } };
+	assert.match(ult.simpan(db, A, "2000-05-17"), /17-05-2000/);
+	assert.match(ult.info(db, A), /17-05-2000/);
+	assert.match(ult.simpan(db, A, "17-05-2000"), /17-05-2000/);
+});
+
 test("v56: audit v56 tersedia dan terdaftar", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:v56"]);

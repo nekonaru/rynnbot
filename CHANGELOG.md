@@ -1,5 +1,20 @@
 # Changelog
 
+## v56.0.14
+
+Rynn v56.0.14 membetulkan tampilkan tanggal ulang tahun dan menerima format Indonesia DD-MM-YYYY.
+
+### Perbaikan
+
+- **Urutan tanggal tampil dibetulkan.** Input `2000-05-17` sebelumnya tampil sebagai `2000-17-05` karena hari dan bulan tertukar saat menyusun pesan simpan dan info. Kini selalu ditampilkan sebagai DD-MM-YYYY (`17-05-2000`) atau DD-MM bila tahun kosong, lewat satu helper `tampilUltah`.
+- **Format DD-MM-YYYY diterima.** `.ultah simpan 17-05-2000` kini valid di samping format lama, dengan validasi hari per bulan dan rentang tahun 1900-2100 yang sama.
+
+### Audit
+
+- 1 tes baru di `test/v56.test.js`. Total **642 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,35 persen baris, 76,08 persen cabang, 90,62 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.13
 
 Rynn v56.0.13 menambahkan bantuan `.anon` yang bisa dipanggil kapan saja.
