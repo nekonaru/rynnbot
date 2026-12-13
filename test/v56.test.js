@@ -112,7 +112,9 @@ test("v56: aifoto proses piksel poster, bw, dan sketsa", () => {
 	const bw = prosesPiksel(data, "bw");
 	assert.ok(bw[0] === bw[1] && bw[1] === bw[2]);
 	const sketsa = prosesPiksel(data, "sketsa");
-	assert.ok(sketsa[0] === 255 - bw[0]);
+	// Peregangan otomatis: piksel terang jadi 0, piksel gelap jadi 255.
+	assert.equal(sketsa[0], 0);
+	assert.equal(sketsa[4], 255);
 	assert.throws(() => prosesPiksel(data, "aneh"));
 	assert.equal(data[0], 255);
 });
