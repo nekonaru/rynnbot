@@ -1,5 +1,20 @@
 # Changelog
 
+## v56.0.15
+
+Rynn v56.0.15 memperhalus masukan primbon dan akses bantuan anon.
+
+### Perbaikan
+
+- **Kecocokan primbon menerima nama dua kata.** `.primbon cocok Rina Amelia | Budi Santoso` dan bentuk berkoma kini memisahkan nama pada `|` atau `,` sebelum spasi, jadi nama lengkap dua kata tidak lagi terpotong menjadi dua nama pertama. Format dua nama satu kata tetap didukung.
+- **`.anon bantuan` bisa dibuka dari grup.** Pemeriksaan bantuan kini berjalan sebelum pagar khusus-pribadi, jadi pengguna di grup tetap bisa membaca panduan anon tanpa harus pindah chat dulu. Aksi lain tetap khusus pribadi.
+
+### Audit
+
+- 2 tes baru di `test/v56.test.js`. Total **644 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,32 persen baris, 76,06 persen cabang, 90,60 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.14
 
 Rynn v56.0.14 membetulkan tampilkan tanggal ulang tahun dan menerima format Indonesia DD-MM-YYYY.

@@ -414,6 +414,20 @@ test("v56.0.14: ultah menerima DD-MM-YYYY dan menampilkan urutan benar", async (
 	assert.match(ult.simpan(db, A, "17-05-2000"), /17-05-2000/);
 });
 
+test("v56.0.15: cocok primbon menerima nama dua kata berpemisah", async () => {
+	const { jalankan } = await import("../lib/v56/primbon.js");
+	assert.match(jalankan("primbon", "cocok Rina Amelia | Budi Santoso"), /Kecocokan Rina Amelia dan Budi Santoso/);
+	assert.match(jalankan("primbon", "cocok Rina Amelia, Budi Santoso"), /Skor:/);
+	assert.match(jalankan("primbon", "cocok Rina Budi"), /Kecocokan Rina dan Budi/);
+});
+
+test("v56.0.15: bantuan anon bisa dibuka dari grup sebelum pagar pribadi", () => {
+	const handler = fs.readFileSync("handler.js", "utf8");
+	const iBantuan = handler.indexOf('aksiAnon === "bantuan"');
+	const iPagar = handler.indexOf("m.isGroup && aksiAnon");
+	assert.ok(iBantuan > 0 && iPagar > 0 && iBantuan < iPagar);
+});
+
 test("v56: audit v56 tersedia dan terdaftar", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:v56"]);
