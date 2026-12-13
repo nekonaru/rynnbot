@@ -1,5 +1,19 @@
 # Changelog
 
+## v56.0.1
+
+Rynn v56.0.1 menyempurnakan dua titik implementasi v56.0.0.
+
+### Perbaikan
+
+- **`.aifoto` memakai pola handler yang sudah mapan.** Deteksi gambar sekarang memakai `quoted.type` dan `quoted.download()` seperti perintah media lain, bukan properti `mimetype` yang belum tentu ada. Mode divalidasi dari `MODE_AIFOTO` sebelum gambar diunduh, jadi mode salah langsung ditolak tanpa buang unduhan.
+- **Kode QC lokal yang tidak terpakai dihapus.** Audit menemukan `.qc` sudah ada dari versi lama lewat API existing, sehingga render QC lokal buatan v56.0.0 tidak pernah terpakai. Fungsi `buatQC` di `lib/v56/stiker-lanjut.js` dihapus; `.attp` tetap memakai canvas lokal.
+
+### Audit
+
+- 2 tes baru di `test/v56.test.js`. Total **619 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.0
 
 Rynn v56.0.0 menambah menu tombol, sembilan perintah baru dari Fase A dan B, dan menghapus sistem pengingat terjadwal berbasis agama agar project tetap general.

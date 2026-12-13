@@ -137,6 +137,21 @@ test("v56: handler memasang semua keluarga baru dan jumlah perintah", () => {
 	assert.equal(daftarKategoriCommand().length, 15);
 });
 
+test("v56.0.1: aifoto memakai pola quoted handler dan validasi mode lebih dulu", () => {
+	const handler = fs.readFileSync("handler.js", "utf8");
+	const blok = handler.slice(handler.indexOf('case "aifoto"'), handler.indexOf('case "aifoto"') + 1200);
+	assert.match(blok, /MODE_AIFOTO\.includes\(modeFoto\)/);
+	assert.match(blok, /\/image\/\.test\(quoted\.type\)/);
+	assert.match(blok, /quoted\.download\(\)/);
+	assert.equal(blok.indexOf("MODE_AIFOTO.includes") < blok.indexOf("quoted.download()"), true);
+});
+
+test("v56.0.1: stiker lanjut hanya mengekspor ATTP aktif", async () => {
+	const mod = await import("../lib/v56/stiker-lanjut.js");
+	assert.equal(typeof mod.buatAttp, "function");
+	assert.equal(mod.buatQC, undefined);
+});
+
 test("v56: audit v56 tersedia dan terdaftar", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:v56"]);
