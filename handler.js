@@ -6398,7 +6398,43 @@ Select Bot Settings:
 							m.reply(`Sukses Mengubah Template Menu\nTemplate : ${set.template == 1 ? "Button Menu" : set.template == 2 ? "List Menu" : set.template == 3 ? "Document Menu" : set.template == 4 ? "Location Menu" : "Button Menu"}`);
 						} else m.reply(`Template Menu:\n- 1 (Button Menu)\n- 2 (List Menu)\n- 3 (Document Menu)\n- 4 (Location Menu)\n\nExample: ${prefix + command} set 1`);
 					} else if ((args[0] || "").toLowerCase() === "list" || (args[0] || "").toLowerCase() === "indeks") {
-						return m.reply(bangunIndeksMenu(setv, prefix));
+						try {
+							await sock.sendButtonMsg(m.chat, {
+								text: `Halo @${m.sender.split("@")[0]}\nPilih kategori menu di bawah.`,
+								footer: ucapanWaktu,
+								mentions: [m.sender],
+								buttons: [
+									{ buttonId: `${prefix}allmenu`, buttonText: { displayText: "Semua Menu" }, type: 1 },
+									{
+										buttonId: "list_button",
+										buttonText: { displayText: "Pilih Kategori" },
+										nativeFlowInfo: {
+											name: "single_select",
+											paramsJson: JSON.stringify({
+												title: "Kategori Menu",
+												sections: [
+													{
+														title: "Kategori Menu",
+														rows: [
+															{ title: "Semua Menu", description: `${daftarKategoriCommand().reduce((a, k) => a + k.jumlah, 0)} perintah`, id: `${prefix}allmenu` },
+															...daftarKategoriCommand().map((k) => ({
+																title: k.kategori,
+																description: k.kategori === "MUSIK" ? "81 aksi" : `${k.jumlah} perintah`,
+																id: `${prefix}menu ${k.kategori.toLowerCase()}`,
+															})),
+														],
+													},
+												],
+											}),
+										},
+										type: 2,
+									},
+								],
+							}, { quoted: m });
+						} catch {
+							return m.reply(bangunIndeksMenu(setv, prefix));
+						}
+						return;
 					} else if (args[0]) {
 						const k = args[0].toLowerCase();
 						const submenu = kategoriDariNama(k);

@@ -168,6 +168,46 @@ test("v56.0.2: tombol template lokasi memakai prefix aktif", () => {
 	assert.equal(tpl.includes('buttonId: ".allmenu"'), false);
 });
 
+test("v56.0.3: .menu list memakai daftar tombol dinamis dengan fallback indeks", () => {
+	const handler = fs.readFileSync("handler.js", "utf8");
+	const blok = handler.slice(handler.indexOf('args[0] || "").toLowerCase() === "list"'), handler.indexOf('args[0] || "").toLowerCase() === "list"') + 2000);
+	assert.match(blok, /single_select/);
+	assert.match(blok, /daftarKategoriCommand\(\)\.map/);
+	assert.match(blok, /bangunIndeksMenu\(setv, prefix\)/);
+});
+
+test("v56.0.3: dungeon memakai seed per percobaan", () => {
+	const rpg = fs.readFileSync("lib/v56/rpg.js", "utf8");
+	assert.match(rpg, /hash\(sender \+ now \+ e\.level\)/);
+});
+
+test("v56.0.3: render attp dan aifoto menghasilkan PNG bila canvas tersedia", async () => {
+	let adaCanvas = true;
+	try {
+		await import("@napi-rs/canvas");
+	} catch {
+		adaCanvas = false;
+	}
+	const { buatAttp } = await import("../lib/v56/stiker-lanjut.js");
+	if (!adaCanvas) {
+		await assert.rejects(() => buatAttp("halo"), /Canvas/);
+		return;
+	}
+	const pngAttp = await buatAttp("halo dunia");
+	assert.ok(pngAttp.length > 100 && pngAttp[0] === 137 && pngAttp[1] === 80);
+	const cm = await import("@napi-rs/canvas");
+	const kanvas = cm.createCanvas(8, 8);
+	const ctx = kanvas.getContext("2d");
+	ctx.fillStyle = "#ff8000";
+	ctx.fillRect(0, 0, 8, 8);
+	const mentah = Buffer.from(await kanvas.encode("png"));
+	const { prosesGambar } = await import("../lib/v56/aifoto.js");
+	for (const mode of ["poster", "bw", "sketsa"]) {
+		const out = await prosesGambar(mentah, mode);
+		assert.ok(out.length > 50 && out[0] === 137 && out[1] === 80, mode);
+	}
+});
+
 test("v56: audit v56 tersedia dan terdaftar", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:v56"]);
