@@ -118,8 +118,8 @@ test("v56: aifoto proses piksel poster, bw, dan sketsa", () => {
 
 test("v56: menu tombol dinamis dari registry dan navigasi submenu", () => {
 	const tpl = fs.readFileSync("lib/template_menu.js", "utf8");
-	assert.match(tpl, /daftarKategoriCommand\(\)\.map/);
-	assert.match(tpl, /menu \$\{k\.kategori\.toLowerCase\(\)\}/);
+	assert.match(tpl, /barisKategoriMenu\(prefix\)/);
+	assert.match(fs.readFileSync("lib/menu-builder.js", "utf8"), /menu \$\{k\.kategori\.toLowerCase\(\)\}/);
 	assert.equal(tpl.includes("Menu Pencarian"), false);
 	const handler = fs.readFileSync("handler.js", "utf8");
 	assert.match(handler, /sendButtonMsg/);
@@ -172,7 +172,7 @@ test("v56.0.3: .menu list memakai daftar tombol dinamis dengan fallback indeks",
 	const handler = fs.readFileSync("handler.js", "utf8");
 	const blok = handler.slice(handler.indexOf('args[0] || "").toLowerCase() === "list"'), handler.indexOf('args[0] || "").toLowerCase() === "list"') + 2000);
 	assert.match(blok, /single_select/);
-	assert.match(blok, /daftarKategoriCommand\(\)\.map/);
+	assert.match(blok, /barisKategoriMenu\(prefix\)/);
 	assert.match(blok, /bangunIndeksMenu\(setv, prefix\)/);
 });
 
@@ -206,6 +206,49 @@ test("v56.0.3: render attp dan aifoto menghasilkan PNG bila canvas tersedia", as
 		const out = await prosesGambar(mentah, mode);
 		assert.ok(out.length > 50 && out[0] === 137 && out[1] === 80, mode);
 	}
+});
+
+test("v56.0.4: baris kategori menu satu sumber untuk tombol dan list", async () => {
+	const mb = await import("../lib/menu-builder.js");
+	const baris = mb.barisKategoriMenu(".");
+	assert.equal(baris[0].title, "Semua Menu");
+	assert.match(baris[0].id, /^\.allmenu$/);
+	assert.equal(baris.length, 16);
+	const musik = baris.find((b) => b.title === "MUSIK");
+	assert.equal(musik.description, "81 aksi");
+	assert.equal(musik.id, ".menu musik");
+	const handler = fs.readFileSync("handler.js", "utf8");
+	const tpl = fs.readFileSync("lib/template_menu.js", "utf8");
+	assert.match(handler, /rows: barisKategoriMenu\(prefix\)/);
+	assert.match(tpl, /rows: barisKategoriMenu\(prefix\)/);
+	assert.equal(tpl.includes('type == 5'), false);
+});
+
+test("v56.0.4: anon hanya di chat pribadi kecuali stop", () => {
+	const handler = fs.readFileSync("handler.js", "utf8");
+	assert.match(handler, /m\.isGroup && aksiAnon !== "stop" && aksiAnon !== "berhenti"/);
+	assert.match(handler, /Anonymous chat khusus chat pribadi/);
+});
+
+test("v56.0.4: aifoto membatasi dimensi dan attp memotong kata panjang", async () => {
+	const ai = fs.readFileSync("lib/v56/aifoto.js", "utf8");
+	assert.match(ai, /2000 \/ Math\.max\(gambar\.width, gambar\.height\)/);
+	let adaCanvas = true;
+	try {
+		await import("@napi-rs/canvas");
+	} catch {
+		adaCanvas = false;
+	}
+	if (adaCanvas) {
+		const { buatAttp } = await import("../lib/v56/stiker-lanjut.js");
+		const png = await buatAttp("x".repeat(150));
+		assert.ok(png.length > 100 && png[0] === 137);
+	}
+});
+
+test("v56.0.4: ekstrak terabox menolak tautan unduh umum generik", () => {
+	assert.equal(ekstrakLinkUnduh('<a href="https://example.com/download-app">app</a>'), null);
+	assert.equal(ekstrakLinkUnduh('<a href="https://cdn.example.com/dl/file.zip">dl</a>'), "https://cdn.example.com/dl/file.zip");
 });
 
 test("v56: audit v56 tersedia dan terdaftar", () => {

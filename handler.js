@@ -121,7 +121,7 @@ import { daftarCommand, daftarCommandV2, daftarKategoriCommand, cariCommand, inf
 import { formatterTanggal } from "./lib/formatter-tanggal.js";
 import { cekAkses, aturAkses, matikanPerintah, hidupkanPerintah, aturCooldown } from "./lib/access.js";
 import { lihatQuest, tandaiQuest, klaimQuest } from "./lib/quest.js";
-import { bangunMenu, bangunIndeksMenu, bangunMenuRingkas, bangunAllMenuRingkas, petunjukAksi, keluargaDari, kategoriDariNama, ringkasanKategori } from "./lib/menu-builder.js";
+import { bangunMenu, bangunIndeksMenu, bangunMenuRingkas, bangunAllMenuRingkas, petunjukAksi, keluargaDari, kategoriDariNama, ringkasanKategori, barisKategoriMenu } from "./lib/menu-builder.js";
 import { formatDaftar } from "./lib/daftar.js";
 import { tulisAudit, bacaAudit } from "./lib/audit.js";
 import { FIRST_SETUP_MARKER, firstSetupStates, setupState, setSetupState, hapusSetupState, firstSetupStepText, sendFirstSetupIntro } from './src/setup-wizard.js';
@@ -6415,14 +6415,7 @@ Select Bot Settings:
 												sections: [
 													{
 														title: "Kategori Menu",
-														rows: [
-															{ title: "Semua Menu", description: `${daftarKategoriCommand().reduce((a, k) => a + k.jumlah, 0)} perintah`, id: `${prefix}allmenu` },
-															...daftarKategoriCommand().map((k) => ({
-																title: k.kategori,
-																description: k.kategori === "MUSIK" ? "81 aksi" : `${k.jumlah} perintah`,
-																id: `${prefix}menu ${k.kategori.toLowerCase()}`,
-															})),
-														],
+														rows: barisKategoriMenu(prefix),
 													},
 												],
 											}),
@@ -21039,6 +21032,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 				{
 					const anon56 = (await ambilModul(56)).anon;
 					const aksiAnon = (args[0] || "").toLowerCase();
+					if (m.isGroup && aksiAnon !== "stop" && aksiAnon !== "berhenti") return m.reply("Anonymous chat khusus chat pribadi. Ketik .anon di chat pribadi bot ini.");
 					if (aksiAnon === "stop" || aksiAnon === "berhenti") {
 						const bekas = anon56.berhenti(db, m.sender);
 						if (bekas) await sock.sendMessage(bekas.chat, { text: "Rekan anon kamu berhenti. Ketik .anon untuk mencari lagi." }).catch(() => {});
