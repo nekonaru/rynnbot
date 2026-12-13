@@ -1,5 +1,20 @@
 # Changelog
 
+## v56.0.12
+
+Rynn v56.0.12 memperhalus relay anonymous chat dan menampilkan sisa jeda pada status RPG.
+
+### Perbaikan
+
+- **Aksi anon hanya dikenali sebagai token tunggal.** Sebelumnya pesan relay yang diawali kata seperti next, start, atau stop ikut ditelan sebagai perintah dan tidak pernah sampai ke rekan. Kini `.anon next` satu kata tetap berganti rekan, sedangkan `.anon next time kita ketemu` diteruskan utuh sebagai pesan.
+- **Status RPG menampilkan sisa jeda.** `.rpg` kini mencantumkan status siap atau sisa tunggu dungeon, arena, latih, dan boss, sehingga pemain tahu kapan aksi berikutnya bisa dilakukan tanpa menebak.
+
+### Audit
+
+- 2 tes baru di `test/v56.test.js`. Total **640 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,32 persen baris, 76,07 persen cabang, 90,60 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.11
 
 Rynn v56.0.11 membetulkan arti mimpi primbon yang tertukar oleh subkata.

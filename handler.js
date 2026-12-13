@@ -21031,7 +21031,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "anon":
 				{
 					const anon56 = (await ambilModul(56)).anon;
-					const aksiAnon = (args[0] || "").toLowerCase();
+					const aksiAnon = args.length === 1 ? (args[0] || "").toLowerCase() : "";
 					if (m.isGroup && aksiAnon !== "stop" && aksiAnon !== "berhenti") return m.reply("Anonymous chat khusus chat pribadi. Ketik .anon di chat pribadi bot ini.");
 					if (aksiAnon === "stop" || aksiAnon === "berhenti") {
 						const bekas = anon56.berhenti(db, m.sender);
