@@ -1,5 +1,20 @@
 # Changelog
 
+## v56.0.9
+
+Rynn v56.0.9 membatasi relay anon dan unduhan Terabox agar tidak membebani memori maupun menunggu tanpa akhir.
+
+### Perbaikan
+
+- **Relay anonymous chat dibatasi 2000 karakter.** Pesan tempelan raksasa yang diteruskan ke rekan kini dipotong sebelum dikirim, sama seperti batas teks masuk lain di bot.
+- **Halaman Terabox dibatasi ukuran dan waktu.** Respons halaman dipotong pada 2.000.000 karakter sebelum ekstraksi tautan, dan kesalahan timeout kini dilaporkan jelas sebagai penundaan 20 detik alih-alih pesan error mentah dari fetch.
+
+### Audit
+
+- 1 tes baru di `test/v56.test.js`. Total **635 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,28 persen baris, 76,03 persen cabang, 90,57 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.8
 
 Rynn v56.0.8 memperhalus aturan sembuh RPG, validasi tahun ultah, dan pendaftaran keluarga fitur baru di menu builder.
