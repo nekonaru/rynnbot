@@ -16,8 +16,8 @@ for (const f of ["handler.js", "index.js", "settings.js", "src/message.js", "REA
 if (/case "waktusholat"/.test(baca("handler.js"))) masalah.push("handler.js: case waktusholat masih ada");
 
 // 2. Menu tombol dinamis.
-harus("lib/template_menu.js", /daftarKategoriCommand\(\)\.map/, "daftar kategori menu tombol tidak dinamis");
-harus("lib/template_menu.js", /menu \$\{k\.kategori\.toLowerCase\(\)\}/, "baris kategori menu tombol tidak mengarah ke .menu kategori");
+harus("lib/template_menu.js", /barisKategoriMenu\(prefix\)/, "daftar kategori menu tombol tidak memakai helper dinamis");
+harus("lib/menu-builder.js", /menu \$\{k\.kategori\.toLowerCase\(\)\}/, "baris kategori menu tombol tidak mengarah ke .menu kategori");
 if (/Menu Pencarian/.test(baca("lib/template_menu.js"))) masalah.push("template_menu.js: daftar menu statis lama masih ada");
 harus("handler.js", /sendButtonMsg/, "submenu tidak memakai tombol navigasi");
 harus("handler.js", /displayText: "Kembali"/, "tombol kembali tidak ada di submenu");

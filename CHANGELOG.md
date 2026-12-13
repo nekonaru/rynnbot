@@ -1,5 +1,24 @@
 # Changelog
 
+## v56.0.4
+
+Rynn v56.0.4 menyempurnakan keamanan anon, batas render gambar, dan menyatukan sumber baris kategori menu tombol.
+
+### Perbaikan
+
+- **Anonymous chat hanya di chat pribadi.** `.anon` start, next, dan relay kini ditolak di grup agar pesan anonim tidak bocor ke banyak orang. Perintah berhenti tetap boleh dari mana saja untuk membersihkan antrean lama.
+- **Satu sumber baris kategori.** Helper `barisKategoriMenu` di `lib/menu-builder.js` kini dipakai template menu dan cabang `.menu list`, menggantikan dua salinan bangun daftar yang bisa tidak sinkron.
+- **Gambar gaya foto dibatasi 2000px.** `.aifoto` kini mengecilkan gambar besar sebelum memproses piksel agar tidak menghabiskan memori pada foto raksasa.
+- **ATTP memotong kata sangat panjang.** Kata tunggal yang melebihi lebar kanvas kini dipecah per karakter sebelum dibungkus baris, tidak lagi meluap keluar kanvas.
+- **Ekstraksi Terabox diperketat.** Tautan generik sekarang wajib mengandung `dlink` atau segmen `/dl/`. Tautan unduh aplikasi biasa tidak lagi tertukar sebagai tautan berkas.
+- **Cabang template kosong dihapus.** Tipe menu tak dikenal kini jatuh ke balasan teks yang meminta `.allmenu`, bukan diam tanpa balasan.
+
+### Audit
+
+- 4 tes baru di `test/v56.test.js`. Total **628 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah, termasuk metadata case yang diregenerasi (2743 case).
+- Coverage: 92,28 persen baris, 76,05 persen cabang, 90,51 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.3
 
 Rynn v56.0.3 melengkapi rantai navigasi tombol dan menguji render canvas secara nyata.
