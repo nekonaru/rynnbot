@@ -1,5 +1,19 @@
 # Changelog
 
+## v56.0.16
+
+Rynn v56.0.16 meningkatkan mode sketsa `.aifoto` dengan peregangan kontras otomatis.
+
+### Perbaikan
+
+- **Sketsa kini meregangkan kontras abu-abu sebelum dibalik.** Versi sebelumnya hanya membalik grayscale, sehingga foto terang menjadi gumpalan gelap tanpa detail. Kini nilai abu minimum dan maksimum gambar dipetakan ke rentang penuh 0-255 lalu dibalik, menghasilkan garis sketsa yang terbaca pada foto terang maupun gelap. Gambar datar satu warna tetap aman lewat penjaga rentang nol.
+
+### Audit
+
+- Asersi sketsa di `test/v56.test.js` diperbarui ke nilai peregangan penuh. Total **644 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,37 persen baris, 76,07 persen cabang, 90,62 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.15
 
 Rynn v56.0.15 memperhalus masukan primbon dan akses bantuan anon.
