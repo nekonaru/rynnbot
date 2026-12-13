@@ -1,5 +1,19 @@
 # Changelog
 
+## v56.0.11
+
+Rynn v56.0.11 membetulkan arti mimpi primbon yang tertukar oleh subkata.
+
+### Perbaikan
+
+- **Pencarian makna mimpi kini memakai batas kata.** Sebelumnya pola tanpa batas kata membuat mimpi tentang kata seperti "rapi" tertukar dengan makna api, dan "kemasan" tertukar dengan makna uang, karena ketiganya mengandung pola yang sama di tengah kata. Kini pola dibungkus `\b...\b` sehingga hanya kata utuh yang cocok.
+
+### Audit
+
+- 1 tes baru di `test/v56.test.js`. Total **638 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,31 persen baris, 76,01 persen cabang, 90,60 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.10
 
 Rynn v56.0.10 memberi jeda anti-spam pada dungeon dan arena RPG, dan membersihkan tautan Terabox dari tanda baca ekor.
