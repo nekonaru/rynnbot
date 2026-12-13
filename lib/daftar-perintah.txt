@@ -115,6 +115,10 @@
 │${setv} ${prefix}piket|
 │${setv} ${prefix}kas|
 │${setv} ${prefix}voting|
+│${setv} ${prefix}primbon|
+│${setv} ${prefix}giveaway|
+│${setv} ${prefix}ultah|
+│${setv} ${prefix}rpg|
 │${setv} ${prefix}react|
 │${setv} ${prefix}tagme|
 │${setv} ${prefix}presensi|
@@ -579,6 +583,7 @@
 │${setv} ${prefix}tugas|
 │${setv} ${prefix}posterteks|
 │${setv} ${prefix}aigaya|
+│${setv} ${prefix}aifoto|
 │${setv} ${prefix}aitopik|
 │${setv} ${prefix}aibatalkan|
 │${setv} ${prefix}aikuota|
@@ -680,6 +685,8 @@
 │${setv} ${prefix}toqr|
 │${setv} ${prefix}brat|
 │${setv} ${prefix}bratvid|
+│${setv} ${prefix}attp|
+│${setv} ${prefix}terabox|
 │${setv} ${prefix}ssweb|
 │${setv} ${prefix}colong|
 │${setv} ${prefix}smeme|
@@ -770,6 +777,7 @@
 │${setv} ${prefix}xp|
 │${setv} ${prefix}badge|
 │${setv} ${prefix}guild|
+│${setv} ${prefix}anon|
 │${setv} ${prefix}perkenalan|
 │${setv} ${prefix}target|
 │${setv} ${prefix}peraturansemua|

@@ -142,14 +142,6 @@ global.APIKeys = {
 };
 
 // Lainnya
-global.jadwalSholat = {
-	Subuh: "04:30",
-	Dzuhur: "12:06",
-	Ashar: "15:21",
-	Maghrib: "18:08",
-	Isya: "19:00",
-};
-
 global.badWords = [
 	// ===== MAKIAN UMUM =====
 	"anjing", "anjir", "anjer", "anjg", "4njing", "4njir", "anj1ng", "anj!ng", "@njing", "@njir",

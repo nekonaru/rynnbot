@@ -26,6 +26,7 @@ const daftar = [
 	"audit:v51",
 	"audit:v52",
 	"audit:v55",
+	"audit:v56",
 ];
 
 const hasil = [];

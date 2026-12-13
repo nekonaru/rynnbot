@@ -107,10 +107,10 @@ test("sempurna: explore, jelajah, dan cmdlist musik membuka menu penuh", () => {
 test("dokumen: .grupmenu terdaftar sebagai alias yang berfungsi", () => {
 	const handler = fs.readFileSync("handler.js", "utf8");
 	assert.match(handler, /case "grupmenu":\s*\n\s*case "groupmenu":/);
-	assert.equal(jumlahCase(), 2735);
+	assert.equal(jumlahCase(), 2743);
 });
 
 test("fix: jumlah perintah terdaftar menu tidak berubah", () => {
-	assert.equal(jumlahCase(), 2735);
-	assert.equal(statistikRegistry().terdaftar, 957);
+	assert.equal(jumlahCase(), 2743);
+	assert.equal(statistikRegistry().terdaftar, 965);
 });

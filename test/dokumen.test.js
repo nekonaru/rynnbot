@@ -23,7 +23,7 @@ test("dokumen: README memuat badge rilis dan berkas kunci di struktur", () => {
 
 test("dokumen: COMMANDS.md diregenerasi untuk 15 kategori", () => {
 	const commands = baca("docs/COMMANDS.md");
-	assert.match(commands, /957 perintah dalam 15 kategori/);
+	assert.match(commands, /965 perintah dalam 15 kategori/);
 	assert.match(commands, /^## MUSIK$/m);
 });
 
