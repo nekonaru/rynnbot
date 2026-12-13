@@ -1,5 +1,21 @@
 # Changelog
 
+## v56.0.6
+
+Rynn v56.0.6 menyempurnakan kedaluwarsa giveaway dan validasi tanggal ulang tahun.
+
+### Perbaikan
+
+- **Giveaway kedaluwarsa sekarang ditangani.** Sebelumnya giveaway yang waktunya lewat tetap bisa diikuti selamanya dan menghalangi giveaway baru di chat yang sama. Kini `ikut` menolak setelah waktu berakhir dengan pesan yang jelas, `info` menampilkan status Berakhir (siap diundi), undi dan batal tetap bisa dilakukan pada yang kedaluwarsa, dan `buat` baru otomatis membersihkan yang lama.
+- **Info giveaway menandai pembuatnya** dengan mentions JID asli, sama seperti hasil undian.
+- **Tanggal ulang tahun divalidasi per bulan.** `31-02` dan `31-04` kini ditolak, `29-02` tetap diterima sebagai hari kabisat. Sebelumnya semua hari 1-31 diterima untuk semua bulan.
+
+### Audit
+
+- 2 tes baru di `test/v56.test.js`, plus penyesuaian jam pada tes giveaway lama. Total **631 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,29 persen baris, 75,94 persen cabang, 90,57 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.5
 
 Rynn v56.0.5 membetulkan penyebutan orang pada giveaway dan ulang tahun, serta melabeli tombol template dengan jelas.

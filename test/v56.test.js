@@ -57,9 +57,9 @@ test("v56: anon memasangkan, meneruskan, dan berhenti", () => {
 test("v56: giveaway buat, ikut unik, undi oleh pembuat", () => {
 	const db = {};
 	assert.match(buat(db, "g", A, "Pulsa", 60, T0).teks, /Giveaway dibuka/);
-	assert.match(ikut(db, "g", B), /ikut giveaway/);
-	assert.match(ikut(db, "g", B), /sudah ikut/);
-	ikut(db, "g", C);
+	assert.match(ikut(db, "g", B, T0), /ikut giveaway/);
+	assert.match(ikut(db, "g", B, T0), /sudah ikut/);
+	ikut(db, "g", C, T0);
 	assert.match(undi(db, "g", B, {}, T0).teks, /Hanya pembuat/);
 	const hasil = undi(db, "g", A, {}, T0, () => 0.99);
 	assert.match(hasil.teks, /Pemenang: @628333/);
@@ -256,7 +256,7 @@ test("v56.0.5: undi giveaway dan cek ultah mengembalikan mentions asli", async (
 	const gw = await import("../lib/v56/giveaway.js");
 	const db1 = {};
 	gw.buat(db1, "g", A, "Pulsa", 60, T0);
-	gw.ikut(db1, "g", B);
+	gw.ikut(db1, "g", B, T0);
 	const kirim = gw.jalankan("giveaway", "undi", { db: db1, chat: "g", sender: A, isAdmin: false, isCreator: false });
 	assert.equal(typeof kirim, "object");
 	assert.deepEqual(kirim.mentions, [B]);
@@ -274,6 +274,35 @@ test("v56.0.5: undi giveaway dan cek ultah mengembalikan mentions asli", async (
 	assert.match(tpl, /displayText: "Pilih Kategori"/);
 	assert.equal(tpl.includes('displayText: "SC"'), false);
 	assert.equal(tpl.includes('displayText: "list"'), false);
+});
+
+test("v56.0.6: giveaway kedaluwarsa menolak ikut baru tetapi tetap bisa diundi", async () => {
+	const gw = await import("../lib/v56/giveaway.js");
+	const db = {};
+	gw.buat(db, "g", A, "Pulsa", 60, T0);
+	gw.ikut(db, "g", B, T0);
+	const lewat = T0 + 61 * 60000;
+	assert.match(gw.ikut(db, "g", C, lewat), /sudah berakhir/);
+	assert.match(gw.info(db, "g", lewat), /Berakhir \(siap diundi\)/);
+	const diundi = gw.undi(db, "g", A, {}, lewat, () => 0);
+	assert.equal(diundi.pemenang, B);
+	// Buat baru membersihkan yang kedaluwarsa otomatis.
+	gw.buat(db, "g", A, "Saldo", 30, T0);
+	assert.match(gw.buat(db, "g", A, "Lain", 30, T0 + 31 * 60000).teks, /Giveaway dibuka/);
+});
+
+test("v56.0.6: info giveaway menandai pembuat dan tanggal ultah divalidasi per bulan", async () => {
+	const gw = await import("../lib/v56/giveaway.js");
+	const db = {};
+	gw.buat(db, "g", A, "Pulsa", 60, T0);
+	const info = gw.jalankan("giveaway", "info", { db, chat: "g", sender: B });
+	assert.equal(typeof info, "object");
+	assert.deepEqual(info.mentions, [A]);
+	const ult = await import("../lib/v56/ultah.js");
+	assert.equal(ult.parseTanggal("31-02"), null);
+	assert.equal(ult.parseTanggal("31-04"), null);
+	assert.deepEqual(ult.parseTanggal("29-02"), { md: "02-29", tahun: null });
+	assert.deepEqual(ult.parseTanggal("2000-02-29"), { md: "02-29", tahun: 2000 });
 });
 
 test("v56: audit v56 tersedia dan terdaftar", () => {
