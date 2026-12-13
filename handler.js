@@ -21056,11 +21056,12 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 			case "aifoto":
 				{
 					const modeFoto = (args[0] || "poster").toLowerCase();
-					const sumber = m.quoted && (m.quoted.mimetype || "").startsWith("image/") ? m.quoted : (m.mimetype || "").startsWith("image/") ? m : null;
-					if (!sumber) return m.reply(`Reply atau kirim gambar dengan caption.\nContoh: ${prefix + command} poster\nMode: poster, bw, sketsa`);
+					const aifoto56 = (await ambilModul(56)).aifoto;
+					if (!aifoto56.MODE_AIFOTO.includes(modeFoto)) return m.reply(`Mode tidak dikenal.\nContoh: ${prefix + command} poster\nMode: ${aifoto56.MODE_AIFOTO.join(", ")}`);
+					if (!/image/.test(quoted.type)) return m.reply(`Reply gambar atau kirim gambar dengan caption.\nContoh: ${prefix + command} poster`);
 					try {
-						const bufferMentah = await sumber.download();
-						const hasilFoto = await (await ambilModul(56)).aifoto.prosesGambar(bufferMentah, modeFoto);
+						const bufferMentah = await quoted.download();
+						const hasilFoto = await aifoto56.prosesGambar(bufferMentah, modeFoto);
 						return m.reply({ image: hasilFoto, caption: `Gaya ${modeFoto} selesai.` });
 					} catch (e) {
 						return m.reply(`Gagal memproses foto: ${e.message}`);
