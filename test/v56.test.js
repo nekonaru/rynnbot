@@ -396,6 +396,13 @@ test("v56.0.12: status rpg menampilkan sisa jeda tiap aksi", async () => {
 	assert.match(sesudah, /Boss: siap/);
 });
 
+test("v56.0.13: .anon bantuan menampilkan panduan pemakaian", () => {
+	const handler = fs.readFileSync("handler.js", "utf8");
+	assert.match(handler, /aksiAnon === "bantuan" \|\| aksiAnon === "help"/);
+	assert.match(handler, /Anonymous Chat/);
+	assert.match(fs.readFileSync("lib/deskripsi-perintah.js", "utf8"), /"anon": "Anonymous chat: start, next, stop, bantuan/);
+});
+
 test("v56: audit v56 tersedia dan terdaftar", () => {
 	const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
 	assert.ok(p.scripts["audit:v56"]);
