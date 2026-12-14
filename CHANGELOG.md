@@ -1,5 +1,19 @@
 # Changelog
 
+## v56.0.18
+
+Rynn v56.0.18 melengkapi tabel Perintah Populer README dengan perintah-perintah v56.
+
+### Perbaikan dokumentasi
+
+- **Perintah v56 kini tercantum di Perintah Populer.** Baris baru untuk `.menu <kategori>` dengan tombol navigasi, `.primbon`, `.anon`, `.rpg`, `.giveaway`, `.ultah`, `.attp`, `.terabox`, dan `.aifoto` ditambahkan di bagian atas tabel agar mudah ditemukan pengguna baru. Baris `.menu` juga dipertegas menyebut template daftar berisi tombol 15 kategori.
+
+### Audit
+
+- 1 tes baru di `test/dokumen.test.js`. Total **646 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,39 persen baris, 76,09 persen cabang, 90,63 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.17
 
 Rynn v56.0.17 menampilkan posisi antrean anon, menerima stiker pada `.aifoto`, dan menyelaraskan judul daftar template.
