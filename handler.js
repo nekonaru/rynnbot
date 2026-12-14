@@ -21047,7 +21047,9 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 							await sock.sendMessage(hasil.chat, { text: "Rekan anon ditemukan. Ketik .anon <pesan> untuk mulai mengobrol." }).catch(() => {});
 							return m.reply("Rekan anon ditemukan. Ketik .anon <pesan> untuk mengobrol, .anon next untuk ganti, .anon stop untuk berhenti.");
 						}
-						return m.reply(hasil.status === "aktif" ? "Kamu sudah terhubung. Ketik .anon <pesan> untuk mengobrol." : "Mencari rekan anon. Tunggu di sini, lalu ketik .anon untuk cek.");
+						if (hasil.status === "aktif") return m.reply("Kamu sudah terhubung. Ketik .anon <pesan> untuk mengobrol.");
+						const posisi = anon56.posisiAntre(db, m.sender);
+						return m.reply(`Mencari rekan anon${posisi ? ` (antrean posisi ${posisi})` : ""}. Tunggu di sini, lalu ketik .anon untuk cek.`);
 					}
 					const tujuan = anon56.rekan(db, m.sender);
 					if (!tujuan) return m.reply("Kamu belum terhubung. Ketik .anon untuk mencari rekan.");
@@ -21096,7 +21098,7 @@ const u = db.users[m.sender] || (db.users[m.sender] = {});
 					const modeFoto = (args[0] || "poster").toLowerCase();
 					const aifoto56 = (await ambilModul(56)).aifoto;
 					if (!aifoto56.MODE_AIFOTO.includes(modeFoto)) return m.reply(`Mode tidak dikenal.\nContoh: ${prefix + command} poster\nMode: ${aifoto56.MODE_AIFOTO.join(", ")}`);
-					if (!/image/.test(quoted.type)) return m.reply(`Reply gambar atau kirim gambar dengan caption.\nContoh: ${prefix + command} poster`);
+					if (!/image|sticker/.test(quoted.type)) return m.reply(`Reply gambar atau stiker, atau kirim gambar dengan caption.\nContoh: ${prefix + command} poster`);
 					try {
 						const bufferMentah = await quoted.download();
 						const hasilFoto = await aifoto56.prosesGambar(bufferMentah, modeFoto);

@@ -144,7 +144,7 @@ test("v56.0.1: aifoto memakai pola quoted handler dan validasi mode lebih dulu",
 	const handler = fs.readFileSync("handler.js", "utf8");
 	const blok = handler.slice(handler.indexOf('case "aifoto"'), handler.indexOf('case "aifoto"') + 1200);
 	assert.match(blok, /MODE_AIFOTO\.includes\(modeFoto\)/);
-	assert.match(blok, /\/image\/\.test\(quoted\.type\)/);
+	assert.match(blok, /\/image\|sticker\/\.test\(quoted\.type\)/);
 	assert.match(blok, /quoted\.download\(\)/);
 	assert.equal(blok.indexOf("MODE_AIFOTO.includes") < blok.indexOf("quoted.download()"), true);
 });
@@ -428,6 +428,20 @@ test("v56.0.15: bantuan anon bisa dibuka dari grup sebelum pagar pribadi", () =>
 	const iBantuan = handler.indexOf('aksiAnon === "bantuan"');
 	const iPagar = handler.indexOf("m.isGroup && aksiAnon");
 	assert.ok(iBantuan > 0 && iPagar > 0 && iBantuan < iPagar);
+});
+
+test("v56.0.17: posisi antrean anon dan aifoto menerima stiker", async () => {
+	const anon = await import("../lib/v56/anon.js");
+	const db = {};
+	assert.equal(anon.posisiAntre(db, A, T0), 0);
+	anon.mulai(db, A, "chatA", T0);
+	assert.equal(anon.posisiAntre(db, A, T0), 1);
+	anon.mulai(db, B, "chatB", T0);
+	assert.equal(anon.posisiAntre(db, A, T0), 0);
+	const handler = fs.readFileSync("handler.js", "utf8");
+	assert.match(handler, /posisiAntre\(db, m\.sender\)/);
+	assert.match(handler, /\/image\|sticker\/\.test\(quoted\.type\)/);
+	assert.match(fs.readFileSync("lib/template_menu.js", "utf8"), /title: "Kategori Menu"/);
 });
 
 test("v56: audit v56 tersedia dan terdaftar", () => {
