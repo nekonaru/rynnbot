@@ -570,7 +570,16 @@ Semua perintah memakai prefix default `.` `!` atau `+` (atur di `settings.js`).
 
 | Perintah | Fungsi |
 |----------|--------|
-| `.menu` | Tampilkan menu semua perintah |
+| `.menu` | Tampilkan menu semua perintah (template daftar berisi tombol 15 kategori) |
+| `.menu <kategori>` | Submenu kategori dengan tombol Kembali dan Semua Menu |
+| `.primbon mimpi` / `.primbon cocok` / `.primbon arti` / `.primbon rezeki` | Primbon: arti mimpi, nama, kecocokan, arah rezeki |
+| `.anon` | Anonymous chat di chat pribadi (`next`, `stop`, `bantuan`) |
+| `.rpg dungeon` / `.rpg boss` / `.rpg arena` | RPG-lite: dungeon, boss harian, arena |
+| `.giveaway buat` / `.giveaway ikut` / `.giveaway undi` | Giveaway grup |
+| `.ultah simpan` / `.ultah cek` | Ulang tahun per pengguna |
+| `.attp <teks>` | Stiker teks warna-warni |
+| `.terabox <url>` | Ambil tautan unduhan dari share Terabox |
+| `.aifoto poster` / `.aifoto bw` / `.aifoto sketsa` | Gaya foto lokal dari gambar atau stiker yang direply |
 | `.ping` | Cek bot hidup |
 | `.sticker` (reply gambar/video) | Buat stiker |
 | `.ytmp3` / `.ytmp4` <url> | Download audio/video YouTube |
