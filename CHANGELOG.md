@@ -1,5 +1,21 @@
 # Changelog
 
+## v56.0.17
+
+Rynn v56.0.17 menampilkan posisi antrean anon, menerima stiker pada `.aifoto`, dan menyelaraskan judul daftar template.
+
+### Perbaikan
+
+- **Posisi antrean anon ditampilkan.** Modul anon kini mengekspor `posisiAntre` dan balasan menunggu mencantumkan nomor antrean, misalnya `(antrean posisi 1)`, bukan sekadar pesan mencari rekan tanpa kepastian.
+- **`.aifoto` menerima balasan stiker.** Deteksi sumber kini menerima tipe image maupun sticker, sehingga membalas stiker dengan `.aifoto poster` langsung diproses. Bila dekode stiker gagal di server, error tetap dilaporkan jelas lewat jalur gagal yang ada.
+- **Judul daftar template diselaraskan.** Title paramsJson template daftar kini `Kategori Menu`, sama dengan cabang `.menu list`, menggantikan label Daftar Menu yang berbeda untuk daftar yang sama.
+
+### Audit
+
+- 1 tes baru di `test/v56.test.js`, dan asersi pola aifoto lama diperbarui ke deteksi gambar-plus-stiker. Total **645 tes lolos**.
+- `npm run check` lolos (544 berkas). Dua puluh empat audit gabungan: nol masalah.
+- Coverage: 92,34 persen baris, 76,08 persen cabang, 90,61 persen fungsi.
+- Audit router: 2743 case, 965 perintah menu, nol duplikat (tidak berubah).
 ## v56.0.16
 
 Rynn v56.0.16 meningkatkan mode sketsa `.aifoto` dengan peregangan kontras otomatis.
